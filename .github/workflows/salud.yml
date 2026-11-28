@@ -84,7 +84,7 @@ jobs:
           node scripts/salud/salud.mjs --modo "$MODO" | tee salida.txt
           cat salud.md >> "$GITHUB_STEP_SUMMARY"
           grep -q '^ok=1$' salida.txt && echo "ok=1" >> "$GITHUB_OUTPUT" || echo "ok=0" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: salud-${{ github.run_id }}

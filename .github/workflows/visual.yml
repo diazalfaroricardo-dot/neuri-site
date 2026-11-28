@@ -1,8 +1,21 @@
 name: visual
-on: [push, pull_request]
+# hf-idea-20261128-minutos-actions: neuri-site es público (sus minutos no se cobran), pero los jobs
+# comparten el límite de jobs a la vez de la cuenta con neuri-bazar. Antes, 6 pushes en 15 min corrían
+# 6 revisiones completas (~10 min cada una) en paralelo. Ahora: una por rama (la más nueva cancela a la
+# anterior, que ya va incluida), sin correr por cambios solo de docs/ o .md, y con tope de tiempo.
+on:
+  push:
+    paths-ignore: ["docs/**", "**/*.md", ".impeccable/**"]
+  pull_request:
+    paths-ignore: ["docs/**", "**/*.md", ".impeccable/**"]
+  workflow_dispatch:
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   visual:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -121,8 +121,12 @@ nav.main .lk-idioma{min-width:44px;justify-content:center;font-weight:600}
 @keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
 .hero h1{margin-top:32px;font-size:clamp(52px,9.6vw,128px);line-height:.94;letter-spacing:-.058em;font-weight:600;max-width:8.2em}
 /* Entrada del h1 en CSS puro: arranca en el primer pintado (no espera a GSAP, que carga con defer) y sube nítida con máscara; sin blur ni 3D para que el texto no se rasterice borroso */
-.hero h1 .w{display:inline-block;animation:wordIn .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) * 65ms + 60ms)}
-@keyframes wordIn{from{opacity:0;transform:translateY(.5em);clip-path:inset(0 -.12em 100% -.12em)}40%{opacity:1}to{opacity:1;transform:none;clip-path:inset(-.35em -.12em -.45em -.12em)}}
+/* Cada frase en su propio bloque («Tus redes, al día.» / «Tú solo apruebas.»): ninguna palabra de la 2.ª frase queda colgando al final de la 1.ª */
+.hero h1 .ln{display:block;text-wrap:balance}
+@media (max-width:480px){.hero h1{font-size:clamp(36px,11.3vw,48px);line-height:.98;max-width:none}} /* 44px a 390: «Tú solo apruebas.» cabe en una línea */
+/* Entrada solo como realce: el titular ya se lee en el primer cuadro (opacidad desde .6, sin máscara); sin animación con prefers-reduced-motion */
+.hero h1 .w{display:inline-block;animation:wordIn .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) * 40ms)}
+@keyframes wordIn{from{opacity:.6;transform:translateY(.12em)}to{opacity:1;transform:none}}
 .badge{animation:badgeIn .7s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes badgeIn{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:none}}
 .hero .lede{margin:28px auto 0;text-align:center;max-width:30.5em} /* T24: sin animación de entrada: es el LCP en móvil */
@@ -661,8 +665,8 @@ html,body{overflow-x:clip}
 
 /* «apruebas»: degradado de marca que fluye (coral ↔ durazno; la menta queda en el subrayado: mezclada con durazno se veía caqui) + brillo dentro de la letra */
 .hero h1 .grad{position:relative;background-image:linear-gradient(100deg,transparent 40%,rgba(255,250,245,.85) 50%,transparent 60%),linear-gradient(100deg,#FF8A7A 0%,#F3B38F 25%,#FF8A7A 50%,#F3B38F 75%,#FF8A7A 100%);background-size:250% 100%,300% 100%;background-position:var(--sx,160%) 50%,var(--gx,0%) 50%;background-repeat:no-repeat,repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none;padding-bottom:.06em}
-.hero h1 .grad{animation:wordIn 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) * 65ms + 60ms)}
-.hero h1 .grad .swash path{stroke-dasharray:1;stroke-dashoffset:1;animation:swashIn .9s cubic-bezier(.65,0,.35,1) .95s forwards}
+.hero h1 .grad{animation:wordIn .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) * 40ms)}
+.hero h1 .grad .swash path{stroke-dasharray:1;stroke-dashoffset:1;animation:swashIn .9s cubic-bezier(.65,0,.35,1) .5s forwards}
 @keyframes swashIn{to{stroke-dashoffset:0}}
 .hero h1 .grad .swash{position:absolute;left:2%;right:6%;bottom:-.16em;width:92%;height:.24em;overflow:visible;pointer-events:none}
 .hero h1 .grad .glint{display:none} /* el brillo ahora va dentro del texto (capa --sx); la caja suelta se veía como un rectángulo gris */
@@ -760,7 +764,7 @@ html.mo :is(section,header,footer):not(.mo-in) .grad,html.mo :is(section,header,
   <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><div class="grain"></div></div>
   <div class="wrap">
     <a class="badge" href="#gratis"><b>Free tools open</b><span class="pulse" aria-hidden="true"></span>Accounts coming soon</a>
-    <h1><span class="w" style="--d:0">Your</span> <span class="w" style="--d:1">socials,</span> <span class="w" style="--d:2">always</span> <span class="w" style="--d:3">current.</span> <span class="w" style="--d:4">You</span> <span class="w" style="--d:5">just</span> <span class="w grad" style="--d:6">approve.<svg class="swash" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="swg" x1="0" x2="1"><stop offset="0" stop-color="#FF8A7A"/><stop offset=".5" stop-color="#F3B38F"/><stop offset="1" stop-color="#8FE0B4"/></linearGradient></defs><path pathLength="1" d="M6 18 C 70 6, 150 4, 205 11 S 290 24, 314 9" fill="none" stroke="url(#swg)" stroke-width="5" stroke-linecap="round"/></svg><i class="glint" aria-hidden="true"></i></span></h1>
+    <h1><span class="ln"><span class="w" style="--d:0">Your</span> <span class="w" style="--d:1">socials,</span> <span class="w" style="--d:2">always</span> <span class="w" style="--d:3">current.</span></span> <span class="ln"><span class="w" style="--d:4">You</span> <span class="w" style="--d:5">just</span> <span class="w grad" style="--d:6">approve.<svg class="swash" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="swg" x1="0" x2="1"><stop offset="0" stop-color="#FF8A7A"/><stop offset=".5" stop-color="#F3B38F"/><stop offset="1" stop-color="#8FE0B4"/></linearGradient></defs><path pathLength="1" d="M6 18 C 70 6, 150 4, 205 11 S 290 24, 314 9" fill="none" stroke="url(#swg)" stroke-width="5" stroke-linecap="round"/></svg><i class="glint" aria-hidden="true"></i></span></span></h1>
     <p class="lede">neuri.marketing makes the month's posts and reels in your style. You approve them with one tap.</p>
 
     <form class="prompt" data-globo-evita id="prompt">

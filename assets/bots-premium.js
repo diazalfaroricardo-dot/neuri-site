@@ -95,6 +95,10 @@
     // Solo cambian las 3 primeras: la 4.ª y la 5.ª siguen en POS (ocultas por CSS) para que place() no truene
     // con POS[i] indefinido y el respaldo móvil (POS × .55) quede igual que antes.
     POS = [[150, -215, 200], [175, 95, 110], [-120, 250, 20]].concat(POS.slice(3));
+    // premium-bots-servicio-1129 (D-11, 29-nov): en escritorio (>980) ninguna tarjeta tapa la conversación del
+    // teléfono: la principal sube arriba del chat (sobre el encabezado), el regateo pasa a la izquierda del teléfono
+    // (entre el texto y el teléfono) y la pequeña baja a la barra de «Mensaje…». Tablet (701–980) y 390 sin cambio.
+    var POSD = [[150, -262, 200], [-250, 92, 110], [118, 300, 20]].concat(POS.slice(3));
     var h = ''; for (var i = 1; i <= 14; i++) h += '<i style="transform:translateZ(' + (-i) + 'px)"></i>'; capas.innerHTML = h;
     function notisHtml() { notis.innerHTML = CHATS.map(function (c) { return '<div class="np-noti ok"><span class="ap ' + c[1] + '">' + (ICO[c[1]] || IG) + '</span><b>' + esc(c[0]) + '<span>' + AHORA + '</span></b><span>' + esc(c[2]) + '</span><span class="r">' + CHK + esc(c[4]) + '</span></div>'; }).join(''); nEls = $$('.np-noti', notis); }
     notisHtml(); nEls.forEach(function (n) { n.classList.remove('ok'); });
@@ -106,7 +110,7 @@
     function medir() { var e = escena.getBoundingClientRect(), s = hero.getBoundingClientRect(), c = e.left + e.width / 2, m = 12; var b = $('.cta-row > :last-child'), bl = 0; if (b) { var br = b.getBoundingClientRect(); if (br.bottom > e.top && br.right < c) bl = br.right + 4; } room = { r: Math.min(s.right, document.documentElement.clientWidth) - m - c, l: c - Math.max(s.left, bl, 0) - m }; }
     addEventListener('resize', function () { room = null; place(); });
     function fit(x, z, w) { if (!room) medir(); var f = 1600 / (1600 - z), half = w / 2; return Math.max(-(room.l / f - half), Math.min(room.r / f - half, x)); }
-    function place() { var mv = innerWidth < 700; nEls.forEach(function (n, i) { var p = mv ? (POSM[i] || [POS[i][0] * .55, POS[i][1] * .55, POS[i][2]]) : POS[i]; n.style.setProperty('--x', fit(p[0] + cmx * p[2] * .25, p[2], n.offsetWidth) + 'px'); n.style.setProperty('--y', (p[1] + cmy * p[2] * .2) + 'px'); n.style.setProperty('--z', p[2] + 'px'); }); }
+    function place() { var mv = innerWidth < 700; nEls.forEach(function (n, i) { var p = mv ? (POSM[i] || [POS[i][0] * .55, POS[i][1] * .55, POS[i][2]]) : (innerWidth > 980 ? POSD[i] : POS[i]); n.style.setProperty('--x', fit(p[0] + cmx * p[2] * .25, p[2], n.offsetWidth) + 'px'); n.style.setProperty('--y', (p[1] + cmy * p[2] * .2) + 'px'); n.style.setProperty('--z', p[2] + 'px'); }); }
     function tick() { cmx += (tmx - cmx) * .06; cmy += (tmy - cmy) * .06; phone.style.transform = 'rotateY(' + (base.ry + cmx * 16) + 'deg) rotateX(' + (base.rx - cmy * 10) + 'deg) scale(' + base.s + ')'; place(); if (on) raf = requestAnimationFrame(tick); }
     hero.addEventListener('pointermove', function (ev) { var r = hero.getBoundingClientRect(); tmx = (ev.clientX - r.left) / r.width - .5; tmy = (ev.clientY - r.top) / r.height - .5; });
     function msg(cls, html) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; chat.appendChild(d); while (chat.children.length > 7) chat.removeChild(chat.firstChild); if (G && !RM) G.from(d, { y: 14, opacity: 0, duration: .5, ease: 'expo.out' }); return d; }

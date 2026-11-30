@@ -73,6 +73,9 @@
       var t = (el.firstChild && el.textContent || '').trim(), k = /^WhatsApp/.test(t) ? 'wa' : /^TikTok/.test(t) ? 'tt' : /^SMS/.test(t) ? 'sms' : null;
       if (!k) return;
       var sm = el.querySelector('small');
+      /* copy-bots-promesas: el chip de TikTok dice «comentarios hoy, mensajes pronto» mientras solo hay
+         comentarios; con DMs de TikTok encendidos (o todo apagado) vuelve a decir solo «TikTok». */
+      if (k === 'tt') { var tn = sm ? sm.previousSibling : el.lastChild; if (tn && tn.nodeType === 3) { if (!el.hasAttribute('data-txt')) el.setAttribute('data-txt', tn.nodeValue); tn.nodeValue = st.tiktok === 'on' && st.tiktokDm !== 'on' ? el.getAttribute('data-txt') : 'TikTok'; } }
       if (on[k]) { el.classList.remove('pronto'); if (sm) sm.remove(); }
       else if (k !== 'wa' || st.whatsapp === 'off') { el.classList.add('pronto'); if (!sm) { sm = document.createElement('small'); sm.textContent = EN ? 'soon' : 'pronto'; el.appendChild(sm); } }
     });

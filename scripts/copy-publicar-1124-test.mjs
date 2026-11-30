@@ -43,7 +43,7 @@ const ok = (c, m) => { if (!c) { fail++; console.log("✗", m); } else console.l
   ok(sd.includes("¿Usas Claude o ChatGPT? Tu asistente te da de alta, lee tus precios y lo prende cuando digas que sí.") && sd.includes("No, tú armas cada respuesta") && sd.includes(">Link para tu asistente<") && sd.includes("</svg>Conexión oficial de Meta</span>"), "bots ES: frases y sello nuevos");
   ok(en.includes("Use Claude or ChatGPT? Your assistant signs you up, reads your prices and turns it on when you say yes.") && en.includes("No, you build each reply") && en.includes(">Link for your assistant<") && en.includes("</svg>Meta’s official connection</span>"), "bots EN: frases y sello nuevos");
   for (const m of en.matchAll(/(?:name|property)="(?:og:|twitter:)?description" content="([^"]*)"/g))
-    ok(/^Answer Instagram and Messenger messages:.*sends your link to people who comment/.test(m[1]) && !/\bDMs?\b/.test(m[1]), "bots EN: description sin «DMs»");
+    ok(/^Answer Instagram, Messenger and WhatsApp messages:.*sends your link to people who comment/.test(m[1]) && !/\bDMs?\b/.test(m[1]), "bots EN: description sin «DMs»");
   const prohibidas = [
     [/API oficial de Meta|Meta’s official API|Meta's official API/, ["index.html", "es/index.html", "sigue-disponible/index.html", "en/still-available/index.html"]],
     [/URL del conector|Connector URL|armas los flujos|build the flows|suite de agentes|suite of AI agents that grows your business: they/, ["index.html", "es/index.html", "sigue-disponible/index.html", "en/still-available/index.html"]],

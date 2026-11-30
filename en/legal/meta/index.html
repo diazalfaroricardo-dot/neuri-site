@@ -233,7 +233,7 @@ html[data-brand=home] body{background:radial-gradient(900px 520px at 85% 0%,rgba
 <!--contenido-->
 <div class="code">NEURI LLC · LEGAL · META</div>
 <h1>Facebook, Instagram and WhatsApp data</h1>
-<p>This policy explains what the Meta app “Neuri” does with the data it receives when you connect your Facebook Page, Instagram professional account or WhatsApp Business number to a Neuri LLC product. It complements each product’s privacy notice. Last updated: October 24, 2026.</p>
+<p>This policy explains what the Meta app “Neuri” does with the data it receives when you connect your Facebook Page, Instagram professional account or WhatsApp Business number to a Neuri LLC product. It complements each product’s privacy notice. Last updated: November 30, 2026.</p>
 <section aria-labelledby="who-h">
 <h2 id="who-h">Who is responsible</h2>
 <p>Neuri LLC, 5818 W Raymond St, Phoenix, AZ 85043, USA. Contact: <a href="mailto:hola@neuri.tech">hola@neuri.tech</a>.</p>
@@ -241,7 +241,7 @@ html[data-brand=home] body{background:radial-gradient(900px 520px at 85% 0%,rgba
 <section aria-labelledby="what-h">
 <h2 id="what-h">What each product uses and why</h2>
 <ul class="sitio">
-<li><b>neuri.bots</b> — answers your customers’ questions for you. With your permission it receives the messages people send you on Instagram, Messenger and WhatsApp (text, name or username and ID of the sender, date), replies on your behalf using the product information you uploaded, and tells you when a person needs to step in. Permissions: instagram_business_basic, instagram_business_manage_messages, pages_show_list, pages_manage_metadata, pages_messaging, whatsapp_business_management, whatsapp_business_messaging.</li>
+<li><b>neuri.bots</b> — answers your customers’ questions for you. With your permission it receives the messages people send you on Instagram, Messenger and WhatsApp (text, name or username and ID of the sender, date), replies on your behalf using the product information you uploaded, and tells you when a person needs to step in. Permissions: instagram_business_basic, instagram_business_manage_messages, pages_show_list, pages_manage_metadata, pages_messaging, whatsapp_business_management, whatsapp_business_messaging; for ad measurement (see below): page_events, instagram_manage_events, whatsapp_business_manage_events.</li>
 <li><b>neuri.marketing</b> — publishes what you approve to your Page and Instagram and helps you not miss customers. It reads your list of Pages and their Instagram account, publishes approved photos, carousels and reels, receives comments and direct messages to show them in one inbox and flag people asking about prices, and reads post insights (reach, saves, shares) for your monthly report. Permissions: pages_show_list, pages_read_engagement, pages_manage_posts, pages_manage_metadata, pages_messaging, business_management, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, instagram_manage_insights.</li>
 <li><b>neuri.bazar</b> — publishes the posts a market owner schedules to the market’s Page and Instagram and sends WhatsApp notices to its vendors. It uses the same publishing and WhatsApp permissions listed above.</li>
 <li><b>neuri.consulting</b> does not connect to Facebook, Instagram or WhatsApp.</li>
@@ -251,10 +251,27 @@ html[data-brand=home] body{background:radial-gradient(900px 520px at 85% 0%,rgba
 <section aria-labelledby="never-h">
 <h2 id="never-h">What we never do</h2>
 <ul class="sitio">
-<li>We do not sell, rent or share your Meta data with advertisers or data brokers.</li>
-<li>We do not use it to profile people, for targeted advertising or to train AI models.</li>
+<li>We do not sell, rent or share your Meta data with advertisers or data brokers. The only thing we send related to ads is the <a href="#capi-h">ad measurement</a> events, and they go only to your own business's dataset at Meta.</li>
+<li>We do not use it to profile people or to train AI models, and Neuri does not use it for targeted advertising.</li>
 <li>We never publish anything you did not approve (or switch on as autopilot), and we do not message people who did not write to you first, except Meta-approved WhatsApp templates sent to contacts who opted in.</li>
 </ul>
+</section>
+<section aria-labelledby="capi-h">
+<h2 id="capi-h">Ad measurement: sales events sent to Meta (Conversions API)</h2>
+<p data-meta-capi>neuri.bots only. If your business connected its Facebook Page (with the Instagram account linked to it) or its WhatsApp Business number, and a customer messages you from one of your ads that open a chat (click to Messenger, Instagram Direct or WhatsApp), for the next 7 days neuri.bots tells Meta, on your business's behalf, when that conversation ends in:</p>
+<ul class="sitio">
+<li><b>LeadSubmitted</b>: the assistant books an appointment;</li>
+<li><b>OrderCreated</b>: the assistant holds an item or takes an order (with the amount, if known);</li>
+<li><b>Purchase</b>: you mark the hold as sold or paid, or the order as paid or delivered (with the amount; without an amount it isn't sent).</li>
+</ul>
+<p>Each event is sent only once to your own business's dataset at Meta (the one Meta creates or returns for your Page, Instagram account or WhatsApp Business Account), through the Conversions API for Business Messaging and with the token you gave us when connecting. It contains only the event type, date and time, an event number, the channel, the amount and currency, and IDs Meta already assigned: your Page and the ID Meta gives that person on your Page (Messenger); your Instagram account and that person's Instagram ID; or your WhatsApp Business Account and the ad-click ID (<code>ctwa_clid</code>). <b>We never send phone numbers, names, emails or message text</b>, in clear or hashed. It lets you see in Meta which ads bring you sales and lets Meta optimize them for people who buy; Neuri does not use these events for anything else or send them to anyone else.</p>
+<ul class="sitio">
+<li><b>What we store:</b> for up to 7 days, the ad and click IDs, linked to an irreversible key (hash) of the customer, not to their phone number or ID; and the numbers of the latest events sent, so they aren't repeated.</li>
+<li><b>How to turn it off:</b> email <a href="mailto:hola@neuri.tech">hola@neuri.tech</a> from your account email and we stop sending events for your business (anything pending is dropped). It also stops if you disconnect your Page, Instagram or WhatsApp, or remove the “Neuri” app.</li>
+<li><b>If you're a customer of a business</b> and don't want your purchase reported, ask the business, or email us and we'll pass it on.</li>
+<li>It doesn't apply to Instagram connected with “Instagram Login” (only to an account linked to a Facebook Page).</li>
+</ul>
+<p><i>Under attorney review.</i></p>
 </section>
 <section aria-labelledby="vendors-h">
 <h2 id="vendors-h">Providers that process data for us</h2>

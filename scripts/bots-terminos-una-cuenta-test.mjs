@@ -1,6 +1,8 @@
 // Pedido de Ricardo (2026-11-21): los términos de todas las apps dicen una sola cuenta por red.
 // neuri.bots ES/EN: sección «Una cuenta por red» con las cuatro redes, más cuentas no incluidas
 // (se piden a hola@neuri.tech), WhatsApp ya conectable, TikTok por etapas y versión 0.5 (23-nov-2026; v0.5 agrega SMS y códigos de regalo).
+// v0.18 (30-nov-2026): las cuentas de más ya no se piden por correo: «Otra cuenta del mismo negocio» (50 %, hasta 3 extra por red)
+// y «Desconectar una cuenta» desde «Tus cuentas conectadas».
 // Uso: node scripts/bots-terminos-una-cuenta-test.mjs [--live]
 import { readFileSync } from "node:fs";
 
@@ -15,8 +17,8 @@ const casos = [
     p: "sigue-disponible/terminos/index.html",
     titulo: "Una cuenta por red",
     redes: ["una cuenta de Instagram", "una página de Facebook (Messenger)", "un número de WhatsApp", "una cuenta de TikTok"],
-    fuera: "no están incluidas",
-    version: "Versión 0.17",
+    fuera: ["Otra cuenta del mismo negocio", "Tus cuentas conectadas", "hasta 3 cuentas extra por red", "Desconectar una cuenta."],
+    version: "Versión 0.18",
     fecha: "30 de noviembre de 2026",
     viejo: [/WhatsApp está en camino/, /por <b>Instagram y Messenger<\/b>/],
     tiktok: /TikTok<\/b> y los <b>mensajes de texto \(SMS\)<\/b> se van encendiendo por etapas/,
@@ -25,8 +27,8 @@ const casos = [
     p: "en/still-available/terms/index.html",
     titulo: "One account per network",
     redes: ["one Instagram account", "one Facebook Page (Messenger)", "one WhatsApp number", "one TikTok account"],
-    fuera: "are not included",
-    version: "Version 0.17",
+    fuera: ["Another account for the same business", "Your connected accounts", "up to 3 extra accounts per network", "Disconnecting an account."],
+    version: "Version 0.18",
     fecha: "November 30, 2026",
     viejo: [/WhatsApp is on the way/, /on <b>Instagram and Messenger<\/b>/],
     tiktok: /TikTok<\/b> and <b>text messages \(SMS\)<\/b> are being turned on in stages/,
@@ -39,8 +41,7 @@ for (const c of casos) {
   ok(sec.includes(c.titulo), `${c.p}: título «${c.titulo}»`);
   ok(/data-terms-accounts/.test(sec), `${c.p}: marca data-terms-accounts`);
   for (const r of c.redes) ok(sec.includes(r), `${c.p}: nombra «${r}»`);
-  ok(sec.includes(c.fuera), `${c.p}: más cuentas «${c.fuera}»`);
-  ok(sec.includes("mailto:hola@neuri.tech"), `${c.p}: se piden a hola@neuri.tech`);
+  for (const f of c.fuera) ok(sec.includes(f), `${c.p}: más cuentas «${f}»`);
   ok(s.includes(c.version) && s.includes(c.fecha), `${c.p}: ${c.version} · ${c.fecha}`);
   ok(c.tiktok.test(s), `${c.p}: TikTok por etapas`);
   // v0.4: cargos de Meta por WhatsApp (plantillas) fuera del plan, pagados en la cuenta de WhatsApp Business.

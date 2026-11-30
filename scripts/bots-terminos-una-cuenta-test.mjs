@@ -1,6 +1,6 @@
 // Pedido de Ricardo (2026-11-21): los términos de todas las apps dicen una sola cuenta por red.
 // neuri.bots ES/EN: sección «Una cuenta por red» con las cuatro redes, más cuentas no incluidas
-// (se piden a hola@neuri.tech), WhatsApp ya conectable, TikTok por etapas y versión 0.5 (23-nov-2026; v0.5 agrega SMS y códigos de regalo).
+// (se piden a hola@neuri.tech), WhatsApp ya conectable, comentarios de TikTok ya disponibles (30-nov), DMs de TikTok por etapas y versión 0.5 (23-nov-2026; v0.5 agrega SMS y códigos de regalo).
 // v0.18 (30-nov-2026): las cuentas de más ya no se piden por correo: «Otra cuenta del mismo negocio» (50 %, hasta 3 extra por red)
 // y «Desconectar una cuenta» desde «Tus cuentas conectadas».
 // Uso: node scripts/bots-terminos-una-cuenta-test.mjs [--live]
@@ -18,20 +18,20 @@ const casos = [
     titulo: "Una cuenta por red",
     redes: ["una cuenta de Instagram", "una página de Facebook (Messenger)", "un número de WhatsApp", "una cuenta de TikTok"],
     fuera: ["Otra cuenta del mismo negocio", "Tus cuentas conectadas", "hasta 3 cuentas extra por red", "Desconectar una cuenta."],
-    version: "Versión 0.18",
+    version: "Versión 0.19",
     fecha: "30 de noviembre de 2026",
     viejo: [/WhatsApp está en camino/, /por <b>Instagram y Messenger<\/b>/],
-    tiktok: /TikTok<\/b> y los <b>mensajes de texto \(SMS\)<\/b> se van encendiendo por etapas/,
+    tiktok: /comentarios de TikTok<\/b> ya se pueden conectar[\s\S]*mensajes directos de TikTok<\/b> y los <b>mensajes de texto \(SMS\)<\/b> se van encendiendo por etapas/,
   },
   {
     p: "en/still-available/terms/index.html",
     titulo: "One account per network",
     redes: ["one Instagram account", "one Facebook Page (Messenger)", "one WhatsApp number", "one TikTok account"],
     fuera: ["Another account for the same business", "Your connected accounts", "up to 3 extra accounts per network", "Disconnecting an account."],
-    version: "Version 0.18",
+    version: "Version 0.19",
     fecha: "November 30, 2026",
     viejo: [/WhatsApp is on the way/, /on <b>Instagram and Messenger<\/b>/],
-    tiktok: /TikTok<\/b> and <b>text messages \(SMS\)<\/b> are being turned on in stages/,
+    tiktok: /TikTok comments<\/b> can already be connected[\s\S]*TikTok direct messages<\/b> and <b>text messages \(SMS\)<\/b> are being turned on in stages/,
   },
 ];
 
@@ -43,7 +43,7 @@ for (const c of casos) {
   for (const r of c.redes) ok(sec.includes(r), `${c.p}: nombra «${r}»`);
   for (const f of c.fuera) ok(sec.includes(f), `${c.p}: más cuentas «${f}»`);
   ok(s.includes(c.version) && s.includes(c.fecha), `${c.p}: ${c.version} · ${c.fecha}`);
-  ok(c.tiktok.test(s), `${c.p}: TikTok por etapas`);
+  ok(c.tiktok.test(s), `${c.p}: comentarios de TikTok disponibles, DMs por etapas`);
   // v0.4: cargos de Meta por WhatsApp (plantillas) fuera del plan, pagados en la cuenta de WhatsApp Business.
   ok(/<li data-terms-meta-fees>[^<]*<b>[^<]+<\/b>[^<]*(WhatsApp Business)/.test(s), `${c.p}: cláusula de cargos de Meta por WhatsApp`);
   for (const re of c.viejo) ok(!re.test(s), `${c.p}: ya no dice ${re}`);

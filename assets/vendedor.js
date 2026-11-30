@@ -162,6 +162,9 @@
 .l.mini .av{background:transparent}
 .l[hidden]{display:none}
 .l.wait,.l.tapa{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
+.l.sube{transition-property:transform,box-shadow,background,opacity,visibility}
+/* bots-globo-tapa-cta-1129: se esconde al instante (sin desvanecerse encima de un botón); al volver sí aparece con transición */
+.l.wait,.l.tapa{transition-duration:0s}
 .p{position:fixed;right:16px;bottom:16px;width:min(392px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(5,8,13,.5),0 12px 28px -16px rgba(5,8,13,.22),0 0 0 1px var(--ln);transform-origin:bottom right;animation:in .32s cubic-bezier(.22,1,.36,1)}
 .p[hidden]{display:none}
 @keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
@@ -399,6 +402,7 @@
       }
       return null;
     };
+    let liftAntes = 0;
     const lift = () => {
       let px = 0;
       const barras = new Set(document.querySelectorAll(".sticky, .cta-fijo, .dock"));
@@ -426,7 +430,16 @@
         const top = r.top - dy;
         if (r.height && top < innerHeight && top + r.height > innerHeight - 140) px = Math.max(px, innerHeight - top + 4);
       }
-      host.style.setProperty("--nv-lift", `${Math.round(px)}px`);
+      // bots-globo-tapa-cta-1129: al subir (entra una barra) el globo salta a su lugar sin la transición de
+      // «bottom» (.2s), que a media subida pisaba el botón de la barra («Quiero mi asistente»); al bajar sí se anima.
+      const nuevo = Math.round(px);
+      if (nuevo > liftAntes) {
+        launch.classList.add("sube");
+        host.style.setProperty("--nv-lift", `${nuevo}px`);
+        void launch.offsetHeight; // aplica el salto antes de devolver la transición
+        launch.classList.remove("sube");
+      } else host.style.setProperty("--nv-lift", `${nuevo}px`);
+      liftAntes = nuevo;
       return px;
     };
     // ¿Dónde va a quedar el globo? (no donde va a media transición).

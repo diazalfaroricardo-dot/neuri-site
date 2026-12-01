@@ -9,7 +9,7 @@ const root = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const live = process.argv.includes("--live");
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
 let fail = 0;
-const pages = [["/sigue-disponible/", "es", /^10 dígitos\. Si no es de EE\. UU\., agrega la clave de tu país/], ["/en/still-available/", "en", /^10 digits\. Outside the US\? Add your country code/]];
+const pages = [["/sigue-disponible/", "es", /^Tu número de EE\. UU\., 10 dígitos/], ["/en/still-available/", "en", /^Your US number, 10 digits/]];
 for (const w of [390, 1280]) {
   for (const [path, lang, hint] of pages) {
     const c = await b.newContext({ viewport: { width: w, height: 800 }, timezoneId: "Europe/Madrid", locale: lang });

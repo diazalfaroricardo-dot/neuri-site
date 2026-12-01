@@ -4,6 +4,10 @@
 // opcionales y apagadas, que Neuri actúa por cuenta del negocio (encargado/processor), qué datos, dónde,
 // cuánto tiempo, la baja con STOP, que solo se escribe a quien marcó la casilla, y que el consentimiento
 // (TCPA, CTIA y condiciones de Lead Ads de Meta) es del negocio. Calendly: nombre, correo y zona horaria.
+// legal-bots-lead-ads-plazo-1201 (1-dic-2026): privacidad v1.24. Desde neuri-bazar a60db06 el aviso de Lead Ads
+// en «Te están esperando» (nombre, teléfono, correo y lo que pidió, en texto) se borra a los 30 días, contestado
+// o no; pendiente por horario 14 h; hashes de leads vistos 30 días; mensaje enviado en el log 90 días con el
+// contacto como hash; el correo «quiere hablar contigo» queda en el buzón del dueño, fuera de Neuri.
 // Uso: node scripts/legal-bots-lead-ads-calendly-test.mjs
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +18,10 @@ const pages = [
   {
     p: "sigue-disponible/privacidad/index.html",
     t: [
-      "Versión 1.23 (vigente desde el 1 de diciembre de 2026)", "<b>v1.23 · 1-dic-2026:</b>",
+      "Versión 1.24 (vigente desde el 1 de diciembre de 2026)", "<b>v1.24 · 1-dic-2026:</b>", "<b>v1.23 · 1-dic-2026:</b>",
+      "(v1.24) de neuri.bots", "(versión 1.24) de neuri.bots",
+      "<b>se borra a los 30 días, lo haya contestado o no</b>", "<b>30 días, contestado o no</b>", "con tu contacto como hash",
+      "el correo «quiere hablar contigo»", "queda en su buzón, fuera de Neuri", "la v1.23 no le daba plazo",
       '<h3 id="lead-ads">Lead Ads al instante (opcional, apagado por omisión)</h3>', "data-privacy-lead-ads", "data-privacy-sms-lead-ads",
       "viene apagada", "<b>por cuenta de ese negocio y solo para él</b>", "Neuri actúa como encargado (proveedor de servicios) del negocio",
       "condiciones de Lead Ads de Meta", "<b>Solo te escribimos si marcaste la casilla del formulario para recibir mensajes del negocio.</b>",
@@ -28,7 +35,10 @@ const pages = [
   {
     p: "en/still-available/privacy/index.html",
     t: [
-      "Version 1.23 (in force since December 1, 2026)", "<b>v1.23 · Dec 1, 2026:</b>",
+      "Version 1.24 (in force since December 1, 2026)", "<b>v1.24 · Dec 1, 2026:</b>", "<b>v1.23 · Dec 1, 2026:</b>",
+      "in force (v1.24)",
+      "<b>is deleted after 30 days, whether or not the business replied</b>", "<b>30 days, whether replied to or not</b>", "with your contact as a hash",
+      "the “wants to talk to you” email", "stays in its inbox, outside Neuri", "v1.23 gave it no time limit",
       '<h3 id="lead-ads">Instant Lead Ads (optional, off by default)</h3>', "data-privacy-lead-ads", "data-privacy-sms-lead-ads",
       "it starts off", "<b>on behalf of that business and only for it</b>", "Neuri acts as the business's processor (service provider)",
       "Meta's Lead Ads terms", "<b>We only message you if you checked the form's box to receive messages from the business.</b>",
@@ -74,9 +84,26 @@ for (const { p, t } of pages) {
     const m = s.match(new RegExp(`<(li|p|ul) ${attr}>.*?</\\1>`, "s"));
     if (m && !/En revisión de abogado|Under attorney review/.test(m[0])) { console.error(`✗ ${p}: ${attr} sin «en revisión de abogado»`); fail++; }
   }
+  // Plazo de 30 días del aviso en «Te están esperando» (neuri-bazar a60db06): en el detalle de la sección 2 y en
+  // la sección 7, el aviso al dueño lleva su plazo; ya no basta con «entre sus últimos 50 avisos».
+  if (p.includes("priva")) {
+    const det = (s.match(/<ul data-privacy-lead-ads-detalle>[\s\S]*?<\/ul>/) || [""])[0];
+    const keep = (det.match(/<li><b>(?:Qué guardamos|What we keep):<\/b>[\s\S]*?<\/li>/) || [""])[0];
+    const s7 = (s.match(/<li><b>(?:Lead Ads al instante|Instant Lead Ads)<\/b> \((?:cuando esté disponible|once available)\):[\s\S]*?<\/li>/) || [""])[0];
+    for (const [n, x] of [["sección 2", keep], ["sección 7", s7]]) {
+      if (!/(Te están esperando|Waiting for you)[^<]*(<\/?b>)?[^<]*(30 días|30 days)|(30 días|30 days)[\s\S]*?(Te están esperando|Waiting for you)/.test(x)
+        || !/(se borra a los 30 días|30 días, contestado o no|deleted after 30 days|30 days, whether replied)/.test(x)) {
+        console.error(`✗ ${p}: ${n} no da el plazo de 30 días al aviso de «Te están esperando»`); fail++;
+      }
+      if (!/(14 horas|14 hours)/.test(x) || !/(90 días|90 days)/.test(x) || !/(quiere hablar contigo|wants to talk to you)/.test(x)) {
+        console.error(`✗ ${p}: ${n} sin los plazos de 14 h, 90 días o el correo al dueño`); fail++;
+      }
+    }
+    if (/sin plazo|no time limit\b(?! to it)/.test(keep + s7)) { console.error(`✗ ${p}: dice que el aviso no tiene plazo`); fail++; }
+  }
   // Nunca debe decir que ya está disponible o encendido.
   const bloque = (s.match(/data-(?:privacy|terms)-lead-ads[^>]*>.*?<\/(?:p|li)>/s) || [""])[0];
   if (/ya disponible|available now/i.test(bloque)) { console.error(`✗ ${p}: Lead Ads aparece como ya disponible`); fail++; }
 }
 if (fail) { console.error(`${fail} fallas`); process.exit(1); }
-console.log("✓ privacidad v1.23 y términos v0.23 de neuri.bots: Lead Ads al instante y Calendly, opcionales y apagados, ES/EN");
+console.log("✓ privacidad v1.24 y términos v0.23 de neuri.bots: Lead Ads al instante (aviso al dueño 30 días) y Calendly, opcionales y apagados, ES/EN");

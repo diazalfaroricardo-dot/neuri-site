@@ -8,8 +8,8 @@ import { join } from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 const PROHIBIDO = /tiktok-live|data-privacy-tiktok-live|data-terms-tiktok-live|connects like any viewer|se conecta como cualquier espectador|unofficial reading|lectura no oficial|Mi live de TikTok|My TikTok live/;
 const pages = [
-  { p: "sigue-disponible/privacidad/index.html", t: ["Versión 1.23 (vigente", "data-privacy-tiktok-dm", "API oficial de Business Messaging", "procesado solo en Estados Unidos", "se borra a los 90 días", "(procesado solo en EE. UU.)"] },
-  { p: "en/still-available/privacy/index.html", t: ["Version 1.23 (in force", "data-privacy-tiktok-dm", "official Business Messaging API", "processed only in the United States", "deleted after 90 days", "(processing only in the US)"] },
+  { p: "sigue-disponible/privacidad/index.html", t: ["Versión 1.24 (vigente", "data-privacy-tiktok-dm", "API oficial de Business Messaging", "procesado solo en Estados Unidos", "se borra a los 90 días", "(procesado solo en EE. UU.)"] },
+  { p: "en/still-available/privacy/index.html", t: ["Version 1.24 (in force", "data-privacy-tiktok-dm", "official Business Messaging API", "processed only in the United States", "deleted after 90 days", "(processing only in the US)"] },
   { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.23", "v0.17 · 30-nov-2026"] },
   { p: "en/still-available/terms/index.html", t: ["Version 0.23", "v0.17 · Nov 30, 2026"] },
 ];

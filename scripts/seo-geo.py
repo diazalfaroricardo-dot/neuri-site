@@ -20,6 +20,8 @@ PAGINAS = [
     "bazar/", "bazar/recorrido/", "bazar/vs-quail/", "bazar/vs-ricochet/",
     "en/bazar/", "en/bazar/tour/", "en/bazar/vs-quail/", "en/bazar/vs-ricochet/",
     "marketing/", "marketing/vs-predis/", "en/marketing/", "en/marketing/vs-predis/",
+    # seo-alternativas-manychat (vista previa con noindex hasta el sí de Ricardo)
+    "sigue-disponible/alternativas-manychat/", "en/still-available/manychat-alternatives/",
 ]
 FAQ_DESDE_DETAILS = {"bazar/", "en/bazar/"}
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",

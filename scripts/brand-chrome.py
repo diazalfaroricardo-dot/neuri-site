@@ -38,6 +38,9 @@ PAGES = {
     "en/bazar/vs-ricochet/": ("bazar", "en", "/bazar/vs-ricochet/", "doc"),
     "sigue-disponible/vs-manychat/": ("bots", "es", "/en/still-available/vs-manychat/", "doc"),
     "en/still-available/vs-manychat/": ("bots", "en", "/sigue-disponible/vs-manychat/", "doc"),
+    # seo-alternativas-manychat (1-dic-2026, vista previa con noindex): scripts/seo-alternativas-manychat.py
+    "sigue-disponible/alternativas-manychat/": ("bots", "es", "/en/still-available/manychat-alternatives/", "doc"),
+    "en/still-available/manychat-alternatives/": ("bots", "en", "/sigue-disponible/alternativas-manychat/", "doc"),
     "marketing/vs-predis/": ("marketing", "es", "/en/marketing/vs-predis/", "doc"),
     "en/marketing/vs-predis/": ("marketing", "en", "/marketing/vs-predis/", "doc"),
     "legal/": ("home", "es", "/en/legal/", "hub"),

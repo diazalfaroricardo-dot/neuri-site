@@ -1,0 +1,104 @@
+name: main-rojo
+# hf-idea-20261130-main-rojo-tarjeta: un main rojo esconde el siguiente error real. Al terminar el CI
+# de main (no PRs): si falló, abre UN issue «main-rojo: <workflow>» (etiquetas main-rojo + vigilante,
+# así la ronda de Gloria lo vuelve tarjeta) con el job, el paso que falló y las últimas ~40 líneas del
+# log; si ya hay uno abierto con ese título, solo comenta. Cuando el CI de main vuelve a verde en un
+# commit distinto (o en un re-intento), lo cierra con un comentario. Solo REST (gh api) con
+# GITHUB_TOKEN; sin secretos nuevos. Una corrida programada sin commits nuevos (mismo SHA) no lo cierra.
+# Apagar: variable del repo MAIN_ROJO_APAGADO=1 o «Disable workflow» en Actions.
+on:
+  workflow_run:
+    workflows: [visual, Secretos]
+    types: [completed]
+    branches: [main]
+permissions:
+  issues: write
+  actions: read
+concurrency:
+  group: main-rojo-${{ github.event.workflow_run.name }}
+  cancel-in-progress: false
+jobs:
+  aviso:
+    if: >-
+      vars.MAIN_ROJO_APAGADO != '1' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      WF: ${{ github.event.workflow_run.name }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      EVENTO: ${{ github.event.workflow_run.event }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+    steps:
+      - name: Abrir, comentar o cerrar el issue
+        run: |
+          set -euo pipefail
+          titulo="main-rojo: $WF"
+          cuando="$(TZ=America/Phoenix date '+%d-%b %H:%M') Phoenix"
+          corto="${SHA:0:7}"
+          for l in "main-rojo:B60205:CI de main en rojo (lo abre y cierra main-rojo.yml)" "vigilante:B60205:Vigilante diario de integraciones"; do
+            IFS=: read -r nombre color desc <<<"$l"
+            gh api "repos/$REPO/labels/$nombre" >/dev/null 2>&1 || \
+              gh api "repos/$REPO/labels" -f name="$nombre" -f color="$color" -f description="$desc" >/dev/null || true
+          done
+          n=$(gh api "repos/$REPO/issues?labels=main-rojo&state=open&per_page=100" \
+            --jq "[.[] | select(.pull_request == null and .title == \"$titulo\")][0].number // empty")
+
+          if [ "$CONCLUSION" = "success" ]; then
+            [ -z "$n" ] && { echo "Sin issue abierto: nada que cerrar."; exit 0; }
+            ultimo=$(gh api "repos/$REPO/issues/$n/comments?per_page=100" --jq '[.[].body] | last // empty')
+            [ -z "$ultimo" ] && ultimo=$(gh api "repos/$REPO/issues/$n" --jq '.body')
+            if printf '%s' "$ultimo" | grep -q "sha:$SHA" && [ "$RUN_ATTEMPT" = "1" ]; then
+              echo "Verde en el mismo commit que falló ($corto) y no es re-intento (p. ej. corrida programada sin commits): no se cierra."
+              exit 0
+            fi
+            gh api "repos/$REPO/issues/$n/comments" -f body="Main en verde otra vez: [$WF]($RUN_URL) pasó en \`$corto\` ($cuando). Cierro." >/dev/null
+            gh api -X PATCH "repos/$REPO/issues/$n" -f state=closed -f state_reason=completed >/dev/null
+            echo "Cerrado #$n."
+            exit 0
+          fi
+
+          # Falló: job(s) y paso(s) en rojo + últimas ~40 líneas del log de cada job (máx. 3 jobs).
+          gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?filter=latest&per_page=100" > jobs.json
+          {
+            echo "**$cuando** · [corrida]($RUN_URL) · commit \`$corto\` · evento \`$EVENTO\`"
+            echo
+            jq -r '.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "cancelled")
+              | "- Job **\(.name)** (\(.conclusion)): paso «\(([.steps[]? | select(.conclusion == "failure" or .conclusion == "timed_out")][0].name) // "—")»"' jobs.json
+            for id in $(jq -r '[.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out")][:3][] | .id' jobs.json); do
+              nombre=$(jq -r --argjson id "$id" '.jobs[] | select(.id == $id) | .name' jobs.json)
+              echo
+              echo "<details><summary>Últimas 40 líneas del log: $nombre</summary>"
+              echo
+              echo '```'
+              (gh api "repos/$REPO/actions/jobs/$id/logs" 2>/dev/null || echo "(no se pudo leer el log)") \
+                | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z //' | awk '/^Post job cleanup\./{exit} !/^##\[endgroup\]/' | tail -n 40 | sed 's/```/ʼʼʼ/g'
+              echo '```'
+              echo "</details>"
+            done
+            echo
+            echo "<!-- sha:$SHA -->"
+          } > cuerpo.md
+          head -c 60000 cuerpo.md > cuerpo-corto.md
+
+          if [ -z "$n" ]; then
+            {
+              echo "El CI de **main** está en rojo. Un main rojo esconde el siguiente error real: arréglalo o marca la prueba como conocida."
+              echo "Este issue lo abre y lo cierra solo \`.github/workflows/main-rojo.yml\` (se cierra cuando $WF vuelve a verde en main)."
+              echo
+              cat cuerpo-corto.md
+            } > nuevo.md
+            jq -n --arg t "$titulo" --rawfile b nuevo.md '{title:$t, body:$b, labels:["main-rojo","vigilante"]}' \
+              | gh api "repos/$REPO/issues" --input - --jq '"Abierto #\(.number)"'
+          else
+            jq -n --rawfile b cuerpo-corto.md '{body:$b}' | gh api "repos/$REPO/issues/$n/comments" --input - >/dev/null
+            echo "Comentado #$n."
+          fi
+          cat cuerpo-corto.md >> "$GITHUB_STEP_SUMMARY"

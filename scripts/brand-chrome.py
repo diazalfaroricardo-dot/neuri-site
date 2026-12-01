@@ -38,6 +38,9 @@ PAGES = {
     "en/bazar/vs-ricochet/": ("bazar", "en", "/bazar/vs-ricochet/", "doc"),
     "sigue-disponible/vs-manychat/": ("bots", "es", "/en/still-available/vs-manychat/", "doc"),
     "en/still-available/vs-manychat/": ("bots", "en", "/sigue-disponible/vs-manychat/", "doc"),
+    # seo-guia-comentarios (1-dic-2026, vista previa con noindex): scripts/seo-guia-comentarios.py
+    "sigue-disponible/contestar-comentarios-instagram/": ("bots", "es", "/en/still-available/auto-reply-instagram-comments/", "doc"),
+    "en/still-available/auto-reply-instagram-comments/": ("bots", "en", "/sigue-disponible/contestar-comentarios-instagram/", "doc"),
     "marketing/vs-predis/": ("marketing", "es", "/en/marketing/vs-predis/", "doc"),
     "en/marketing/vs-predis/": ("marketing", "en", "/marketing/vs-predis/", "doc"),
     "legal/": ("home", "es", "/en/legal/", "hub"),

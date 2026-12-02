@@ -1,5 +1,5 @@
 // premium-arreglo-bots-1126 (auditoría D-11): pulidos del hero de neuri.bots, ES/EN a 390 y 1280.
-// - El párrafo nombra TikTok solo como comentarios (no promete DMs de TikTok).
+// - El párrafo no promete TikTok (en pausa desde el 1-dic, copy-bots-tiktok-apagado-1202) y su chip dice «pronto».
 // - Las etiquetas «pronto/soon» de los chips miden ≥12 px.
 // - Titular y párrafo llevan velo (::before) para que la red de puntos no cruce las letras.
 // - A 390 las tarjetas visibles quedan dentro del ancho y no se enciman entre sí.
@@ -25,6 +25,7 @@ for (const [path, en] of [["/sigue-disponible/", false], ["/en/still-available/"
       }
       return {
         lead: lead.textContent,
+        ttChip: ([...document.querySelectorAll(".np-can")].find((e) => /^TikTok/.test(e.textContent.trim())) || {}).textContent?.trim() || "",
         velo: getComputedStyle(lead, "::before").content !== "none" && getComputedStyle(document.querySelector("#inicio h1"), "::before").content !== "none",
         chicas: [...document.querySelectorAll(".np-can small")].map((s) => parseFloat(getComputedStyle(s).fontSize)),
         fuera: cards.filter((c) => c.left < -1 || c.right > innerWidth + 1).length,
@@ -32,8 +33,9 @@ for (const [path, en] of [["/sigue-disponible/", false], ["/en/still-available/"
       };
     });
     const t = `${path} ${width}`;
-    ok(en ? /TikTok comments/.test(r.lead) : /comentarios de TikTok/.test(r.lead), `${t}: el párrafo nombra los comentarios de TikTok`);
-    ok(!/TikTok (DMs|messages)|mensajes de TikTok/.test(r.lead), `${t}: sin prometer DMs de TikTok`);
+    // copy-bots-tiktok-apagado-1202: TikTok en pausa desde el 1-dic → el párrafo no promete nada de TikTok y el chip dice «pronto».
+    ok(!/TikTok/.test(r.lead), `${t}: el párrafo no promete TikTok`);
+    ok(/^TikTok(soon|pronto)$/.test(r.ttChip), `${t}: chip de TikTok con «pronto» (${r.ttChip})`);
     ok(r.chicas.every((s) => s >= 12), `${t}: «pronto» ≥12 px (${r.chicas.join(", ")})`);
     ok(r.velo, `${t}: velo detrás del titular y el párrafo`);
     if (width === 390) {

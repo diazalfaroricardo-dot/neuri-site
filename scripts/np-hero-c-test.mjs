@@ -10,7 +10,9 @@ const b = await chromium.launch({ executablePath: exe });
 let fails = 0;
 // Canales con bandera: los apagados en /estado dicen «pronto»; al encender TikTok o SMS se quita solo.
 const st = await fetch("https://sd.neuri.tech/estado").then((r) => r.json()).catch(() => ({}));
-const apagados = [st.whatsapp === "on", st.tiktokDm === "on" || st.tiktok === "on", st.sms === "on"].filter((x) => !x).length;
+// copy-bots-tiktok-apagado-1202: TikTok con alcance «prueba» cuenta como apagado (dice «pronto»).
+const ttOn = (st.tiktokDm === "on" || st.tiktok === "on") && st.tiktokAlcance !== "prueba";
+const apagados = [st.whatsapp === "on", ttOn, st.sms === "on"].filter((x) => !x).length;
 const ok = (c, m) => { console.log((c ? "OK  " : "FALLA ") + m); if (!c) fails++; };
 for (const [path, en] of [["/sigue-disponible/", false], ["/en/still-available/", true]]) {
   for (const width of [390, 1280]) {

@@ -68,14 +68,18 @@
   };
   var SLOT = { tt: 4, sms: 3 }, BASE = CHATS.slice(), hooks = [];
   function canales(st) {
-    var on = { wa: st.whatsapp === 'on', tt: st.tiktokDm === 'on' || st.tiktok === 'on', sms: st.sms === 'on' }, cambio = false;
+    /* copy-bots-tiktok-apagado-1202: TikTok está en pausa desde el 1-dic; con alcance «prueba» (solo cuentas de
+       prueba) sigue diciendo «pronto» aunque /estado diga tiktok on. */
+    var ttOn = (st.tiktokDm === 'on' || st.tiktok === 'on') && st.tiktokAlcance !== 'prueba';
+    var on = { wa: st.whatsapp === 'on', tt: ttOn, sms: st.sms === 'on' }, cambio = false;
     $$('.np-can').forEach(function (el) {
       var t = (el.firstChild && el.textContent || '').trim(), k = /^WhatsApp/.test(t) ? 'wa' : /^TikTok/.test(t) ? 'tt' : /^SMS/.test(t) ? 'sms' : null;
       if (!k) return;
       var sm = el.querySelector('small');
-      /* copy-bots-promesas: el chip de TikTok dice «comentarios hoy, mensajes pronto» mientras solo hay
-         comentarios; con DMs de TikTok encendidos (o todo apagado) vuelve a decir solo «TikTok». */
-      if (k === 'tt') { var tn = sm ? sm.previousSibling : el.lastChild; if (tn && tn.nodeType === 3) { if (!el.hasAttribute('data-txt')) el.setAttribute('data-txt', tn.nodeValue); tn.nodeValue = st.tiktok === 'on' && st.tiktokDm !== 'on' ? el.getAttribute('data-txt') : 'TikTok'; } }
+      /* copy-bots-tiktok-apagado-1202: el chip de TikTok dice «TikTok · pronto» en el HTML (sin prometer
+         comentarios ni mensajes hoy). Solo si TikTok vuelve abierto a todos: con comentarios y sin DMs dice
+         «Comentarios de TikTok»; con DMs, «TikTok». */
+      if (k === 'tt') { var tn = sm ? sm.previousSibling : el.lastChild; if (tn && tn.nodeType === 3) tn.nodeValue = ttOn && st.tiktokDm !== 'on' ? (EN ? 'TikTok comments' : 'Comentarios de TikTok') : 'TikTok'; }
       if (on[k]) { el.classList.remove('pronto'); if (sm) sm.remove(); }
       else if (k !== 'wa' || st.whatsapp === 'off') { el.classList.add('pronto'); if (!sm) { sm = document.createElement('small'); sm.textContent = EN ? 'soon' : 'pronto'; el.appendChild(sm); } }
     });

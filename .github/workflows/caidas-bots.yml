@@ -1,0 +1,44 @@
+name: Caídas bots
+# backlog/bots-respaldos-monitoreo-1201 (Ricardo, 1-dic 21:40: «monitoreo gratis»). Doc: docs/CAIDAS-BOTS.md.
+# Cada 10 min revisa sd.neuri.tech: /health (200 y ok), /entrar, /estado, /health/flags y /meta/webhook
+# (vivo = <500). Una ruta cae solo si fallan sus 3 intentos (20 s entre cada uno).
+# Abre UN issue «Caída: neuri.bots» (etiquetas caida + vigilante → tarjeta en Mission Control por la
+# ronda de Gloria), lo actualiza en silencio y lo cierra al volver a verde. De 22:00 a 06:59 Phoenix no
+# abre, comenta ni cierra (cero notificaciones); a las 7:00 hace lo pendiente.
+# $0: neuri-site es público (minutos de Actions gratis), sin secretos y sin cuentas nuevas.
+# El job nunca termina en rojo por una caída (una corrida roja manda correo a cualquier hora).
+# Apagar: variable del repo CAIDAS_APAGADO=1 o «Disable workflow» en Actions.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/caidas-bots.yml", "scripts/caidas/**"]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: caidas-bots
+  cancel-in-progress: true
+jobs:
+  caidas:
+    if: vars.CAIDAS_APAGADO != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: scripts/caidas
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Revisar rutas y sincronizar el issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CAIDAS_URL: ${{ vars.CAIDAS_URL || 'https://sd.neuri.tech' }}
+        run: |
+          node scripts/caidas/caidas-bots.mjs || echo "::warning::el monitor no terminó bien (no se marca rojo a propósito)"
+          [ -f caidas.md ] && cat caidas.md >> "$GITHUB_STEP_SUMMARY" || true

@@ -29,3 +29,4 @@ ya que venga el primer cliente agarramos abogado, tenlos al día though».
 | Fecha | Términos | Privacidad | Qué |
 |---|---|---|---|
 | 1-dic-2026 | v0.26 | v1.25 | Aviso de bot (California SB 1001, Utah, Maine), precio de cuentas extra, recibo de cada cobro, mandar archivo (`/f/<token>`), Lead Ads (un mensaje por formulario, horario, estados más estrictos), bajas por cualquier medio razonable, regla «al día» en la sección 9. Candado: `scripts/legal-bots-terminos-al-dia-test.mjs`. |
+| 2-dic-2026 | v0.27 | v1.26 | Respuestas a comentarios de TikTok en pausa desde el 1-dic (TikTok quitó una respuesta por spam comercial; solo hay pruebas internas en una cuenta de prueba de Neuri); se vuelven a encender cuenta por cuenta cuando Neuri lo anuncie. Lo que se hace con los datos de TikTok cuando esté encendido no cambia. Candados: `scripts/bots-terminos-una-cuenta-test.mjs`, `scripts/legal-bots-tiktok-dm-test.mjs`. Falta: bots sube `TERMS_VERSION` a 0.27. |

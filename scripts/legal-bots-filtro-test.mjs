@@ -4,8 +4,8 @@
 import { readFileSync } from "node:fs";
 
 const casos = [
-  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.26.", "<b>v0.25 · 1-dic-2026:</b>", "data-terms-filtro", "<b>Filtro de cumplimiento: una ayuda, no una garantía.</b>", "sd.neuri.tech/reglas?lang=es", "Neuri LLC no responde por contenido quitado", "Tú eres responsable de lo que configuras"] },
-  { p: "en/still-available/terms/index.html", t: ["Version 0.26.", "<b>v0.25 · Dec 1, 2026:</b>", "data-terms-filtro", "<b>Compliance filter: a help, not a guarantee.</b>", "sd.neuri.tech/reglas?lang=en", "Neuri LLC is not liable for removed content", "You are responsible for everything you set up"] },
+  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.27.", "<b>v0.25 · 1-dic-2026:</b>", "data-terms-filtro", "<b>Filtro de cumplimiento: una ayuda, no una garantía.</b>", "sd.neuri.tech/reglas?lang=es", "Neuri LLC no responde por contenido quitado", "Tú eres responsable de lo que configuras"] },
+  { p: "en/still-available/terms/index.html", t: ["Version 0.27.", "<b>v0.25 · Dec 1, 2026:</b>", "data-terms-filtro", "<b>Compliance filter: a help, not a guarantee.</b>", "sd.neuri.tech/reglas?lang=en", "Neuri LLC is not liable for removed content", "You are responsible for everything you set up"] },
 ];
 let mal = 0;
 for (const c of casos) {

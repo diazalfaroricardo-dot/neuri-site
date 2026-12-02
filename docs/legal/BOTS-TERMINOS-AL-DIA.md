@@ -1,0 +1,31 @@
+# neuri.bots: términos y privacidad siempre al día
+
+Decisión de Ricardo (chat 1-dic-2026 21:40): «añade todo lo que tú puedas a nuestros terms and conditions,
+ya que venga el primer cliente agarramos abogado, tenlos al día though».
+
+## Regla permanente
+
+1. **Cada función que se enciende actualiza términos y privacidad el mismo día.** Antes de prender una bandera
+   de neuri-bazar (`BOTS_*` en `neuri_flags`) que cambie lo que el asistente hace, cobra o guarda, el equipo
+   legal publica en neuri-site:
+   - `sigue-disponible/terminos/` y `en/still-available/terms/` (términos de neuri.bots),
+   - `sigue-disponible/privacidad/` y `en/still-available/privacy/` (aviso de privacidad),
+   con versión nueva, renglón en el registro de cambios y la marca «En revisión de abogado» / «Under attorney review».
+   Si una función se describe antes de encenderse, lleva «aplica cuando la función esté disponible».
+   Al encenderla se quita esa frase el mismo día.
+2. **Solo lo que hace el código.** El texto sale de leer el código de `neuri-bazar/packages/sd-setup`, no del
+   backlog ni del copy de venta. Si el texto promete algo que el código no hace, se arregla primero el texto
+   (o se avisa al equipo de bots).
+3. **`TERMS_VERSION` de bots.** Cada vez que sube la versión de los términos, el equipo de bots sube
+   `TERMS_VERSION` en `packages/sd-setup/src/server.ts` (es lo que se guarda cuando el negocio acepta en el alta).
+   Legal no toca ese repo: lo anota para la orquestadora.
+4. **Candados de pruebas.** Al subir versión se actualizan los candados `Versión 0.x` / `Version 1.x` de
+   `scripts/*-test.mjs` en el mismo commit (si no, el CI «visual» de main queda rojo, como el issue #15).
+5. **Abogado:** se contrata cuando entre el primer cliente que paga, no antes. Hasta entonces, cada cambio queda
+   marcado «en revisión de abogado» y sus dudas se juntan en el hub (items/d09-abogado) para esa primera revisión.
+
+## Versiones
+
+| Fecha | Términos | Privacidad | Qué |
+|---|---|---|---|
+| 1-dic-2026 | v0.26 | v1.25 | Aviso de bot (California SB 1001, Utah, Maine), precio de cuentas extra, recibo de cada cobro, mandar archivo (`/f/<token>`), Lead Ads (un mensaje por formulario, horario, estados más estrictos), bajas por cualquier medio razonable, regla «al día» en la sección 9. Candado: `scripts/legal-bots-terminos-al-dia-test.mjs`. |

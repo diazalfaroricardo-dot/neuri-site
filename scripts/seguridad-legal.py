@@ -16,7 +16,7 @@ import pathlib
 import re
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-FIRMADA = None  # p. ej. "2026-12-02" cuando Ricardo firme
+FIRMADA = "2026-12-01"  # Ricardo firmó en el chat el 1-dic-2026 18:58 Phoenix
 ACTUALIZADA = "2026-12-01"
 
 EN = {
@@ -200,6 +200,7 @@ def armar(cfg, cuerpo):
 
 REDIRECCION = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
 <title>Security policies | Neuri</title>
 <link rel="canonical" href="https://neuri.tech/en/legal/security/">

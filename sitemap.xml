@@ -97,6 +97,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/legal/meta/"/>
   </url>
   <url>
+    <loc>https://neuri.tech/en/legal/security/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/security/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/seguridad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/legal/security/"/>
+  </url>
+  <url>
+    <loc>https://neuri.tech/legal/seguridad/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/security/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/seguridad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/legal/security/"/>
+  </url>
+  <url>
     <loc>https://neuri.tech/en/marketing/</loc>
     <lastmod>2026-11-23</lastmod>
     <priority>0.6</priority>

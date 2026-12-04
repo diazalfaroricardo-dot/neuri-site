@@ -32,7 +32,7 @@ const check = (ok, msg) => {
 for (const w of [390, 1280]) {
   for (const [path, bar] of [["/marketing/", 1], ["/en/marketing/", 0]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, locale: "en-US" });
-    await ctx.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+    await ctx.addInitScript(() => (window.__nInternal = true) && Object.defineProperty(navigator, "webdriver", { get: () => false }));
     const p = await ctx.newPage();
     await p.goto(`${base}${path}?v=${Date.now()}`, { waitUntil: "domcontentloaded" });
     const levels = await p.evaluate(() => [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) => Number(h.tagName[1])));

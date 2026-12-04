@@ -23,7 +23,7 @@ for (const w of [390, 1280]) {
   for (const [tz, q, path, usd] of cases) {
     const ctx = await b.newContext({ timezoneId: tz, viewport: { width: w, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148" });
     // lang.js no redirige con navigator.webdriver: se apaga para probar como un teléfono real
-    await ctx.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+    await ctx.addInitScript(() => (window.__nInternal = true) && Object.defineProperty(navigator, "webdriver", { get: () => false }));
     const p = await ctx.newPage();
     const errs = [];
     p.on("pageerror", (e) => errs.push(e.message));

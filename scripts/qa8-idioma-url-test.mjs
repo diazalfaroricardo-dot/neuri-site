@@ -33,7 +33,7 @@ for (const w of [390, 1280]) {
   for (const [saved, from, ref, to, lang, prev, bar] of cases) {
     const c = await b.newContext({ viewport: { width: w, height: 800 }, timezoneId: "America/Phoenix", locale: "en-US", userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148" });
     await c.addInitScript((v) => {
-      Object.defineProperty(navigator, "webdriver", { get: () => false });
+      (window.__nInternal = true) && Object.defineProperty(navigator, "webdriver", { get: () => false });
       if (v) try { localStorage.setItem("neuri-lang", v); } catch (_) {}
     }, saved);
     if (!live) {

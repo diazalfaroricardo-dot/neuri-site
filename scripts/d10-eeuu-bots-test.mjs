@@ -31,7 +31,7 @@ const ok = (m) => console.log("✓", m);
 
 async function page(w, locale, tz, { human = false } = {}) {
   const ctx = await b.newContext({ viewport: { width: w, height: 844 }, locale, timezoneId: tz });
-  if (human) await ctx.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+  if (human) await ctx.addInitScript(() => (window.__nInternal = true) && Object.defineProperty(navigator, "webdriver", { get: () => false }));
   const p = await ctx.newPage();
   p._errs = [];
   p.on("pageerror", (e) => p._errs.push(e.message));

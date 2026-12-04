@@ -34,7 +34,7 @@ const ok = (c, m) => { console.log(`${c ? "OK  " : "FALLA"} ${m}`); if (!c) fall
 async function visita({ locale, ua = PERSONA, guardado = null, ruta = "/", width = 1280, segunda = false }) {
   const ctx = await browser.newContext({ locale, userAgent: ua, viewport: { width, height: 844 } });
   // Una persona real: navigator.webdriver en false (Playwright lo pone en true).
-  await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
+  await ctx.addInitScript(() => (window.__nInternal = true) && Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
   if (guardado) await ctx.addInitScript((v) => { try { if (!localStorage.getItem("neuri-lang")) localStorage.setItem("neuri-lang", v); } catch (_) {} }, guardado);
   const p = await ctx.newPage();
   await p.goto(base + ruta, { waitUntil: "load" });

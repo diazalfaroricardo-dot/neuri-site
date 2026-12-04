@@ -6,7 +6,7 @@ const root = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
 const ctx = async (tz, locale = "es-MX") => {
   const c = await b.newContext({ timezoneId: tz, locale });
-  await c.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
+  await c.addInitScript(() => (window.__nInternal = true) && Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
   await c.route("https://neuri.tech/**", (r) => {
     const p = new URL(r.request().url()).pathname;
     let f = root + p + (p.endsWith("/") ? "index.html" : "");

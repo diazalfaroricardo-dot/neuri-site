@@ -63,7 +63,7 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 // Visitante humano: navigator.webdriver en false para que lang.js ofrezca la barra.
-const humano = () => Object.defineProperty(navigator, "webdriver", { get: () => false });
+const humano = () => (window.__nInternal = true) && Object.defineProperty(navigator, "webdriver", { get: () => false });
 for (const w of [390, 1280]) {
   // es-US en la raíz ahora va a /es/ en la primera visita (copy-idioma-default, 23-nov; lo cubre copy-idioma-default-test).
   for (const loc of ["en-US"]) {

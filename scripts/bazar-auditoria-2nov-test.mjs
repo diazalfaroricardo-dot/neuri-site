@@ -10,7 +10,7 @@ const ok = (c, m) => { console.log(c ? "OK  " : "FAIL", m); if (!c) fail++; };
 const ctx = async (w, saved) => {
   const c = await b.newContext({ viewport: { width: w, height: 844 }, timezoneId: "America/Phoenix", locale: "es-MX", userAgent: UA });
   await c.addInitScript((v) => {
-    Object.defineProperty(navigator, "webdriver", { get: () => false });
+    (window.__nInternal = true) && Object.defineProperty(navigator, "webdriver", { get: () => false });
     if (v) try { localStorage.setItem("neuri-lang", v); } catch (_) {}
   }, saved);
   return c;

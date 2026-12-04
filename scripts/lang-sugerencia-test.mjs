@@ -29,7 +29,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || "/
 let fails = 0;
 setTimeout(() => { console.error("✗ timeout 60 s"); process.exit(2); }, 60000).unref();
 const bad = (m) => { console.error(`✗ ${m}`); fails++; };
-const humano = () => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false });
+const humano = () => (window.__nInternal = true) && Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false });
 for (const w of [390, 1280]) {
   for (const loc of ["en-US", "es-MX"]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, locale: loc, timezoneId: "America/Phoenix" });

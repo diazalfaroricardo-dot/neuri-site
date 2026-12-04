@@ -52,7 +52,7 @@ const pages = [
   {
     p: "sigue-disponible/terminos/index.html",
     t: [
-      "Versión 0.27.", "<b>v0.23 · 1-dic-2026:</b>", "data-terms-lead-ads", "<b>Lead Ads al instante</b> (opcional; apagado hasta que tú lo enciendas)",
+      "Versión 0.28.", "<b>v0.23 · 1-dic-2026:</b>", "data-terms-lead-ads", "<b>Lead Ads al instante</b> (opcional; apagado hasta que tú lo enciendas)",
       "<b>por cuenta tuya</b> (Neuri actúa como tu encargado)", "solo si la persona marcó las casillas de consentimiento de tu formulario",
       "<b>El consentimiento es responsabilidad tuya</b>: que tu formulario tenga una casilla de consentimiento clara",
       "que pueden aplicar cargos por mensajes y datos", "STOP", "HELP", "(TCPA)", "(CTIA)", "las condiciones de Lead Ads de Meta",
@@ -64,7 +64,7 @@ const pages = [
   {
     p: "en/still-available/terms/index.html",
     t: [
-      "Version 0.27.", "<b>v0.23 · Dec 1, 2026:</b>", "data-terms-lead-ads", "<b>Instant Lead Ads</b> (optional; off until you turn it on)",
+      "Version 0.28.", "<b>v0.23 · Dec 1, 2026:</b>", "data-terms-lead-ads", "<b>Instant Lead Ads</b> (optional; off until you turn it on)",
       "<b>on your behalf</b> (Neuri acts as your processor)", "only if the person checked your form's consent boxes",
       "<b>Consent is your responsibility</b>: that your form has a clear consent checkbox",
       "message and data rates may apply", "STOP", "HELP", "(TCPA)", "(CTIA)", "Meta's Lead Ads terms",

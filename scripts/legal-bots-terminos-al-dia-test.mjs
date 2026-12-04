@@ -11,7 +11,7 @@ const casos = [
     p: "sigue-disponible/terminos/index.html",
     rev: "En revisión de abogado",
     t: [
-      "Versión 0.27.", "versión 0.27: qué hace", "<b>v0.26 · 1-dic-2026:</b>",
+      "Versión 0.28.", "versión 0.28: qué hace", "<b>v0.26 · 1-dic-2026:</b>",
       "SB 1001, Código de Negocios y Profesiones, §17940", "ley de inteligencia artificial de Utah", "como Maine",
       "tiene que seguir diciendo que es un asistente o un bot", "den a entender que el asistente es una persona",
       "US$24.50 al mes con el plan Básico y US$34.50 al mes con el Pro", "se cobra ese mismo día",
@@ -29,7 +29,7 @@ const casos = [
     p: "en/still-available/terms/index.html",
     rev: "Under attorney review",
     t: [
-      "Version 0.27.", "version 0.27: what the assistant", "<b>v0.26 · Dec 1, 2026:</b>",
+      "Version 0.28.", "version 0.28: what the assistant", "<b>v0.26 · Dec 1, 2026:</b>",
       "SB 1001, Business and Professions Code §17940", "Utah's artificial intelligence law", "such as Maine",
       "it must still say it is an assistant or a bot", "say or imply the assistant is a person",
       "US$24.50 a month on the Basic plan and US$34.50 a month on Pro", "made the same day",

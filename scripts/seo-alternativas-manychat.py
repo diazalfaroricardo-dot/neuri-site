@@ -20,7 +20,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("bc", R / "scripts/brand-chrome.py")
 bc = importlib.util.module_from_spec(spec); spec.loader.exec_module(bc)
 
-PREVIA = True
+PREVIA = False
 ISO = "2026-12-01"
 HOY = {"es": "1 de diciembre de 2026", "en": "December 1, 2026"}
 ORG = {"@id": "https://neuri.tech/#org"}
@@ -32,6 +32,8 @@ ES, EN = "sigue-disponible/alternativas-manychat/", "en/still-available/manychat
 #             pagando el año, de 25 a 25,000 contactos activos, plan gratis hasta 25. manychat.com/pricing
 #             (14-nov-2026, /sigue-disponible/vs-manychat/): 17 · 39 · 99 · 199 mes a mes; el precio depende
 #             del país de facturación. El 1-dic manychat.com/pricing no se pudo leer directo.
+#             4-dic-2026 (elección A de Ricardo): help.manychat.com «Billing FAQ»: «The Pro plan starts at $15/month
+#             for up to 500 contacts» → la página dice «Pro desde US$15».
 #  SendPulse  sendpulse.com/pricing/messengers (1-dic-2026): gratis 3 bots, 500 suscriptores, 10,000 mensajes;
 #             Standard desde US$9.60 y Pro desde US$20 al mes pagando el año (−20 %); mes a mes no se muestra.
 #  respond.io respond.io/pricing (23-nov-2026, p1): 79 · 159 · 279 pagando el año; blog oficial
@@ -39,8 +41,9 @@ ES, EN = "sigue-disponible/alternativas-manychat/", "en/still-available/manychat
 #             El 1-dic respond.io/pricing no se pudo leer directo.
 #  Jotform    jotform.com/ai/instagram-agent/pricing (1-dic-2026): Starter gratis 5 agentes / 100 conversaciones;
 #             Bronze US$39 (US$34 pagando el año) 1,000 conversaciones; al llegar al límite deja de contestar.
-#  Tidio      tidio.com/pricing (1-dic-2026): Free 50 conversaciones con personas al mes + 50 de Lyro (IA) una
-#             vez; Starter US$33 al mes (US$390 al año) 50 conversaciones IA + personas; Growth desde US$63.
+#  Tidio      help.tidio.com/articles/pricing (actualizado 24-nov-2026, leído 4-dic-2026): Starter solo personas
+#             US$29 al mes (100 conversaciones) o con Lyro (IA) US$39 al mes (50 conversaciones compartidas).
+#             Free 50 conversaciones con personas al mes + 50 de Lyro una vez (tidio.com/pricing, 1-dic-2026).
 #  Wati       wati.io/pricing (1-dic-2026): Growth US$59 al mes pagando el año (3 usuarios), Pro 119, Business
 #             279; 7 días de prueba; mensajes de plantilla de WhatsApp se cobran aparte. Mes a mes no se muestra.
 #  neuri.bots /sigue-disponible/ (1-dic-2026): Básico US$49, Pro US$69; 7 días gratis, se cobra el día 8.
@@ -104,11 +107,11 @@ def cuerpo_es():
     n_lang[0] = "es"
     t = tabla(
         ["Opción", "Precio de entrada al mes", "Plan gratis", "Cómo cobra", "Consultado"],
-        [("ManyChat", "US$17 mes a mes (US$14 pagando el año)", "Sí, hasta 25 contactos", "Por contactos activos", "1 dic 2026 (ayuda) · 14 nov 2026 (precios)"),
+        [("ManyChat", "Pro desde US$15 (hasta 500 contactos)", "Sí, hasta 25 contactos", "Por contactos activos", "4 dic 2026 (ayuda)"),
          ("Jotform AI Agents", "US$39 mes a mes (US$34 pagando el año)", "Sí, 100 conversaciones al mes", "Por conversaciones", "1 dic 2026"),
          ("respond.io", "US$99 mes a mes (US$79 pagando el año)", "No; prueba gratis", "Plan + contactos activos al mes", "23 nov 2026 (precios) · 1 dic 2026 (blog)"),
          ("SendPulse", "US$9.60 pagando el año; mes a mes: ver su sitio", "Sí, 500 suscriptores y 10,000 mensajes", "Por suscriptores", "1 dic 2026"),
-         ("Tidio", "US$33 mes a mes (US$390 al año)", "Sí, 50 conversaciones con personas al mes", "Por conversaciones", "1 dic 2026"),
+         ("Tidio", "Starter US$29 mes a mes, solo personas (US$39 con Lyro, su IA)", "Sí, 50 conversaciones con personas al mes", "Por conversaciones", "4 dic 2026 (ayuda)"),
          ("Wati", "US$59 pagando el año; mes a mes: ver su sitio", "No; 7 días de prueba", "Plan + usuarios; plantillas de WhatsApp aparte", "1 dic 2026"),
          ("neuri.bots (nuestro)", "<b>US$49 fijo</b> (Pro US$69)", "No; 7 días gratis, se cobra el día 8", "Precio fijo, sin cobro por contacto ni por mensaje", "1 dic 2026")],
         "Tabla — desliza para ver todas las columnas")
@@ -120,7 +123,7 @@ def cuerpo_es():
      + opcion(1, "ManyChat — el punto de partida",
         "<b>Para quién:</b> quien quiere armar sus propios flujos, sorteos y embudos en muchos canales.",
         ["Editor de flujos con plantillas; el más conocido.", "Instagram, Messenger, WhatsApp, TikTok, Telegram, SMS y correo.", "Plan gratis hasta 25 contactos."],
-        ["El precio sube con tus contactos activos (planes de 250 a 25,000).", "Su IA viene desde el plan Pro; el precio final depende del país de facturación.", "Tú armas y mantienes cada flujo."],
+        ["Pro desde US$15 al mes con hasta 500 contactos; el precio sube con tus contactos activos.", "Su IA viene desde el plan Pro; el precio final depende del país de facturación.", "Tú armas y mantienes cada flujo."],
         '<p><a href="/sigue-disponible/vs-manychat/">neuri.bots vs ManyChat, punto por punto</a></p>')
      + opcion(2, "Jotform AI Agents — agente de IA con plan gratis",
         "<b>Para quién:</b> quien ya usa Jotform o quiere un agente de IA para Instagram sin pagar al principio.",
@@ -133,12 +136,11 @@ def cuerpo_es():
      + opcion(4, "SendPulse — plan gratis amplio",
         "<b>Para quién:</b> quien quiere seguir armando flujos como en ManyChat y empezar gratis.",
         ["Gratis: 3 bots, 500 suscriptores y 10,000 mensajes al mes.", "Standard desde US$9.60 y Pro desde US$20 al mes pagando el año.", "Sitio en español; también hace correo."],
-        ["El precio sube con tus suscriptores.", "Su página no muestra el precio mes a mes.", "Igual que ManyChat, tú armas los flujos."],
-        '<p><a href="/sigue-disponible/vs-sendpulse/">neuri.bots vs SendPulse, punto por punto</a></p>')
+        ["El precio sube con tus suscriptores.", "Su página no muestra el precio mes a mes.", "Igual que ManyChat, tú armas los flujos."])
      + opcion(5, "Tidio — chat de tu sitio con IA",
         "<b>Para quién:</b> tiendas con página web que quieren un solo lugar para el chat del sitio y las redes.",
-        ["Plan gratis con 50 conversaciones con personas al mes, y 50 conversaciones de su IA (Lyro) una sola vez.", "Starter US$33 al mes; Growth desde US$63."],
-        ["Cuenta conversaciones: Starter trae 50 al mes entre IA y personas.", "Está pensado sobre todo para el chat de tu sitio web."])
+        ["Plan gratis con 50 conversaciones con personas al mes, y 50 conversaciones de su IA (Lyro) una sola vez.", "Starter US$29 al mes con 100 conversaciones con personas; con Lyro (su IA) US$39 al mes y 50 conversaciones."],
+        ["Cuenta conversaciones: con Lyro, la IA y tu equipo comparten el mismo límite del mes.", "Está pensado sobre todo para el chat de tu sitio web."])
      + opcion(6, "Wati — WhatsApp primero",
         "<b>Para quién:</b> negocios que venden sobre todo por WhatsApp y además atienden Instagram.",
         ["Bandeja con WhatsApp, Instagram, Facebook y TikTok.", "Growth US$59 al mes pagando el año, con 3 usuarios; 7 días de prueba."],
@@ -158,12 +160,12 @@ def cuerpo_es():
 
 FUENTES_ES = [
  ("https://help.manychat.com/hc/en-us/articles/25800347122716-Manychat-subscription-How-to-choose-the-right-one-for-you", "Manychat: cómo elegir tu suscripción (centro de ayuda)", HOY["es"]),
- ("https://manychat.com/pricing", "manychat.com/pricing", "14 de noviembre de 2026"),
+ ("https://help.manychat.com/hc/en-us/articles/14281409288604-Billing-FAQ", "Manychat: preguntas de cobro (centro de ayuda)", "4 de diciembre de 2026"),
  ("https://www.jotform.com/ai/instagram-agent/pricing/", "jotform.com/ai/instagram-agent/pricing", HOY["es"]),
  ("https://respond.io/pricing", "respond.io/pricing", "23 de noviembre de 2026"),
  ("https://respond.io/blog/respondio-pricing", "respond.io: cómo elegir tu plan (blog oficial, 27 de septiembre de 2026)", "leído el " + HOY["es"]),
  ("https://sendpulse.com/pricing/messengers", "sendpulse.com/pricing/messengers", HOY["es"]),
- ("https://www.tidio.com/pricing", "tidio.com/pricing", HOY["es"]),
+ ("https://help.tidio.com/articles/pricing/", "Tidio: planes y precios (centro de ayuda, actualizado el 24 de noviembre de 2026)", "4 de diciembre de 2026"),
  ("https://wati.io/pricing", "wati.io/pricing", HOY["es"]),
  ("/sigue-disponible/#precios", "neuri.bots: precios", HOY["es"]),
 ]
@@ -189,11 +191,11 @@ def cuerpo_en():
     n_lang[0] = "en"
     t = tabla(
         ["Option", "Entry price per month", "Free plan", "How it charges", "Checked"],
-        [("ManyChat", "US$17 monthly (US$14 billed yearly)", "Yes, up to 25 contacts", "By active contacts", "Dec 1, 2026 (help) · Nov 14, 2026 (pricing)"),
+        [("ManyChat", "Pro from US$15 (up to 500 contacts)", "Yes, up to 25 contacts", "By active contacts", "Dec 4, 2026 (help)"),
          ("Jotform AI Agents", "US$39 monthly (US$34 billed yearly)", "Yes, 100 conversations a month", "By conversations", "Dec 1, 2026"),
          ("respond.io", "US$99 monthly (US$79 billed yearly)", "No; free trial", "Plan + monthly active contacts", "Nov 23, 2026 (pricing) · Dec 1, 2026 (blog)"),
          ("SendPulse", "US$9.60 billed yearly; monthly: see their site", "Yes, 500 subscribers and 10,000 messages", "By subscribers", "Dec 1, 2026"),
-         ("Tidio", "US$33 monthly (US$390 a year)", "Yes, 50 human conversations a month", "By conversations", "Dec 1, 2026"),
+         ("Tidio", "Starter US$29 monthly, human only (US$39 with Lyro, its AI)", "Yes, 50 human conversations a month", "By conversations", "Dec 4, 2026 (help)"),
          ("Wati", "US$59 billed yearly; monthly: see their site", "No; 7-day trial", "Plan + seats; WhatsApp templates extra", "Dec 1, 2026"),
          ("neuri.bots (ours)", "<b>US$49 flat</b> (Pro US$69)", "No; 7 days free, charged on day 8", "Flat price, no per-contact or per-message fee", "Dec 1, 2026")],
         "Table — swipe to see all columns")
@@ -205,7 +207,7 @@ def cuerpo_en():
      + opcion(1, "ManyChat — the starting point",
         "<b>Best for:</b> people who want to build their own flows, giveaways and funnels across many channels.",
         ["Flow builder with templates; the best known.", "Instagram, Messenger, WhatsApp, TikTok, Telegram, SMS and email.", "Free plan up to 25 contacts."],
-        ["Price grows with active contacts (plans from 250 to 25,000).", "AI starts on Pro; the final price depends on your billing country.", "You build and maintain every flow."],
+        ["Pro from US$15 a month for up to 500 contacts; price grows with active contacts.", "AI starts on Pro; the final price depends on your billing country.", "You build and maintain every flow."],
         '<p><a href="/en/still-available/vs-manychat/">neuri.bots vs ManyChat, point by point</a></p>')
      + opcion(2, "Jotform AI Agents — AI agent with a free plan",
         "<b>Best for:</b> Jotform users, or anyone who wants an Instagram AI agent without paying up front.",
@@ -221,8 +223,8 @@ def cuerpo_en():
         ["Price grows with subscribers.", "Its page doesn't show the monthly-billing price.", "Like ManyChat, you build the flows."])
      + opcion(5, "Tidio — website chat with AI",
         "<b>Best for:</b> shops with a website that want one place for site chat and social.",
-        ["Free plan with 50 human conversations a month, plus 50 AI (Lyro) conversations once.", "Starter US$33 a month; Growth from US$63."],
-        ["Counts conversations: Starter includes 50 a month across AI and humans.", "Built mainly around your website chat."])
+        ["Free plan with 50 human conversations a month, plus 50 AI (Lyro) conversations once.", "Starter US$29 a month with 100 human conversations; with Lyro (its AI) US$39 a month and 50 conversations."],
+        ["Counts conversations: with Lyro, the AI and your team share the same monthly limit.", "Built mainly around your website chat."])
      + opcion(6, "Wati — WhatsApp first",
         "<b>Best for:</b> businesses that sell mostly on WhatsApp and also handle Instagram.",
         ["Inbox with WhatsApp, Instagram, Facebook and TikTok.", "Growth US$59 a month billed yearly, 3 seats; 7-day trial."],
@@ -242,8 +244,10 @@ def cuerpo_en():
 
 FUENTES_EN = [(h, n.replace("Manychat: cómo elegir tu suscripción (centro de ayuda)", "Manychat: how to choose your subscription (help center)")
                .replace("respond.io: cómo elegir tu plan (blog oficial, 27 de septiembre de 2026)", "respond.io: how to choose a plan (official blog, Sept 27, 2026)")
-               .replace("neuri.bots: precios", "neuri.bots: pricing").replace("/sigue-disponible/#precios", "/en/still-available/#precios"),
-               d.replace(HOY["es"], HOY["en"]).replace("14 de noviembre de 2026", "November 14, 2026")
+               .replace("neuri.bots: precios", "neuri.bots: pricing")
+               .replace("Manychat: preguntas de cobro (centro de ayuda)", "Manychat: billing FAQ (help center)")
+               .replace("Tidio: planes y precios (centro de ayuda, actualizado el 24 de noviembre de 2026)", "Tidio: plans and pricing (help center, updated November 24, 2026)").replace("/sigue-disponible/#precios", "/en/still-available/#precios"),
+               d.replace(HOY["es"], HOY["en"]).replace("14 de noviembre de 2026", "November 14, 2026").replace("4 de diciembre de 2026", "December 4, 2026")
                .replace("23 de noviembre de 2026", "November 23, 2026").replace("leído el", "read on"))
               for h, n, d in FUENTES_ES]
 FUENTES_EN[-1] = ("/en/still-available/#precios", "neuri.bots: pricing", HOY["en"])

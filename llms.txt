@@ -15,6 +15,7 @@ Answers a business's customer messages on Instagram, Messenger and WhatsApp (plu
 - Basic US$49/month · Pro US$69/month
 - [neuri.bots (English)](https://neuri.tech/en/still-available/) · [Español](https://neuri.tech/sigue-disponible/)
 - Comparison: [neuri.bots vs ManyChat (English)](https://neuri.tech/en/still-available/vs-manychat/) · [Español](https://neuri.tech/sigue-disponible/vs-manychat/)
+- Guide: [ManyChat alternatives (English)](https://neuri.tech/en/still-available/manychat-alternatives/) · [Español](https://neuri.tech/sigue-disponible/alternativas-manychat/)
 
 ## neuri.bazar
 

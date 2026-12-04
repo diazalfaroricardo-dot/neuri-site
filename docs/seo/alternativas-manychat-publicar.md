@@ -2,7 +2,9 @@
 
 Rama: `build/seo-bots-alternativas-manychat`. Páginas:
 `/sigue-disponible/alternativas-manychat/` y `/en/still-available/manychat-alternatives/`.
-Hoy llevan `noindex` y no están en `sitemap.xml` (vista previa). Solo con el sí de Ricardo:
+**Publicadas el 4-dic-2026** (elección A de Ricardo): sin `noindex`, en `sitemap.xml` y `llms.txt`; ManyChat «Pro desde US$15»
+(help.manychat.com Billing FAQ) y Tidio Starter US$29 solo personas / US$39 con Lyro (help.tidio.com, 24-nov); sin enlace a
+`vs-sendpulse`. Pasos que se siguieron:
 
 1. Antes: decidir el enlace a `/sigue-disponible/vs-sendpulse/`. Esa página vive en la rama
    `seo/contenido-p1` y todavía no está en main. Publicar p1 primero o quitar el enlace de la sección 4

@@ -1,7 +1,8 @@
 /**
  * t44 (14-nov, con el «sí» de Ricardo): neuri.ventures medio escondida en /ventures/ y /en/ventures/.
  * Estático: noindex,nofollow; fuera de sitemap.xml y llms.txt; ninguna otra página la enlaza (ni menú ni pie);
- * sin *.railway.app; hreflang recíproco; solo lista Neuri Café, privada (sin enlace a la app, solo «Pedir acceso» por correo).
+ * sin *.railway.app; hreflang recíproco; solo lista neuri.café, privada (sin enlace a la app, solo «Pedir acceso» por correo).
+ * ventures-publicar-1205 (Ricardo 5-dic): la app se llama «neuri.café» (antes «Neuri Café»); el nombre viejo ya no aparece.
  * Navegador: ES/EN × 390/1280 sin scroll horizontal, axe WCAG 2 A/AA 0 violaciones y toques ≥44 px.
  * Uso: node scripts/ventures-t44-test.mjs   (CHROME=/ruta/chrome o PLAYWRIGHT_BROWSERS_PATH; AXE=/ruta/axe.min.js)
  */
@@ -49,7 +50,8 @@ for (const p of PAGES) {
   if (!h.includes(`<html lang="${p.lang}"`)) bad(`${p.path}: <html lang> no es ${p.lang}`);
   if (!h.includes(`<link rel="alternate" hreflang="${p.lang === "es" ? "en-US" : "es-US"}" href="${p.pair}">`)) bad(`${p.path}: hreflang al par falta`);
   if (/railway\.app/i.test(h)) bad(`${p.path}: muestra una URL de Railway`);
-  if (!h.includes("Neuri Café")) bad(`${p.path}: no lista Neuri Café`);
+  if (!h.includes(">neuri.café</h3>")) bad(`${p.path}: no lista neuri.café`);
+  if (/Neuri Caf(é|%C3%A9)/i.test(h)) bad(`${p.path}: todavía dice «Neuri Café» (ahora es neuri.café)`);
 }
 const sm = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
 if (/\/ventures\//.test(sm)) bad("sitemap.xml incluye /ventures/ (debe quedar fuera)");
@@ -90,8 +92,8 @@ for (const width of [390, 1280]) {
       return { sw: document.documentElement.scrollWidth, apps, links, targets, text: document.body.innerText };
     });
     if (r.sw > width) bad(`${where}: scroll horizontal ${r.sw}px`);
-    if (r.apps.join("|") !== "Neuri Café") bad(`${where}: apps listadas «${r.apps.join(", ")}» (solo Neuri Café)`);
-    if (r.links.length !== 1 || !/^mailto:hola@neuri\.tech/.test(r.links[0].href) || !p.access.test(r.links[0].t)) bad(`${where}: Neuri Café debe tener un solo botón «Pedir acceso» por correo: ${JSON.stringify(r.links)}`);
+    if (r.apps.join("|") !== "neuri.café") bad(`${where}: apps listadas «${r.apps.join(", ")}» (solo neuri.café)`);
+    if (r.links.length !== 1 || !/^mailto:hola@neuri\.tech/.test(r.links[0].href) || !p.access.test(r.links[0].t)) bad(`${where}: neuri.café debe tener un solo botón «Pedir acceso» por correo: ${JSON.stringify(r.links)}`);
     if (/railway\.app/i.test(r.text)) bad(`${where}: texto con railway.app`);
     for (const t of r.targets) { taps++; if (t.h < 44 || t.w < 44) bad(`${where}: «${t.t}» mide ${t.w}x${t.h}px`); }
     if (axeSrc) {
@@ -107,5 +109,5 @@ for (const width of [390, 1280]) {
 }
 await browser.close();
 server.close();
-if (!fails) console.log(`✓ t44 ventures: noindex,nofollow, fuera de sitemap/llms.txt y sin enlaces desde otras páginas; solo Neuri Café con «Pedir acceso»; ES/EN × 390/1280 sin scroll, axe AA 0, ${taps} toques ≥44 px`);
+if (!fails) console.log(`✓ t44 ventures: noindex,nofollow, fuera de sitemap/llms.txt y sin enlaces desde otras páginas; solo neuri.café con «Pedir acceso»; ES/EN × 390/1280 sin scroll, axe AA 0, ${taps} toques ≥44 px`);
 process.exit(fails ? 1 : 0);

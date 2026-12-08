@@ -7,13 +7,13 @@ import { readFileSync } from "node:fs";
 const casos = [
   {
     p: "sigue-disponible/terminos/index.html",
-    t: ["Versión 0.29.", "guardas tu tarjeta hoy y no se cobra nada", "los 7 días de prueba empiezan cuando prendes tu asistente", "<b>v0.28 · 4-dic-2026:</b> sección 5:"],
+    t: ["Versión 0.30.", "guardas tu tarjeta hoy y no se cobra nada", "los 7 días de prueba empiezan cuando prendes tu asistente", "<b>v0.28 · 4-dic-2026:</b> sección 5:"],
     viejo: /ese día empieza tu prueba/,
     rev: "En revisión de abogado.",
   },
   {
     p: "en/still-available/terms/index.html",
-    t: ["Version 0.29.", "you save your card today and nothing is charged", "your 7-day trial starts when you turn your assistant on", "<b>v0.28 · Dec 4, 2026:</b> section 5:"],
+    t: ["Version 0.30.", "you save your card today and nothing is charged", "your 7-day trial starts when you turn your assistant on", "<b>v0.28 · Dec 4, 2026:</b> section 5:"],
     viejo: /your trial starts that day/,
     rev: "Under attorney review.",
   },

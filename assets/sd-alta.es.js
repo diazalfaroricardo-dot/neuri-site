@@ -115,6 +115,11 @@
   // Link de referido (?ref=…): se guarda para acreditar el mes gratis a los dos.
   var refCode = (new URLSearchParams(location.search).get('ref') || '').replace(/[^a-z0-9-]/gi, '').toLowerCase().slice(0, 32);
   var srcCode = (new URLSearchParams(location.search).get('src') || new URLSearchParams(location.search).get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  /* medicion-posthog-stripe-1208: utm_* de la URL y de dónde llegó (solo el host: nref que deja /bots al redirigir, o el referrer externo) viajan con el alta y en alta_recibida, para medir TikTok. Sin datos personales; nada se guarda en el navegador. */
+  var utmQs = new URLSearchParams(location.search);
+  var utm = {};
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=(utmQs.get(k)||'').replace(/[^a-zA-Z0-9_.-]/g,'').slice(0,80);if(v)utm[k]=k==='utm_campaign'?v:v.toLowerCase();});
+  var refHost = (function(){var h=(utmQs.get('nref')||'').toLowerCase();if(!h){try{var r=document.referrer?new URL(document.referrer):null;h=r&&/^https?:$/.test(r.protocol)?r.hostname.toLowerCase():'';}catch(_){h='';}}h=h.replace(/[^a-z0-9.-]/g,'').slice(0,100);return !h||/(^|\.)neuri\.tech$/.test(h)||h==='localhost'||/^[0-9.]+$/.test(h)?'':h;})();
   (function(){
     var NAMES={1:'Tus datos',2:'Tu negocio',3:'Cómo atiendes',4:'Tu plan'};
     // /intake regresa lo que falta con nombre para personas («Formas de pago»): se traduce al campo para llevarla a ese paso
@@ -227,7 +232,7 @@
       if(!SD_ENDPOINT)return mailto(d);
       if(altaId)d.id=altaId;
       if(refCode)d.ref=refCode;
-      if(srcCode)d.origen=srcCode;
+      if(srcCode)d.origen=srcCode;Object.keys(utm).forEach(function(k){d[k]=utm[k];});if(refHost)d.referrer='https://'+refHost+'/';d.landing=location.pathname;
       bSend.disabled=true;bSend.textContent='Revisando tu alta…';
       fetch(SD_ENDPOINT+'/intake',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
         .then(function(r){if(r.status===429)return r.json().then(function(b){throw {limit:b.message};});if(!r.ok)throw new Error();return r.json();})
@@ -243,7 +248,7 @@
             go(first);
           } else {
             // A228: evento sin datos personales: origen del alta y si Meta estaba abierto.
-            if(window.nTrack)window.nTrack('alta_recibida',{origen:srcCode||'directo',meta:r.connect==='open'?'open':'closed',product:'bots'});
+            if(window.nTrack)window.nTrack('alta_recibida',{origen:srcCode||'directo',meta:r.connect==='open'?'open':'closed',product:'bots',utm_source:utm.utm_source||'',utm_medium:utm.utm_medium||'',utm_campaign:utm.utm_campaign||'',referrer:refHost||'',canal:r.canal||''});
             done(r.connect==='open'&&r.connectUrl?'<p class="big">¡Listo! Tu alta quedó completa.</p><p>Falta un solo paso: conectar tu Instagram o tu página de Facebook, con un clic y sin instalar otras apps.</p><p><a class="btn go" href="'+r.connectUrl.replace(/"/g,'&quot;')+'">Conectar mi Instagram ahora</a></p><p style="color:var(--gris);font-size:15px">También te mandamos este link por correo (dura 14 días). Tu asistente empieza a contestar en cuanto lo conectas; lo pausas con un toque.</p>':'<p class="big">¡Listo! Tu alta quedó completa.</p><p id="okMail">Te acabamos de mandar un correo «Recibimos tu alta» a <b>'+escMail(d.correo)+'</b>. Si en unos minutos no lo ves, revisa spam o promociones.</p><p><button type="button" class="btn ghost" data-fix-mail>¿Lo escribiste mal? Corregir mi correo</button> <button type="button" class="btn ghost" data-resend-mail="'+escMail(d.correo)+'">Reenviar el correo</button></p><p id="resendMsg" role="status" aria-live="polite"></p><p>Esto sigue:</p><ol><li>Revisa tu correo: en cuanto tu asistente quede armado te llega el link para conectar tu Instagram o tu página de Facebook, con un clic y sin instalar otras apps.</li><li>Al conectarlo empieza a contestar y arrancan tus 7 días de prueba gratis.</li><li>Te mandamos por correo tu link a Mi asistente para pausarlo con un toque o cambiar tus datos.</li></ol><p>¿Quieres verlo ya? Mientras, prueba cómo contesta en el demo de esta página.</p><p><a class="btn ghost" href="#demo">Probar el demo</a></p>');
           }
         })

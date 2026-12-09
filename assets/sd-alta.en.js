@@ -76,6 +76,11 @@
   // Link de referido (?ref=…): se guarda para acreditar el mes gratis a los dos.
   var refCode = (new URLSearchParams(location.search).get('ref') || '').replace(/[^a-z0-9-]/gi, '').toLowerCase().slice(0, 32);
   var srcCode = (new URLSearchParams(location.search).get('src') || new URLSearchParams(location.search).get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  /* medicion-posthog-stripe-1208: utm_* de la URL y de dónde llegó (solo el host: nref que deja /bots al redirigir, o el referrer externo) viajan con el alta y en alta_recibida, para medir TikTok. Sin datos personales; nada se guarda en el navegador. */
+  var utmQs = new URLSearchParams(location.search);
+  var utm = {};
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=(utmQs.get(k)||'').replace(/[^a-zA-Z0-9_.-]/g,'').slice(0,80);if(v)utm[k]=k==='utm_campaign'?v:v.toLowerCase();});
+  var refHost = (function(){var h=(utmQs.get('nref')||'').toLowerCase();if(!h){try{var r=document.referrer?new URL(document.referrer):null;h=r&&/^https?:$/.test(r.protocol)?r.hostname.toLowerCase():'';}catch(_){h='';}}h=h.replace(/[^a-z0-9.-]/g,'').slice(0,100);return !h||/(^|\.)neuri\.tech$/.test(h)||h==='localhost'||/^[0-9.]+$/.test(h)?'':h;})();
   (function(){
     var NAMES={1:'About you',2:'Your business',3:'How you handle buyers',4:'Your plan'};
     // /intake regresa lo que falta con nombre para personas («Formas de pago»): se traduce al campo para llevarla a ese paso
@@ -186,7 +191,7 @@
       if(!SD_ENDPOINT)return mailto(d);
       if(altaId)d.id=altaId;
       if(refCode)d.ref=refCode;
-      if(srcCode)d.origen=srcCode;
+      if(srcCode)d.origen=srcCode;Object.keys(utm).forEach(function(k){d[k]=utm[k];});if(refHost)d.referrer='https://'+refHost+'/';d.landing=location.pathname;
       bSend.disabled=true;bSend.textContent='Checking your sign-up…';
       fetch(SD_ENDPOINT+'/intake',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
         .then(function(r){if(r.status===429)return r.json().then(function(b){throw {limit:b.message};});if(!r.ok)throw new Error();return r.json();})
@@ -202,7 +207,7 @@
             go(first);
           } else {
             // A228: evento sin datos personales: origen del alta y si Meta estaba abierto.
-            if(window.nTrack)window.nTrack('alta_recibida',{origen:srcCode||'directo',meta:r.connect==='open'?'open':'closed',product:'bots'});
+            if(window.nTrack)window.nTrack('alta_recibida',{origen:srcCode||'directo',meta:r.connect==='open'?'open':'closed',product:'bots',utm_source:utm.utm_source||'',utm_medium:utm.utm_medium||'',utm_campaign:utm.utm_campaign||'',referrer:refHost||'',canal:r.canal||''});
             done(r.connect==='open'&&r.connectUrl?'<p class="big">All set! Your sign-up is complete.</p><p>One step left: connect your Instagram or Facebook Page, in one click with no other apps to install.</p><p><a class="btn go" href="'+r.connectUrl.replace(/"/g,'&quot;')+'">Connect my Instagram now</a></p><p style="color:var(--gris);font-size:15px">We also emailed you this link (it lasts 14 days). Your assistant starts answering as soon as you connect it; you can pause it with one tap.</p>':'<p class="big">All set! Your sign-up is complete.</p><p id="okMail">We just emailed «We got your sign-up» to <b>'+escMail(d.correo)+'</b>. If it is not there in a few minutes, check spam or promotions.</p><p><button type="button" class="btn ghost" data-fix-mail>Typo? Fix my email</button> <button type="button" class="btn ghost" data-resend-mail="'+escMail(d.correo)+'">Resend the email</button></p><p id="resendMsg" role="status" aria-live="polite"></p><p>What happens next:</p><ol><li>Check your email: as soon as your assistant is ready, you\'ll get the link to connect your Instagram or Facebook Page, in one click with no other apps to install.</li><li>Once it\'s connected, it starts answering right away and your 7-day free trial begins.</li><li>We email you your My assistant link to pause it in one tap or update your details.</li></ol><p>Want to see it now? Meanwhile, try how it replies in the demo on this page.</p><p><a class="btn ghost" href="#demo">Try the demo</a></p>');
           }
         })

@@ -18,7 +18,7 @@ const pages = [
   {
     p: "sigue-disponible/privacidad/index.html",
     t: [
-      "Versión 1.28 (vigente desde el 8 de diciembre de 2026)", "<b>v1.24 · 1-dic-2026:</b>", "<b>v1.23 · 1-dic-2026:</b>",
+      "Versión 1.29 (vigente desde el 8 de diciembre de 2026)", "<b>v1.24 · 1-dic-2026:</b>", "<b>v1.23 · 1-dic-2026:</b>",
       "(v1.28) de neuri.bots", "(versión 1.28) de neuri.bots",
       "<b>se borra a los 30 días, lo haya contestado o no</b>", "<b>30 días, contestado o no</b>", "con tu contacto como hash",
       "el correo «quiere hablar contigo»", "queda en su buzón, fuera de Neuri", "la v1.23 no le daba plazo",
@@ -35,7 +35,7 @@ const pages = [
   {
     p: "en/still-available/privacy/index.html",
     t: [
-      "Version 1.28 (in force since December 8, 2026)", "<b>v1.24 · Dec 1, 2026:</b>", "<b>v1.23 · Dec 1, 2026:</b>",
+      "Version 1.29 (in force since December 8, 2026)", "<b>v1.24 · Dec 1, 2026:</b>", "<b>v1.23 · Dec 1, 2026:</b>",
       "in force (v1.28)",
       "<b>is deleted after 30 days, whether or not the business replied</b>", "<b>30 days, whether replied to or not</b>", "with your contact as a hash",
       "the “wants to talk to you” email", "stays in its inbox, outside Neuri", "v1.23 gave it no time limit",
@@ -52,7 +52,7 @@ const pages = [
   {
     p: "sigue-disponible/terminos/index.html",
     t: [
-      "Versión 0.30.", "<b>v0.23 · 1-dic-2026:</b>", "data-terms-lead-ads", "<b>Lead Ads al instante</b> (opcional; apagado hasta que tú lo enciendas)",
+      "Versión 0.31.", "<b>v0.23 · 1-dic-2026:</b>", "data-terms-lead-ads", "<b>Lead Ads al instante</b> (opcional; apagado hasta que tú lo enciendas)",
       "<b>por cuenta tuya</b> (Neuri actúa como tu encargado)", "solo si la persona marcó las casillas de consentimiento de tu formulario",
       "<b>El consentimiento es responsabilidad tuya</b>: que tu formulario tenga una casilla de consentimiento clara",
       "que pueden aplicar cargos por mensajes y datos", "STOP", "HELP", "(TCPA)", "(CTIA)", "las condiciones de Lead Ads de Meta",
@@ -64,7 +64,7 @@ const pages = [
   {
     p: "en/still-available/terms/index.html",
     t: [
-      "Version 0.30.", "<b>v0.23 · Dec 1, 2026:</b>", "data-terms-lead-ads", "<b>Instant Lead Ads</b> (optional; off until you turn it on)",
+      "Version 0.31.", "<b>v0.23 · Dec 1, 2026:</b>", "data-terms-lead-ads", "<b>Instant Lead Ads</b> (optional; off until you turn it on)",
       "<b>on your behalf</b> (Neuri acts as your processor)", "only if the person checked your form's consent boxes",
       "<b>Consent is your responsibility</b>: that your form has a clear consent checkbox",
       "message and data rates may apply", "STOP", "HELP", "(TCPA)", "(CTIA)", "Meta's Lead Ads terms",

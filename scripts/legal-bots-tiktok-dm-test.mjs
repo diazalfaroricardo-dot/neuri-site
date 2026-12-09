@@ -8,10 +8,10 @@ import { join } from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 const PROHIBIDO = /tiktok-live|data-privacy-tiktok-live|data-terms-tiktok-live|connects like any viewer|se conecta como cualquier espectador|unofficial reading|lectura no oficial|Mi live de TikTok|My TikTok live/;
 const pages = [
-  { p: "sigue-disponible/privacidad/index.html", t: ["Versión 1.28 (vigente", "data-privacy-tiktok-dm", "API oficial de Business Messaging", "procesado solo en Estados Unidos", "se borra a los 90 días", "(procesado solo en EE. UU.)", "<b>Comentarios de TikTok</b> (en pausa desde el 1 de diciembre de 2026", "TikTok (comentarios, en pausa por ahora)"] },
-  { p: "en/still-available/privacy/index.html", t: ["Version 1.28 (in force", "data-privacy-tiktok-dm", "official Business Messaging API", "processed only in the United States", "deleted after 90 days", "(processing only in the US)", "<b>TikTok comments</b> (paused since December 1, 2026", "TikTok (comments, paused for now)"] },
-  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.30", "v0.17 · 30-nov-2026"] },
-  { p: "en/still-available/terms/index.html", t: ["Version 0.30", "v0.17 · Nov 30, 2026"] },
+  { p: "sigue-disponible/privacidad/index.html", t: ["Versión 1.29 (vigente", "data-privacy-tiktok-dm", "API oficial de Business Messaging", "procesado solo en Estados Unidos", "se borra a los 90 días", "(procesado solo en EE. UU.)", "<b>Comentarios de TikTok</b> (en pausa desde el 1 de diciembre de 2026", "TikTok (comentarios, en pausa por ahora)"] },
+  { p: "en/still-available/privacy/index.html", t: ["Version 1.29 (in force", "data-privacy-tiktok-dm", "official Business Messaging API", "processed only in the United States", "deleted after 90 days", "(processing only in the US)", "<b>TikTok comments</b> (paused since December 1, 2026", "TikTok (comments, paused for now)"] },
+  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.31", "v0.17 · 30-nov-2026"] },
+  { p: "en/still-available/terms/index.html", t: ["Version 0.31", "v0.17 · Nov 30, 2026"] },
 ];
 let fail = 0;
 for (const { p, t } of pages) {

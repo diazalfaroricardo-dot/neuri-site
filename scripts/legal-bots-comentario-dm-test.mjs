@@ -6,8 +6,8 @@ let fail = 0;
 const pages = [
   { p: "sigue-disponible/terminos/index.html", t: ["data-terms-comentario-dm", "data-terms-seguidor-dm", "<b>v0.30 · 8-dic-2026:</b>", "tope de 150 comentarios", "aplica cuando la función esté disponible"] },
   { p: "en/still-available/terms/index.html", t: ["data-terms-comentario-dm", "data-terms-seguidor-dm", "<b>v0.30 · Dec 8, 2026:</b>", "cap of 150 comments", "applies once the feature is available"] },
-  { p: "sigue-disponible/privacidad/index.html", t: ["data-privacy-comentario-dm", "<b>v1.28 · 8-dic-2026:</b>", "Versión 1.28 (vigente"] },
-  { p: "en/still-available/privacy/index.html", t: ["data-privacy-comentario-dm", "<b>v1.28 · Dec 8, 2026:</b>", "Version 1.28 (in force"] },
+  { p: "sigue-disponible/privacidad/index.html", t: ["data-privacy-comentario-dm", "<b>v1.28 · 8-dic-2026:</b>", "Versión 1.29 (vigente"] },
+  { p: "en/still-available/privacy/index.html", t: ["data-privacy-comentario-dm", "<b>v1.28 · Dec 8, 2026:</b>", "Version 1.29 (in force"] },
 ];
 for (const { p, t } of pages) {
   const h = readFileSync(join(root, p), "utf8");

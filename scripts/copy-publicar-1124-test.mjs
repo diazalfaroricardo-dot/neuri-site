@@ -54,8 +54,8 @@ const ok = (c, m) => { if (!c) { fail++; console.log("✗", m); } else console.l
 }
 
 // 3 · Una acción principal por sección en neuri.tech («Productos arriba, demo al cierre»)
-for (const [f, L] of [["es/index.html", { talk: "Hablar con Neuri", prods: "Ver los productos", orw: "o escríbenos", demo: "Agenda una demo de 30 min", mail: "o escribe a hola@neuri.tech" }],
-  ["index.html", { talk: "Talk to Neuri", prods: "See the products", orw: "or write to us", demo: "Book a 30-min demo", mail: "or email hola@neuri.tech" }]]) {
+for (const [f, L] of [["es/index.html", { talk: "Hablar con Neuri", prods: "Ver los productos", orw: "o escríbenos", demo: "Agenda una demo de 15 min", mail: "o escribe a hola@neuri.tech" }],
+  ["index.html", { talk: "Talk to Neuri", prods: "See the products", orw: "or write to us", demo: "Book a 15-min demo", mail: "or email hola@neuri.tech" }]]) {
   const h = leer(f);
   const seccion = (re) => (h.match(re) || [""])[0];
   const head = seccion(/<header[\s\S]*?<\/header>/), hero = seccion(/<div class="hero"[\s\S]*?<figure class="day"/), prods = seccion(/id="productos"[\s\S]*?<\/section>/), fin = seccion(/<section class="fin"[\s\S]*?<\/section>/);

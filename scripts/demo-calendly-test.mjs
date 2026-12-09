@@ -1,12 +1,12 @@
 // si1124-demo-links (Ricardo 24-nov, «A: sí a los 4 links»): las landings de neuri-site llevan al único evento activo de
-// Calendly, «Demo Neuri» (slug 30min), con el producto ya escrito en la nota (a1) y utm por landing. Nunca al evento
+// Calendly, «Demo neuri.bots · 15 min» (slug demo-neuri-bots-15-min; desde el 9-dic «Demo Neuri» /30min quedó inactivo), con el producto ya escrito en la nota (a1) y utm por landing. Nunca al evento
 // apagado «demo-neuri-bazar» ni a los otros demo-neuri-* inactivos. consultoria/ es redirección a consulting.neuri.tech
 // (vive en neuri-bazar apps/consulting).
 import { readFileSync } from "node:fs";
 const root = new URL("..", import.meta.url).pathname;
 let fail = 0;
 const ok = (c, m) => { if (!c) { fail++; console.log("✗", m); } else console.log("✓", m); };
-const url = (p, c) => `https://calendly.com/diazalfaroricardo/30min?a1=Producto%3A+${p}&amp;utm_source=neuri&amp;utm_medium=landing&amp;utm_campaign=${c}`;
+const url = (p, c) => `https://calendly.com/diazalfaroricardo/demo-neuri-bots-15-min?a1=Producto%3A+${p}&amp;utm_source=neuri&amp;utm_medium=landing&amp;utm_campaign=${c}`;
 for (const [f, p, c, n] of [
   ["bazar/index.html", "Neuri+Bazar", "bazar", 2], ["en/bazar/index.html", "Neuri+Bazar", "bazar", 2],
   ["sigue-disponible/index.html", "neuri.bots", "bots", 1], ["en/still-available/index.html", "neuri.bots", "bots", 1],
@@ -14,8 +14,15 @@ for (const [f, p, c, n] of [
 ]) {
   const h = readFileSync(root + f, "utf8");
   const links = [...h.matchAll(/href="(https:\/\/calendly\.com\/[^"]+)"/g)].map((m) => m[1]);
-  ok(links.length === n && links.every((l) => l === url(p, c)), `${f}: ${n} link(s) a «Demo Neuri» con «Producto: ${p.replace("+", " ")}»`);
-  ok(!/demo-neuri-/.test(h), `${f}: sin eventos demo-neuri-* apagados`);
+  ok(links.length === n && links.every((l) => l === url(p, c)), `${f}: ${n} link(s) a «Demo neuri.bots · 15 min» con «Producto: ${p.replace("+", " ")}»`);
+  ok(!/demo-neuri-(?!bots-15-min)/.test(h), `${f}: sin eventos demo-neuri-* apagados`);
+  ok(!/calendly\.com\/diazalfaroricardo\/30min/.test(h), `${f}: sin el evento inactivo /30min`);
+}
+// Portada (ES/EN): botón de cierre al evento de 15 min y el texto dice 15 min.
+for (const [f, t] of [["index.html", "Book a 15-min demo"], ["es/index.html", "Agenda una demo de 15 min"]]) {
+  const h = readFileSync(root + f, "utf8");
+  ok(h.includes('href="https://calendly.com/diazalfaroricardo/demo-neuri-bots-15-min"') && h.includes(t), `${f}: «${t}» al evento de 15 min`);
+  ok(!/\/30min|30-min demo|demo de 30 min/.test(h), `${f}: sin /30min ni «30 min»`);
 }
 if (fail) process.exit(1);
-console.log("✓ demo por Calendly: «Demo Neuri» en bazar, bots y marketing (ES/EN)");
+console.log("✓ demo por Calendly: «Demo neuri.bots · 15 min» en bazar, bots y marketing (ES/EN)");

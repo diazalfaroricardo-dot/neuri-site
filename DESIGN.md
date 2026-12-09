@@ -67,7 +67,7 @@ Container 1200px, side padding 32px (20px ≤760px). Sections start 160px apart 
 - **Story (pinned):** clock left, chapter copy, artifact right (posts, chat, ticket, AI Score, end-of-day count); background walks peach → wall → white → blush → ink. Mobile / reduced motion: chapters stacked with their artifact.
 - **Product rows:** hairline rows; name with lane dot + status, copy + link, facts `dl`, real phone screenshot (`figure.shot`, not a link, with `p.src` data note); the card's only link is `a.more`.
 - **Numbers band:** 4 big numerals with hairline dividers (only true facts).
-- **Close (night):** ink background, mint glow, 3,000-dot canvas that swarms and writes `hello` / `hola`; CTAs: one mint button «Book a 30-min demo» (Calendly `diazalfaroricardo/30min`) + text link to hola@neuri.tech. Hero: one button «See the products» + text link «or write to us».
+- **Close (night):** ink background, mint glow, 3,000-dot canvas that swarms and writes `hello` / `hola`; CTAs: one mint button «Book a 15-min demo» (Calendly `diazalfaroricardo/demo-neuri-bots-15-min`) + text link to hola@neuri.tech. Hero: one button «See the products» + text link «or write to us».
 
 ## Motion
 

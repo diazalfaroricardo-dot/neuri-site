@@ -9,13 +9,21 @@ const ok = (c, m) => { if (!c) { fail++; console.log("✗", m); } else console.l
 const url = (p, c) => `https://calendly.com/diazalfaroricardo/30min?a1=Producto%3A+${p}&amp;utm_source=neuri&amp;utm_medium=landing&amp;utm_campaign=${c}`;
 for (const [f, p, c, n] of [
   ["bazar/index.html", "Neuri+Bazar", "bazar", 2], ["en/bazar/index.html", "Neuri+Bazar", "bazar", 2],
-  ["sigue-disponible/index.html", "neuri.bots", "bots", 1], ["en/still-available/index.html", "neuri.bots", "bots", 1],
   ["marketing/index.html", "Neuri+Marketing", "marketing", 1], ["en/marketing/index.html", "Neuri+Marketing", "marketing", 1],
 ]) {
   const h = readFileSync(root + f, "utf8");
   const links = [...h.matchAll(/href="(https:\/\/calendly\.com\/[^"]+)"/g)].map((m) => m[1]);
   ok(links.length === n && links.every((l) => l === url(p, c)), `${f}: ${n} link(s) a «Demo Neuri» con «Producto: ${p.replace("+", " ")}»`);
   ok(!/demo-neuri-/.test(h), `${f}: sin eventos demo-neuri-* apagados`);
+}
+// bots-landing-las-dos-1208 (Ricardo 8-dic, «las dos»): la landing de neuri.bots lleva a la demo opcional de 15 min
+// («Demo neuri.bots · 15 min», slug demo-neuri-bots-15-min, activo en Calendly), con utm_content por lugar.
+const bots15 = (u) => `https://calendly.com/diazalfaroricardo/demo-neuri-bots-15-min?a1=Producto%3A+neuri.bots&amp;utm_source=neuri&amp;utm_medium=landing&amp;utm_campaign=bots&amp;utm_content=${u}`;
+for (const f of ["sigue-disponible/index.html", "en/still-available/index.html"]) {
+  const h = readFileSync(root + f, "utf8");
+  const links = [...h.matchAll(/href="(https:\/\/calendly\.com\/[^"]+)"/g)].map((m) => m[1]);
+  ok(links.length === 2 && links[0] === bots15("hero") && links[1] === bots15("espanol"), `${f}: 2 links a la demo de 15 min (hero y sección en español)`);
+  ok(!/calendly\.com\/diazalfaroricardo\/30min/.test(h), `${f}: ya no lleva a la demo de 30 min`);
 }
 if (fail) process.exit(1);
 console.log("✓ demo por Calendly: «Demo Neuri» en bazar, bots y marketing (ES/EN)");

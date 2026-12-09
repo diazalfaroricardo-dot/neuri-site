@@ -1,0 +1,38 @@
+// bots-landing-las-dos-1208 + bots-seccion-espanol-landing-1208 (Ricardo 8-dic, «las dos» y sección en español):
+// - Ya no dice «sin llamadas ni citas» / «no calls, no meetings»: ahora «Se arma solo en 15 min, o lo armamos por ti gratis».
+// - Oferta: 7 días de prueba, desde US$49/mes. TikTok y SMS siguen «pronto» (TikTok en pausa desde el 1-dic).
+// - Sección #espanol dentro de la landing (ES y EN): «Tu negocio contesta en español, aunque tú estés en la cocina»,
+//   ejemplo rotulado como inventado, sin testimonios; con JS o sin JS los 4 mensajes se ven; movimiento reducido = todo visible.
+import { readFileSync } from "node:fs";
+import { chromium } from "playwright-core";
+const root = new URL("..", import.meta.url).pathname;
+let fail = 0;
+const ok = (c, m) => { if (!c) { fail++; console.log("✗", m); } else console.log("✓", m); };
+const P = [
+  ["sigue-disponible/index.html", "/sigue-disponible/", /Se arma solo en 15 min, o lo armamos por ti gratis/, /sin llamadas ni citas/, /Ejemplo con datos inventados/, /Desde US\$49/],
+  ["en/still-available/index.html", "/en/still-available/", /It sets itself up in 15 min, or we set it up for you, free/, /no calls, no meetings/, /Sample with made-up data/, /From US\$49/],
+];
+for (const [f, , si, no, ej, pr] of P) {
+  const h = readFileSync(root + f, "utf8");
+  ok(si.test(h) && !no.test(h), `${f}: «las dos» en lugar de «sin llamadas»`);
+  ok(/Tu negocio contesta en español, <em>aunque tú estés en la cocina\.<\/em>/.test(h), `${f}: sección en español con su titular`);
+  ok(ej.test(h) && pr.test(h), `${f}: ejemplo rotulado y oferta desde US$49`);
+  ok(/TikTok<small>(pronto|soon)<\/small>/.test(h), `${f}: TikTok sigue «pronto» (no se promete hoy)`);
+  ok(h.match(/id="espanol"/g).length === 1, `${f}: una sola sección #espanol`);
+}
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const base = process.env.BASE || "http://127.0.0.1:8765";
+for (const [f, path] of P) for (const rm of [false, true]) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: rm ? "reduce" : "no-preference" });
+  const p = await ctx.newPage();
+  await p.goto(base + path, { waitUntil: "load" });
+  await p.locator("#espanol").scrollIntoViewIfNeeded();
+  await p.waitForTimeout(rm ? 300 : 6500);
+  const r = await p.evaluate(() => ({ vis: [...document.querySelectorAll("#espanol .esp-m")].filter((m) => getComputedStyle(m).opacity === "1").length, sw: document.documentElement.scrollWidth, n: document.querySelector("[data-esp-n]").textContent }));
+  ok(r.vis === 4 && r.n === "2", `${f} ${rm ? "movimiento reducido" : "con movimiento"}: 4 mensajes visibles y contador en 2 (${r.vis}, ${r.n})`);
+  ok(r.sw <= 390, `${f}: sin scroll horizontal a 390 (${r.sw})`);
+  await ctx.close();
+}
+await b.close();
+if (fail) process.exit(1);
+console.log("✓ bots «las dos» + sección en español");

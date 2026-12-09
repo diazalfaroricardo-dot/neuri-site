@@ -124,8 +124,8 @@
     var NAMES={1:'Tus datos',2:'Tu negocio',3:'Cómo atiendes',4:'Tu plan'};
     // /intake regresa lo que falta con nombre para personas («Formas de pago»): se traduce al campo para llevarla a ese paso
     var FIELD_OF={'Nombre del negocio':'negocio','Business name':'negocio','Horario de atención':'horario','Business hours':'horario','Dónde se recoge o se ve la pieza':'entrega','Where buyers pick up or see the item':'entrega','Formas de pago':'pagos','Payment methods':'pagos'};
-    var STEP_OF={nombre:1,whatsapp:1,correo:1,negocio:2,giro:2,subgiro:2,vendes:2,donde:2,mensajes:2,horario:3,entrega:3,pagos:3,agenda:3,faq:4,plan:4,consent:4};
-    var LABEL={nombre:'tu nombre',whatsapp:'tu celular',correo:'tu correo',negocio:'el nombre de tu negocio',vendes:'qué vendes',donde:'dónde vendes',mensajes:'cuántos mensajes recibes',horario:'tu horario',entrega:'cómo entregas',pagos:'tus formas de pago',agenda:'si quieres que agende',faq:'tus preguntas frecuentes',plan:'el plan',consent:'tu permiso para usar los datos'};
+    var STEP_OF={nombre:1,whatsapp:1,correo:1,negocio:2,giro:2,sitio:2,subgiro:2,vendes:2,donde:2,mensajes:2,horario:3,entrega:3,pagos:3,agenda:3,faq:4,plan:4,consent:4};
+    var LABEL={nombre:'tu nombre',whatsapp:'tu celular',correo:'tu correo',negocio:'el nombre de tu negocio',sitio:'tu sitio o tienda',vendes:'qué vendes',donde:'dónde vendes',mensajes:'cuántos mensajes recibes',horario:'tu horario',entrega:'cómo entregas',pagos:'tus formas de pago',agenda:'si quieres que agende',faq:'tus preguntas frecuentes',plan:'el plan',consent:'tu permiso para usar los datos'};
     var step=1, steps=form.querySelectorAll('.paso');
     var bBack=document.getElementById('bBack'),bNext=document.getElementById('bNext'),bSend=document.getElementById('bSend'),bSkip=document.getElementById('bSkip');
 
@@ -166,13 +166,13 @@
         setErr('whatsapp',wa.length<10); if(wa.length<10)bad.push('whatsapp');
         var mailBad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail); setErr('correo',mailBad); if(mailBad)bad.push('correo');
       }
-      if(n===2){var neg=form.elements.negocio.value.trim();setErr('negocio',!neg);if(!neg)bad.push('negocio');var gi=giroValue();document.getElementById('giros').setAttribute('aria-invalid',gi?'false':'true');document.getElementById('e-giro').classList.toggle('on',!gi);if(!gi)bad.push('giro');}
+      if(n===2){var neg=form.elements.negocio.value.trim();setErr('negocio',!neg);if(!neg)bad.push('negocio');var gi=giroValue();document.getElementById('giros').setAttribute('aria-invalid',gi?'false':'true');document.getElementById('e-giro').classList.toggle('on',!gi);if(!gi)bad.push('giro');var sit=(form.elements.sitio&&form.elements.sitio.value||'').trim(),sitBad=!!sit&&!/^(@[\w.]{1,30}|(https?:\/\/)?[^\s@\/]+\.[^\s@\/]{2,}(\/\S*)?)$/i.test(sit);setErr('sitio',sitBad);if(sitBad)bad.push('sitio');}
       if(n===4){var c=form.elements.consent.checked;setErr('consent',!c);if(!c)bad.push('consent');}
       if(bad.length){var f=bad[0]==='giro'?form.querySelector('input[name=giro]'):form.elements[bad[0]];if(f&&f.focus)f.focus();return false;}
       return true;
     }
     function summary(){
-      var rows=[['Nombre',form.elements.nombre.value],['WhatsApp',form.elements.whatsapp.value],['Correo',form.elements.correo.value||'Sin correo'],['Negocio',form.elements.negocio.value],['Tipo',giroLabel()+(subSel.value?' · '+subSel.options[subSel.selectedIndex].text:'')],['Vende',vendesValue()||'Sin especificar'],['Dónde',form.elements.donde.value]];
+      var rows=[['Nombre',form.elements.nombre.value],['WhatsApp',form.elements.whatsapp.value],['Correo',form.elements.correo.value||'Sin correo'],['Negocio',form.elements.negocio.value],['Tipo',giroLabel()+(subSel.value?' · '+subSel.options[subSel.selectedIndex].text:'')],['Vende',vendesValue()||'Sin especificar'],['Dónde',form.elements.donde.value]].concat(form.elements.sitio&&form.elements.sitio.value.trim()?[['Sitio o tienda',form.elements.sitio.value.trim()]]:[]);
       document.getElementById('resumen').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>';}).join('')+'<dd><button type="button" class="skip" data-go="1">Corregir algo</button></dd>';
       document.querySelector('[data-go]').addEventListener('click',function(){go(1);});
     }
@@ -214,7 +214,7 @@
       var ok=document.getElementById('ok');ok.innerHTML=html;ok.hidden=false;ok.focus();
     }
     function mailto(d){
-      var labels={nombre:'Nombre',whatsapp:'WhatsApp',correo:'Correo',negocio:'Negocio',giro:'Giro',subgiro:'Giro (citas)',vendes:'Qué vende',donde:'Dónde vende',mensajes:'Mensajes al día',horario:'Horario',entrega:'Entrega',apartado:'Apartado',pagos:'Pagos',faq:'Preguntas frecuentes',agenda:'Agenda',plan:'Plan'};
+      var labels={nombre:'Nombre',whatsapp:'WhatsApp',correo:'Correo',negocio:'Negocio',giro:'Giro',subgiro:'Giro (citas)',vendes:'Qué vende',donde:'Dónde vende',sitio:'Sitio o tienda',mensajes:'Mensajes al día',horario:'Horario',entrega:'Entrega',apartado:'Apartado',pagos:'Pagos',faq:'Preguntas frecuentes',agenda:'Agenda',plan:'Plan'};
       var lines=['ALTA ¿SIGUE DISPONIBLE?',''];
       if(altaId)lines.push('Alta: '+altaId,'');
       if(refCode)lines.push('Recomendado por: '+refCode,'');

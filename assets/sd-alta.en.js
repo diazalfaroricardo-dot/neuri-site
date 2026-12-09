@@ -85,8 +85,8 @@
     var NAMES={1:'About you',2:'Your business',3:'How you handle buyers',4:'Your plan'};
     // /intake regresa lo que falta con nombre para personas («Formas de pago»): se traduce al campo para llevarla a ese paso
     var FIELD_OF={'Nombre del negocio':'negocio','Business name':'negocio','Horario de atención':'horario','Business hours':'horario','Dónde se recoge o se ve la pieza':'entrega','Where buyers pick up or see the item':'entrega','Formas de pago':'pagos','Payment methods':'pagos'};
-    var STEP_OF={nombre:1,whatsapp:1,correo:1,negocio:2,giro:2,subgiro:2,vendes:2,donde:2,mensajes:2,horario:3,entrega:3,pagos:3,agenda:3,faq:4,plan:4,consent:4};
-    var LABEL={nombre:'your name',whatsapp:'your mobile number',correo:'your email',negocio:'your business name',vendes:'what you sell',donde:'where you sell',mensajes:'how many messages you get',horario:'your hours',entrega:'how pickup or delivery works',pagos:'your payment methods',agenda:'whether it should book pickups',faq:'your common questions',plan:'your plan',consent:'your OK to use this information'};
+    var STEP_OF={nombre:1,whatsapp:1,correo:1,negocio:2,giro:2,sitio:2,subgiro:2,vendes:2,donde:2,mensajes:2,horario:3,entrega:3,pagos:3,agenda:3,faq:4,plan:4,consent:4};
+    var LABEL={nombre:'your name',whatsapp:'your mobile number',correo:'your email',negocio:'your business name',sitio:'your website or store',vendes:'what you sell',donde:'where you sell',mensajes:'how many messages you get',horario:'your hours',entrega:'how pickup or delivery works',pagos:'your payment methods',agenda:'whether it should book pickups',faq:'your common questions',plan:'your plan',consent:'your OK to use this information'};
     var step=1, steps=form.querySelectorAll('.paso');
     var bBack=document.getElementById('bBack'),bNext=document.getElementById('bNext'),bSend=document.getElementById('bSend'),bSkip=document.getElementById('bSkip');
 
@@ -125,13 +125,13 @@
         setErr('whatsapp',wa.length<10); if(wa.length<10)bad.push('whatsapp');
         var mailBad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail); setErr('correo',mailBad); if(mailBad)bad.push('correo');
       }
-      if(n===2){var neg=form.elements.negocio.value.trim();setErr('negocio',!neg);if(!neg)bad.push('negocio');var gi=giroValue();document.getElementById('giros').setAttribute('aria-invalid',gi?'false':'true');document.getElementById('e-giro').classList.toggle('on',!gi);if(!gi)bad.push('giro');}
+      if(n===2){var neg=form.elements.negocio.value.trim();setErr('negocio',!neg);if(!neg)bad.push('negocio');var gi=giroValue();document.getElementById('giros').setAttribute('aria-invalid',gi?'false':'true');document.getElementById('e-giro').classList.toggle('on',!gi);if(!gi)bad.push('giro');var sit=(form.elements.sitio&&form.elements.sitio.value||'').trim(),sitBad=!!sit&&!/^(@[\w.]{1,30}|(https?:\/\/)?[^\s@\/]+\.[^\s@\/]{2,}(\/\S*)?)$/i.test(sit);setErr('sitio',sitBad);if(sitBad)bad.push('sitio');}
       if(n===4){var c=form.elements.consent.checked;setErr('consent',!c);if(!c)bad.push('consent');}
       if(bad.length){var f=bad[0]==='giro'?form.querySelector('input[name=giro]'):form.elements[bad[0]];if(f&&f.focus)f.focus();return false;}
       return true;
     }
     function summary(){
-      var rows=[['Name',form.elements.nombre.value],['Mobile',form.elements.whatsapp.value],['Email',form.elements.correo.value||'No email'],['Business',form.elements.negocio.value],['Type',giroLabel()+(subSel.value?' · '+subSel.options[subSel.selectedIndex].text:'')],['Sells',vendesValue()||'Not specified'],['Sells on',(form.querySelector('input[name=donde]:checked')||{}).nextElementSibling.textContent]];
+      var rows=[['Name',form.elements.nombre.value],['Mobile',form.elements.whatsapp.value],['Email',form.elements.correo.value||'No email'],['Business',form.elements.negocio.value],['Type',giroLabel()+(subSel.value?' · '+subSel.options[subSel.selectedIndex].text:'')],['Sells',vendesValue()||'Not specified'],['Sells on',(form.querySelector('input[name=donde]:checked')||{}).nextElementSibling.textContent]].concat(form.elements.sitio&&form.elements.sitio.value.trim()?[['Website or store',form.elements.sitio.value.trim()]]:[]);
       document.getElementById('resumen').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>';}).join('')+'<dd><button type="button" class="skip" data-go="1">Edit something</button></dd>';
       document.querySelector('[data-go]').addEventListener('click',function(){go(1);});
     }
@@ -173,7 +173,7 @@
       var ok=document.getElementById('ok');ok.innerHTML=html;ok.hidden=false;ok.focus();
     }
     function mailto(d){
-      var labels={nombre:'Name',whatsapp:'Mobile',correo:'Email',negocio:'Business',giro:'Business type',subgiro:'Business type (citas)',vendes:'Sells',donde:'Sells on',mensajes:'Messages per day',horario:'Hours',entrega:'Pickup/delivery',apartado:'Holds',pagos:'Payments',faq:'Common questions',agenda:'Booking',plan:'Plan'};
+      var labels={nombre:'Name',whatsapp:'Mobile',correo:'Email',negocio:'Business',giro:'Business type',subgiro:'Business type (citas)',vendes:'Sells',donde:'Sells on',sitio:'Website or store',mensajes:'Messages per day',horario:'Hours',entrega:'Pickup/delivery',apartado:'Holds',pagos:'Payments',faq:'Common questions',agenda:'Booking',plan:'Plan'};
       var lines=['SIGN-UP STILL AVAILABLE? (EN)',''];
       if(altaId)lines.push('Sign-up ID: '+altaId,'');
       if(refCode)lines.push('Referred by: '+refCode,'');

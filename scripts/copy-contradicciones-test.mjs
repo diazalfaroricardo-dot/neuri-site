@@ -56,5 +56,27 @@ for (const [f, todos, tienda] of [
   if (/<p class="ti-k">(Incluido en Plus|Included in Plus)/.test(s)) mal(`${f}: «Incluido en Plus» suelto justo después del archivo para el banco`);
 }
 
-if (!fallas) console.log("✓ sin las 3 contradicciones: Meta abierta, Marketing con un solo mensaje, archivo del banco en todos los planes");
+// 4) neuri.bots oferta (Ricardo 8-dic, backlog/bots-oferta-primeros-3-1208): 7 días de prueba a precio normal
+//    (US$49/69). Sin «primer mes gratis», mes de prueba ni precio de fundador en páginas públicas de bots
+//    (el «mes gratis» de referidos vive en términos y es otro programa).
+const ofertaVieja = /primer mes gratis|first month (is )?free|free first month|mes de prueba|month[- ]long trial|30[- ]d[ií]as de prueba|30-day (free )?trial|precio de fundador|founder'?s? price/i;
+for (const f of botsPaginas) {
+  let s;
+  try { s = leer(f); } catch { continue; }
+  if (!/neuri\.bots|sigue-disponible|still-available/.test(s)) continue;
+  const m = texto(s).match(ofertaVieja);
+  if (m) mal(`${f}: «${m[0]}» contradice la oferta aprobada (7 días de prueba, desde US$49/mes)`);
+}
+for (const [f, prueba, precio] of [
+  ["sigue-disponible/index.html", /7 días de prueba gratis/, /\$49<\/span><span>USD \/ mes[\s\S]*\$69<\/span><span>USD \/ mes/],
+  ["en/still-available/index.html", /7-day free trial/, /\$49<\/span><span>USD \/ month[\s\S]*\$69<\/span><span>USD \/ month/],
+]) {
+  const s = leer(f);
+  if (!prueba.test(s)) mal(`${f}: falta «7 días de prueba gratis»`);
+  if (!precio.test(s)) mal(`${f}: los planes no dicen $49 y $69 USD al mes`);
+}
+if (!/Basic US\$49\/month · Pro US\$69\/month/.test(leer("llms.txt"))) mal("llms.txt: neuri.bots no dice Basic US$49 · Pro US$69");
+if (/card added when it is turned on/.test(leer("llms.txt"))) mal("llms.txt: la tarjeta se pone al darte de alta, no al prenderlo");
+
+if (!fallas) console.log("✓ sin las 4 contradicciones: Meta abierta, Marketing con un solo mensaje, archivo del banco en todos los planes, oferta de bots 7 días + US$49/69");
 process.exit(fallas ? 1 : 0);

@@ -48,3 +48,7 @@ Todas son **CC0 1.0** (dominio público, uso comercial sin crédito obligatorio)
 | `clip-357` | Barbershop Chair | Skitter Photo | CC0 1.0 | https://stocksnap.io/photo/barbershop-chair-7M505B7MYV |
 | `clip-40122` | Hair Cut | Candace McDaniel | CC0 1.0 | https://stocksnap.io/photo/hair-cut-ASMG0XOU6M |
 | `clip-40128` | Barber Cutting | Nick Demou | CC0 1.0 | https://stocksnap.io/photo/barber-cutting-O6KYUCUFY4 |
+
+## Reto 100 de neuri.bots (`reto100-<fecha>-*.jpg`)
+
+Diseños hechos en casa por el equipo de redes de Neuri (paleta y tipografía Geist de Neuri, sin fotos de stock ni IA generativa). Se sirven aquí para que Meta las baje por URL al publicar en IG @neuri.tech y la página de FB «Neuri». Día 1 (10-dic-2026): carrusel «11:47 p. m.» (5) y 3 posts de FB, aprobados por Ricardo.

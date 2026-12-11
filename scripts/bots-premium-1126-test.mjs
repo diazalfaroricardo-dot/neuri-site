@@ -1,5 +1,5 @@
 // premium-arreglo-bots-1126 (auditoría D-11): pulidos del hero de neuri.bots, ES/EN a 390 y 1280.
-// - El párrafo no promete TikTok (en pausa desde el 1-dic, copy-bots-tiktok-apagado-1202) y su chip dice «pronto».
+// - El párrafo no promete TikTok (en pausa desde el 1-dic, copy-bots-tiktok-apagado-1202) y su chip dice «comentarios» (10-dic: comentarios de TikTok en vivo, DMs aún no).
 // - Las etiquetas «pronto/soon» de los chips miden ≥12 px.
 // - Titular y párrafo llevan velo (::before) para que la red de puntos no cruce las letras.
 // - A 390 las tarjetas visibles quedan dentro del ancho y no se enciman entre sí.
@@ -33,9 +33,9 @@ for (const [path, en] of [["/sigue-disponible/", false], ["/en/still-available/"
       };
     });
     const t = `${path} ${width}`;
-    // copy-bots-tiktok-apagado-1202: TikTok en pausa desde el 1-dic → el párrafo no promete nada de TikTok y el chip dice «pronto».
+    // copy-bots-tiktok-apagado-1202: TikTok en pausa desde el 1-dic → el párrafo no promete nada de TikTok; 10-dic el chip pasa a «comentarios».
     ok(!/TikTok/.test(r.lead), `${t}: el párrafo no promete TikTok`);
-    ok(/^TikTok(soon|pronto)$/.test(r.ttChip), `${t}: chip de TikTok con «pronto» (${r.ttChip})`);
+    ok(/^TikTok(comments|comentarios)$/.test(r.ttChip), `${t}: chip de TikTok con «comentarios» (${r.ttChip})`);
     ok(r.chicas.every((s) => s >= 12), `${t}: «pronto» ≥12 px (${r.chicas.join(", ")})`);
     ok(r.velo, `${t}: velo detrás del titular y el párrafo`);
     if (width === 390) {

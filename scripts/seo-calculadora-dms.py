@@ -164,7 +164,7 @@ def build(p):
     head = (f'<!doctype html>\n<html lang="{p["lang"]}" data-brand="bots">\n<head>\n'
             f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(p["title"])}</title>'
             f'<meta name="description" content="{E(p["desc"])}">\n<link rel="canonical" href="{p["url"]}">\n'
-            f'<link rel="alternate" hreflang="es-US" href="{ES_URL}">\n<link rel="alternate" hreflang="en-US" href="{EN_URL}">\n'
+            f'<link rel="alternate" hreflang="en-US" href="{EN_URL}">\n<link rel="alternate" hreflang="es-US" href="{ES_URL}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{EN_URL}">\n'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Neuri"><meta property="og:locale" content="{p["loc"]}">\n'
             f'<meta property="og:title" content="{E(p["title"])}"><meta property="og:description" content="{E(p["desc"])}"><meta property="og:url" content="{p["url"]}">\n'

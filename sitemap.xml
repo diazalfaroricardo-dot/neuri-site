@@ -138,9 +138,10 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/dms-calculator/</loc>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/calculadora-dms/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/dms-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/calculadora-dms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/dms-calculator/"/>
   </url>
   <url>
@@ -153,7 +154,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/"/>
@@ -169,7 +170,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/privacy/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/privacy/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/privacidad/"/>
@@ -184,7 +185,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/vs-manychat/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/vs-manychat/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/vs-manychat/"/>
@@ -288,9 +289,10 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/calculadora-dms/</loc>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/calculadora-dms/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/dms-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/calculadora-dms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/dms-calculator/"/>
   </url>
   <url>
@@ -319,7 +321,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/"/>
@@ -327,7 +329,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/privacidad/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/privacy/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/privacidad/"/>
@@ -335,7 +337,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/vs-manychat/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/vs-manychat/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/vs-manychat/"/>

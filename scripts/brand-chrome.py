@@ -41,6 +41,9 @@ PAGES = {
     # seo-alternativas-manychat (1-dic-2026, vista previa con noindex): scripts/seo-alternativas-manychat.py
     "sigue-disponible/alternativas-manychat/": ("bots", "es", "/en/still-available/manychat-alternatives/", "doc"),
     "en/still-available/manychat-alternatives/": ("bots", "en", "/sigue-disponible/alternativas-manychat/", "doc"),
+    # estrategia-calculadora-ventas-perdidas-1212 (publicada 12-dic-2026): scripts/seo-calculadora-dms.py
+    "sigue-disponible/calculadora-dms/": ("bots", "es", "/en/still-available/dms-calculator/", "doc"),
+    "en/still-available/dms-calculator/": ("bots", "en", "/sigue-disponible/calculadora-dms/", "doc"),
     "marketing/vs-predis/": ("marketing", "es", "/en/marketing/vs-predis/", "doc"),
     "en/marketing/vs-predis/": ("marketing", "en", "/marketing/vs-predis/", "doc"),
     "legal/": ("home", "es", "/en/legal/", "hub"),

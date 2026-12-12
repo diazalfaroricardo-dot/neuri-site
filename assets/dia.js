@@ -20,7 +20,9 @@
     { l: 1, h: 23.67, t: (EN ? 'Closed the register: $18,420, balanced' : 'Cerró caja: $18,420, cuadrada'), r: 1 }
   ];
   var Y = [104, 206, 308, 410];
-  function hhmm(h) { var m = Math.round(h * 60) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+  // dz-h-20261123-tech-horas-24h: en inglés la hora va en 12 h con am/pm chico (7:12 am); en español, 24 h.
+  function hhmm(h) { var m = Math.round(h * 60) % 1440; if (EN) { var H = Math.floor(m / 60); return ((H % 12) || 12) + ':' + ('0' + (m % 60)).slice(-2) + ' ' + (H < 12 ? 'am' : 'pm'); } return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+  function hhmmH(h) { var t = hhmm(h); return EN ? t.replace(/ (am|pm)$/, '<small class="ap">$1</small>') : t; }
   function pct(h) { return (h / 24 * 100) + '%'; }
   function el(t, c, s) { var e = document.createElement(t); if (c) e.className = c; if (s) e.setAttribute('style', s); return e; }
 
@@ -35,7 +37,7 @@
   });
   for (var h = 0; h <= 24; h += 3) {
     track.appendChild(el('div', 'hr' + (h % 12 === 0 ? ' m' : ''), 'left:' + pct(h)));
-    var lb = el('span', 'hl mono', 'left:' + pct(h)); lb.textContent = ('0' + h).slice(-2); track.appendChild(lb);
+    var lb = el('span', 'hl mono', 'left:' + pct(h)); lb.textContent = EN ? (h % 12 === 0 ? '12 ' + (h % 24 < 12 ? 'am' : 'pm') : String(h % 12)) : ('0' + h).slice(-2); track.appendChild(lb);
   }
   LANES.forEach(function (L, i) {
     track.appendChild(el('div', 'lane', 'top:' + Y[i] + 'px'));
@@ -44,7 +46,7 @@
   });
   var nodes = EV.map(function (e) {
     var d = el('div', 'ev' + (e.r ? ' r' : ''), 'left:' + pct(e.h) + ';top:' + Y[e.l] + 'px;--c:var(--' + LANES[e.l].k + ')');
-    d.innerHTML = '<span class="pin"></span><span class="tag"><span class="mono">' + hhmm(e.h) + '</span>' + e.t + '</span>';
+    d.innerHTML = '<span class="pin"></span><span class="tag"><span class="mono">' + hhmmH(e.h) + '</span>' + e.t + '</span>';
     track.appendChild(d); return d;
   });
   var cur = el('div', 'cursor'), chip = el('b'); cur.appendChild(chip); track.appendChild(cur);
@@ -52,7 +54,7 @@
   // lista para celular
   if (feed) EV.slice().sort(function (a, b) { return a.h - b.h; }).forEach(function (e) {
     var li = el('li'), night = e.h < 7 || e.h >= 21;
-    li.innerHTML = '<span class="mono">' + hhmm(e.h) + '</span><i class="dot" style="--c:var(--' + LANES[e.l].k + ')"></i><span>' + e.t + (night ? '<span class="nt">' + (EN ? 'While you slept' : 'Mientras dormías') + '</span>' : '') + '</span>';
+    li.innerHTML = '<span class="mono">' + hhmmH(e.h) + '</span><i class="dot" style="--c:var(--' + LANES[e.l].k + ')"></i><span>' + e.t + (night ? '<span class="nt">' + (EN ? 'While you slept' : 'Mientras dormías') + '</span>' : '') + '</span>';
     feed.appendChild(li);
   });
 
@@ -82,7 +84,7 @@
       }
     });
   }
-  place(0); chip.textContent = '00:00';
+  place(0); chip.textContent = hhmm(0);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(play, 120); } }, { threshold: .35 });
     io.observe(plot);
@@ -98,7 +100,8 @@
   var T = lis.map(function (l) { return +l.dataset.t; });
   var BG = ['#FCE9DC', '#F6F4EE', '#FFFFFF', '#E3EFE7', '#05080D'];
   var FG = ['#05080D', '#05080D', '#05080D', '#05080D', '#F6F4EE'];
-  function hhmm(h) { var m = Math.round(h * 60) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+  var EN = (document.documentElement.lang || '').indexOf('en') === 0;
+  function hhmm(h) { var m = Math.round(h * 60) % 1440, H = Math.floor(m / 60), mm = ('0' + (m % 60)).slice(-2); return EN ? ((H % 12) || 12) + ':' + mm + '<small class="ap">' + (H < 12 ? 'am' : 'pm') + '</small>' : ('0' + H).slice(-2) + ':' + mm; }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 760px)').matches;
   if (reduce || narrow || !window.gsap || !window.ScrollTrigger) {
     story.classList.add('flat');
@@ -124,7 +127,7 @@
     var t1 = T[i], t2 = T[Math.min(n - 1, i + 1)];
     var e = i < n - 1 ? Math.max(0, (f - HOLD) / (1 - HOLD)) : 0;
     show(e > 0 ? -1 : i);
-    clock.textContent = hhmm(t1 + (t2 - t1) * e);
+    clock.innerHTML = hhmm(t1 + (t2 - t1) * e);
     stage.style.setProperty('--bg', mix(BG[i], BG[Math.min(n - 1, i + 1)], e));
     stage.style.setProperty('--fg', mix(FG[i], FG[Math.min(n - 1, i + 1)], e > .5 ? 1 : 0));
   }

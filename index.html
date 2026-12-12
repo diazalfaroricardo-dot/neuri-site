@@ -220,6 +220,7 @@ footer a:hover{color:var(--ink)}
 .sky{position:absolute;inset:-60px 0 auto 0;height:900px;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 78% 18%,var(--sun,#FCE9DC) 0%,rgba(246,244,238,0) 70%),radial-gradient(50% 50% at 12% 40%,var(--sun2,#E3EFE7) 0%,rgba(246,244,238,0) 70%);opacity:.9;transition:opacity .6s}
 .hero h1{font-size:clamp(44px,6.4vw,88px)}
 .day-f b.mono{display:inline-block;min-width:1.4em;text-align:right}
+.ap{font-family:var(--mono);font-weight:400;font-size:.8em;margin-left:.2em;letter-spacing:0}.clock .ap{font-size:.3em;margin-left:.12em;letter-spacing:-.01em}
 
 /* historia fijada */
 .story{padding:0;position:relative}
@@ -345,6 +346,7 @@ footer a:hover{color:#F6F4EE}
 .prod .shot .src{margin-top:8px;font-size:12px;line-height:1.35;color:var(--sub)}
 @media (max-width:1080px){.prod .shot{display:none}}
 </style>
+<link rel="stylesheet" href="/assets/menu-cel.css">
 </head>
 <body>
 <a class="x-skip" href="#inicio">Skip to content</a>
@@ -370,8 +372,21 @@ footer a:hover{color:#F6F4EE}
       </details>
       <a class="tl hide-xs" href="mailto:hola@neuri.tech">Talk to Neuri</a>
     </nav>
+    <a class="mtalk" href="mailto:hola@neuri.tech">Talk to Neuri</a>
+    <button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="msheet"><i aria-hidden="true"></i>Menu</button>
   </div>
 </header>
+<div class="mscrim" id="mscrim" aria-hidden="true"></div>
+<nav class="msheet" id="msheet" aria-label="Menu" aria-hidden="true">
+  <div class="sh st" style="--n:0"><a class="brand" href="/">neuri</a><button type="button" class="x" id="mx">Close</button></div>
+  <div class="grp"><p class="gt st" style="--n:1">Products</p><a class="mp st" style="--n:2;--c:var(--bots)" href="/en/still-available/"><span class="d"></span><b>neuri.bots</b><span class="ar" aria-hidden="true">→</span><small>Answers your messages in seconds</small></a><a class="mp st" style="--n:3;--c:var(--bazar)" href="/en/bazar/"><span class="d"></span><b>neuri.bazar</b><span class="ar" aria-hidden="true">→</span><small>Register and books for vendor malls</small></a><a class="mp st" style="--n:4;--c:var(--consulting)" href="/en/ai-consulting/"><span class="d"></span><b>neuri.consulting</b><span class="ar" aria-hidden="true">→</span><small>Free AI Score and a plan</small></a><a class="mp st" style="--n:5;--c:var(--marketing)" href="/en/marketing/"><span class="d"></span><b>neuri.marketing</b><span class="ar" aria-hidden="true">→</span><small>Posts and reels you approve</small></a></div>
+  <div class="grp"><p class="gt st" style="--n:6">On this page</p><div class="secs st" style="--n:7"><a href="#historia">Your day</a><a href="#como">How it decides</a><a href="#neuri">About Neuri</a><a href="/en/ai-consulting/">AI consulting</a></div></div>
+  <div class="grp">
+    <div class="row st" style="--n:8"><span>Sign in</span><span class="sg"><a href="https://sd.neuri.tech/en/entrar">bots</a> <a href="https://bazar.neuri.tech/login?lang=en">bazar</a> <a href="https://consulting.neuri.tech/entrar?lang=en">consulting</a> <a href="https://marketing.neuri.tech/entrar?lang=en">marketing</a></span></div>
+    <div class="row st" style="--n:9"><span>Language</span><span class="lg"><a href="/" aria-current="page">EN</a><a href="/es/" hreflang="es" lang="es" >ES</a></span></div>
+  </div>
+  <div class="end st" style="--n:10"><a class="p" href="mailto:hola@neuri.tech">Talk to Neuri</a><a class="g" href="https://calendly.com/diazalfaroricardo/demo-neuri-bots-15-min" target="_blank" rel="noopener">Book a 15-min demo</a><small>We reply within 1 business day. <a href="mailto:hola@neuri.tech">hola@neuri.tech</a></small></div>
+</nav>
 
 <main id="main">
 <div class="hero" id="inicio" tabindex="-1">
@@ -414,22 +429,22 @@ footer a:hover{color:#F6F4EE}
   <div class="stage" id="stage">
     <div class="w stage-in">
       <div class="clock-col">
-        <div class="clock" id="clock" aria-hidden="true">06:30</div>
+        <div class="clock" id="clock" aria-hidden="true">6:30<small class="ap">am</small></div>
         <ol class="chapters" id="chapters">
-          <li data-t="6.5" style="--c:var(--marketing)"><span class="who"><i class="dot"></i>neuri.marketing · 06:30</span><h3>Before you wake up, your content is ready.</h3><p>Three posts with your brand and your photos. You approve them with one tap from bed.</p></li>
-          <li data-t="7.2" style="--c:var(--bots)"><span class="who"><i class="dot"></i>neuri.bots · 07:12</span><h3>The first customer asks. They already got an answer.</h3><p>With your price, your stock and your hold rules. In 2.8 seconds, without you touching your phone.</p></li>
-          <li data-t="9.67" style="--c:var(--bazar)"><span class="who"><i class="dot"></i>neuri.bazar · 09:40</span><h3>Every sale lands in its vendor’s balance.</h3><p>Rosa’s lamp is rung up at the register and her balance updates itself. Booth rent comes out of that same balance.</p></li>
-          <li data-t="11" style="--c:var(--consulting)"><span class="who"><i class="dot"></i>neuri.consulting · 11:00</span><h3>It tells you what else you can automate.</h3><p>Your AI Score in 3 minutes and the tasks that give you back the most hours, in order.</p></li>
-          <li data-t="23.67" style="--c:var(--mint)"><span class="who"><i class="dot"></i>neuri.bazar · 23:40</span><h3>Register balanced. Good night.</h3><p>The day’s count matches to the cent. Tomorrow at 6:30 it starts again, with or without you.</p></li>
+          <li data-t="6.5" style="--c:var(--marketing)"><span class="who"><i class="dot"></i>neuri.marketing · 6:30 am</span><h3>Before you wake up, your content is ready.</h3><p>Three posts with your brand and your photos. You approve them with one tap from bed.</p></li>
+          <li data-t="7.2" style="--c:var(--bots)"><span class="who"><i class="dot"></i>neuri.bots · 7:12 am</span><h3>The first customer asks. They already got an answer.</h3><p>With your price, your stock and your hold rules. In 2.8 seconds, without you touching your phone.</p></li>
+          <li data-t="9.67" style="--c:var(--bazar)"><span class="who"><i class="dot"></i>neuri.bazar · 9:40 am</span><h3>Every sale lands in its vendor’s balance.</h3><p>Rosa’s lamp is rung up at the register and her balance updates itself. Booth rent comes out of that same balance.</p></li>
+          <li data-t="11" style="--c:var(--consulting)"><span class="who"><i class="dot"></i>neuri.consulting · 11:00 am</span><h3>It tells you what else you can automate.</h3><p>Your AI Score in 3 minutes and the tasks that give you back the most hours, in order.</p></li>
+          <li data-t="23.67" style="--c:var(--mint)"><span class="who"><i class="dot"></i>neuri.bazar · 11:40 pm</span><h3>Register balanced. Good night.</h3><p>The day’s count matches to the cent. Tomorrow at 6:30 am it starts again, with or without you.</p></li>
         </ol>
         <p class="story-note">A sample day with made-up data.</p>
       </div>
       <div class="art" aria-hidden="true">
         <div class="a a-mk">
           <div class="posts">
-            <div class="post p1"><span>The coffee table is in</span><small>Friday · 10:00</small></div>
-            <div class="post p2"><span>Saturday deals at booth 12</span><small>Saturday · 09:00</small></div>
-            <div class="post p3"><span>Hold it without coming in</span><small>Sunday · 12:00</small></div>
+            <div class="post p1"><span>The coffee table is in</span><small>Friday · 10:00 am</small></div>
+            <div class="post p2"><span>Saturday deals at booth 12</span><small>Saturday · 9:00 am</small></div>
+            <div class="post p3"><span>Hold it without coming in</span><small>Sunday · 12:00 pm</small></div>
           </div>
           <div class="appr"><span>3 posts ready to approve</span><b class="ok-btn">Approve all 3</b></div>
         </div>
@@ -445,7 +460,7 @@ footer a:hover{color:#F6F4EE}
         </div>
         <div class="a a-bz">
           <div class="ticket">
-            <div class="tk-h"><b>Test bazaar</b><span class="mono">Tue 09:40</span></div>
+            <div class="tk-h"><b>Test bazaar</b><span class="mono">Tue 9:40 am</span></div>
             <div class="tk-r"><span>Brass lamp</span><span class="mono">$450.00</span></div>
             <div class="tk-r sub"><span>Vendor</span><span>Booth 12 · Rosa</span></div>
             <div class="tk-sep"></div>
@@ -538,9 +553,9 @@ footer a:hover{color:#F6F4EE}
       <p>Nothing leaves your business without going through your information. If something doesn’t add up, the agent doesn’t make it up: it passes it to you.</p>
     </div>
     <div class="how">
-      <div class="step"><span class="n">It comes in</span><h3>A message or a sale</h3><p>From Instagram, Messenger or your mall’s register, at any hour.</p><div class="ex"><span class="mono">22:48 · Instagram</span>“Is the dresser still available?”</div></div>
+      <div class="step"><span class="n">It comes in</span><h3>A message or a sale</h3><p>From Instagram, Messenger or your mall’s register, at any hour.</p><div class="ex"><span class="mono">10:48 pm · Instagram</span>“Is the dresser still available?”</div></div>
       <div class="step"><span class="n">It checks</span><h3>Your sheet and your rules</h3><p>Price, stock, pickup and what you decided it can handle alone.</p><div class="ex"><span class="mono">Your sheet</span>White dresser · $1,800 · available</div></div>
-      <div class="step"><span class="n">It acts</span><h3>Or hands it to you</h3><p>Answers, holds or charges. If it’s haggling or something new, it lets you know.</p><div class="ex"><span class="mono">22:48 · 2.8 s later</span>“Yes! $1,800. Want me to hold it until Saturday?”</div></div>
+      <div class="step"><span class="n">It acts</span><h3>Or hands it to you</h3><p>Answers, holds or charges. If it’s haggling or something new, it lets you know.</p><div class="ex"><span class="mono">10:48 pm · 2.8 s later</span>“Yes! $1,800. Want me to hold it until Saturday?”</div></div>
     </div>
     <p class="note">Simplified example with made-up data.</p>
   </div>
@@ -585,6 +600,7 @@ footer a:hover{color:#F6F4EE}
 <script src="/assets/hola.js" defer></script>
 <script src="/assets/hero-red.js" defer></script>
 <script src="/assets/menu-esc.js" defer></script>
+<script src="/assets/menu-cel.js" defer></script>
 <script src="/assets/ref-links.js" defer></script>
 </body>
 </html>

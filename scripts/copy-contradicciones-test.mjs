@@ -2,8 +2,7 @@
 // 1) neuri.bots: /estado dice meta "open" y whatsapp "on" → ninguna página pública dice que Instagram,
 //    Messenger o WhatsApp siguen «pendientes de Meta». (TikTok y SMS sí siguen «pronto».)
 //    Los términos/privacidad quedan fuera: hablan en general de que cada conexión depende del permiso de Meta.
-// 2) neuri.marketing: un solo mensaje → herramientas gratis abiertas, cuentas pronto. Sin «acceso anticipado»
-//    ni «gratis y ya disponible» al lado de «todavía no abrimos cuentas nuevas».
+// 2) neuri.marketing: un solo mensaje → cuentas abiertas (lanzamiento-1212). Sin «pronto» ni «acceso anticipado».
 // 3) neuri.bazar: el archivo de pagos para el banco va en todos los planes (packages/core/src/plans.ts no lo
 //    limita; Básico lo lista). «Incluido en Plus» es de la tienda en línea y debe decirlo.
 // Uso: node scripts/copy-contradicciones-test.mjs
@@ -33,16 +32,17 @@ for (const f of botsPaginas) {
 for (const [f, re] of [["es/index.html", /Instagram, Facebook y WhatsApp/], ["index.html", /Instagram, Facebook and WhatsApp/]])
   if (!re.test(leer(f))) mal(`${f}: la tarjeta de neuri.bots no dice que ya contesta en Instagram, Facebook y WhatsApp`);
 
-// 2) Marketing: un solo mensaje
+// 2) Marketing: un solo mensaje. lanzamiento-1212: con el alta abierta, la landing dice «cuentas abiertas»
+//    y ya no dice «pronto» ni «todavía no abrimos cuentas nuevas».
 for (const [f, abiertas, pronto] of [
-  ["marketing/index.html", /Herramientas gratis abiertas/, /cuentas[^.<]{0,40}pronto|abren pronto/i],
-  ["en/marketing/index.html", /Free tools open/, /accounts[^.<]{0,40}soon|open soon/i],
+  ["marketing/index.html", /Cuentas<span class="bx">abiertas<\/span>/, /cuentas[^.<]{0,40}pronto|abren pronto|Todavía no abrimos cuentas/i],
+  ["en/marketing/index.html", /Accounts open/, /accounts[^.<]{0,40}soon|open soon|not opening new accounts/i],
 ]) {
   const s = leer(f);
-  const m = s.match(/acceso anticipado|early access|Gratis y ya disponible|Free and available now/i);
-  if (m) mal(`${f}: «${m[0]}» contradice «todavía no abrimos cuentas nuevas»`);
-  if (!abiertas.test(s)) mal(`${f}: falta «herramientas gratis abiertas»`);
-  if (!pronto.test(texto(s))) mal(`${f}: falta «cuentas, pronto»`);
+  const m = s.match(/acceso anticipado|early access/i);
+  if (m) mal(`${f}: «${m[0]}» con el alta abierta`);
+  if (!abiertas.test(s)) mal(`${f}: falta «cuentas abiertas»`);
+  if (pronto.test(texto(s))) mal(`${f}: todavía dice que las cuentas abren pronto`);
 }
 
 // 3) Bazar: archivo para el banco en todos los planes; «Incluido en Plus» es de la tienda

@@ -35,7 +35,7 @@ AI consulting for companies: a virtual AI diagnostic, then implementation of age
 
 ## neuri.marketing
 
-AI marketing hub for growing businesses: brand kit, a 30-day content calendar, posts and reels drafted with the business's own photos, one-tap approval, then scheduling on Instagram and Facebook. New accounts are not open yet: sign-up opens once Instagram and Facebook can be connected through Meta's official login. Sample at https://marketing.neuri.tech/demo. Nothing is posted without the owner's approval. Free tools that work today, no sign-up: 2026 guide, profile score, templates by business type, reel ideas with 3-shot scripts, ready-to-copy comment replies, brand sheet.
+AI marketing hub for growing businesses: brand kit, a 30-day content calendar, posts and reels drafted with the business's own photos, one-tap approval, then scheduling on Instagram and Facebook. Sign-up is open at https://marketing.neuri.tech/empezar (no card to create the account; the owner connects Instagram and Facebook through Meta's official login and pays from "Your plan"). Sample at https://marketing.neuri.tech/demo. Nothing is posted without the owner's approval. Free tools that work today, no sign-up: 2026 guide, profile score, templates by business type, reel ideas with 3-shot scripts, ready-to-copy comment replies, brand sheet.
 
 - Start US$49 · Grow US$99 · Pro US$169 per month
 - [neuri.marketing (English)](https://neuri.tech/en/marketing/) · [Español](https://neuri.tech/marketing/)

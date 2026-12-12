@@ -191,3 +191,36 @@
 /* premium-bots-hero-3-tarjetas (publicado 27-nov): 3 tarjetas con aire alrededor del celular; a ≤980 px no cambia nada */
 .np-noti:nth-child(n+4){display:none}
 @media (min-width:981px){.np-noti:nth-child(3){opacity:.86;transform:translate(-50%,-50%) translate3d(var(--x),var(--y),var(--z)) scale(.9)}.np-noti:nth-child(3) b span{color:#3c4641}.np-escena{padding-left:8%}}
+
+/* publicar-bots-hero-carril-1212 (aprobado por Ricardo 12-dic, vista previa WKqdFrBgKev8sHtTyotAzB):
+   las tarjetas viven en su propio carril a la izquierda del celular, nunca encima; una línea fina de cada
+   tarjeta llega al celular. A ≤980 px: dos tarjetas apiladas arriba del celular, a todo lo ancho. */
+#inicio .np-escena{--carril:clamp(200px,17vw,248px);--hueco:clamp(24px,2.6vw,40px);display:flex;align-items:center;justify-content:flex-end;gap:var(--hueco);padding:0}
+#inicio .np-phone{flex:none;width:clamp(228px,18.4vw,264px);height:auto;aspect-ratio:264/540}
+#inicio .np-notis{position:relative;inset:auto;order:-1;flex:none;width:var(--carril);display:flex;flex-direction:column;gap:16px;transform-style:flat}
+#inicio .np-noti,#inicio .np-noti:nth-child(3){position:relative;left:auto;top:auto;width:auto;transform:none;opacity:1;will-change:auto;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.4;grid-template-columns:34px minmax(0,1fr);gap:3px 12px;align-items:start;box-shadow:0 0 0 1px var(--linea),0 22px 40px -30px rgba(5,8,13,.35)}
+#inicio .np-noti:nth-child(2){margin-left:28px}
+#inicio .np-noti .ap{width:34px;height:34px;border-radius:10px;grid-row:span 3}
+#inicio .np-noti b{font-size:14px;gap:0 8px;flex-wrap:wrap}
+#inicio .np-noti b span{font-size:12.5px;white-space:nowrap}
+#inicio .np-noti .r{display:flex;opacity:0;transition:opacity .4s var(--np-ease);font-size:12.5px;margin-top:2px}
+#inicio .np-noti.ok .r{opacity:1}
+#inicio .np-noti::after{content:"";position:absolute;left:100%;top:50%;width:var(--hueco);height:1px;background:linear-gradient(90deg,var(--linea),var(--verde));transform-origin:left;transform:scaleX(var(--hilo,1));pointer-events:none}
+#inicio .np-piso{display:none}
+@media (max-width:980px){
+  #inicio .np-stage{height:auto;margin:8px 0 0}
+  #inicio .np-escena{position:relative;inset:auto;flex-direction:column;align-items:stretch;gap:20px}
+  #inicio .np-notis{width:100%;max-width:440px;margin-inline:auto;gap:10px}
+  #inicio .np-noti:nth-child(n+3){display:none}
+  #inicio .np-noti:nth-child(2){margin-left:0}
+  #inicio .np-noti::after{display:none}
+  #inicio .np-phone{width:232px;margin:0 auto}
+  #inicio .np-noti,#inicio .np-noti:nth-child(3){padding:12px 14px;font-size:13.5px}
+}
+/* 981–1199 px: no cabe el carril junto al texto; el carril y el celular bajan juntos debajo del texto, en fila. */
+@media (min-width:981px) and (max-width:1199px){
+  #inicio .hx{grid-template-columns:1fr;min-height:0}
+  #inicio .np-stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:auto;margin-top:48px}
+  #inicio .np-escena{position:relative;inset:auto;justify-content:center;--carril:264px;--hueco:40px}
+  #inicio .np-phone{width:264px}
+}

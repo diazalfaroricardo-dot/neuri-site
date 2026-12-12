@@ -94,51 +94,37 @@
   window.npCanales = canales;
   if (stage) (function () {
     var phone = $('.np-phone'), capas = $('.np-capas'), chat = $('.np-chat'), notis = $('.np-notis'), canal = $('.np-canal');
-    var POS = [[-90, -300, 160], [180, -240, 90], [-215, 40, 220], [185, 150, 260], [-180, 245, 120]],
-      // A 390 solo se ven 3 tarjetas: escalonadas izquierda/derecha para que no se enciman ni se corten.
-      POSM = [[-88, -175, 160], [92, -55, 90], [-88, 140, 220]], nEls;
-    // premium-bots-hero-3-tarjetas (D-11, aprobado 27-nov 19:01): en escritorio solo 3 tarjetas con jerarquía —
-    // la principal arriba a la izquierda (abajo de la barra), el regateo a la derecha y una pequeña atrás.
-    // Solo cambian las 3 primeras: la 4.ª y la 5.ª siguen en POS (ocultas por CSS) para que place() no truene
-    // con POS[i] indefinido y el respaldo móvil (POS × .55) quede igual que antes.
-    POS = [[150, -215, 200], [175, 95, 110], [-120, 250, 20]].concat(POS.slice(3));
-    // premium-bots-servicio-1129 (D-11, 29-nov): en escritorio (>980) ninguna tarjeta tapa la conversación del
-    // teléfono: la principal sube arriba del chat (sobre el encabezado), el regateo pasa a la izquierda del teléfono
-    // (entre el texto y el teléfono) y la pequeña baja a la barra de «Mensaje…». Tablet (701–980) y 390 sin cambio.
-    var POSD = [[150, -262, 200], [-250, 92, 110], [118, 300, 20]].concat(POS.slice(3));
+    // publicar-bots-hero-carril-1212 (aprobado 12-dic): las tarjetas van en su propio carril (CSS), ya no flotan
+    // alrededor del celular; el celular queda casi de frente con un paralaje leve.
+    var nEls;
     var h = ''; for (var i = 1; i <= 14; i++) h += '<i style="transform:translateZ(' + (-i) + 'px)"></i>'; capas.innerHTML = h;
-    function notisHtml() { notis.innerHTML = CHATS.map(function (c) { return '<div class="np-noti ok"><span class="ap ' + c[1] + '">' + (ICO[c[1]] || IG) + '</span><b>' + esc(c[0]) + '<span>' + AHORA + '</span></b><span>' + esc(c[2]) + '</span><span class="r">' + CHK + esc(c[4]) + '</span></div>'; }).join(''); nEls = $$('.np-noti', notis); }
+    function notisHtml() { notis.innerHTML = CHATS.map(function (c) { return '<div class="np-noti ok"><span class="ap ' + c[1] + '">' + (ICO[c[1]] || IG) + '</span><b>' + esc(c[0]) + '<span>' + NAME[c[1]] + ' · ' + AHORA + '</span></b><span>' + esc(c[2]) + '</span><span class="r">' + CHK + esc(c[4]) + '</span></div>'; }).join(''); nEls = $$('.np-noti', notis); }
     notisHtml(); nEls.forEach(function (n) { n.classList.remove('ok'); });
-    hooks.push(function () { notisHtml(); place(); });
-    var base = { ry: -18, rx: 6, s: 1 }, tmx = 0, tmy = 0, cmx = 0, cmy = 0, on = false, raf, loopT, k = 0;
-    function escala() { return innerWidth < 700 ? .62 : (innerHeight < 820 ? .86 : 1); }
-    // Límites horizontales: #inicio recorta con overflow-x:clip, así que cada tarjeta se acota para no salirse (con su perspectiva).
-    var escena = $('.np-escena'), room = null;
-    function medir() { var e = escena.getBoundingClientRect(), s = hero.getBoundingClientRect(), c = e.left + e.width / 2, m = 12; var b = $('.cta-row > :last-child'), bl = 0; if (b) { var br = b.getBoundingClientRect(); if (br.bottom > e.top && br.right < c) bl = br.right + 4; } room = { r: Math.min(s.right, document.documentElement.clientWidth) - m - c, l: c - Math.max(s.left, bl, 0) - m }; }
-    addEventListener('resize', function () { room = null; place(); });
-    function fit(x, z, w) { if (!room) medir(); var f = 1600 / (1600 - z), half = w / 2; return Math.max(-(room.l / f - half), Math.min(room.r / f - half, x)); }
-    function place() { var mv = innerWidth < 700; nEls.forEach(function (n, i) { var p = mv ? (POSM[i] || [POS[i][0] * .55, POS[i][1] * .55, POS[i][2]]) : (innerWidth > 980 ? POSD[i] : POS[i]); n.style.setProperty('--x', fit(p[0] + cmx * p[2] * .25, p[2], n.offsetWidth) + 'px'); n.style.setProperty('--y', (p[1] + cmy * p[2] * .2) + 'px'); n.style.setProperty('--z', p[2] + 'px'); }); }
-    function tick() { cmx += (tmx - cmx) * .06; cmy += (tmy - cmy) * .06; phone.style.transform = 'rotateY(' + (base.ry + cmx * 16) + 'deg) rotateX(' + (base.rx - cmy * 10) + 'deg) scale(' + base.s + ')'; place(); if (on) raf = requestAnimationFrame(tick); }
+    hooks.push(function () { notisHtml(); nEls.forEach(function (n) { n.classList.add('ok'); }); });
+    var base = { ry: 0, rx: 0, s: 1 }, tmx = 0, tmy = 0, cmx = 0, cmy = 0, on = false, raf, loopT, k = 0;
+    function tick() { cmx += (tmx - cmx) * .06; cmy += (tmy - cmy) * .06; phone.style.transform = 'rotateY(' + (base.ry + cmx * 6) + 'deg) rotateX(' + (base.rx - cmy * 4) + 'deg) scale(' + base.s + ')'; if (on) raf = requestAnimationFrame(tick); }
     hero.addEventListener('pointermove', function (ev) { var r = hero.getBoundingClientRect(); tmx = (ev.clientX - r.left) / r.width - .5; tmy = (ev.clientY - r.top) / r.height - .5; });
     function msg(cls, html) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; chat.appendChild(d); while (chat.children.length > 7) chat.removeChild(chat.firstChild); if (G && !RM) G.from(d, { y: 14, opacity: 0, duration: .5, ease: 'expo.out' }); return d; }
     function conv() {
       var c = CHATS[k % CHATS.length], n = nEls[k % nEls.length]; k++;
       if (canal) canal.textContent = NAME[c[1]] + (EN ? ' · answered by Neuri' : ' · contesta Neuri');
       msg('m in', esc(c[2])); n.classList.remove('ok');
-      if (G && !RM) G.fromTo(n, { scale: .92 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.6)' });
+      if (G && !RM) G.fromTo(n, { scale: .97 }, { scale: 1, duration: .6, ease: 'expo.out', clearProps: 'transform' });
       var t = msg('m esc', '<i></i><i></i><i></i>');
       loopT = setTimeout(function () { t.remove(); msg('m out' + (c[5] ? ' ti' : ''), esc(c[3])); msg('tag', esc(c[4])); n.classList.add('ok'); loopT = setTimeout(conv, 2200); }, 1300);
     }
     function start() {
-      base.s = escala(); on = true;
+      on = true;
       if (G && !RM) {
-        var fin = base.s; base.ry = -75; base.rx = 24; base.s = fin * .7;
-        G.to(base, { ry: -18, rx: 6, s: fin, duration: 1.8, ease: 'expo.out' });
-        G.from(nEls, { opacity: 0, duration: 1, ease: 'expo.out', stagger: .12, delay: .5 });
+        base.ry = -32; base.rx = 10; base.s = .9;
+        G.to(base, { ry: 0, rx: 0, s: 1, duration: 1.8, ease: 'expo.out' });
+        // un solo momento: cada tarjeta entra con desenfoque (expo out, 90 ms entre una y otra) y su hilo llega al celular
+        G.from(nEls, { opacity: 0, x: -18, filter: 'blur(8px)', duration: .9, ease: 'expo.out', stagger: .09, delay: .55, clearProps: 'opacity,transform,filter' });
+        G.fromTo(nEls, { '--hilo': 0 }, { '--hilo': 1, duration: .7, ease: 'expo.out', stagger: .09, delay: .95 });
         raf = requestAnimationFrame(tick); setTimeout(conv, 900);
       } else { tick(); on = false; var c = CHATS[0]; msg('m in', esc(c[2])); msg('m out', esc(c[3])); msg('tag', esc(c[4])); nEls.forEach(function (n) { n.classList.add('ok'); }); }
     }
-    addEventListener('resize', function () { base.s = escala(); if (!on) tick(); });
+    addEventListener('resize', function () { if (!on) tick(); });
     if ('IntersectionObserver' in window && !RM) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !on) { on = true; raf = requestAnimationFrame(tick); } else if (!v) { on = false; cancelAnimationFrame(raf); } }).observe(stage);
     // entrada: el texto sube y luego entra el celular
     if (G && !RM) {

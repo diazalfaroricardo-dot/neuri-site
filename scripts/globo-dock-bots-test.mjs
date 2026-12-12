@@ -33,7 +33,8 @@ for (const ruta of ["/sigue-disponible/", "/en/still-available/"]) {
     await page.goto(base + ruta, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     // Un solo gesto: quien deja de mover la página también debe ver el globo arriba de la barra.
-    await page.evaluate(() => scrollTo(0, 1400));
+    // publicar-bots-hero-carril-1212: el hero a 390 crece con el carril de tarjetas; se baja hasta pasar el hero.
+    await page.evaluate(() => scrollTo(0, Math.max(1400, document.querySelector("[data-hero]").getBoundingClientRect().bottom + scrollY + 175)));
     await page.waitForTimeout(1200);
     const m = await page.evaluate(() => {
       const R = (e) => { const r = e.getBoundingClientRect(); return { l: Math.round(r.left), t: Math.round(r.top), r: Math.round(r.right), b: Math.round(r.bottom), w: Math.round(r.width) }; };

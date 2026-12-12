@@ -83,7 +83,8 @@ for (const [ruta, id] of [["/sigue-disponible/", "alta"], ["/en/still-available/
   // Al entrar la barra (un solo gesto, medido a media transición) el globo ya va arriba de su botón.
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(700);
-  await page.evaluate(() => scrollTo({ top: 1400, behavior: "instant" }));
+  // publicar-bots-hero-carril-1212: el hero a 390 crece con el carril de tarjetas; se baja hasta pasar el hero.
+  await page.evaluate(() => scrollTo({ top: Math.max(1400, document.querySelector("[data-hero]").getBoundingClientRect().bottom + scrollY + 175), behavior: "instant" }));
   for (const espera of [120, 900]) {
     await page.waitForTimeout(espera);
     const m = await page.evaluate(() => {

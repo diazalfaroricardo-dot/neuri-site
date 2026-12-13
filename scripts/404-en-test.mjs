@@ -23,7 +23,8 @@ ok((await en.textContent(".nb-skip")) === "Skip to content", "salto «Skip to co
 const labels = await en.$$eval("nav[aria-label]", (ns) => ns.map((n) => n.getAttribute("aria-label")));
 ok(!labels.includes("Principal") && !labels.includes("Pie"), "nav aria-label en inglés: " + labels.join(", "));
 const hrefs = await en.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")));
-for (const h of ["/", "/en/bazar/", "/en/still-available/", "/en/marketing/", "/en/ai-consulting/", "/en/legal/"]) {
+ok(hrefs.includes("https://consulting.neuri.tech/"), "liga directa a consulting (SEO 13-dic)");
+for (const h of ["/", "/en/bazar/", "/en/still-available/", "/en/marketing/", "/en/legal/"]) {
   ok(hrefs.includes(h), "liga " + h);
   ok(existsSync(new URL(".." + h + "index.html", import.meta.url)), "existe " + h);
 }

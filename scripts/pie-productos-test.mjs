@@ -5,8 +5,8 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const casos = [
-  { page: "sigue-disponible/index.html", want: ["/es/", "/bazar/", "/consultoria/", "/marketing/"] },
-  { page: "en/still-available/index.html", want: ["/", "/en/bazar/", "/en/ai-consulting/", "/en/marketing/"] },
+  { page: "sigue-disponible/index.html", want: ["/es/", "/bazar/", "https://consulting.neuri.tech/?lang=es", "/marketing/"] },
+  { page: "en/still-available/index.html", want: ["/", "/en/bazar/", "https://consulting.neuri.tech/", "/en/marketing/"] },
 ];
 let fail = 0;
 for (const { page, want } of casos) {
@@ -16,7 +16,7 @@ for (const { page, want } of casos) {
   for (const pie of pies) {
     for (const href of want) {
       if (!pie.includes(`href="${href}"`)) { console.error(`✗ ${page}: pie sin ${href}`); fail++; }
-      const file = join(root, href, "index.html");
+      const file = href.startsWith("https://") ? root : join(root, href, "index.html");
       if (!existsSync(file)) { console.error(`✗ ${page}: ${href} no existe en el sitio`); fail++; }
     }
   }

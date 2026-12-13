@@ -11,7 +11,7 @@ const home = readFileSync(join(root, "es/index.html"), "utf8");
 const pies = home.split("<footer").slice(1).map((f) => f.split("</footer>")[0]);
 if (!pies.length) bad("index.html sin <footer>");
 for (const pie of pies) {
-  for (const href of ["/legal/", "mailto:hola@neuri.tech", "/en/ai-consulting/", "/en/bazar/"])
+  for (const href of ["/legal/", "mailto:hola@neuri.tech", "https://consulting.neuri.tech/", "/en/bazar/"])
     if (!pie.includes(`href="${href}"`)) bad(`pie de la portada sin ${href}`);
   if (pie.includes('href="/en/"')) bad("pie de la portada manda «English» a /en/ (landing de bazar)");
 }

@@ -59,7 +59,7 @@
   var css = '' +
     '.nc-bar{position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;' +
     'background:var(--nc-bg);color:var(--nc-ink);border:1px solid var(--nc-line);border-radius:20px;' +
-    'padding:20px 20px 16px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:400 15px/1.5 "Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
+    'padding:20px 20px 16px;box-shadow:0 18px 50px rgba(11,17,24,.14);font:400 15px/1.5 "Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
     'transform:translateY(16px);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}' +
     '.nc-bar.on{transform:none;opacity:1}' +
     '@media (prefers-reduced-motion:reduce){.nc-bar{transition:none}}' +
@@ -77,7 +77,7 @@
 
   // Paleta por producto (misma fuente que assets/brand.css).
   var P = {
-    home:       ['#0B1118', '#E9EEF2', '#B7C2CC', '#9AA6B2', '#1B2530', '#8FE0B4', '#04060A'],
+    home:       ['#FFFFFF', '#0B1118', '#34404A', '#5B6670', '#E2E6EA', '#0B5E3A', '#FFFFFF'],
     bots:       ['#FFFFFF', '#05080D', '#3D4A44', '#56635C', '#E1E3DC', '#0B5E3A', '#FFFFFF'],
     bazar:      ['#FFFFFF', '#05080D', '#4E463E', '#5E554C', '#E6DBC9', '#B4441A', '#FFFFFF'],
     consulting: ['#FFFFFF', '#0A1A14', '#4B5B54', '#5E6B64', '#E4E1DA', '#1F7A52', '#FFFFFF'],

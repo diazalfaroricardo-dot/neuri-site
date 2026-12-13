@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Plantilla anuncios tanda 2 · Neuri</title><meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:G;src:url('../../../assets/fonts/geist-latin-wght.woff2') format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:GM;src:url('../../../assets/fonts/geist-mono-latin-wght.woff2') format('woff2');font-weight:100 900;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#999}
+.ad{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:G,system-ui,sans-serif}
+.ad.t{height:1920px}
+.ink{background:#05080D;color:#EEF2EF}
+.peach{background:#FCE9DC;color:#05080D}
+.blush{background:#E3EFE7;color:#05080D}
+/* luz de estudio: un foco suave y la sombra del objeto */
+.ad:before{content:"";position:absolute;inset:0;pointer-events:none}
+.ink:before{background:radial-gradient(900px 700px at 78% 70%,rgba(143,224,180,.16),transparent 70%)}
+.peach:before{background:radial-gradient(900px 760px at 80% 72%,rgba(255,255,255,.65),transparent 70%)}
+.blush:before{background:radial-gradient(900px 760px at 80% 72%,rgba(255,255,255,.7),transparent 70%)}
+.top{position:absolute;left:96px;top:92px;right:96px;display:flex;justify-content:space-between;align-items:center;font-size:34px;font-weight:500;letter-spacing:-.02em}
+.t .top{top:220px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo i{width:30px;height:30px;border-radius:50%;background:#0B5E3A;display:block}
+.ink .logo i{background:#8FE0B4}
+.col{position:absolute;left:96px;top:200px;width:560px}
+.t .col{top:360px;width:880px}
+.h{font-size:84px;line-height:1.0;letter-spacing:-.05em;font-weight:500}
+.t .h{font-size:96px}
+.h span{color:#80857F}
+.ink .h span{color:#8FE0B4}
+.sub{margin-top:34px;width:520px;font-size:32px;line-height:1.35;letter-spacing:-.01em}
+.ink .sub{color:#C3CCC6}.peach .sub,.blush .sub{color:#3D423E}
+.cta{position:absolute;left:96px;bottom:92px;display:flex;align-items:center;gap:22px}
+.t .cta{bottom:auto;top:1560px}
+.btn{font-size:34px;font-weight:500;padding:24px 40px;border-radius:999px;background:#05080D;color:#fff}
+.ink .btn{background:#8FE0B4;color:#05080D}
+.fine{font-size:26px;opacity:.75}
+/* teléfono, proporciones reales 19.5:9 */
+.ph{position:absolute;width:470px;height:1018px;right:80px;top:250px;border-radius:78px;background:linear-gradient(145deg,#2A2F2C,#0B0F0D 60%);padding:16px;
+ box-shadow:inset 0 0 0 3px #3A403C,0 60px 90px -30px rgba(5,8,13,.55),0 20px 30px -10px rgba(5,8,13,.3);transform:rotate(-4deg)}
+.ink .ph{box-shadow:inset 0 0 0 3px #3A403C,0 60px 120px -20px rgba(0,0,0,.9),0 0 0 1px rgba(143,224,180,.12)}
+.t .sub{width:760px}
+.t .ph{width:560px;height:1213px;right:auto;left:440px;top:600px;transform:rotate(-5deg)}
+.scr{position:relative;height:100%;border-radius:64px;overflow:hidden;background:#fff;color:#05080D}
+.isl{position:absolute;top:18px;left:50%;width:130px;height:38px;margin-left:-65px;background:#05080D;border-radius:20px;z-index:2}
+.bar{display:flex;justify-content:space-between;padding:22px 38px 0;font:600 22px G}
+.chd{display:flex;align-items:center;gap:14px;padding:28px 26px 18px;border-bottom:2px solid #EDEBE5}
+.av{width:58px;height:58px;border-radius:50%;background:#0B5E3A;display:grid;place-items:center}
+.av:after{content:"";width:20px;height:20px;border-radius:50%;background:#8FE0B4}
+.who{font:600 26px G;letter-spacing:-.01em}.who small{display:block;font:400 20px G;color:#6A6F69}
+.msgs{padding:20px 20px;display:flex;flex-direction:column;gap:12px}
+.b{max-width:84%;padding:15px 20px;border-radius:26px;font:400 24px/1.3 G}
+.b.in{align-self:flex-start;background:#EFEDE6;border-bottom-left-radius:8px}
+.b.out{align-self:flex-end;background:#0B5E3A;color:#fff;border-bottom-right-radius:8px}
+.tm{font:500 18px GM;color:#6A6F69;align-self:flex-end;margin-top:-4px}
+.tm.l{align-self:flex-start}
+/* pantalla de bloqueo */
+.lock{background:linear-gradient(170deg,#1C2420,#0B0F0D);color:#fff;height:100%;padding-top:70px}
+.clock{text-align:center;font:500 120px G;letter-spacing:-.05em}
+.date{text-align:center;font:500 24px G;opacity:.8;margin-bottom:34px}
+.n{margin:0 18px 12px;background:rgba(255,255,255,.12);border-radius:26px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.n.ok{background:rgba(143,224,180,.22)}
+.ic{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;font:700 18px G;color:#fff}
+.n b{display:block;font:600 21px G}.n p{font:400 21px/1.3 G;opacity:.9}
+.n s{text-decoration:none;font:500 17px GM;opacity:.7;margin-left:auto;white-space:nowrap}
+.n.ok s{color:#8FE0B4;opacity:1}
+/* objeto de estudio: etiqueta de ropa colgando */
+.tagx{position:absolute;left:140px;bottom:280px;width:250px;height:330px;background:#FFFFFF;border-radius:18px;box-shadow:0 40px 60px -30px rgba(5,8,13,.35);transform:rotate(7deg);padding:84px 30px 30px}
+.tagx:before{content:"";position:absolute;top:30px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#FCE9DC;box-shadow:inset 0 2px 4px rgba(0,0,0,.2)}
+.tagx:after{content:"";position:absolute;top:-150px;left:50%;width:3px;height:185px;background:#A63E17;transform:rotate(-10deg);transform-origin:bottom}
+.tagx b{display:block;font:500 30px G;letter-spacing:-.02em}
+.tagx u{display:block;text-decoration:none;font:400 22px G;color:#6A6F69;margin-top:6px}
+.tagx em{display:block;font:500 54px GM;margin-top:40px;font-style:normal;letter-spacing:-.04em}
+.t .tagx{left:150px;bottom:auto;top:1060px}
+
+/* animación (12 s). El render pausa todo y fija el tiempo cuadro por cuadro; ?still=1 muestra el último cuadro */
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes phin{from{opacity:0;transform:translateY(160px) rotate(-4deg)}to{opacity:1;transform:rotate(-4deg)}}
+@keyframes phinT{from{opacity:0;transform:translateY(160px) rotate(-5deg)}to{opacity:1;transform:rotate(-5deg)}}
+@keyframes swing{0%{opacity:0;transform:rotate(-14deg) translateY(-60px)}60%{opacity:1;transform:rotate(11deg)}100%{opacity:1;transform:rotate(7deg)}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+.an .top{animation:fade .8s ease-out both}
+.an .h{animation:up 1s cubic-bezier(.16,1,.3,1) .2s both}
+.an .sub{animation:up 1s cubic-bezier(.16,1,.3,1) .7s both}
+.an .ph{animation:phin 1.1s cubic-bezier(.16,1,.3,1) .9s both}
+.an.t .ph{animation-name:phinT}
+.an .k{animation:pop .45s cubic-bezier(.34,1.56,.64,1) both;transform-origin:left bottom}
+.an .b.out.k{transform-origin:right bottom}
+.an .tm.k{animation:fade .4s ease-out both}
+.an .tagx{animation:swing 1.2s cubic-bezier(.34,1.56,.64,1) both}
+.an .cta{animation:up .8s cubic-bezier(.16,1,.3,1) both}
+.typ{align-self:flex-end;background:#E3EFE7;border-radius:26px;padding:16px 20px;display:flex;gap:8px;height:0;overflow:hidden;opacity:0}
+.typ i{width:12px;height:12px;border-radius:50%;background:#0B5E3A;display:block}
+.an .typ{animation:typ var(--d) linear both}
+@keyframes typ{0%{opacity:0;height:44px}10%{opacity:1;height:44px}90%{opacity:1;height:44px}100%{opacity:0;height:0;padding:0 20px}}
+.stk{display:grid}.stk>*{grid-area:1/1}
+.n{position:relative}.n .glow{position:absolute;inset:0;border-radius:26px;background:rgba(143,224,180,.24);opacity:1;pointer-events:none}
+.n .was{opacity:0}.n s.was{color:#C3CCC6}
+.n .tx{position:relative;z-index:1;flex:1}.n .ic,.n .stk{position:relative;z-index:1}
+.an .n .was{opacity:1;animation:out .35s ease-in both}
+.an .n .now{animation:fade .45s ease-out both}
+.an .n .glow{animation:fade .45s ease-out both}
+.n s{margin-left:auto}
+</style></head><body>
+<div id="s"></div>
+<script>
+{
+const q=new URLSearchParams(location.search),d=q.get('d'),T=q.get('r')==='916',STILL=q.get('still')==='1';
+const logo='<div class="logo"><i></i>neuri.bots</div>';
+const head=(n,s)=>`<div class="isl"></div><div class="bar"><span>9:41</span><span>5G</span></div><div class="chd"><div class="av"></div><div class="who">${n}<small>${s}</small></div></div>`;
+const at=s=>`style="animation-delay:${s}s"`;
+// chat: [tipo, texto, segundo]; tipo in|out|tm ; antes de cada out va «escribiendo…» 0.9 s
+const chat=L=>'<div class="msgs">'+L.map(([k,x,s])=>{
+  if(k==='tm')return `<div class="tm k" ${at(s)}>${x}</div>`;
+  const typ=k==='out'?`<div class="typ" style="--d:.9s;animation-delay:${(s-.95).toFixed(2)}s"><i></i><i></i><i></i></div>`:'';
+  return typ+`<div class="b ${k} k" ${at(s)}>${x}</div>`;}).join('')+'</div>';
+const A={
+ fallar:{bg:'ink',top:logo+'<span class="fine">Pruébalo tú</span>',
+  h:'Escríbele como tu cliente <span>más difícil.</span>',
+  sub:'Regatea, pide envío, pide que te lo aparte. Así contesta neuri.bots por tu negocio.',
+  ph:head('Neuri','contesta en segundos')+chat([['in','¿Sigue disponible?',2.2],['in','¿Cuánto es lo menos? ¿Entregas hoy?',3.0],['out','Sí, sigue. Son $45 y hoy entrego en Phoenix después de las 5. ¿Te lo aparto?',4.4],['tm','respondió en 4 s',4.8],['in','¿Y si te pago mañana?',6.0],['out','Te lo aparto hasta mañana a las 12. ¿A qué nombre lo dejo?',7.4],['tm','respondió en 3 s',7.8]]),
+  cta:'<span class="btn">Pruébalo en WhatsApp</span><span class="fine">Chat de ejemplo</span>',ctaAt:9.0},
+ boutique:{bg:'peach',top:logo+'<span class="fine">Para boutiques</span>',
+  h:'Solo para boutiques <span>que venden por Instagram.</span>',
+  sub:'Las tallas, los apartados y los envíos, contestados con tus precios a cualquier hora.',
+  ph:head('tu boutique','Instagram · contesta neuri.bots')+chat([['in','¿Tienes el vestido verde en talla M?',2.2],['out','Sí, quedan 2 en M. Cuesta $58. ¿Te lo aparto?',3.6],['tm','respondió en 5 s',4.0],['in','Sí porfa, ¿hacen envíos?',5.2],['out','Listo, apartado. Enviamos a todo EE. UU. por $8, llega en 3 a 5 días.',6.6],['tm','respondió en 4 s',7.0]]),
+  extra:`<div class="tagx" ${at(7.4)}><b>Vestido verde</b><u>Talla M · apartado</u><em>$58</em></div>`,
+  cta:'<span class="btn">Pruébalo en WhatsApp</span><span class="fine">7 días de prueba</span>',ctaAt:9.0},
+ visto:{bg:'blush',top:logo+'<span class="fine">Instagram · Facebook · WhatsApp · TikTok</span>',
+  h:'Cada «visto» es una venta <span>para el de al lado.</span>',
+  sub:'neuri.bots contesta en segundos en todas tus redes, con tus precios.',
+  ph:'<div class="lock"><div class="isl"></div><div class="clock">2:14</div><div class="date">martes 15 de diciembre</div>'+
+   [['#C13584','IG','¿Todavía lo tienes en negro?','Sí, en negro y en beige. ¿Qué talla?','visto · 3 h',4.0],
+    ['#1877F2','FB','¿Sigue disponible?','Sí, sigue. ¿Te lo aparto?','visto · 5 h',5.0],
+    ['#25D366','WA','¿A qué hora abren mañana?','Abrimos a las 10. ¿Te agendo?','visto · 9 h',6.0],
+    ['#05080D','TT','¿Precio?','$35, te mandé los detalles por mensaje.','sin respuesta',7.0]]
+   .map((n,i)=>`<div class="n k" ${at(1.9+i*.35)}><div class="glow" ${at(n[5])}></div><span class="ic" style="background:${n[0]}">${n[1]}</span><div class="tx"><b>${n[2]}</b><div class="stk"><p class="was" ${at(n[5])}>Sin contestar</p><p class="now" ${at(n[5])}>${n[3]}</p></div></div><span class="stk"><s class="was" ${at(n[5])}>${n[4]}</s><s class="now" ${at(n[5])}>contestado</s></span></div>`).join('')+'</div>',
+  cta:'<span class="btn">Pruébalo en WhatsApp</span><span class="fine">No es solo WhatsApp</span>',ctaAt:8.4}
+};
+const a=A[d];
+document.getElementById('s').innerHTML=`<div class="ad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${a.top}</div><div class="col"><div class="h">${a.h}</div><div class="sub">${a.sub}</div></div>${a.extra||''}<div class="ph"><div class="scr">${a.ph}</div></div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div></div>`;
+window.SEEK=s=>{for(const x of document.getAnimations()){x.pause();x.currentTime=s*1000}};
+}
+</script></body></html>

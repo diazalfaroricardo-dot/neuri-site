@@ -11,8 +11,8 @@
  * - Vista previa sin cargar el pixel: agrega ?consent_preview=1 a cualquier URL.
  */
 (function () {
-  var ENABLED = false;      // ← encender aquí (ver docs/RETARGETING.md)
-  var PIXEL_ID = '';        // ← ID del dataset de Meta (Events Manager)
+  var ENABLED = true;       // ← encender aquí (ver docs/RETARGETING.md)
+  var PIXEL_ID = '1474893524215567';        // ← ID del dataset de Meta (Events Manager)
   var KEY = 'neuri_consent_v1';
   var MAX_AGE = 365 * 24 * 3600 * 1000;
 

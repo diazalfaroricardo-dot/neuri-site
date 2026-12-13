@@ -164,10 +164,11 @@ def footer(brand, lang, alt, upd=""):
             ("/consultoria/" if es else "/en/ai-consulting/", "Consultoría IA" if es else "AI consulting"),
             ("/marketing/" if es else "/en/marketing/", "neuri.marketing"),
             ("/legal/" if es else "/en/legal/", "Privacidad y términos" if es else "Privacy & terms"), ("mailto:hola@neuri.tech", "hola@neuri.tech")]
+    links.insert(-1 if links[-1][0].startswith("mailto:") else len(links), ("#", "Preferencias de anuncios" if es else "Ad preferences"))
     other = "en" if es else "es"
     alt_href = "/" if alt.startswith("#") else alt
     links.append((alt_href, "English" if es else "Español"))
-    li = "".join(a(h, t, "", f' hreflang="{other}" lang="{other}"' if t in ("English", "Español") else "") for h, t in links)
+    li = "".join(a(h, t, "", f' hreflang="{other}" lang="{other}"' if t in ("English", "Español") else (" data-consent-open" if h == "#" else "")) for h, t in links)
     return (f'<footer class="nb-foot"><div class="nb-foot-in"><span class="nb-word">{word}</span>'
             f'<nav class="nb-foot-links" aria-label="{"Pie" if es else "Footer"}">{li}</nav>'
             f'<p class="nb-foot-legal">{ADDR[lang].replace(" · ", f" · {upd} · ", 1) if upd else ADDR[lang]}</p></div></footer>')

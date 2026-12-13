@@ -46,8 +46,10 @@ for (const ruta of RUTAS) {
       const a = r.audits;
       const p = Math.round(r.categories.performance.score * 100);
       puntos.push(p);
+      // SEO 13-dic: qué elemento es el LCP y el CLS, para saber qué arreglar cuando una landing baja.
+      const lcpEl = a["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.selector ?? "?";
       detalle.push(
-        `${p} (FCP ${a["first-contentful-paint"].displayValue}, LCP ${a["largest-contentful-paint"].displayValue}, TBT ${a["total-blocking-time"].displayValue})`,
+        `${p} (FCP ${a["first-contentful-paint"].displayValue}, LCP ${a["largest-contentful-paint"].displayValue} en ${lcpEl}, TBT ${a["total-blocking-time"].displayValue}, CLS ${a["cumulative-layout-shift"].displayValue})`,
       );
     } catch (e) {
       detalle.push(`corrida fallida: ${e.message.slice(0, 80)}`);

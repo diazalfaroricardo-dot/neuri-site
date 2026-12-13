@@ -9,7 +9,7 @@ const live = process.argv.includes("--live");
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
 let fail = 0;
 const ok = (c, m) => { console.log(c ? "OK  " : "FAIL", m); if (!c) fail++; };
-for (const [path, label, others] of [["/bazar/", "English", ["https://consulting.neuri.tech/?lang=es", "/marketing/", "/sigue-disponible/"]], ["/en/bazar/", "Español", ["https://consulting.neuri.tech/", "/en/marketing/", "/en/still-available/"]]]) {
+for (const [path, label, others] of [["/bazar/", "English", ["https://consulting.neuri.tech/?lang=es", "/marketing/", "/sigue-disponible/"]], ["/en/bazar/", "Español", ["https://consulting.neuri.tech/?lang=en", "/en/marketing/", "/en/still-available/"]]]) {
   for (const w of [390, 1280]) {
     const c = await b.newContext({ viewport: { width: w, height: 900 }, timezoneId: path === "/en/bazar/" ? "America/Phoenix" : "America/Mexico_City" });
     if (!live) await c.route("https://neuri.tech/**", (r) => {

@@ -13,6 +13,9 @@ let fail = 0;
 for (const [lang, path, label] of [["es", "/sigue-disponible/", "Tu sitio o tienda"], ["en", "/en/still-available/", "Your website or store"]]) {
   for (const w of [390, 1280]) {
     const p = await b.newPage({ viewport: { width: w, height: 844 } });
+    // Aviso de consentimiento del píxel (b76a1f0, #24): esta prueba es del alta, no del aviso; se entra como
+    // quien ya lo contestó para que la tarjeta fija de abajo no quede sobre el paso 2 a 390.
+    await p.addInitScript(() => { try { localStorage.setItem("neuri_consent_v1", JSON.stringify({ c: "denied", t: Date.now() })); } catch {} });
     const errs = [];
     p.on("pageerror", (e) => errs.push(e.message));
     let sent = null;

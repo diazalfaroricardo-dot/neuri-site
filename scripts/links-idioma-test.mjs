@@ -23,11 +23,13 @@ for (const f of paginas) {
   const s = readFileSync(f, "utf8");
   const idioma = /<html[^>]*\blang="([a-z]{2})/i.exec(s)?.[1];
   if (!idioma) continue;
-  for (const [, href] of s.matchAll(/<a\b[^>]*\bhref="(https:\/\/[a-z-]+\.neuri\.tech[^"]*)"/gi)) {
+  for (const [tag, href] of s.matchAll(/<a\b[^>]*\bhref="(https:\/\/[a-z-]+\.neuri\.tech[^"]*)"[^>]*>/gi)) {
     const u = new URL(href.replaceAll("&amp;", "&"));
     vistos += 1;
-    if (u.searchParams.get("lang") === idioma || u.pathname.startsWith(`/${idioma}/`)) continue;
-    malos.push(`${relative(ROOT, f)} (${idioma}): ${href}`);
+    // Un link marcado hreflang="xx" (p. ej. «English: AI consulting» en la portada en español) lleva su propio idioma.
+    const quiere = /\bhreflang="([a-z]{2})"/i.exec(tag)?.[1] || idioma;
+    if (u.searchParams.get("lang") === quiere || u.pathname.startsWith(`/${quiere}/`)) continue;
+    malos.push(`${relative(ROOT, f)} (${quiere}): ${href}`);
   }
 }
 if (vistos < 50) { console.error(`solo vi ${vistos} links: el escaneo está roto`); process.exit(1); }

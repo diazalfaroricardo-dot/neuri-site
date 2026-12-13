@@ -44,6 +44,9 @@ const PAGINAS = ["/es/", "/bazar/", "/en/bazar/", "/sigue-disponible/", "/en/sti
 for (const ruta of PAGINAS)
   for (const [w, h] of [[390, 844], [1280, 800]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
+    // Píxel de Meta con aviso de consentimiento (b76a1f0, #24): el recorrido es el de quien ya contestó el aviso
+    // (lo normal después de los primeros segundos). Con el aviso abierto se revisa aparte, abajo.
+    await ctx.addInitScript(() => { try { localStorage.setItem("neuri_consent_v1", JSON.stringify({ c: "denied", t: Date.now() })); } catch {} });
     const page = await ctx.newPage();
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) =>
       r.request().url().endsWith("/api/vendedor/estado")
@@ -105,10 +108,42 @@ for (const ruta of PAGINAS)
     console.log(`${ruta} ${w}: visible en ${vistos} paradas`);
     await ctx.close();
   }
+// Con el aviso de consentimiento abierto (visita nueva, sin respuesta): el globo nunca queda encima del aviso
+// ni de sus botones «Aceptar» / «Rechazar», en ninguna parada.
+// Solo a 390: a 1280 el aviso va centrado (máx. 560 px) y el globo a la derecha, no pueden cruzarse.
+for (const ruta of ["/es/", "/sigue-disponible/", "/en/still-available/", "/bazar/"])
+  for (const [w, h] of [[390, 844]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) =>
+      r.request().url().endsWith("/api/vendedor/estado")
+        ? r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"activo":true}' })
+        : r.abort(),
+    );
+    await page.goto(base + ruta, { waitUntil: "load" });
+    await page.waitForTimeout(1900);
+    const largo = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    if (!(await page.locator(".nc-bar.on").isVisible())) { f.push(`${ruta} ${w}: no salió el aviso de consentimiento`); await ctx.close(); continue; }
+    const paso = Math.max(400, Math.floor(largo / 6));
+    for (let y = 0; y <= largo + paso; y += paso) {
+      await page.evaluate((y) => scrollTo(0, y), Math.min(y, largo));
+      await page.waitForTimeout(650);
+      const choca = await page.evaluate(() => {
+        const l = document.getElementById("neuri-vendedor")?.shadowRoot?.querySelector(".l");
+        const bar = document.querySelector(".nc-bar.on");
+        if (!l || !bar || getComputedStyle(l).visibility !== "visible") return false;
+        const a = l.getBoundingClientRect(), b = bar.getBoundingClientRect();
+        return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      });
+      if (choca) f.push(`${ruta} ${w} y=${Math.min(y, largo)}: el globo pisa el aviso de consentimiento`);
+    }
+    console.log(`${ruta} ${w}: aviso abierto, sin choque con el globo revisado`);
+    await ctx.close();
+  }
 await browser.close();
 server.close();
 if (f.length) {
   console.error("✗ zona-segura-globo:\n  " + f.join("\n  "));
   process.exit(1);
 }
-console.log("✓ zona-segura-globo: sin globo sobre el hero, ni sobre texto, controles o barras fijas (7 páginas × 390/1280)");
+console.log("✓ zona-segura-globo: sin globo sobre el hero, ni sobre texto, controles o barras fijas (7 páginas × 390/1280) ni sobre el aviso de consentimiento");

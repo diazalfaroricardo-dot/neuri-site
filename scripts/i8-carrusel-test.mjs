@@ -6,6 +6,8 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 let fail = 0;
+// Apps de Neuri en su propio subdominio (viven fuera de este repo: neuri-bazar, neuri-bots, etc.).
+const APP = /^https:\/\/(consulting|marketing|bazar|sd|app)\.neuri\.tech\//;
 const bad = (m) => {
   console.error(`✗ ${m}`);
   fail++;
@@ -25,7 +27,10 @@ for (const [f, lang, aviso] of [
       if (!img[1].endsWith(`-${lang}.jpg`)) bad(`${f}: ${img[1]} en otro idioma`);
       if (!existsSync(join(root, "img", img[1]))) bad(`falta img/${img[1]}`);
     }
-    if (!existsSync(join(root, m[1].replace(/^\//, ""), "index.html"))) bad(`${f}: ${m[1]} no existe`);
+    // SEO técnico 13-dic (2eb1811): «Ver neuri.consulting» va directo a la app, no a /consultoria/ (que solo redirige).
+    // Un subdominio de app de Neuri es un destino externo válido; lo interno tiene que existir en el repo.
+    if (APP.test(m[1])) { if (!m[1].includes(`lang=${lang}`)) bad(`${f}: ${m[1]} sin ?lang=${lang}`); }
+    else if (!existsSync(join(root, m[1].replace(/^\//, ""), "index.html"))) bad(`${f}: ${m[1]} no existe`);
     if (!/<p class="src">[^<]{10,}<\/p>/.test(m[0])) bad(`${f}: ${m[1]} sin aviso de qué datos son`);
   }
   if (!aviso.test(html)) bad(`${f}: no dice que el bazar es de prueba`);

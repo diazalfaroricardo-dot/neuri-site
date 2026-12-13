@@ -6,7 +6,7 @@ import { join } from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 const casos = [
   { page: "sigue-disponible/index.html", want: ["/es/", "/bazar/", "https://consulting.neuri.tech/?lang=es", "/marketing/"] },
-  { page: "en/still-available/index.html", want: ["/", "/en/bazar/", "https://consulting.neuri.tech/", "/en/marketing/"] },
+  { page: "en/still-available/index.html", want: ["/", "/en/bazar/", "https://consulting.neuri.tech/?lang=en", "/en/marketing/"] },
 ];
 let fail = 0;
 for (const { page, want } of casos) {

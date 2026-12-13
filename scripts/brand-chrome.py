@@ -128,7 +128,7 @@ def header(brand, lang, alt, kind=""):
                 (f"https://marketing.neuri.tech/entrar?lang={lang}", "neuri.marketing")])
         nav = [a("/sigue-disponible/" if es else "/en/still-available/", "neuri.bots", "nb-hide-sm"),
                a("/bazar/" if es else "/en/bazar/", "neuri.bazar", "nb-hide-sm"),
-               a("/consultoria/" if es else "/en/ai-consulting/", "Consultoría IA" if es else "AI consulting", "nb-hide-sm"),
+               a(f"https://consulting.neuri.tech/?lang={lang}", "Consultoría IA" if es else "AI consulting", "nb-hide-sm"),
                a("/marketing/" if es else "/en/marketing/", "Marketing", "nb-hide-sm"),
                lang_link,
                f'<details data-entrar class="nb-menu"><summary>{"Entrar" if es else "Sign in"} <span aria-hidden="true">▾</span></summary><div role="menu">{menu}</div></details>']
@@ -144,7 +144,7 @@ def footer(brand, lang, alt, upd=""):
     if brand == "bots":
         word, links = 'neuri<span>.bots</span>', [
             ("/es/" if es else "/", "neuri.tech"), ("/bazar/" if es else "/en/bazar/", "neuri.bazar"),
-            ("/consultoria/" if es else "/en/ai-consulting/", "neuri.consulting"), ("/marketing/" if es else "/en/marketing/", "neuri.marketing"),
+            (f"https://consulting.neuri.tech/?lang={lang}", "neuri.consulting"), ("/marketing/" if es else "/en/marketing/", "neuri.marketing"),
             ("/sigue-disponible/privacidad/" if es else "/en/still-available/privacy/", "Privacidad" if es else "Privacy"),
             ("/sigue-disponible/terminos/" if es else "/en/still-available/terms/", "Términos" if es else "Terms"),
             ("/sigue-disponible/hoja/" if es else "/en/still-available/sheet/", "Hoja de catálogo" if es else "Catalog sheet"),
@@ -152,7 +152,7 @@ def footer(brand, lang, alt, upd=""):
     elif brand == "bazar":
         word, links = 'neuri<span>.bazar</span>', [
             ("/es/" if es else "/", "neuri.tech"), ("/sigue-disponible/" if es else "/en/still-available/", "neuri.bots"),
-            ("/consultoria/" if es else "/en/ai-consulting/", "neuri.consulting"), ("/marketing/" if es else "/en/marketing/", "neuri.marketing"),
+            (f"https://consulting.neuri.tech/?lang={lang}", "neuri.consulting"), ("/marketing/" if es else "/en/marketing/", "neuri.marketing"),
             ("/bazar/recorrido/" if es else "/en/bazar/tour/", "Recorrido" if es else "Tour"),
             ("/bazar/privacidad/" if es else "/en/bazar/privacy/", "Privacidad" if es else "Privacy"),
             ("/bazar/terminos/" if es else "/en/bazar/terms/", "Términos" if es else "Terms"),
@@ -161,7 +161,7 @@ def footer(brand, lang, alt, upd=""):
     else:
         word, links = "neuri", [
             ("/sigue-disponible/" if es else "/en/still-available/", "neuri.bots"), ("/bazar/" if es else "/en/bazar/", "neuri.bazar"),
-            ("/consultoria/" if es else "/en/ai-consulting/", "Consultoría IA" if es else "AI consulting"),
+            (f"https://consulting.neuri.tech/?lang={lang}", "Consultoría IA" if es else "AI consulting"),
             ("/marketing/" if es else "/en/marketing/", "neuri.marketing"),
             ("/legal/" if es else "/en/legal/", "Privacidad y términos" if es else "Privacy & terms"), ("mailto:hola@neuri.tech", "hola@neuri.tech")]
     links.insert(-1 if links[-1][0].startswith("mailto:") else len(links), ("#", "Preferencias de anuncios" if es else "Ad preferences"))

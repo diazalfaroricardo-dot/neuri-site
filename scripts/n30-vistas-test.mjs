@@ -30,7 +30,7 @@ const PIES = {
   "en/still-available/index.html": "en", "en/still-available/food/index.html": "en", "en/still-available/creators/index.html": "en", "en/still-available/appointments/index.html": "en",
 };
 const LEGAL = { es: ["Privacidad", "Términos", "Borrar mis datos"], en: ["Privacy", "Terms", "Delete my data"] };
-const PROD = { es: ["Productos", ["/es/", "/bazar/", "https://consulting.neuri.tech/?lang=es", "/marketing/"]], en: ["Products", ["/", "/en/bazar/", "https://consulting.neuri.tech/", "/en/marketing/"]] };
+const PROD = { es: ["Productos", ["/es/", "/bazar/", "https://consulting.neuri.tech/?lang=es", "/marketing/"]], en: ["Products", ["/", "/en/bazar/", "https://consulting.neuri.tech/?lang=en", "/en/marketing/"]] };
 for (const [p, lang] of Object.entries(PIES)) {
   const h = read(p);
   const pies = h.split("<footer").slice(1).map((f) => f.split("</footer>")[0]);

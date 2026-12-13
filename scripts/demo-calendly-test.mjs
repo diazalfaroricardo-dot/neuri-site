@@ -8,7 +8,6 @@ let fail = 0;
 const ok = (c, m) => { if (!c) { fail++; console.log("✗", m); } else console.log("✓", m); };
 const url = (p, c) => `https://calendly.com/diazalfaroricardo/demo-neuri-bots-15-min?a1=Producto%3A+${p}&amp;utm_source=neuri&amp;utm_medium=landing&amp;utm_campaign=${c}`;
 for (const [f, p, c, n] of [
-  ["bazar/index.html", "Neuri+Bazar", "bazar", 2], ["en/bazar/index.html", "Neuri+Bazar", "bazar", 2],
   ["marketing/index.html", "Neuri+Marketing", "marketing", 1], ["en/marketing/index.html", "Neuri+Marketing", "marketing", 1],
 ]) {
   const h = readFileSync(root + f, "utf8");
@@ -16,6 +15,13 @@ for (const [f, p, c, n] of [
   ok(links.length === n && links.every((l) => l === url(p, c)), `${f}: ${n} link(s) a «Demo neuri.bots · 15 min» con «Producto: ${p.replace("+", " ")}»`);
   ok(!/demo-neuri-(?!bots-15-min)/.test(h), `${f}: sin eventos demo-neuri-* apagados`);
   ok(!/calendly\.com\/diazalfaroricardo\/30min/.test(h), `${f}: sin el evento inactivo /30min`);
+}
+// bazar-3-clientes-1231 (Ricardo 12-dic, «Sale»: ventas 100 % autoservicio, sin demos): la landing de neuri.bazar ya no
+// lleva a Calendly; el botón y el texto llevan al recorrido de 8 pasos.
+for (const [f, tour] of [["bazar/index.html", "/bazar/recorrido/"], ["en/bazar/index.html", "/en/bazar/tour/"]]) {
+  const h = readFileSync(root + f, "utf8");
+  ok(!/calendly\.com/.test(h), `${f}: sin links a Calendly`);
+  ok((h.match(new RegExp(`href="${tour}"`, "g")) ?? []).length >= 2, `${f}: botón y texto al recorrido ${tour}`);
 }
 // Portada (ES/EN): botón de cierre al evento de 15 min y el texto dice 15 min.
 for (const [f, t] of [["index.html", "Book a 15-min demo"], ["es/index.html", "Agenda una demo de 15 min"]]) {
@@ -33,4 +39,4 @@ for (const f of ["sigue-disponible/index.html", "en/still-available/index.html"]
   ok(!/calendly\.com\/diazalfaroricardo\/30min/.test(h), `${f}: ya no lleva a la demo de 30 min`);
 }
 if (fail) process.exit(1);
-console.log("✓ demo por Calendly: «Demo neuri.bots · 15 min» en bazar, bots y marketing (ES/EN)");
+console.log("✓ demo por Calendly: «Demo neuri.bots · 15 min» en bots y marketing (ES/EN); bazar lleva al recorrido");

@@ -163,6 +163,11 @@ body{background:#999}
 .fp i.sel{background:#B4441A;color:#fff;box-shadow:none}
 .lbl{font:500 18px GM;color:#6A6F69;letter-spacing:.04em;margin:6px 0 4px}
 .nt .dot.g{background:#0B5E3A}
+.chip.dkc{background:#05080D;color:#fff}
+@keyframes dim{from{opacity:1}to{opacity:.38}}
+.it.gone div,.it.gone em{text-decoration:line-through;text-decoration-color:#B4441A}
+.still .it.gone{opacity:.38}
+.an .it.gone{animation:up .5s cubic-bezier(.16,1,.3,1) 3.3s both,dim .4s ease-out 4.6s forwards}
 .big2{position:absolute;right:96px;top:520px;text-align:right}
 </style></head><body>
 <div id="s"></div>
@@ -224,8 +229,8 @@ Object.assign(A,{
   h:'Your mall, open online. <span>Sold in store, gone from the site.</span>',
   sub:'Every item you tag shows up on your own website. Shoppers hold and pay online, then pick up.',
   ph:bar+'<div class="app"><div class="ah"><small>desertroseantiques.com</small><b>Desert Rose Antiques</b><span class="live" style="margin-top:8px">Live · 1,248 items</span></div>'+
-   [[SV.type,'#F6F4EE','Olivetti typewriter','Booth 14 · Rosa','$85',1.8],[SV.mirror,'#F6F4EE','Oval wall mirror','Booth 8 · Mary','$110',2.3],[SV.radio,'#FCE9DC','1950s tabletop radio','Booth 17 · Tony','$120',2.8],[SV.lamp,'#F6F4EE','Brass oil lamp','Booth 9 · Rosa','$75',3.3]]
-   .map(([v,bg,l,u,m,st])=>`<div class="it rk" ${at(st)}>${th(bg,v)}<div>${l}<u>${u}</u></div><em>${m}</em></div>`).join('')+
+   [[SV.type,'#F6F4EE','Olivetti typewriter','Booth 14 · Rosa','$85',1.8],[SV.mirror,'#F6F4EE','Oval wall mirror','Booth 8 · Mary','$110',2.3],[SV.radio,'#FCE9DC','1950s tabletop radio','Booth 17 · Tony','$120',2.8],[SV.lamp,'#F6F4EE','Brass oil lamp','Booth 9 · Rosa','$75',3.3,'gone']]
+   .map(([v,bg,l,u,m,st,g])=>`<div class="it rk ${g||''}" ${g?'':at(st)}>${th(bg,v)}<div>${l}<u>${u}</u></div><em>${m}</em></div>`).join('')+
    `<div class="nt k" ${at(4.6)} style="margin-top:14px"><span class="dot">9</span><div>Brass oil lamp<u>Sold at Register 1 · off the site</u></div><em style="color:#B4441A">Sold</em></div>`+
    `<div class="nt k" ${at(6.0)}><span class="dot g">14</span><div>Olivetti typewriter<u>Held and paid online · code R-4821</u></div><em>Held</em></div></div>`,
   cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">Plus · $149/mo · no commission</span>',ctaAt:8.4,pops:[1.8,2.3,2.8,3.3,4.6,6.0]},
@@ -237,7 +242,7 @@ Object.assign(A,{
    '</div><div class="lbl">YOUR WAITLIST</div>'+
    [['MA','Mary','Vintage clothing','$75/wk',3.6],['TO','Tony','Records and vinyl','',4.0],['SO','Sophie','Plants and pottery','',4.4]]
    .map(([i,n,u,m,st])=>`<div class="nt k" ${at(st)}><span class="dot" style="background:#0B5E3A">${i}</span><div>${n}<u>${u}</u></div><em>${m}</em></div>`).join('')+
-   `<div class="chip rk" ${at(5.6)}>✓ Agreement signed on Mary’s phone</div><div class="chip rk" ${at(6.6)} style="background:#05080D;color:#fff">Booth 8 rented · 2 min</div></div>`,
+   `<div class="chip rk" ${at(5.6)}>✓ Agreement signed on Mary’s phone</div><div class="chip dkc rk" ${at(6.6)}>Booth 8 rented · 2 min</div></div>`,
   cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">14 days free</span>',ctaAt:8.4,pops:[3.0,3.6,4.0,4.4,5.6,6.6]}
 });
 const a=A[d];window.POPS=a.pops;

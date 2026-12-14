@@ -6,7 +6,7 @@ import {mkdirSync,rmSync} from 'node:fs';
 import path from 'node:path';
 const here=path.dirname(new URL(import.meta.url).pathname);
 const out=path.resolve(here,'../../../ads/bazar-1213');mkdirSync(out,{recursive:true});
-const C={monday:[2.0,2.6,3.2,4.4,5.6,7.0,9.0],sold:[2.4,3.6,4.8,6.2,7.0,9.0],register:[2.0,3.0,4.0,5.0,5.8,7.0,9.0],all:[1.6,2.2,2.8,3.4,4.0,4.6,5.2,5.8,8.2],online:[1.8,2.3,2.8,3.3,4.6,6.0,8.4],booth:[3.0,3.6,4.0,4.4,5.6,6.6,8.4]};
+const C={monday:[2.0,2.6,3.2,4.4,5.6,7.0,9.0],sold:[2.4,3.6,4.8,6.2,7.0,9.0],register:[2.0,3.0,4.0,5.0,5.8,7.0,9.0],all:[1.6,2.2,2.8,3.4,4.0,4.6,5.2,5.8,8.2],online:[1.8,2.3,2.8,3.3,4.6,6.0,8.4],booth:[3.0,3.6,4.0,4.4,5.6,6.6,8.4],hookA:[2.0,2.6,3.2,4.4,5.6,7.0,9.0],hookB:[1.8,2.8,3.8,5.6,8.6],hookC:[1.8,3.0,4.2,8.4]};
 const ONLY=process.env.ONLY?process.env.ONLY.split(','):null;
 const FPS=30,DUR=12;
 const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});

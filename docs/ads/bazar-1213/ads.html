@@ -169,6 +169,26 @@ body{background:#999}
 .still .it.gone{opacity:.38}
 .an .it.gone{animation:up .5s cubic-bezier(.16,1,.3,1) 3.3s both,dim .4s ease-out 4.6s forwards}
 .big2{position:absolute;right:96px;top:520px;text-align:right}
+
+/* 14-dic tarde: ganchos que dicen qué es, para quién y qué dolor quita */
+.h .kick{display:block;font:600 34px G;letter-spacing:-.01em;color:#B4441A;margin-bottom:18px}
+.ink .h .kick{color:#F0A27E}
+.stats{position:absolute;left:96px;right:96px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.t .stats{top:1080px}
+.st{border-radius:32px;padding:30px 32px;background:#FFFFFF;color:#05080D;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.st small{font:500 19px GM;letter-spacing:.06em;color:#6A6F69}
+.st b{display:block;font:500 120px GM;letter-spacing:-.06em;line-height:1;margin-top:18px}
+.st b i{font-style:normal;font-size:44px;letter-spacing:-.02em;margin-left:8px}
+.st p{font:400 22px/1.3 G;color:#3D423E;margin-top:12px}
+.st.go{background:#F0A27E}.st.go small{color:#05080D}.st.go p{color:#05080D}
+.st.no b{color:#80857F;text-decoration:line-through;text-decoration-thickness:6px;text-decoration-color:#B4441A}
+.statsub{position:absolute;left:96px;right:96px;top:1000px;font-size:30px;line-height:1.35;color:#C3CCC6}
+.t .statsub{top:1450px}
+.est{position:absolute;left:96px;bottom:40px;font:400 20px G;color:#80857F}
+.t .est{bottom:auto;top:1600px}
+.an .st{animation:up .7s cubic-bezier(.16,1,.3,1) both}
+.an .statsub{animation:up .8s cubic-bezier(.16,1,.3,1) 4.2s both}
+.lock .n .tx b{font:600 21px G}
 </style></head><body>
 <div id="s"></div>
 <script>
@@ -245,8 +265,29 @@ Object.assign(A,{
    `<div class="chip rk" ${at(5.6)}>✓ Agreement signed on Mary’s phone</div><div class="chip dkc rk" ${at(6.6)}>Booth 8 rented · 2 min</div></div>`,
   cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">14 days free</span>',ctaAt:8.4,pops:[3.0,3.6,4.0,4.4,5.6,6.6]}
 });
+
+const nt=(ic,bg,who,msg,tm,st,ok)=>`<div class="n k ${ok?'ok':''}" ${at(st)}><span class="ic" style="background:${bg}">${ic}</span><div class="tx"><b>${who}</b><p>${msg}</p></div><s>${tm}</s></div>`;
+Object.assign(A,{
+ hookA:{bg:'wall',top:'<span class="fine">Software for antique &amp; vendor malls</span>',
+  h:'<span class="kick" style="display:block;font-size:34px;letter-spacing:-.01em">Own an antique mall?</span>Stop paying 40 dealers <span class="r">by hand.</span>',
+  sub:'neuri.bazar is the register built for vendor malls. Every sale goes to the right dealer, and Monday’s payouts are ready on their own.',
+  ph:A.monday.ph,
+  cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">From $79/mo · no commission</span>',ctaAt:9.0,pops:[2.0,2.6,3.2,4.4,5.6,7.0]},
+ hookB:{bg:'ink',dark:1,top:'<span class="fine">For antique &amp; vendor mall owners</span>',
+  h:'Sunday night. 40 dealers. <span class="r">One calculator.</span>',
+  sub:'There’s a register built for antique malls that does Monday’s payouts for you. It’s called neuri.bazar.',
+  ph:'<div class="isl"></div><div class="lock"><div class="clock">11:48</div><div class="date">Sunday, December 14</div>'+
+   nt('RO','#B4441A','Rosa · Booth 12','Did my oak dresser sell?? 🙏'.replace(' 🙏',''),'11:41 pm',1.8)+
+   nt('TO','#0B5E3A','Tony · Booth 17','When do I get paid this week?','11:44 pm',2.8)+
+   nt('LI','#3A4D8F','Linda · Booth 7','My numbers look off again','11:46 pm',3.8)+
+   nt('nb','#B4441A','neuri.bazar','40 statements sent. Payout file ready for Monday.','now',5.6,1)+'</div>',
+  cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">From $79/mo · 14 days free</span>',ctaAt:8.6,pops:[1.8,2.8,3.8,5.6]},
+ hookC:{bg:'ink',dark:1,stat:1,top:'<span class="fine">Software for antique &amp; vendor malls</span>',
+  h:'Paying your dealers: <span class="r">36 hours a month, or 43 minutes.</span>',
+  cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">From $79/mo · no commission</span>',ctaAt:8.4,pops:[1.8,3.0,4.2]}
+});
 const a=A[d];window.POPS=a.pops;
-document.getElementById('s').innerHTML=a.grid?`<div class="ad gridad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${logo(a.dark)}${a.top}</div><div class="col"><div class="h">${a.h}</div></div><div class="grid">${a.tiles.map(tile).join('')}</div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div></div>`:`<div class="ad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${logo(a.dark)}${a.top}</div><div class="col"><div class="h">${a.h}</div><div class="sub">${a.sub}</div></div>${a.extra||''}<div class="ph"><div class="scr">${a.ph}</div></div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div></div>`;
+document.getElementById('s').innerHTML=a.stat?`<div class="ad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${logo(a.dark)}${a.top}</div><div class="col"><div class="h">${a.h}</div></div><div class="stats"><div class="st no" ${at(1.8)}><small>BY HAND</small><b>36<i>h</i></b><p>Adding up sales, statements, checks and “did my stuff sell?” calls.</p></div><div class="st go" ${at(3.0)}><small>WITH NEURI.BAZAR</small><b>43<i>min</i></b><p>Check, download the bank file, done.</p></div></div><div class="statsub">neuri.bazar is the register built for vendor malls: every sale goes to the right dealer, and rent comes out on its own.</div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div><div class="est">Monthly estimate for a mall with 40 dealers.</div></div>`:a.grid?`<div class="ad gridad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${logo(a.dark)}${a.top}</div><div class="col"><div class="h">${a.h}</div></div><div class="grid">${a.tiles.map(tile).join('')}</div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div></div>`:`<div class="ad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${logo(a.dark)}${a.top}</div><div class="col"><div class="h">${a.h}</div><div class="sub">${a.sub}</div></div>${a.extra||''}<div class="ph"><div class="scr">${a.ph}</div></div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div></div>`;
 window.SEEK=s=>{for(const x of document.getAnimations()){x.pause();x.currentTime=s*1000}};
 }
 </script></body></html>

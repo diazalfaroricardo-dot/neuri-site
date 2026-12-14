@@ -22,7 +22,7 @@ jobs:
       - run: npm install --no-save playwright-core@1.55.1 && npx playwright-core install --with-deps chromium
       - run: |
           export CHROME=$(node -e "console.log(require('playwright-core').chromium.executablePath())")
-          ONLY=hookA,hookB,hookC node docs/ads/bazar-1213/render.mjs
+          ONLY=hookC node docs/ads/bazar-1213/render.mjs
       - run: |
           git config user.name "neuri-bot"
           git config user.email "hola@neuri.tech"

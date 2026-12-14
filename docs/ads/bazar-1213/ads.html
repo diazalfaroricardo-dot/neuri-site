@@ -137,6 +137,33 @@ body{background:#999}
 .t .tagb{left:80px;bottom:auto;top:1300px}
 .an .tagb{animation:swing 1.2s cubic-bezier(.34,1.56,.64,1) both}
 .an .rk{animation:up .5s cubic-bezier(.16,1,.3,1) both}
+
+/* 14-dic: anuncio «todo en uno» con cuadrícula de funciones, tienda en línea y renta de puestos */
+.gridad .grid{position:absolute;left:96px;right:96px;top:470px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.t.gridad .grid{top:880px}
+.tl{background:#FFFFFF;border-radius:28px;padding:22px 26px;height:152px;box-shadow:0 18px 34px -24px rgba(5,8,13,.4),0 0 0 1px rgba(5,8,13,.04)}
+.t .tl{height:158px}
+.tl small{font:500 18px GM;color:#B4441A;letter-spacing:.06em}
+.tl b{display:block;font:600 28px G;letter-spacing:-.02em;margin-top:8px}
+.tl p{font:400 21px/1.3 G;color:#3D423E;margin-top:6px}
+.tl.dk{background:#05080D;color:#EEF2EF}.tl.dk small{color:#F0A27E}.tl.dk p{color:#C3CCC6}
+.tl.pc{background:#FCE9DC}
+.an .tl{animation:up .55s cubic-bezier(.16,1,.3,1) both}
+.gridad .cta{flex-direction:row;align-items:center;gap:22px}
+.t.gridad .cta{top:730px}
+.an .fd{animation:fade .45s ease-out both}
+.it{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #F0EEE8}
+.it .th{width:66px;height:66px;border-radius:16px;flex:none;display:grid;place-items:center}
+.it div{flex:1;font:500 23px G}.it div u{display:block;text-decoration:none;font:400 18px G;color:#6A6F69;margin-top:2px}
+.it em{font:500 23px GM;font-style:normal}
+.live{display:inline-flex;align-items:center;gap:8px;font:600 18px G;color:#0B5E3A}.live:before{content:"";width:10px;height:10px;border-radius:50%;background:#1FA463}
+.fp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}
+.fp i{font:600 20px GM;font-style:normal;height:62px;border-radius:12px;display:grid;place-items:center;background:#E3EFE7;color:#0B5E3A}
+.fp i.o{background:#fff;color:#B4441A;box-shadow:inset 0 0 0 2px #E8B49C}
+.fp i.sel{background:#B4441A;color:#fff;box-shadow:none}
+.lbl{font:500 18px GM;color:#6A6F69;letter-spacing:.04em;margin:6px 0 4px}
+.nt .dot.g{background:#0B5E3A}
+.big2{position:absolute;right:96px;top:520px;text-align:right}
 </style></head><body>
 <div id="s"></div>
 <script>
@@ -173,8 +200,48 @@ const A={
    `<div class="paybtn rk" ${at(5.8)}>Charge $127.00</div><div class="chip rk" ${at(7.0)}>✓ Rosa +$63 · Linda +$64</div></div>`,
   cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">From $79/mo · no commission</span>',ctaAt:9.0,pops:[2.0,3.0,4.0,5.0,5.8,7.0]}
 };
+
+const tile=([n,t,p,c,st])=>`<div class="tl ${c||''}" ${at(st)}><small>${n}</small><b>${t}</b><p>${p}</p></div>`;
+const th=(bg,svg)=>`<span class="th" style="background:${bg}">${svg}</span>`;
+const SV={
+ type:'<svg width="40" height="34" viewBox="0 0 40 34"><rect x="4" y="12" width="32" height="18" rx="4" fill="#2E3A33"/><rect x="9" y="4" width="22" height="10" rx="2" fill="#F7F1E8"/><g fill="#C3CCC6"><circle cx="11" cy="20" r="2"/><circle cx="17" cy="20" r="2"/><circle cx="23" cy="20" r="2"/><circle cx="29" cy="20" r="2"/></g></svg>',
+ mirror:'<svg width="34" height="44" viewBox="0 0 34 44"><ellipse cx="17" cy="22" rx="15" ry="20" fill="#C99A3B"/><ellipse cx="17" cy="22" rx="10" ry="15" fill="#E7EEF0"/></svg>',
+ radio:'<svg width="42" height="32" viewBox="0 0 42 32"><rect x="2" y="4" width="38" height="26" rx="8" fill="#A63E17"/><circle cx="14" cy="17" r="7" fill="#F0D8C4"/><rect x="25" y="11" width="10" height="3" rx="1.5" fill="#F0D8C4"/><rect x="25" y="18" width="10" height="3" rx="1.5" fill="#F0D8C4"/></svg>',
+ lamp:'<svg width="34" height="44" viewBox="0 0 34 44"><path d="M8 4h18l6 16H2z" fill="#C99A3B"/><rect x="15" y="20" width="4" height="16" fill="#8A6A2A"/><rect x="7" y="36" width="20" height="5" rx="2" fill="#8A6A2A"/></svg>'};
+Object.assign(A,{
+ all:{bg:'wall',grid:1,top:'<span class="fine">For antique &amp; vendor malls</span>',
+  h:'Everything your mall runs on, <span class="r">in one place.</span>',
+  tiles:[['01 · SELL','Scan the tag, it’s rung up','Any phone, tablet or computer is a register.','',1.6],
+   ['02 · MY BOOTH','Every dealer sees their sales','Live, on their phone. No app to install.','',2.2],
+   ['03 · RENT','Rent takes itself out','Weekly or monthly, from each balance.','',2.8],
+   ['04 · PAYOUTS','Everyone paid by Monday','Statements emailed, one bank file.','dk',3.4],
+   ['05 · BOOTHS','Empty booth, rented in 2 min','Waitlist, map, agreement on their phone.','',4.0],
+   ['06 · ITEMS','Dealers add their own items','Photo and price. You approve.','',4.6],
+   ['07 · ONLINE','Your mall, open online','Every tagged item on your own site.','pc',5.2],
+   ['08 · SETUP','We set it up for you','Send your spreadsheet. English and Spanish.','',5.8]],
+  cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">From $79/mo · no commission</span>',ctaAt:8.2,pops:[1.6,2.2,2.8,3.4,4.0,4.6,5.2,5.8]},
+ online:{bg:'blush',top:'<span class="fine">Online store · Plus plan</span>',
+  h:'Your mall, open online. <span>Sold in store, gone from the site.</span>',
+  sub:'Every item you tag shows up on your own website. Shoppers hold and pay online, then pick up.',
+  ph:bar+'<div class="app"><div class="ah"><small>desertroseantiques.com</small><b>Desert Rose Antiques</b><span class="live" style="margin-top:8px">Live · 1,248 items</span></div>'+
+   [[SV.type,'#F6F4EE','Olivetti typewriter','Booth 14 · Rosa','$85',1.8],[SV.mirror,'#F6F4EE','Oval wall mirror','Booth 8 · Mary','$110',2.3],[SV.radio,'#FCE9DC','1950s tabletop radio','Booth 17 · Tony','$120',2.8],[SV.lamp,'#F6F4EE','Brass oil lamp','Booth 9 · Rosa','$75',3.3]]
+   .map(([v,bg,l,u,m,st])=>`<div class="it rk" ${at(st)}>${th(bg,v)}<div>${l}<u>${u}</u></div><em>${m}</em></div>`).join('')+
+   `<div class="nt k" ${at(4.6)} style="margin-top:14px"><span class="dot">9</span><div>Brass oil lamp<u>Sold at Register 1 · off the site</u></div><em style="color:#B4441A">Sold</em></div>`+
+   `<div class="nt k" ${at(6.0)}><span class="dot g">14</span><div>Olivetti typewriter<u>Held and paid online · code R-4821</u></div><em>Held</em></div></div>`,
+  cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">Plus · $149/mo · no commission</span>',ctaAt:8.4,pops:[1.8,2.3,2.8,3.3,4.6,6.0]},
+ booth:{bg:'peach',top:'<span class="fine">Booth map &amp; waitlist</span>',
+  h:'An empty booth, <span class="r">rented in two minutes.</span>',
+  sub:'Pick the booth, pick someone from your waitlist, set the rent. They sign the agreement on their phone.',
+  ph:bar+'<div class="app"><div class="ah"><small>Floor plan · Desert Rose Antiques</small><b>3 open booths</b></div><div class="fp">'+
+   [1,2,3,4,5,6,7,8,9,10,11,12].map(n=>n===8?`<span class="stk"><i class="o">8</i><i class="sel fd" ${at(3.0)}>8</i></span>`:`<i class="${[5,11].includes(n)?'o':''}">${n}</i>`).join('')+
+   '</div><div class="lbl">YOUR WAITLIST</div>'+
+   [['MA','Mary','Vintage clothing','$75/wk',3.6],['TO','Tony','Records and vinyl','',4.0],['SO','Sophie','Plants and pottery','',4.4]]
+   .map(([i,n,u,m,st])=>`<div class="nt k" ${at(st)}><span class="dot" style="background:#0B5E3A">${i}</span><div>${n}<u>${u}</u></div><em>${m}</em></div>`).join('')+
+   `<div class="chip rk" ${at(5.6)}>✓ Agreement signed on Mary’s phone</div><div class="chip rk" ${at(6.6)} style="background:#05080D;color:#fff">Booth 8 rented · 2 min</div></div>`,
+  cta:'<span class="btn">Ask us on WhatsApp</span><span class="fine">14 days free</span>',ctaAt:8.4,pops:[3.0,3.6,4.0,4.4,5.6,6.6]}
+});
 const a=A[d];window.POPS=a.pops;
-document.getElementById('s').innerHTML=`<div class="ad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${logo(a.dark)}${a.top}</div><div class="col"><div class="h">${a.h}</div><div class="sub">${a.sub}</div></div>${a.extra||''}<div class="ph"><div class="scr">${a.ph}</div></div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div></div>`;
+document.getElementById('s').innerHTML=a.grid?`<div class="ad gridad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${logo(a.dark)}${a.top}</div><div class="col"><div class="h">${a.h}</div></div><div class="grid">${a.tiles.map(tile).join('')}</div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div></div>`:`<div class="ad ${a.bg} ${T?'t':''} ${STILL?'still':'an'}"><div class="top">${logo(a.dark)}${a.top}</div><div class="col"><div class="h">${a.h}</div><div class="sub">${a.sub}</div></div>${a.extra||''}<div class="ph"><div class="scr">${a.ph}</div></div><div class="cta" ${at(a.ctaAt)}>${a.cta}</div></div>`;
 window.SEEK=s=>{for(const x of document.getAnimations()){x.pause();x.currentTime=s*1000}};
 }
 </script></body></html>

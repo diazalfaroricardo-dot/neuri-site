@@ -6,11 +6,12 @@ import {mkdirSync,rmSync} from 'node:fs';
 import path from 'node:path';
 const here=path.dirname(new URL(import.meta.url).pathname);
 const out=path.resolve(here,'../../../ads/bazar-1213');mkdirSync(out,{recursive:true});
-const C={monday:[2.0,2.6,3.2,4.4,5.6,7.0,9.0],sold:[2.4,3.6,4.8,6.2,7.0,9.0],register:[2.0,3.0,4.0,5.0,5.8,7.0,9.0]};
+const C={monday:[2.0,2.6,3.2,4.4,5.6,7.0,9.0],sold:[2.4,3.6,4.8,6.2,7.0,9.0],register:[2.0,3.0,4.0,5.0,5.8,7.0,9.0],all:[1.6,2.2,2.8,3.4,4.0,4.6,5.2,5.8,8.2],online:[1.8,2.3,2.8,3.3,4.6,6.0,8.4],booth:[3.0,3.6,4.0,4.4,5.6,6.6,8.4]};
+const ONLY=process.env.ONLY?process.env.ONLY.split(','):null;
 const FPS=30,DUR=12;
 const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});
 const url=(d,r,still)=>'file://'+here+`/ads.html?d=${d}&r=${r}`+(still?'&still=1':'');
-for(const d of Object.keys(C)){
+for(const d of Object.keys(C).filter(k=>!ONLY||ONLY.includes(k))){
   for(const r of ['45','916']){
     const p=await b.newPage({viewport:{width:1080,height:r==='916'?1920:1350}});
     await p.goto(url(d,r,true));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);

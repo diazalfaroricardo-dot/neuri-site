@@ -1,0 +1,116 @@
+{
+  "producto": "neuri.bots",
+  "tanda": "2026-12-14 (tanda 5, navideña, solo EE. UU.)",
+  "aprobada": "Ricardo, 2026-12-14 09:20",
+  "fuente": "Neuri, generado en casa (HyperFrames + GSAP; HTML + Playwright). Copia de Producción HD del hub (ads_batches/20261214).",
+  "nota": "Solo para Meta Ads por URL. No se enlaza desde ninguna página ni va en el sitemap. Conceptos 1, 2 y 5 caducan el 25-dic-2026.",
+  "creativos": [
+    {
+      "id": "c1-closed-dec24-25-9x16",
+      "tipo": "video",
+      "tamaño": "1080x1920",
+      "url": "https://neuri.tech/ads/2026-12-14/c1-closed-dec24-25-9x16.mp4",
+      "concepto": "1 · You're closed. Your DMs aren't. (EN)",
+      "duración": 15.0,
+      "audio": "sin sonido"
+    },
+    {
+      "id": "c1-closed-4x5",
+      "tipo": "imagen",
+      "tamaño": "1080x1350",
+      "url": "https://neuri.tech/ads/2026-12-14/c1-closed-4x5.png",
+      "concepto": "1 · You're closed. Your DMs aren't. (EN)",
+      "duración": null
+    },
+    {
+      "id": "c1-closed-9x16",
+      "tipo": "imagen",
+      "tamaño": "1080x1920",
+      "url": "https://neuri.tech/ads/2026-12-14/c1-closed-9x16.png",
+      "concepto": "1 · You're closed. Your DMs aren't. (EN)",
+      "duración": null
+    },
+    {
+      "id": "c2-before-christmas-9x16",
+      "tipo": "video",
+      "tamaño": "1080x1920",
+      "url": "https://neuri.tech/ads/2026-12-14/c2-before-christmas-9x16.mp4",
+      "concepto": "2 · Will it arrive before Christmas? (EN)",
+      "duración": 15.0,
+      "audio": "sin sonido"
+    },
+    {
+      "id": "c2-cutoff-4x5",
+      "tipo": "imagen",
+      "tamaño": "1080x1350",
+      "url": "https://neuri.tech/ads/2026-12-14/c2-cutoff-4x5.png",
+      "concepto": "2 · Your cutoff date, answered 24/7 (EN)",
+      "duración": null
+    },
+    {
+      "id": "c2-cutoff-9x16",
+      "tipo": "imagen",
+      "tamaño": "1080x1920",
+      "url": "https://neuri.tech/ads/2026-12-14/c2-cutoff-9x16.png",
+      "concepto": "2 · Your cutoff date, answered 24/7 (EN)",
+      "duración": null
+    },
+    {
+      "id": "c3-pause-4x5",
+      "tipo": "imagen",
+      "tamaño": "1080x1350",
+      "url": "https://neuri.tech/ads/2026-12-14/c3-pause-4x5.png",
+      "concepto": "3 · Pause it with one tap. (EN)",
+      "duración": null
+    },
+    {
+      "id": "c3-pause-9x16",
+      "tipo": "imagen",
+      "tamaño": "1080x1920",
+      "url": "https://neuri.tech/ads/2026-12-14/c3-pause-9x16.png",
+      "concepto": "3 · Pause it with one tap. (EN)",
+      "duración": null
+    },
+    {
+      "id": "c4-offer-4x5",
+      "tipo": "imagen",
+      "tamaño": "1080x1350",
+      "url": "https://neuri.tech/ads/2026-12-14/c4-offer-4x5.png",
+      "concepto": "4 · 7 days free. First charge on day 8. $49/$69 (EN)",
+      "duración": null
+    },
+    {
+      "id": "c4-offer-9x16",
+      "tipo": "imagen",
+      "tamaño": "1080x1920",
+      "url": "https://neuri.tech/ads/2026-12-14/c4-offer-9x16.png",
+      "concepto": "4 · 7 days free. First charge on day 8. $49/$69 (EN)",
+      "duración": null
+    },
+    {
+      "id": "c5-tamales-24-9x16",
+      "tipo": "video",
+      "tamaño": "1080x1920",
+      "url": "https://neuri.tech/ads/2026-12-14/c5-tamales-24-9x16.mp4",
+      "concepto": "5 · ¿Todavía hay tamales para el 24? (ES, hispanos EE. UU.)",
+      "duración": 15.0,
+      "audio": "sin sonido"
+    },
+    {
+      "id": "c5-tamales-4x5",
+      "tipo": "imagen",
+      "tamaño": "1080x1350",
+      "url": "https://neuri.tech/ads/2026-12-14/c5-tamales-4x5.png",
+      "concepto": "5 · ¿Todavía hay tamales para el 24? (ES, hispanos EE. UU.)",
+      "duración": null
+    },
+    {
+      "id": "c5-tamales-9x16",
+      "tipo": "imagen",
+      "tamaño": "1080x1920",
+      "url": "https://neuri.tech/ads/2026-12-14/c5-tamales-9x16.png",
+      "concepto": "5 · ¿Todavía hay tamales para el 24? (ES, hispanos EE. UU.)",
+      "duración": null
+    }
+  ]
+}

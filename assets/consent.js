@@ -60,8 +60,8 @@
     '.nc-bar{position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;' +
     'background:var(--nc-bg);color:var(--nc-ink);border:1px solid var(--nc-line);border-radius:20px;' +
     'padding:20px 20px 16px;box-shadow:0 18px 50px rgba(11,17,24,.14);font:400 15px/1.5 "Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
-    'transform:translateY(16px);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}' +
-    '.nc-bar.on{transform:none;opacity:1}' +
+    'transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,visibility 0s .45s}' +
+    '.nc-bar.on{transform:none;opacity:1;visibility:visible;transition-delay:0s}' +
     '@media (prefers-reduced-motion:reduce){.nc-bar{transition:none}}' +
     '.nc-k{display:flex;align-items:center;gap:8px;font:500 11.5px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--nc-acc);margin:0 0 10px}' +
     '.nc-k i{width:8px;height:8px;border-radius:50%;background:var(--nc-acc);box-shadow:0 0 0 4px var(--nc-glow)}' +

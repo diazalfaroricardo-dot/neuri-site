@@ -44,12 +44,14 @@ for (const ruta of ["/bazar/", "/en/bazar/"])
     ok(antes.n === 5, `${ruta}@${width} cinco dolores (${antes.n})`);
     ok(!fila.length, `${ruta}@${width} dolores: axe A/AA 0 desde la carga${lista(fila)}`);
     // La página completa se mide cuando ya entró la primera tarjeta de la historia (fundido de GSAP de menos de 1 s).
+    // Con la máquina cargada tarda más: se espera a que la tarjeta quede en opacidad 1, no un tiempo fijo.
     await page.waitForTimeout(2000);
+    await page.waitForFunction(() => [...document.querySelectorAll(".a.on *")].every((e) => +getComputedStyle(e).opacity === 1 || !e.matches(".reg-i,.reg-tot,.charge,.scan")), null, { timeout: 15000 }).catch(() => {});
     const toda = await axe();
     ok(!toda.length, `${ruta}@${width} página completa: axe A/AA 0 sin hacer scroll${lista(toda)}`);
     if (width > 760) ok(!antes.go && antes.op.every((o) => o < 1) && antes.tr.every((t) => t !== "none"), `${ruta}@${width} la fila sigue esperando para animarse (opacidad ${antes.op[0]})`);
     await page.locator(".pain-row").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => [...document.querySelectorAll(".pain-row b")].every((b) => getComputedStyle(b).opacity === "1" && /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/.test(getComputedStyle(b).transform)), null, { timeout: 15000 }).catch(() => {});
     const fin = await espera();
     ok(fin.op.every((o) => o === 1) && fin.tr.every((t) => /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/.test(t)), `${ruta}@${width} al entrar termina igual: opacidad 1 y en su sitio`);
     await ctx.close();

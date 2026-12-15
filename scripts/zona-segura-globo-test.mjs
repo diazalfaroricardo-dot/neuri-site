@@ -110,9 +110,9 @@ for (const ruta of PAGINAS)
   }
 // Con el aviso de consentimiento abierto (visita nueva, sin respuesta): el globo nunca queda encima del aviso
 // ni de sus botones «Aceptar» / «Rechazar», en ninguna parada.
-// Solo a 390: a 1280 el aviso va centrado (máx. 560 px) y el globo a la derecha, no pueden cruzarse.
+// A 390 y a 1280: desde el 15-dic el aviso es una barra ancha y abajo sí podría cruzarse con el globo.
 for (const ruta of ["/es/", "/sigue-disponible/", "/en/still-available/", "/bazar/"])
-  for (const [w, h] of [[390, 844]]) {
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) =>

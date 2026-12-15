@@ -11,7 +11,8 @@ const home = readFileSync(join(root, "es/index.html"), "utf8");
 const pies = home.split("<footer").slice(1).map((f) => f.split("</footer>")[0]);
 if (!pies.length) bad("index.html sin <footer>");
 for (const pie of pies) {
-  for (const href of ["/legal/", "mailto:hola@neuri.tech", "https://consulting.neuri.tech/?lang=en", "/en/bazar/"])
+  // 15-dic: «English» lleva a la portada en inglés, que ya liga a los productos en inglés; el pie no los repite.
+  for (const href of ["/legal/", "mailto:hola@neuri.tech", "https://consulting.neuri.tech/?lang=es", "/bazar/", "/"])
     if (!pie.includes(`href="${href}"`)) bad(`pie de la portada sin ${href}`);
   if (pie.includes('href="/en/"')) bad("pie de la portada manda «English» a /en/ (landing de bazar)");
 }

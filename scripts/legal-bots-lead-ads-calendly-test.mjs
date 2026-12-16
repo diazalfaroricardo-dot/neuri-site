@@ -18,8 +18,8 @@ const pages = [
   {
     p: "sigue-disponible/privacidad/index.html",
     t: [
-      "Versión 1.31 (vigente desde el 15 de diciembre de 2026)", "<b>v1.24 · 1-dic-2026:</b>", "<b>v1.23 · 1-dic-2026:</b>",
-      "(v1.31) de neuri.bots", "(versión 1.31) de neuri.bots",
+      "Versión 1.32 (vigente desde el 16 de diciembre de 2026)", "<b>v1.24 · 1-dic-2026:</b>", "<b>v1.23 · 1-dic-2026:</b>",
+      "(v1.32) de neuri.bots", "(versión 1.32) de neuri.bots",
       "<b>se borra a los 30 días, lo haya contestado o no</b>", "<b>30 días, contestado o no</b>", "con tu contacto como hash",
       "el correo «quiere hablar contigo»", "queda en su buzón, fuera de Neuri", "la v1.23 no le daba plazo",
       '<h3 id="lead-ads">Lead Ads al instante (opcional, apagado por omisión)</h3>', "data-privacy-lead-ads", "data-privacy-sms-lead-ads",
@@ -35,8 +35,8 @@ const pages = [
   {
     p: "en/still-available/privacy/index.html",
     t: [
-      "Version 1.31 (in force since December 15, 2026)", "<b>v1.24 · Dec 1, 2026:</b>", "<b>v1.23 · Dec 1, 2026:</b>",
-      "in force (v1.31)",
+      "Version 1.32 (in force since December 16, 2026)", "<b>v1.24 · Dec 1, 2026:</b>", "<b>v1.23 · Dec 1, 2026:</b>",
+      "in force (v1.32)",
       "<b>is deleted after 30 days, whether or not the business replied</b>", "<b>30 days, whether replied to or not</b>", "with your contact as a hash",
       "the “wants to talk to you” email", "stays in its inbox, outside Neuri", "v1.23 gave it no time limit",
       '<h3 id="lead-ads">Instant Lead Ads (optional, off by default)</h3>', "data-privacy-lead-ads", "data-privacy-sms-lead-ads",

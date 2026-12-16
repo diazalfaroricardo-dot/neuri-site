@@ -1,0 +1,39 @@
+// bots-movil-super-clean-1216: en celular el menú no se corta a 320 px, la comparativa con ManyChat cabe y el pie no pega links.
+// Uso: CHROME=ruta node scripts/movil-arreglos-1216-test.mjs
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { createServer } from "node:http";
+import { extname, join, normalize, resolve } from "node:path";
+import { chromium } from "playwright-core";
+
+const ROOT = resolve(new URL("..", import.meta.url).pathname);
+const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2" };
+const server = createServer((req, res) => {
+  let p = join(ROOT, normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)));
+  if (p.startsWith(ROOT) && existsSync(p) && statSync(p).isDirectory()) p = join(p, "index.html");
+  if (!p.startsWith(ROOT) || !existsSync(p)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": TIPOS[extname(p)] || "application/octet-stream" });
+  res.end(readFileSync(p));
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const base = `http://127.0.0.1:${server.address().port}`;
+let fail = 0;
+const ok = (c, m) => { if (!c) { console.log("FAIL", m); fail++; } else console.log("OK  ", m); };
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, bypassCSP: true });
+const page = await ctx.newPage();
+await page.route((u) => !String(u).startsWith(base), (r) => r.abort());
+for (const ruta of ["/sigue-disponible/", "/en/still-available/", "/sigue-disponible/comida/", "/en/still-available/food/"]) {
+  await page.goto(base + ruta, { waitUntil: "load" });
+  const m = await page.evaluate(() => ({ w: document.documentElement.scrollWidth, b: document.querySelector(".burger")?.getBoundingClientRect().right ?? 0, pegados: [...document.querySelectorAll("footer li")].filter((l) => l.querySelectorAll("a").length > 1).length }));
+  ok(m.w <= 320 && m.b <= 320, `${ruta}@320 sin cortes (ancho ${m.w}, menú hasta ${Math.round(m.b)})`);
+  ok(!m.pegados, `${ruta} pie: un link por renglón`);
+}
+for (const ruta of ["/sigue-disponible/vs-manychat/", "/en/still-available/vs-manychat/", "/sigue-disponible/alternativas-manychat/", "/en/still-available/manychat-alternatives/"]) {
+  await page.goto(base + ruta, { waitUntil: "load" });
+  const fuera = await page.evaluate(() => [...document.querySelectorAll(".tabla.cmp td")].filter((t) => t.getBoundingClientRect().right > innerWidth).length);
+  const n = await page.locator(".tabla.cmp td").count();
+  ok(n > 0 && !fuera, `${ruta}@320: las ${n} celdas caben`);
+}
+await browser.close();
+server.close();
+process.exit(fail ? 1 : 0);

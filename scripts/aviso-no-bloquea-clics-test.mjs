@@ -29,6 +29,7 @@ for (const reduce of ["no-preference", "reduce"])
         const page = await ctx.newPage();
         await page.route((u) => !String(u).startsWith(base), (r) => r.abort()); // sin PostHog ni Meta: no suma visitas
         await page.goto(base + ruta, { waitUntil: "load" });
+        if (width < 700 && ruta !== "/") await page.evaluate(() => scrollTo({ top: 300, behavior: "instant" })); // bots-movil-super-clean-1216: sale al bajar
         await page.locator(".nc-bar.on").waitFor({ timeout: 8000 });
         await page.waitForTimeout(700);
         const q = `${ruta}@${width} ${boton} ${reduce}`;

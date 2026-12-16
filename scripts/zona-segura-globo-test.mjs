@@ -123,6 +123,7 @@ for (const ruta of ["/es/", "/sigue-disponible/", "/en/still-available/", "/baza
     await page.goto(base + ruta, { waitUntil: "load" });
     await page.waitForTimeout(1900);
     const largo = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    if (w < 700 && /sigue-disponible|still-available/.test(ruta)) { await page.evaluate(() => scrollTo(0, 300)); await page.waitForTimeout(500); } // bots-movil-super-clean-1216: sale al bajar
     if (!(await page.locator(".nc-bar.on").isVisible())) { f.push(`${ruta} ${w}: no salió el aviso de consentimiento`); await ctx.close(); continue; }
     const paso = Math.max(400, Math.floor(largo / 6));
     for (let y = 0; y <= largo + paso; y += paso) {

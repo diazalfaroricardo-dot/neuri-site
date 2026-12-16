@@ -34,6 +34,32 @@ for (const ruta of ["/sigue-disponible/vs-manychat/", "/en/still-available/vs-ma
   const n = await page.locator(".tabla.cmp td").count();
   ok(n > 0 && !fuera, `${ruta}@320: las ${n} celdas caben`);
 }
+// Portada corta: cabe en 12 pantallas, lo plegado se abre con un toque o por link, y en compu no cambia nada.
+for (const ruta of ["/sigue-disponible/", "/en/still-available/"]) {
+  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, bypassCSP: true });
+  const p = await c.newPage();
+  await p.route((u) => !String(u).startsWith(base), (r) => r.abort());
+  await p.goto(base + ruta, { waitUntil: "load" });
+  await p.waitForTimeout(800);
+  const alto = await p.evaluate(() => document.documentElement.scrollHeight);
+  ok(alto <= 844 * 12, `${ruta}@390: ${(alto / 844).toFixed(1)} pantallas (tope 12)`);
+  const orden = await p.evaluate(() => [...document.querySelectorAll(".pz-plan")].sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top).map((x) => x.classList.contains("pro")));
+  ok(orden[0] === false, `${ruta}@390: Básico va primero`);
+  for (const s of ["#dc-a", "#con-tu-ia"]) {
+    await p.locator(`[data-mv-abre="${s}"]`).click();
+    ok(await p.locator(s).isVisible(), `${ruta}@390: ${s} se abre con un toque`);
+  }
+  await p.goto(`${base}${ruta}#calculadora`, { waitUntil: "load" });
+  await p.reload();
+  ok(await p.locator("#calculadora").isVisible(), `${ruta}@390: un link a #calculadora la abre`);
+  await c.close();
+  const e = await browser.newContext({ viewport: { width: 1280, height: 800 }, bypassCSP: true });
+  const q = await e.newPage();
+  await q.route((u) => !String(u).startsWith(base), (r) => r.abort());
+  await q.goto(base + ruta, { waitUntil: "load" });
+  ok((await q.locator("#calculadora").isVisible()) && !(await q.locator(".mv-abre").first().isVisible()), `${ruta}@1280: sin cambios`);
+  await e.close();
+}
 await browser.close();
 server.close();
 process.exit(fail ? 1 : 0);

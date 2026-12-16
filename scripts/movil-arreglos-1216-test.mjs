@@ -49,6 +49,13 @@ for (const ruta of ["/sigue-disponible/", "/en/still-available/"]) {
     await p.locator(`[data-mv-abre="${s}"]`).click();
     ok(await p.locator(s).isVisible(), `${ruta}@390: ${s} se abre con un toque`);
   }
+  // El alta completa: los 4 pasos muestran sus campos (el paso 2 usa id="giros", igual que una sección plegada).
+  const pasos = await p.evaluate(() => [...document.querySelectorAll("fieldset[data-step]")].map((f) => {
+    const antes = f.hidden; f.hidden = false;
+    const mal = [...f.querySelectorAll(".f")].filter((x) => !x.hidden && !x.offsetHeight && !x.querySelector("#otroNegocio")).length + [...f.querySelectorAll(".tipos,.pills")].filter((x) => !x.closest("[hidden]") && !x.offsetHeight).length;
+    f.hidden = antes; return mal;
+  }));
+  ok(pasos.length === 4 && pasos.every((n) => !n), `${ruta}@390: los 4 pasos del alta completos (${pasos})`);
   await p.goto(`${base}${ruta}#calculadora`, { waitUntil: "load" });
   await p.reload();
   ok(await p.locator("#calculadora").isVisible(), `${ruta}@390: un link a #calculadora la abre`);

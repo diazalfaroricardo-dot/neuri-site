@@ -3,7 +3,7 @@
 @media (max-width:760px){
   .mv{display:block}
   /* Cada idea, una vez. */
-  #video:not(.abre),.band-sm.qs,.noche-sec,#espanol:not(.abre),#calculadora:not(.abre),#comparacion:not(.abre),#giros:not(.abre),#empezar:not(.abre),#dc-a:not(.abre),#con-tu-ia:not(.abre){display:none!important}
+  section#video:not(.abre),.band-sm.qs,.noche-sec,section#espanol:not(.abre),section#calculadora:not(.abre),section#comparacion:not(.abre),section#giros:not(.abre),section#empezar:not(.abre),#dc-a:not(.abre),#con-tu-ia:not(.abre){display:none!important}
   .demo-cal,.hx-trust,.pz-fine,.pasos2 .pv,.pasos-sec .kw,#alta .promesas,#alta .sub,.arma-link,.promo-line{display:none!important}
   .wrap{padding-inline:20px!important}
   /* Encabezado: se esconde al bajar, regresa al subir. */

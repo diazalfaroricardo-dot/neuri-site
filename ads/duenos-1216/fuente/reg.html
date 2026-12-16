@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:G;src:url(geist-latin-wght.woff2);font-weight:100 900}@font-face{font-family:S;src:url(instrument-serif-latin-400-italic.woff2);font-style:italic}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:G;color:#05080D}#s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F6F4EE}
+.a{position:absolute}#hook{left:64px;right:64px;top:262px;font-size:74px;font-weight:650;letter-spacing:-.04em;line-height:1.04}
+.m{position:absolute;max-width:950px;border-radius:72px;padding:46px 62px 58px;font-weight:620;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
+.i{left:56px;background:#05080D;color:#fff;border-bottom-left-radius:16px;transform-origin:0 100%}.o{right:56px;background:#0B5E3A;color:#fff;border-bottom-right-radius:16px;transform-origin:100% 100%}
+#e{inset:0;background:#0B5E3A;color:#fff;padding:282px 64px 0}#e h1{font-size:132px;font-weight:650;letter-spacing:-.055em;line-height:.95}#e em{font-family:S;font-weight:400;letter-spacing:-.02em;color:#8FE0B4;font-size:146px}#e .p{font-size:84px;font-weight:650;letter-spacing:-.045em;margin-top:52px;line-height:1}#e .q{font-size:46px;letter-spacing:-.02em;line-height:1.28;margin-top:16px}#e .w{display:inline-block;background:#8FE0B4;color:#05080D;border-radius:99px;font-size:58px;font-weight:600;letter-spacing:-.035em;padding:32px 54px 38px;margin-top:46px}
+#ej{right:64px;top:196px;font-size:30px}#br{left:64px;top:188px;font-size:40px;font-weight:600;letter-spacing:-.03em}</style>
+<div id=s><div id=br class=a>neuri.bots</div><div id=ej class=a>Chat de ejemplo</div><div id=hook class=a>Si tienes negocio,<br>ya conoces a este cliente.</div><div id=ms></div>
+<div id=e class=a><h1 class=x>Neuri no se cansa.<br><em>Y no baja tu precio.</em></h1><div class="p x">US$49 al mes</div><div class="q x">Prueba de 7 días con tarjeta.<br>Primer cobro el día 8.</div><div class="w x">Mándanos 3 precios</div></div></div>
+<script>
+const M=[['i','¿Precio?',-1,190],['o','$25',.95,250],['i','¿Me la dejas en 20?',1.9,150],['o','Está en $25. ¿Te la aparto?',3.1,128],['i','Ándale 🥺',4.9,176],['o','Sigue en $25 😊',6.0,116],['i','Ok, apártala 😂',7.5,116]],E=9.2;window.CUE=M.map(m=>m[2]);
+const $=x=>document.querySelector(x),eo=x=>x<=0?0:x>=1?1:1-Math.pow(2,-10*x),bk=x=>x<=0?0:x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+ms.innerHTML=M.map(m=>`<div class="m ${m[0]}" style="font-size:${m[3]}px">${m[1]}</div>`).join('');const N=[...ms.children];let H;
+window.seek=t=>{H=H||N.map(n=>n.offsetHeight);const tot=N.reduce((a,n,j)=>a+(H[j]+30)*eo((t-M[j][2])/.4),0);const floor=Math.min(1420,470+tot);
+ N.forEach((n,i)=>{const k=bk((t-M[i][2])/.36);let up=0;for(let j=i+1;j<N.length;j++)up+=(H[j]+30)*eo((t-M[j][2])/.4);const y=floor-H[i]-up;
+  const top=440;const op=Math.max(0,Math.min(1,(y-top+90)/90));
+  n.style.opacity=Math.min(1,k*4)*op;const wob=i==0&&t<.9?Math.sin(t*30)*9*(1-t/.9):0;n.style.transform=`translateY(${y+(1-k)*130}px) scale(${.55+.45*k}) rotate(${wob*.35}deg)`});
+ const g=t-E,w=eo(g/.45);e.style.transform=`translateY(${(1-w)*1920}px)`;document.querySelectorAll('.x').forEach((x,i)=>{const k=eo((g-.25-i*.16)/.5);x.style.opacity=k;x.style.transform=`translateY(${(1-k)*70}px)`+(i==3&&g>1.6?` scale(${1+.03*Math.max(0,Math.sin((g-1.6)*5.2))})`:'')});};
+document.fonts.ready.then(()=>{seek(0);window.ok=1})
+</script>

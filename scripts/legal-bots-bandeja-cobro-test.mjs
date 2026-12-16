@@ -9,5 +9,5 @@ const casos = [
   ["en/still-available/privacy/index.html", ["Version 1.32", "<b>v1.30 · Dec 13, 2026:</b>", "SHA-256"]],
 ];
 for (const [p, ts] of casos) { const s = readFileSync(root + p, "utf8"); for (const t of ts) if (!s.includes(t)) { console.log("FALLA", p, t); f++; } }
-if (!f) console.log("✓ términos v0.33 y privacidad v1.30 de neuri.bots (ES/EN)");
+if (!f) console.log("✓ términos v0.33 y privacidad v1.31 de neuri.bots (ES/EN)");
 process.exit(f ? 1 : 0);

@@ -14,7 +14,7 @@ const $=x=>document.querySelector(x),eo=x=>x<=0?0:x>=1?1:1-Math.pow(2,-10*x),bk=
 ms.innerHTML=M.map(m=>`<div class="m ${m[0]}" style="font-size:${m[3]}px">${m[1]}</div>`).join('');const N=[...ms.children];let H;
 window.seek=t=>{H=H||N.map(n=>n.offsetHeight);const tot=N.reduce((a,n,j)=>a+(H[j]+30)*eo((t-M[j][2])/.4),0);const floor=Math.min(1420,470+tot);
  N.forEach((n,i)=>{const k=bk((t-M[i][2])/.36);let up=0;for(let j=i+1;j<N.length;j++)up+=(H[j]+30)*eo((t-M[j][2])/.4);const y=floor-H[i]-up;
-  const top=440;const op=Math.max(0,Math.min(1,(y-top+90)/90));
+  const top=440;const op=Math.max(0,Math.min(1,(y-428)/40));
   n.style.opacity=Math.min(1,k*4)*op;const wob=i==0&&t<.9?Math.sin(t*30)*9*(1-t/.9):0;n.style.transform=`translateY(${y+(1-k)*130}px) scale(${.55+.45*k}) rotate(${wob*.35}deg)`});
  const g=t-E,w=eo(g/.45);e.style.transform=`translateY(${(1-w)*1920}px)`;document.querySelectorAll('.x').forEach((x,i)=>{const k=eo((g-.25-i*.16)/.5);x.style.opacity=k;x.style.transform=`translateY(${(1-k)*70}px)`+(i==3&&g>1.6?` scale(${1+.03*Math.max(0,Math.sin((g-1.6)*5.2))})`:'')});};
 document.fonts.ready.then(()=>{seek(0);window.ok=1})

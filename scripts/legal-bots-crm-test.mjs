@@ -1,4 +1,4 @@
-// Candado: CRM del dueño en términos v0.34 y privacidad v1.33 de neuri.bots, ES/EN, en revisión de abogado.
+// Candado: CRM del dueño en términos v0.34 y privacidad v1.34 de neuri.bots, ES/EN, en revisión de abogado.
 import { readFileSync } from "node:fs";
 const C = [
   ["sigue-disponible/privacidad/index.html", ["data-privacy-crm", "No mandamos contactos de SMS, TikTok, Telegram", "<b>v1.31 · 15-dic-2026:</b>"]],

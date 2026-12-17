@@ -99,7 +99,8 @@ for (const [ruta, id] of [["/sigue-disponible/", "alta"], ["/en/still-available/
       const g = R(l);
       return { btnTop: Math.round(b.top - t), btnRight: Math.round(b.right), gBottom: Math.round(g.bottom), gLeft: Math.round(g.left), gW: Math.round(g.width) };
     });
-    const ok = !m.falta && m.gW > 0 && (m.gBottom <= m.btnTop || m.gLeft >= m.btnRight);
+    // bots-movil-super-clean-1216: en celular el globo no flota (se abre desde el menú), así que no puede tapar el botón.
+    const ok = !m.falta && (m.gW === 0 || m.gBottom <= m.btnTop || m.gLeft >= m.btnRight);
     if (!ok) mal(`${ruta}: a ${espera} ms el globo tapa «Quiero mi asistente» ${JSON.stringify(m)}`);
   }
   await ctx.close();

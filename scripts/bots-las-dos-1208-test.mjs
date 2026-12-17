@@ -23,14 +23,15 @@ for (const [f, , si, no, ej, pr] of P) {
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
 const base = process.env.BASE || "http://127.0.0.1:8765";
 for (const [f, path] of P) for (const rm of [false, true]) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: rm ? "reduce" : "no-preference" });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 844 }, reducedMotion: rm ? "reduce" : "no-preference" });
   const p = await ctx.newPage();
   await p.goto(base + path, { waitUntil: "load" });
+  // bots-movil-super-clean-1216: en celular esta sección no sale; se mide en compu.
   await p.locator("#espanol").scrollIntoViewIfNeeded();
   await p.waitForTimeout(rm ? 300 : 6500);
   const r = await p.evaluate(() => ({ vis: [...document.querySelectorAll("#espanol .esp-m")].filter((m) => getComputedStyle(m).opacity === "1").length, sw: document.documentElement.scrollWidth, n: document.querySelector("[data-esp-n]").textContent }));
   ok(r.vis === 4 && r.n === "2", `${f} ${rm ? "movimiento reducido" : "con movimiento"}: 4 mensajes visibles y contador en 2 (${r.vis}, ${r.n})`);
-  ok(r.sw <= 390, `${f}: sin scroll horizontal a 390 (${r.sw})`);
+  ok(r.sw <= 1280, `${f}: sin scroll horizontal a 1280 (${r.sw})`);
   await ctx.close();
 }
 await b.close();

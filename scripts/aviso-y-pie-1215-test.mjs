@@ -42,6 +42,7 @@ for (const ruta of ["/", "/es/", "/en/still-available/", "/sigue-disponible/", "
   for (const width of [1440, 390]) {
     const { page, meta, ctx } = await abrir(ruta, width);
     const q = `${ruta}@${width}`;
+    if (width < 700 && /sigue-disponible|still-available/.test(ruta)) await page.evaluate(() => scrollTo({ top: 300, behavior: "instant" })); // bots-movil-super-clean-1216: en celular el aviso sale al bajar
     await page.locator(".nc-bar.on").waitFor({ timeout: 8000 });
     await page.waitForTimeout(400);
     const m = await page.evaluate(() => {

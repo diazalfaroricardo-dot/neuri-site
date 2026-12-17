@@ -12,4 +12,5 @@ Estilo aprobado por Ricardo el 5-dic: fondo del color de marca, Geist y un objet
 Links: Facebook, LinkedIn y Threads llevan el link del artículo con UTM (utm_campaign=newsroom). En Instagram va «link en el perfil»
 más una historia con sticker de link. En TikTok y X no va ningún link.
 Sonido: efectos de la librería de HyperFrames. Para música hace falta iniciar sesión en HyperFrames/HeyGen o tener una pista con licencia.
+Sin riesgo legal (Ricardo, 17-dic): las piezas de redes no nombran a ninguna otra marca ni muestran precios de terceros; las comparaciones con nombre viven solo en los artículos, con fuente y fecha. Ejemplos con «números inventados» o «ejemplo de conversación»; sin testimonios ni promesas de resultados; hashtags sin marcas.
 Nada se publica sin el sí de Ricardo al lote del día.

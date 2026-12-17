@@ -123,41 +123,41 @@ def comments(title, rows):
     return f'<div class="cm"><div class="h">{E(title)}</div>{rs}</div>'
 
 
-SRC_MC = "Fuente: centro de ayuda de ManyChat (plan Pro), consultado el 17-dic-2026."
+SRC_MC = "Ejemplo con números inventados de un bot que cobra por contacto."
 ART = "neuri.tech › Newsroom"
 OUT = {}
 
 # ── A. Precios de ManyChat ──────────────────────────────────────────────────
-viral = receipt("ManyChat Pro", "Mes viral · 6,000 personas te escriben",
-                [("Plan Pro", "US$39.00"), ("2,500 contactos incluidos", "US$0.00"), ("3,500 extra × US$0.05", "US$175.00")],
-                "US$214.00", "Ejemplo con números inventados.")
+viral = receipt("Bot con cobro por contacto", "Mes viral · 6,000 personas te escriben",
+                [("Plan base", "US$40.00"), ("2,500 contactos incluidos", "US$0.00"), ("3,500 extra × US$0.05", "US$175.00")],
+                "US$215.00", "Ejemplo con números inventados.")
 fijo = receipt("neuri.bots Básico", "Mes viral · 6,000 personas te escriben",
                [("Plan Básico", "US$49.00"), ("Contactos", "Sin conteo"), ("Cobro por mensaje", "US$0.00")],
                "US$49.00", "Precio fijo por negocio.")
 OUT["a-car"] = [
     page("g", '<div style="margin-top:120px"><h1>Tu mes viral no debería costarte más.</h1>'
-              '<p class="sub">ManyChat cambió cómo cobra en 2026. Esto es lo que significa para tu negocio.</p></div>'
+              '<p class="sub">Hay bots que cobran por cada persona que te escribe. Esto es lo que significa para tu negocio.</p></div>'
               f'<div class="obj" style="right:-60px;bottom:-140px;transform:rotate(-7deg)">{viral}</div>', 1, 5),
-    page("c", '<div style="margin-top:110px"><h2>ManyChat ahora cobra por <span class="green">contacto activo</span>.</h2>'
-              '<p class="sub">Cada persona con la que tu bot platica en el mes cuenta. El plan Pro cuesta US$39 al mes e incluye 2,500. Cada contacto extra: US$0.05.</p></div>'
+    page("c", '<div style="margin-top:110px"><h2>Hay bots que cobran por <span class="green">contacto activo</span>.</h2>'
+              '<p class="sub">Cada persona con la que tu bot platica en el mes cuenta. Te incluyen un número de contactos y cada uno extra se cobra aparte.</p></div>'
               '<div class="obj" style="left:84px;bottom:170px"><div class="meter"><div class="t">Contactos activos · mes viral</div><div class="n">6,000</div>'
               '<div class="bar"><i></i><u></u></div><div class="lg"><span>2,500 incluidos</span><span>+3,500 × US$0.05</span></div></div></div>',
          2, 5, SRC_MC),
     page("g", '<div style="margin-top:96px"><h2>Un reel pega. Te escriben 6,000.</h2></div>'
               f'<div class="obj" style="left:50%;top:420px;transform:translateX(-50%) rotate(2deg)">{viral}</div>', 3, 5,
-         "Ejemplo con números inventados. Precios de ManyChat al 17-dic-2026."),
+         "Ejemplo con números inventados."),
     page("c", '<div style="margin-top:96px"><h2>Con <span class="green">neuri.bots</span>, el mes viral cuesta igual.</h2></div>'
               f'<div class="obj" style="left:50%;top:420px;transform:translateX(-50%) rotate(-2deg)">{fijo}</div>', 4, 5,
          "neuri.bots: US$49 al mes, hasta 1,000 mensajes al día por cuenta."),
     page("g", '<div style="margin-top:110px;max-width:470px"><h1 style="font-size:84px">Crece sin miedo a la factura.</h1>'
               '<p class="sub">Lee la comparación completa, con fuentes y fecha.</p>'
               f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
-              f'<div class="obj" style="right:30px;top:330px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Comparativa", "ManyChat cambió sus precios en 2026")}</div>', 5, 5),
+              f'<div class="obj" style="right:30px;top:330px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Comparativa", "Precio fijo vs. cobro por contacto")}</div>', 5, 5),
 ]
 OUT["a-img"] = [page("c", '<div style="margin-top:40px"><h2>Mismo mes.<br>Dos facturas.</h2></div>'
                      f'<div class="obj" style="left:40px;top:430px;transform:rotate(-5deg) scale(.86);transform-origin:top left">{viral}</div>'
                      f'<div class="obj" style="right:40px;top:500px;transform:rotate(4deg) scale(.86);transform-origin:top right">{fijo}</div>',
-                     src="Ejemplo con números inventados. ManyChat Pro al 17-dic-2026.")]
+                     src="Ejemplo con números inventados.")]
 
 # ── B. Palabras clave vs IA ─────────────────────────────────────────────────
 q = "oye cuanto sale el de la foto y si lo mandan a Houston?"

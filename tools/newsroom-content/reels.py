@@ -98,16 +98,16 @@ tl.seek(0);
 REELS = {}
 
 # ── A: precios ─────────────────────────────────────────────────────────────
-mc = receipt("mc", "ManyChat Pro", "Personas que te escriben este mes",
-             [("Plan Pro", "US$39.00", None), ("Contactos activos", "1,800", "cnt"), ("Extra × US$0.05", "US$0.00", "ext")],
-             "tot", "US$39.00")
+mc = receipt("mc", "Bot con cobro por contacto", "Personas que te escriben este mes",
+             [("Plan base", "US$40.00", None), ("Contactos activos", "1,800", "cnt"), ("Extra × US$0.05", "US$0.00", "ext")],
+             "tot", "US$40.00")
 nb = receipt("nb", "neuri.bots Básico", "Personas que te escriben este mes",
              [("Plan Básico", "US$49.00", None), ("Contactos activos", "6,000", None), ("Cobro por contacto", "US$0.00", None)],
              "tot2", "US$49.00")
-REELS["a-precios"] = doc("Precios ManyChat 2026", f"""
+REELS["a-precios"] = doc("Precio fijo vs cobro por contacto", f"""
 <div id="hook" class="clip hook" data-start="0" data-duration="2.6" data-track-index="2"><div id="hk">¿Tu bot te cobra más cuando te va bien?</div></div>
 <div id="r1" class="clip" data-start="2.4" data-duration="9.6" data-track-index="3" style="left:220px;top:640px;transform:scale(1.18);transform-origin:top center"><div id="r1in" class="obj">{mc}</div></div>
-<div id="lab1" class="clip cap" data-start="2.6" data-duration="9.4" data-track-index="4">Ejemplo con números inventados · ManyChat Pro al 17-dic-2026</div>
+<div id="lab1" class="clip cap" data-start="2.6" data-duration="9.4" data-track-index="4">Ejemplo con números inventados</div>
 <div id="r2" class="clip" data-start="8.0" data-duration="4.0" data-track-index="5" style="left:220px;top:720px;transform:scale(1.18);transform-origin:top center"><div id="r2in" class="obj">{nb}</div></div>
 <div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="6" style="top:400px;font-size:72px"><div id="t2in">Con neuri.bots, igual.</div></div>
 {end_card("Precio fijo.<br>Crece sin miedo.", "Lee la comparación completa en el Newsroom de neuri.bots.", 12.0)}
@@ -119,7 +119,7 @@ const c={v:1800};
 tl.to(c,{v:6000,duration:3.4,ease:"power1.inOut",onUpdate:()=>{
   const n=Math.round(c.v);document.getElementById("cnt").textContent=n.toLocaleString("en-US");
   const ex=Math.max(0,n-2500)*0.05;document.getElementById("ext").textContent="US$"+ex.toFixed(2);
-  document.getElementById("tot").textContent="US$"+(39+ex).toFixed(2);}},3.3);
+  document.getElementById("tot").textContent="US$"+(40+ex).toFixed(2);}},3.3);
 tl.fromTo("#tot",{scale:1},{scale:1.12,duration:.18,yoyo:true,repeat:1,ease:"power2.out"},6.7);
 tl.to("#r1in",{x:-260,y:-120,scale:.78,opacity:.45,rotation:-8,duration:.6,ease:"power2.inOut"},7.9);
 tl.fromTo("#r2in",{y:900,rotation:6},{y:0,rotation:3,duration:.7,ease:"power3.out"},8.05);

@@ -10,20 +10,20 @@ def utm(slug, red, pieza):
 
 ART = [
  {"k": "a", "slug": "manychat-precios-2026", "tema": "Comparativa", "reel": "a-precios",
-  "title": "ManyChat cambió sus precios en 2026",
-  "ig": "ManyChat ahora cobra por cada persona que te escribe en el mes. El mes que un reel pega, la factura sube.\n\nCon neuri.bots pagas US$49 al mes, precio fijo, aunque te escriban 6,000.\n\nLa comparación completa, con fuentes y fecha, está en nuestro Newsroom (link en el perfil).\n\n#ventasporinstagram #emprendedoreshispanos #pequeñosnegocios",
-  "fb": "¿Tu bot te cobra más cuando te va bien? Desde 2026, ManyChat cobra por contactos activos al mes. Hicimos las cuentas de un mes viral (ejemplo con números inventados) y lo comparamos con el precio fijo de neuri.bots.",
-  "li": "ManyChat pasó a cobrar por contactos activos en 2026. Para un negocio que vende por DMs, eso convierte un mes viral en un mes caro. Comparamos su plan Pro con el precio fijo de neuri.bots, con fuentes y fecha.",
+  "title": "Precio fijo vs. cobro por contacto",
+  "ig": "Hay bots que cobran por cada persona que te escribe en el mes. El mes que un reel pega, la factura sube.\n\nCon neuri.bots pagas US$49 al mes, precio fijo, aunque te escriban 6,000.\n\nLa comparación completa, con fuentes y fecha, está en nuestro Newsroom (link en el perfil).\n\n#ventasporinstagram #emprendedoreshispanos #pequeñosnegocios",
+  "fb": "¿Tu bot te cobra más cuando te va bien? Hay bots que cobran por cada contacto activo del mes. Hicimos las cuentas de un mes viral (ejemplo con números inventados) contra el precio fijo de neuri.bots.",
+  "li": "Cuando un bot cobra por contacto activo, un mes viral se vuelve un mes caro. Explicamos cómo funciona ese cobro y por qué neuri.bots tiene precio fijo por negocio.",
   "tt": "tu mes viral no debería costarte más 👀 la comparación completa: neuri.tech › Newsroom"},
  {"k": "b", "slug": "palabras-clave-vs-ia", "tema": "Cómo funciona", "reel": "b-palabras",
   "title": "Tus clientes no escriben «PRECIO»",
-  "ig": "«cuanto sale», «precio?», «how much», «💰?»… la misma pregunta escrita de 20 formas. Un bot de palabras clave solo entiende una.\n\nneuri.bots lee el mensaje completo y contesta con tu información, en segundos. Lo que no sabe, te lo pasa a ti.\n\nLee el artículo en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #whatsappbusiness",
+  "ig": "«cuanto sale», «precio?», «how much», «💰?»… la misma pregunta escrita de 20 formas. Un bot de palabras clave solo entiende una.\n\nneuri.bots lee el mensaje completo y contesta con tu información, en segundos. Lo que no sabe, te lo pasa a ti.\n\nLee el artículo en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #atencionalcliente",
   "fb": "Tus clientes no escriben «PRECIO». Escriben «oye cuanto sale el de la foto y si lo mandan a Houston?». Así es como un bot de palabras clave pierde la venta, y cómo la gana una IA que entiende.",
   "li": "Los bots de palabras clave esperan la palabra exacta. La gente escribe con faltas, en spanglish y con tres preguntas en un mensaje. Por qué eso cuesta ventas y cómo lo resuelve neuri.bots.",
   "tt": "nadie escribe «PRECIO» 😅 así contesta una IA que sí entiende"},
  {"k": "c", "slug": "comentarios-tiktok-automaticos", "tema": "TikTok", "reel": "c-tiktok",
   "title": "Comentarios de TikTok en automático, sin riesgo",
-  "ig": "En TikTok, la pregunta «¿cuánto?» casi nunca llega por DM. Llega en los comentarios, frente a todos.\n\nneuri.bots ya contesta comentarios de TikTok con tu precio real. Y te dejamos 5 reglas para no poner tu cuenta en riesgo.\n\nGuía completa en nuestro Newsroom (link en el perfil).\n\n#tiktokshop #vendeentiktok #emprendedoreshispanos",
+  "ig": "En TikTok, la pregunta «¿cuánto?» casi nunca llega por DM. Llega en los comentarios, frente a todos.\n\nneuri.bots ya contesta comentarios de TikTok con tu precio real. Y te dejamos 5 reglas para no poner tu cuenta en riesgo.\n\nGuía completa en nuestro Newsroom (link en el perfil).\n\n#ventasporredes #negocioshispanos #emprendedoreshispanos",
   "fb": "312 comentarios y cada uno es una venta esperando. Cómo contestar comentarios de TikTok en automático sin poner tu cuenta en riesgo: qué herramientas lo hacen hoy y 5 buenas prácticas.",
   "li": "En TikTok la venta empieza en los comentarios. Revisamos qué herramientas los contestan hoy y dejamos 5 buenas prácticas para automatizar sin arriesgar la cuenta.",
   "tt": "312 comentarios… ¿cuántos contestaste? 👀"},
@@ -99,6 +99,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <li>Facebook y LinkedIn: link directo al artículo en el texto, con UTM para medir en PostHog.</li>
 <li>Instagram: «link en el perfil» al Newsroom y una historia con sticker de link a cada artículo.</li>
 <li>TikTok: sin links. El texto nombra neuri.tech › Newsroom.</li>
+<li>Sin riesgo legal: las piezas de redes no nombran a ninguna otra marca ni muestran precios de terceros; las comparaciones con nombre viven solo en los artículos, con fuente y fecha. Los ejemplos dicen «números inventados» o «ejemplo de conversación». Sin testimonios ni promesas de resultados.</li>
 <li>Sonido de los reels: efectos de sonido en cada acción. No hay música: en este entorno no hay biblioteca de música con licencia.</li>
 </ul></section>
 </div></main>

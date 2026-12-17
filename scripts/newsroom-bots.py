@@ -23,9 +23,18 @@ R = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("bc", R / "scripts/brand-chrome.py")
 bc = importlib.util.module_from_spec(spec); spec.loader.exec_module(bc)
 
-PREVIA = True
+PREVIA = False
 ISO = "2026-12-17"
-FECHA = {"es": "17 de diciembre de 2026", "en": "December 17, 2026"}
+MESES = {"es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+         "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+
+def fecha(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} de {MESES['es'][m - 1]} de {y}" if lang == "es" else f"{MESES['en'][m - 1]} {d}, {y}"
+
+
+FECHA = {"es": fecha(ISO, "es"), "en": fecha(ISO, "en")}
 ORG = {"@type": "Organization", "@id": "https://neuri.tech/#org", "name": "Neuri LLC", "url": "https://neuri.tech/"}
 BASE = {"es": "sigue-disponible/newsroom/", "en": "en/still-available/newsroom/"}
 E = html.escape
@@ -62,8 +71,10 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
               '<a href="/en/still-available/#como-funciona">See how it works</a></p></aside>')}
 
 # ── Artículos ─────────────────────────────────────────────────────────────────────────────────
+# Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
+# publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
- {"id": "precios",
+ {"id": "precios", "iso": "2026-12-17",
   "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
   "tema": {"es": "Comparativa", "en": "Comparison"},
   "min": 5,
@@ -71,6 +82,7 @@ ART = [
   "fuentes": [F_MC_PRO, F_MC_BLOG],
   "es": {
    "title": "ManyChat cambió sus precios en 2026: qué significa para tu negocio",
+   "seo": "Precios de ManyChat 2026: qué cambió y cuánto cuesta",
    "desc": "ManyChat ahora cobra por contactos activos al mes. Te explicamos cómo funciona, cuánto puede subir tu factura en un mes bueno y qué alternativa tiene precio fijo.",
    "lead": "Desde 2026, ManyChat cobra según cuántas personas te escriben cada mes. El mes que un video se te hace viral, tu factura sube. Justo cuando más te escriben.",
    "body": """
@@ -82,16 +94,17 @@ ART = [
 <p>ManyChat deja poner un tope de excedente y avisa cuando te acercas al límite. Ayuda, pero el tope significa que, al llegar, tu bot deja de atender a esa gente o te toca subir de plan.</p>
 <h2>Cómo cobra neuri.bots</h2>
 <p>neuri.bots cobra un precio fijo por negocio: <b>US$49 al mes</b> el Básico y US$69 el Pro. No cuenta contactos ni mensajes (hasta 1,000 mensajes al día por cuenta). El mes viral cuesta lo mismo que el mes tranquilo.</p>
-<table class="nr-t"><tr><th scope="col"></th><th scope="col">ManyChat Pro</th><th scope="col">neuri.bots Básico</th></tr>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t"><tr><th scope="col"></th><th scope="col">ManyChat Pro</th><th scope="col">neuri.bots Básico</th></tr>
 <tr><th scope="row">Precio base</th><td>US$39 al mes (US$29 pagando el año)</td><td>US$49 al mes</td></tr>
 <tr><th scope="row">Contactos incluidos</th><td>2,500 activos al mes</td><td>Sin conteo de contactos</td></tr>
 <tr><th scope="row">Contacto extra</th><td>US$0.05 c/u</td><td>No aplica</td></tr>
-<tr><th scope="row">Mes con 6,000 personas</th><td>US$214 (ejemplo)</td><td>US$49</td></tr></table>
+<tr><th scope="row">Mes con 6,000 personas</th><td>US$214 (ejemplo)</td><td>US$49</td></tr></table></div>
 <h2>¿Entonces cuál?</h2>
 <p>Si te escriben pocas personas y te gusta armar flujos, ManyChat puede salirte barato. Si vendes por DMs y tus meses suben y bajan, un precio fijo te deja crecer sin miedo a la factura. Para la comparación completa, lee <a href="/sigue-disponible/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
 """},
   "en": {
    "title": "ManyChat changed its pricing in 2026: what it means for your business",
+   "seo": "ManyChat pricing 2026: what changed, what it costs",
    "desc": "ManyChat now bills by monthly active contacts. Here's how it works, how much a good month can cost you, and which alternative charges a flat price.",
    "lead": "Since 2026, ManyChat bills by how many people message you each month. The month a video goes viral, your bill goes up. Right when the most people are writing.",
    "body": """
@@ -103,16 +116,16 @@ ART = [
 <p>ManyChat lets you set an overage cap and warns you as you near the limit. That helps, but a cap means that once you hit it, your bot stops serving those people or you move up a plan.</p>
 <h2>How neuri.bots charges</h2>
 <p>neuri.bots charges a flat price per business: <b>US$49 a month</b> for Basic and US$69 for Pro. It doesn't count contacts or messages (up to 1,000 messages a day per account). The viral month costs the same as the quiet one.</p>
-<table class="nr-t"><tr><th scope="col"></th><th scope="col">ManyChat Pro</th><th scope="col">neuri.bots Basic</th></tr>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t"><tr><th scope="col"></th><th scope="col">ManyChat Pro</th><th scope="col">neuri.bots Basic</th></tr>
 <tr><th scope="row">Base price</th><td>US$39/month (US$29 billed yearly)</td><td>US$49/month</td></tr>
 <tr><th scope="row">Contacts included</th><td>2,500 active per month</td><td>No contact count</td></tr>
 <tr><th scope="row">Extra contact</th><td>US$0.05 each</td><td>Not applicable</td></tr>
-<tr><th scope="row">Month with 6,000 people</th><td>US$214 (example)</td><td>US$49</td></tr></table>
+<tr><th scope="row">Month with 6,000 people</th><td>US$214 (example)</td><td>US$49</td></tr></table></div>
 <h2>So which one?</h2>
 <p>If few people message you and you enjoy building flows, ManyChat can be cheap. If you sell through DMs and your months go up and down, a flat price lets you grow without fearing the bill. For the full comparison, read <a href="/en/still-available/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
 """}},
 
- {"id": "ia",
+ {"id": "ia", "iso": "2026-12-17",
   "slug": {"es": "palabras-clave-vs-ia/", "en": "keywords-vs-ai/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},
   "min": 4,
@@ -120,6 +133,7 @@ ART = [
   "fuentes": [F_MC_PRO],
   "es": {
    "title": "Tus clientes no escriben «PRECIO»: por qué los bots de palabras clave pierden ventas",
+   "seo": "Bots de palabras clave vs. IA que entiende",
    "desc": "La gente escribe «cuanto sale», «precio?» o «how much». Un bot de palabras clave no los entiende. Así contesta una IA que lee el mensaje completo.",
    "lead": "La venta se gana o se pierde en el primer mensaje. Y casi nadie escribe la palabra exacta que tu bot está esperando.",
    "body": """
@@ -141,6 +155,7 @@ ART = [
 """},
   "en": {
    "title": "Your customers don't type “PRICE”: why keyword bots lose sales",
+   "seo": "Keyword bots vs. AI that understands",
    "desc": "People type “how much”, “price?” or “cuanto sale”. A keyword bot doesn't get it. Here's how an AI that reads the whole message answers.",
    "lead": "The sale is won or lost on the first message. And almost nobody types the exact word your bot is waiting for.",
    "body": """
@@ -161,7 +176,7 @@ ART = [
 <p>You don't have to guess which words your customer will use. Fill in your sheet with your items, prices, delivery and payment, connect your account and it's ready in about 15 minutes. If you already use Claude or ChatGPT, you can set it up by chatting with your own AI.</p>
 """}},
 
- {"id": "tiktok",
+ {"id": "tiktok", "iso": "2026-12-17",
   "slug": {"es": "comentarios-tiktok-automaticos/", "en": "auto-reply-tiktok-comments/"},
   "tema": {"es": "TikTok", "en": "TikTok"},
   "min": 4,
@@ -169,6 +184,7 @@ ART = [
   "fuentes": [F_MC_TT],
   "es": {
    "title": "Cómo contestar comentarios de TikTok en automático sin poner tu cuenta en riesgo",
+   "seo": "Contestar comentarios de TikTok en automático",
    "desc": "En TikTok la venta empieza en los comentarios. Qué herramientas los contestan hoy, cuáles todavía no, y buenas prácticas para no tener problemas con la plataforma.",
    "lead": "En TikTok, la pregunta «¿cuánto cuesta?» casi nunca llega por DM. Llega en los comentarios de tu video, frente a todos, y se pierde entre cientos.",
    "body": """
@@ -187,6 +203,7 @@ ART = [
 """},
   "en": {
    "title": "How to auto-reply to TikTok comments without putting your account at risk",
+   "seo": "How to auto-reply to TikTok comments safely",
    "desc": "On TikTok, the sale starts in the comments. Which tools answer them today, which don't yet, and good practices to stay out of trouble with the platform.",
    "lead": "On TikTok, “how much?” rarely arrives by DM. It shows up in your video's comments, in front of everyone, and gets lost among hundreds.",
    "body": """
@@ -228,7 +245,7 @@ CSS = ("<style>"
        ".nr-card p{margin:0;color:#3D423E}.nr-card .nr-meta{margin:auto 0 0}"
        ".nr-list{list-style:none;padding:0;margin:8px 0 40px;border-top:1px solid #E4E2DB}"
        ".nr-list li{border-bottom:1px solid #E4E2DB;padding:14px 0}.nr-list a{font-weight:500}.nr-list span{display:block;color:#6A6F69;font-size:14.5px}"
-       ".nr-t{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:15px}.nr-t th,.nr-t td{text-align:left;padding:10px 8px;border-bottom:1px solid #E4E2DB;vertical-align:top}"
+       ".nr-tw{overflow-x:auto;max-width:100%}.nr-t{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse;margin:14px 0 8px;font-size:15px}.nr-t th,.nr-t td{overflow-wrap:anywhere;text-align:left;padding:10px 8px;border-bottom:1px solid #E4E2DB;vertical-align:top}"
        ".nr-t thead th,.nr-t tr:first-child th{font-weight:500;color:#05080D}.nr-t td{font-variant-numeric:tabular-nums}"
        ".nr-cta{background:#fff;border:1px solid #E4E2DB;border-radius:18px;padding:22px;margin:36px 0}"
        ".nr-cta p{margin:.2em 0 .6em}.nr-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#05080D;color:#fff!important;text-decoration:none;font-weight:500;font-size:14px;margin-right:14px}"
@@ -237,19 +254,20 @@ CSS = ("<style>"
        "@media(max-width:560px){.nr-t{font-size:14px}.nr-t th,.nr-t td{padding:8px 4px}}"
        "</style>")
 
-T = {"es": {"news": "Newsroom", "h1": "Newsroom de neuri.bots",
+T = {"es": {"news": "Newsroom", "h1": "Newsroom de neuri.bots", "seo": "Newsroom de neuri.bots: artículos y guías",
             "lead": "Artículos sobre cómo vender por mensajes, qué hace neuri.bots y cómo se compara con otras herramientas. Con fuentes y fecha.",
             "art": "Artículos", "guias": "Comparativas y guías", "min": "min de lectura", "pub": "Publicado el",
             "fuentes": "Fuentes", "consult": "consultado el", "home": "neuri.bots", "feed": "Suscríbete por RSS",
             "desc": "Artículos de neuri.bots: cómo vender por DMs de Instagram, Facebook, WhatsApp y TikTok, funciones y comparativas con ManyChat y otras herramientas."},
-     "en": {"news": "Newsroom", "h1": "neuri.bots Newsroom",
+     "en": {"news": "Newsroom", "h1": "neuri.bots Newsroom", "seo": "neuri.bots Newsroom: articles and guides",
             "lead": "Articles on selling through messages, what neuri.bots does and how it compares with other tools. With sources and dates.",
             "art": "Articles", "guias": "Comparisons and guides", "min": "min read", "pub": "Published",
             "fuentes": "Sources", "consult": "checked", "home": "neuri.bots", "feed": "Subscribe via RSS",
             "desc": "neuri.bots articles: how to sell through Instagram, Facebook, WhatsApp and TikTok DMs, features and comparisons with ManyChat and other tools."}}
 
 
-def head(lang, url, alt_url, title, desc, ld, kind="article"):
+def head(lang, url, alt_url, title, desc, ld, kind="article", iso=None):
+    iso = iso or ISO
     es_url, en_url = (url, alt_url) if lang == "es" else (alt_url, url)
     og = f'https://neuri.tech/assets/og/{bc.OG[("bots", lang)]}.png'
     robots = '<meta name="robots" content="noindex">\n' if PREVIA else ""
@@ -263,17 +281,18 @@ def head(lang, url, alt_url, title, desc, ld, kind="article"):
             f'<meta property="og:type" content="{kind}"><meta property="og:site_name" content="Neuri"><meta property="og:locale" content="{"es_US" if lang == "es" else "en_US"}">\n'
             f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}">\n'
-            + (f'<meta property="article:published_time" content="{ISO}">\n' if kind == "article" else "")
+            + (f'<meta property="article:published_time" content="{iso}">\n' if kind == "article" else "")
             + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
             '<script src="/assets/analytics.js" defer></script>\n</head>\n<body>\n')
 
 
-def write(rel, lang, alt_rel, h, content):
+def write(rel, lang, alt_rel, h, content, iso=None):
+    iso = iso or ISO
     f = R / rel / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(h + "<main>\n<!--contenido-->\n" + CSS + "\n" + content + "<!--/contenido-->\n</main>\n"
                  f'<footer><span data-actualizado>{"Actualizado el" if lang == "es" else "Updated"} '
-                 f'<time datetime="{ISO}">{FECHA[lang]}</time></span></footer>\n</body>\n</html>\n', encoding="utf-8")
+                 f'<time datetime="{iso}">{fecha(iso, lang)}</time></span></footer>\n</body>\n</html>\n', encoding="utf-8")
     bc.build(rel, ("bots", lang, "/" + alt_rel, "doc"))
 
 
@@ -289,26 +308,27 @@ def url_of(lang, a=None):
 def build_article(a, lang):
     other = "en" if lang == "es" else "es"
     c, t = a[lang], T[lang]
+    iso = a.get("iso", ISO)
     url, alt = url_of(lang, a), url_of(other, a)
     land = F_NB[lang][0]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": c["title"], "description": c["desc"], "url": url, "mainEntityOfPage": url,
-         "inLanguage": lang, "datePublished": ISO, "dateModified": ISO, "author": ORG, "publisher": ORG,
+         "inLanguage": lang, "datePublished": iso, "dateModified": iso, "author": ORG, "publisher": ORG,
          "image": f'https://neuri.tech/assets/og/{bc.OG[("bots", lang)]}.png',
          "isPartOf": {"@type": "CollectionPage", "url": url_of(lang), "name": t["h1"]},
          "about": [{"@type": "SoftwareApplication", "name": n, "applicationCategory": "BusinessApplication"} for n in a["about"] if n != "TikTok"],
          "citation": [u for u, _ in a["fuentes"]]},
         crumbs(lang, [(t["home"], land), (t["news"], url_of(lang)), (c["title"], url)])]}
-    fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {FECHA[lang]}</li>' for u, n in a["fuentes"])
-    fuentes += f'<li><a href="{F_NB[lang][0]}">{F_NB[lang][1]}</a> — {t["consult"]} {FECHA[lang]}</li>'
+    fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {fecha(iso, lang)}</li>' for u, n in a["fuentes"])
+    fuentes += f'<li><a href="{F_NB[lang][0]}">{F_NB[lang][1]}</a> — {t["consult"]} {fecha(iso, lang)}</li>'
     content = (f'<p class="nr-crumb"><a href="/{BASE[lang]}">{t["news"]}</a> / {a["tema"][lang]}</p>\n'
                f'<h1>{c["title"]}</h1>\n<p class="lead">{c["lead"]}</p>\n'
-               f'<p class="nr-meta"><span class="nr-tag">{a["tema"][lang]}</span><span>{t["pub"]} <time datetime="{ISO}">{FECHA[lang]}</time></span>'
+               f'<p class="nr-meta"><span class="nr-tag">{a["tema"][lang]}</span><span>{t["pub"]} <time datetime="{iso}">{fecha(iso, lang)}</time></span>'
                f'<span>{a["min"]} {t["min"]}</span><span>Neuri</span></p>\n'
                f'<article>{c["body"]}</article>\n{CTA[lang]}\n'
                f'<section><h2>{t["fuentes"]}</h2><ul class="nr-fuentes">{fuentes}</ul></section>\n')
     write(BASE[lang] + a["slug"][lang], lang, BASE[other] + a["slug"][other],
-          head(lang, url, alt, c["title"] + " · neuri.bots", c["desc"], ld), content)
+          head(lang, url, alt, c.get("seo", c["title"]) + " · neuri.bots", c["desc"], ld, iso=iso), content, iso=iso)
 
 
 def build_index(lang):
@@ -324,21 +344,21 @@ def build_index(lang):
     cards = "".join(
         f'<li class="nr-card{" nr-first" if i == 0 else ""}"><span class="nr-tag">{a["tema"][lang]}</span>'
         f'<h3><a href="/{BASE[lang]}{a["slug"][lang]}">{a[lang]["title"]}</a></h3><p>{a[lang]["desc"]}</p>'
-        f'<p class="nr-meta"><time datetime="{ISO}">{FECHA[lang]}</time><span>{a["min"]} {t["min"]}</span></p></li>'
+        f'<p class="nr-meta"><time datetime="{a.get("iso", ISO)}">{fecha(a.get("iso", ISO), lang)}</time><span>{a["min"]} {t["min"]}</span></p></li>'
         for i, a in enumerate(ART))
     guias = "".join(f'<li><a href="{h}">{n}</a><span>{d}</span></li>' for h, n, d in GUIAS[lang])
     content = (f'<h1>{t["h1"]}</h1>\n<p class="lead">{t["lead"]}</p>\n'
                f'<h2>{t["art"]}</h2>\n<ul class="nr-grid">{cards}</ul>\n'
                f'<h2>{t["guias"]}</h2>\n<ul class="nr-list">{guias}</ul>\n'
                f'<p class="nr-fuentes"><a href="/{BASE[lang]}feed.xml">{t["feed"]}</a></p>\n{CTA[lang]}\n')
-    write(BASE[lang], lang, BASE[other], head(lang, url, url_of(other), t["h1"], t["desc"], ld, "website"), content)
+    write(BASE[lang], lang, BASE[other], head(lang, url, url_of(other), t["seo"], t["desc"], ld, "website"), content)
 
 
 def build_feed(lang):
     t = T[lang]
     entries = "".join(
         f'<entry><title>{E(a[lang]["title"])}</title><link href="{url_of(lang, a)}"/><id>{url_of(lang, a)}</id>'
-        f'<published>{ISO}T12:00:00Z</published><updated>{ISO}T12:00:00Z</updated><summary>{E(a[lang]["desc"])}</summary></entry>\n'
+        f'<published>{a.get("iso", ISO)}T12:00:00Z</published><updated>{a.get("iso", ISO)}T12:00:00Z</updated><summary>{E(a[lang]["desc"])}</summary></entry>\n'
         for a in ART)
     (R / BASE[lang] / "feed.xml").write_text(
         f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">\n'
@@ -348,6 +368,7 @@ def build_feed(lang):
 
 
 if __name__ == "__main__":
+    ISO = max([ISO] + [a["iso"] for a in ART if "iso" in a])
     for lang in ("es", "en"):
         for a in ART:
             build_article(a, lang)

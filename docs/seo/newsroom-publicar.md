@@ -6,7 +6,7 @@ Páginas: `/sigue-disponible/newsroom/` y `/en/still-available/newsroom/` (índi
 Entradas: «Newsroom» en el nav y pie de la landing de neuri.bots (ES/EN), en el encabezado y pie de las páginas
 secundarias de bots (`scripts/brand-chrome.py`) y en el pie de neuri.tech (`/` y `/es/`).
 
-Estado: VISTA PREVIA (`PREVIA = True`, noindex). Nada se publica sin el sí de Ricardo.
+Estado: PUBLICADO el 17-dic-2026 con el «dale» de Ricardo. Desde ese día la tarea programada «Newsroom neuri.bots — artículo diario» agrega un artículo al día (reglas en Mission Control, config/newsroom-diario).
 
 Al tener su sí:
 1. Revisar precios de ManyChat si pasaron más de 30 días desde el 17-dic-2026 (fuentes en el encabezado del script).

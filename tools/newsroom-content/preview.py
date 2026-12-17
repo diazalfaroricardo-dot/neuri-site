@@ -9,7 +9,7 @@ def utm(slug, red, pieza):
 
 
 ART = [
- {"k": "d", "slug": "como-responder-regateo", "tema": "Vender por DM", "reel": "d-regateo", "solo_reel": True, "fecha": "17-dic · propuesta para el 18-dic en la mañana",
+ {"k": "d", "slug": "como-responder-regateo", "tema": "Vender por DM", "reel": "d-regateo", "solo_reel": True, "fecha": "Artículo del 17-dic. Las mañanas del 18 al 23-dic ya están llenas: esta pieza va en el primer hueco del plan.",
   "title": "«¿Cuánto es lo menos?»",
   "ig": "Le bajas 20 % al precio y tu ganancia se va a la mitad. Haz la cuenta antes de contestar «¿cuánto es lo menos?» (ejemplo con números inventados: lo vendes en US$50 y te cuesta US$30).\n\nSi vas a bajar, que sea a cambio de algo: dos piezas, pago hoy, recoger en persona.\n\nDejamos 6 respuestas para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
   "fb": "«¿Cuánto es lo menos?» Antes de contestar, haz la cuenta: si vendes en US$50 algo que te cuesta US$30 y lo dejas en US$40, tu ganancia se va a la mitad (ejemplo con números inventados). Aquí van 6 respuestas para copiar.",
@@ -55,7 +55,7 @@ for a in ART:
   <div class="hd"><span class="tag">{E(a["tema"])}</span><h2>{E(a["title"])}</h2>
   <a href="{U}{a["slug"]}/">Leer el artículo</a></div>
   <small>{E(a["fecha"])}</small>
-  <div class="row"><div class="reel"><video src="video/{a["reel"]}.mp4" poster="video/{a["reel"]}.jpg" controls playsinline preload="none"></video><small>Reel 9:16 · 15 s · con sonido</small></div></div>
+  <div class="row" style="max-width:300px;margin-top:14px"><div class="reel"><video src="video/{a["reel"]}.mp4" poster="video/{a["reel"]}.jpg" controls playsinline preload="none"></video><small>Reel 9:16 · 15 s · con sonido</small></div></div>
   <h3>Textos y links por red</h3>
   <div class="caps">{capsh}</div>
 </section>"""

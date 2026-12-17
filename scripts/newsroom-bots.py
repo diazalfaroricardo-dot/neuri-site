@@ -74,7 +74,7 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
- {"id": "precios", "iso": "2026-12-17",
+ {"id": "precios", "iso": "2026-12-17", "reel": "precios",
   "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
   "tema": {"es": "Comparativa", "en": "Comparison"},
   "min": 5,
@@ -125,7 +125,7 @@ ART = [
 <p>If few people message you and you enjoy building flows, ManyChat can be cheap. If you sell through DMs and your months go up and down, a flat price lets you grow without fearing the bill. For the full comparison, read <a href="/en/still-available/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
 """}},
 
- {"id": "ia", "iso": "2026-12-17",
+ {"id": "ia", "iso": "2026-12-17", "reel": "palabras",
   "slug": {"es": "palabras-clave-vs-ia/", "en": "keywords-vs-ai/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},
   "min": 4,
@@ -176,7 +176,7 @@ ART = [
 <p>You don't have to guess which words your customer will use. Fill in your sheet with your items, prices, delivery and payment, connect your account and it's ready in about 15 minutes. If you already use Claude or ChatGPT, you can set it up by chatting with your own AI.</p>
 """}},
 
- {"id": "tiktok", "iso": "2026-12-17",
+ {"id": "tiktok", "iso": "2026-12-17", "reel": "tiktok",
   "slug": {"es": "comentarios-tiktok-automaticos/", "en": "auto-reply-tiktok-comments/"},
   "tema": {"es": "TikTok", "en": "TikTok"},
   "min": 4,
@@ -222,6 +222,20 @@ ART = [
 """}},
 ]
 
+# Redes de neuri.bots (las mismas que el sameAs del sitio + TikTok). Cuando una pieza ya está publicada, el artículo
+# lleva "posts": {"Instagram": url, ...} y el link va directo al post; si no, al perfil.
+REDES = [("Instagram", "https://www.instagram.com/neuri.tech"), ("TikTok", "https://www.tiktok.com/@neuri.bots"),
+         ("Facebook", "https://www.facebook.com/neuri.tech")]
+MEDIA = "/sigue-disponible/newsroom/media/"
+
+
+def redes_links(a, lang):
+    posts = a.get("posts", {})
+    ver = "Ver en" if lang == "es" else "See it on"
+    sig = "Síguenos en" if lang == "es" else "Follow us on"
+    return "".join(f'<a class="nr-red" href="{posts.get(n, u)}" rel="noopener">{ver if n in posts else sig} {n}</a>' for n, u in REDES)
+
+
 GUIAS = {"es": [("/sigue-disponible/vs-manychat/", "neuri.bots vs ManyChat", "Precio, canales y cómo se arma, lado a lado."),
                  ("/sigue-disponible/alternativas-manychat/", "Alternativas a ManyChat en español", "Seis opciones con precios y para quién conviene cada una."),
                  ("/novedades/", "Novedades de Neuri", "Lo que salió, con fecha.")],
@@ -250,6 +264,17 @@ CSS = ("<style>"
        ".nr-cta{background:#fff;border:1px solid #E4E2DB;border-radius:18px;padding:22px;margin:36px 0}"
        ".nr-cta p{margin:.2em 0 .6em}.nr-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#05080D;color:#fff!important;text-decoration:none;font-weight:500;font-size:14px;margin-right:14px}"
        ".nr-fuentes{font-size:13.5px;color:#6A6F69}"
+       ".nr-video{display:grid;gap:18px;grid-template-columns:1fr;align-items:center;background:#0B5E3A;color:#fff;border-radius:18px;padding:22px;margin:36px 0}"
+       "@media(min-width:640px){.nr-video{grid-template-columns:minmax(0,260px) 1fr}}"
+       ".nr-video video{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:14px;background:#084A2E;display:block}"
+       ".nb-wrap .nr-video h2{color:#fff;margin:0 0 6px}.nb-wrap .nr-video p{color:#DCEBE2;margin:0 0 14px}"
+       ".nr-reds{display:flex;flex-wrap:wrap;gap:10px}"
+       ".nr-red{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff!important;text-decoration:none;font-weight:500;font-size:14.5px}"
+       ".nr-red:hover{background:rgba(255,255,255,.12)}"
+       ".nr-reels{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}"
+       ".nr-reels a{display:block;text-decoration:none;color:#05080D;font-size:14px;font-weight:500;line-height:1.3}"
+       ".nr-reels img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block;margin-bottom:8px}"
+       ".nr-band{background:#0B5E3A;border-radius:18px;padding:16px 18px;margin:0 0 40px}"
        "@media(prefers-reduced-motion:reduce){.nr-card{transition:none}.nr-card:hover{transform:none}}"
        "@media(max-width:560px){.nr-t{font-size:14px}.nr-t th,.nr-t td{padding:8px 4px}}"
        "</style>")
@@ -319,13 +344,22 @@ def build_article(a, lang):
          "about": [{"@type": "SoftwareApplication", "name": n, "applicationCategory": "BusinessApplication"} for n in a["about"] if n != "TikTok"],
          "citation": [u for u, _ in a["fuentes"]]},
         crumbs(lang, [(t["home"], land), (t["news"], url_of(lang)), (c["title"], url)])]}
+    vid = ""
+    if a.get("reel"):
+        ld["@graph"].append({"@type": "VideoObject", "name": c["title"], "description": c["desc"], "uploadDate": iso, "duration": "PT15S",
+                             "inLanguage": "es", "thumbnailUrl": f"https://neuri.tech{MEDIA}{a['reel']}.jpg",
+                             "contentUrl": f"https://neuri.tech{MEDIA}{a['reel']}.mp4", "publisher": ORG})
+        h2, p = (("Este artículo en 15 segundos", "Míralo y compártelo. Publicamos uno nuevo cada día en nuestras redes.") if lang == "es"
+                 else ("This article in 15 seconds", "Watch and share it (in Spanish). We post a new one every day on our socials."))
+        vid = (f'<div class="nr-video"><video src="{MEDIA}{a["reel"]}.mp4" poster="{MEDIA}{a["reel"]}.jpg" controls playsinline preload="none" '
+               f'aria-label="{E(c["title"])}"></video><div><h2>{h2}</h2><p>{p}</p><div class="nr-reds">{redes_links(a, lang)}</div></div></div>\n')
     fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {fecha(iso, lang)}</li>' for u, n in a["fuentes"])
     fuentes += f'<li><a href="{F_NB[lang][0]}">{F_NB[lang][1]}</a> — {t["consult"]} {fecha(iso, lang)}</li>'
     content = (f'<p class="nr-crumb"><a href="/{BASE[lang]}">{t["news"]}</a> / {a["tema"][lang]}</p>\n'
                f'<h1>{c["title"]}</h1>\n<p class="lead">{c["lead"]}</p>\n'
                f'<p class="nr-meta"><span class="nr-tag">{a["tema"][lang]}</span><span>{t["pub"]} <time datetime="{iso}">{fecha(iso, lang)}</time></span>'
                f'<span>{a["min"]} {t["min"]}</span><span>Neuri</span></p>\n'
-               f'<article>{c["body"]}</article>\n{CTA[lang]}\n'
+               f'<article>{c["body"]}</article>\n{vid}{CTA[lang]}\n'
                f'<section><h2>{t["fuentes"]}</h2><ul class="nr-fuentes">{fuentes}</ul></section>\n')
     write(BASE[lang] + a["slug"][lang], lang, BASE[other] + a["slug"][other],
           head(lang, url, alt, c.get("seo", c["title"]) + " · neuri.bots", c["desc"], ld, iso=iso), content, iso=iso)
@@ -347,8 +381,14 @@ def build_index(lang):
         f'<p class="nr-meta"><time datetime="{a.get("iso", ISO)}">{fecha(a.get("iso", ISO), lang)}</time><span>{a["min"]} {t["min"]}</span></p></li>'
         for i, a in enumerate(ART))
     guias = "".join(f'<li><a href="{h}">{n}</a><span>{d}</span></li>' for h, n, d in GUIAS[lang])
+    reels = "".join(f'<li><a href="/{BASE[lang]}{a["slug"][lang]}"><img src="{MEDIA}{a["reel"]}.jpg" alt="" loading="lazy">{a[lang]["title"]}</a></li>'
+                    for a in ART if a.get("reel"))
+    redes_h = "En video" if lang == "es" else "On video"
+    band = (f'<h2>{redes_h}</h2>\n<ul class="nr-reels">{reels}</ul>\n<div class="nr-band"><div class="nr-reds">'
+            + "".join(f'<a class="nr-red" href="{u}" rel="noopener">{"Síguenos en" if lang == "es" else "Follow us on"} {n}</a>' for n, u in REDES)
+            + '</div></div>\n') if reels else ""
     content = (f'<h1>{t["h1"]}</h1>\n<p class="lead">{t["lead"]}</p>\n'
-               f'<h2>{t["art"]}</h2>\n<ul class="nr-grid">{cards}</ul>\n'
+               f'<h2>{t["art"]}</h2>\n<ul class="nr-grid">{cards}</ul>\n{band}'
                f'<h2>{t["guias"]}</h2>\n<ul class="nr-list">{guias}</ul>\n'
                f'<p class="nr-fuentes"><a href="/{BASE[lang]}feed.xml">{t["feed"]}</a></p>\n{CTA[lang]}\n')
     write(BASE[lang], lang, BASE[other], head(lang, url, url_of(other), t["seo"], t["desc"], ld, "website"), content)

@@ -1,0 +1,38 @@
+/* bots-alta-inmediata-1217: alta nueva de neuri.bots (diseño aprobado por Ricardo 17-dic). Solo con la bandera. */
+.legacy .ar{--v:#0B5E3A;--m:#D4F2E1;--t:#F2F7F3;--i:#05080D;--g:#3D4A44;--l:#6B7A72;--e:cubic-bezier(.16,1,.3,1);color:var(--i)}
+.legacy .wiz:has(.ar){scroll-margin-top:84px}
+.legacy .ar [hidden]{display:none!important}
+.legacy .ar .ar-top{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px}
+.legacy .ar .ar-top b{font-weight:600;overflow-wrap:anywhere}
+.legacy .ar .ar-back{border:0;background:none;width:44px;height:44px;margin-left:-12px;display:grid;place-items:center;color:inherit;cursor:pointer;flex:none}
+.legacy .ar svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.legacy .ar .ar-back svg{width:22px}
+.legacy .ar .ar-bar{display:flex;gap:6px;margin-left:auto;flex:none}.legacy .ar .ar-bar i{width:26px;height:5px;border-radius:9px;background:#CFD6CF;transition:background .4s var(--e)}.legacy .ar .ar-bar i.on{background:var(--v)}
+.legacy .ar h3{font-size:26px;line-height:1.12;letter-spacing:-.02em;font-weight:640;margin:0 0 6px;outline:0;text-wrap:balance}
+.legacy .ar .ar-p{color:var(--g);margin:0 0 16px;font-size:16px}
+.legacy .ar .ar-gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.legacy .ar .ar-g,.legacy .ar .ar-o{display:flex;align-items:center;gap:10px;border:2px solid transparent;background:var(--t);border-radius:14px;min-height:56px;padding:8px 12px;text-align:left;font-family:inherit;font-weight:500;font-size:16px;line-height:1.25;color:inherit;cursor:pointer;transition:transform .15s var(--e),background .15s}
+.legacy .ar .ar-g svg,.legacy .ar .ar-o svg{width:24px;flex:none;color:var(--v)}
+.legacy .ar .ar-g:hover,.legacy .ar .ar-o:hover{background:var(--m)}.legacy .ar .ar-g:active,.legacy .ar .ar-o:active,.legacy .ar .ar-go:active{transform:scale(.98)}
+.legacy .ar [aria-pressed=true]{background:var(--m);border-color:var(--v)}
+.legacy .ar label{display:block;font-weight:500;margin:16px 0 6px;font-size:16px}.legacy .ar label span.op{font-weight:400;color:var(--g)}
+.legacy .ar .ar-in{width:100%;font-family:inherit;font-size:16px;line-height:1.3;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--l);background:#fff;color:var(--i)}
+.legacy .ar .ar-in[aria-invalid=true]{border-color:#9A3D12}
+.legacy .ar .ar-err{color:#8F3810;font-size:15px;margin:6px 0 0}
+.legacy .ar .ar-go{width:100%;border:0;border-radius:999px;background:var(--v);color:#fff;min-height:56px;font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;margin-top:20px;cursor:pointer;transition:transform .15s var(--e),background .2s}
+.legacy .ar .ar-go:hover{background:#084A2D}.legacy .ar .ar-go[disabled]{background:#CFD6CF;color:var(--g);cursor:default}
+.legacy .ar .ar-n{text-align:center;color:var(--g);font-size:14.5px;margin:10px 0 0}
+.legacy .ar .ar-chat{background:var(--t);border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:176px}
+.legacy .ar .ar-m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.4;overflow-wrap:anywhere;animation:ar-in .45s var(--e)}
+.legacy .ar .ar-m.c{align-self:flex-end;background:var(--v);color:#fff;border-bottom-right-radius:6px}.legacy .ar .ar-m.b{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.legacy .ar .ar-ty{display:flex;gap:4px;padding:14px}.legacy .ar .ar-ty i{width:7px;height:7px;border-radius:50%;background:var(--l);animation:ar-ty 1s infinite}.legacy .ar .ar-ty i:nth-child(2){animation-delay:.15s}.legacy .ar .ar-ty i:nth-child(3){animation-delay:.3s}
+@keyframes ar-in{from{transform:translateY(10px);filter:blur(4px)}}@keyframes ar-ty{50%{transform:translateY(-4px)}}
+.legacy .ar .ar-qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.legacy .ar .ar-q{border:1.5px solid var(--v);background:none;color:var(--v);border-radius:999px;min-height:44px;padding:4px 16px;font-family:inherit;font-weight:500;font-size:15.5px;line-height:1.2;cursor:pointer}.legacy .ar .ar-q:hover{background:var(--m)}
+.legacy .ar .ar-h{background:#FCE9DC;color:#7A2F0C;border-radius:16px;padding:14px;margin-top:14px}.legacy .ar .ar-h .ar-q{border-color:#8F3810;color:#7A2F0C}.legacy .ar .ar-h .ar-q:hover{background:#fff}.legacy .ar .ar-h label{margin:12px 0 6px}.legacy .ar .ar-h .ar-fila{display:flex;gap:8px}.legacy .ar .ar-h .ar-fila .ar-in{flex:1}
+.legacy .ar .ar-h.ok{background:var(--m);color:var(--v);display:flex;gap:10px;align-items:center;justify-content:space-between}.legacy .ar .ar-h.ok button{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-family:inherit;font-weight:500;font-size:15px;cursor:pointer}
+.legacy .ar .ar-os{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.legacy .ar .ar-o{flex-direction:column;justify-content:center;text-align:center;font-size:15px;min-height:78px;padding:8px 4px}
+.legacy .ar .check{display:flex;margin:18px 0 0;font-size:15px;font-weight:400}
+.legacy .ar .privnote{margin-top:12px}
+.legacy .ar :focus-visible{outline:3px solid var(--v);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.legacy .ar *{animation:none!important;transition:none!important}}

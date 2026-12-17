@@ -1,0 +1,176 @@
+// bots-alta-inmediata-1217: alta nueva de neuri.bots (ES/EN). El dueño ve a su asistente contestar antes de dar su
+// contacto y su tarjeta. Se enseña solo si sd.neuri.tech/estado dice altaInmediata «on»; si no, queda la de 4 pasos.
+// Las respuestas vienen de /alta/vista (el mismo catálogo con que se arma su asistente). Usa los globales de sd-alta.*.js.
+(function () {
+  var d = document, W = d.getElementById('wiz'), old = d.getElementById('f'), q = new URLSearchParams(location.search);
+  // Quien termina un alta empezada o agrega otro negocio sigue en la forma de siempre.
+  if (!W || !old || !window.fetch || altaId || q.get('otro') === '1') return;
+  var en = d.documentElement.lang === 'en', L = function (a, b) { return en ? b : a; };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var ic = function (p) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>'; };
+  var G = [
+    ['salon', L('Uñas y belleza', 'Nails and beauty'), 'M9 21V9a3 3 0 0 1 6 0v12M9 12h6M7 21h10'],
+    ['barberia', L('Barbería', 'Barbershop'), 'M6 6a2 2 0 1 0 0 .1M6 18a2 2 0 1 0 0 .1M8 7l12 10M8 17L20 7'],
+    ['jardineria', L('Jardinería', 'Landscaping'), 'M12 21v-9M12 12C12 7 8 5 4 5c0 5 3 7 8 7M12 14c0-4 3-6 8-6 0 4-3 6-8 6'],
+    ['limpieza', L('Limpieza', 'Cleaning'), 'M10 3h4v6h-4zM8 9h8l2 12H6z'],
+    ['taqueria', L('Comida', 'Food'), 'M4 12a8 8 0 0 1 16 0zM3 16h18M5 20h14'],
+    ['boutique', L('Ropa', 'Clothing'), 'M8 4l4 2 4-2 5 4-3 3-2-1v10H8V10l-2 1-3-3z'],
+    ['taller', L('Taller mecánico', 'Auto repair'), 'M14 6a4 4 0 0 0-5 5L3 17l4 4 6-6a4 4 0 0 0 5-5l-3 2-3-3z'],
+    ['', L('Otro', 'Other'), 'M5 12h.1M12 12h.1M19 12h.1']
+  ];
+  var MAS = [['perfumeria', L('Perfumes', 'Perfume')], ['bienes_raices', L('Bienes raíces', 'Real estate')], ['fitness', L('Gimnasio', 'Gym')], ['otro', L('Ninguno de estos', 'None of these')]];
+  var HR = [L('Lunes a viernes de 9 a 5', 'Monday to Friday, 9 to 5'), L('Martes a sábado de 10 a 6', 'Tuesday to Saturday, 10 to 6'), L('Todos los días de 9 a 7', 'Every day, 9 to 7')];
+  var CH = [['WhatsApp', 'M4 20l1.5-4A8 8 0 1 1 9 19.2z'], ['Instagram', 'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM12 9a3 3 0 1 0 .1 0'], ['Facebook', 'M14 21v-8h3l1-4h-4V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8']];
+  var s = { giro: '', mas: false, negocio: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false }, paso = 1, vista = null, turno = 0, wa = true, box;
+  var $ = function (i) { return d.getElementById('ar-' + i); };
+  var track = function (n, p) { if (window.nTrack) window.nTrack(n, p); };
+
+  function marco(titulo, cuerpo, foco) {
+    box.innerHTML = '<div class="ar-top">' + (paso > 1 ? '<button type="button" class="ar-back" id="ar-back" aria-label="' + L('Atrás', 'Back') + '">' + ic('M15 5l-7 7 7 7') + '</button>' : '') +
+      '<b>' + (paso > 1 ? esc(s.negocio) : 'neuri.bots') + '</b><span class="ar-bar" role="img" aria-label="' + L('Paso ' + paso + ' de 3', 'Step ' + paso + ' of 3') + '">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= paso ? 'on' : '') + '"></i>'; }).join('') + '</span></div>' +
+      '<h3 tabindex="-1">' + titulo + '</h3>' + cuerpo;
+    if ($('back')) $('back').onclick = function () { ir(paso - 1); };
+    if (foco) { box.querySelector('h3').focus({ preventScroll: true }); W.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  function ir(n, quieto) {
+    paso = n; turno++;
+    [0, uno, dos, tres][n](!quieto);
+    if (!quieto) track('signup_step', { step: n, giro: s.giro, product: 'bots', flujo: 'rapida' });
+  }
+
+  function uno(foco) {
+    marco(L('¿Qué haces?', 'What do you do?'), '<p class="ar-p">' + L('Con esto tu asistente ya sabe qué te preguntan.', 'That tells your assistant what people ask you.') + '</p><div class="ar-gs" role="group" aria-label="' + L('Tipo de negocio', 'Type of business') + '">' +
+      G.map(function (g) { return '<button type="button" class="ar-g" data-g="' + g[0] + '" aria-pressed="' + (g[0] ? g[0] === s.giro : s.mas) + '">' + ic(g[2]) + '<span>' + g[1] + '</span></button>'; }).join('') + '</div>' +
+      '<div class="ar-qs" id="ar-mas" role="group" aria-label="' + L('Más tipos de negocio', 'More types of business') + '"' + (s.mas ? '' : ' hidden') + '>' + MAS.map(function (g) { return '<button type="button" class="ar-q" data-m="' + g[0] + '" aria-pressed="' + (g[0] === s.giro) + '">' + g[1] + '</button>'; }).join('') + '</div>' +
+      '<form id="ar-f1" novalidate><label for="ar-neg">' + L('¿Cómo se llama tu negocio?', "What's your business called?") + '</label><input class="ar-in" id="ar-neg" maxlength="80" autocomplete="organization" autocapitalize="words" enterkeyhint="next" value="' + esc(s.negocio) + '">' +
+      '<label for="ar-sit">' + L('Tu página web', 'Your website') + ' <span class="op">' + L('(opcional, de ahí tomamos más datos)', '(optional, we pull more details from it)') + '</span></label><input class="ar-in" id="ar-sit" maxlength="300" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" value="' + esc(s.sitio) + '">' +
+      '<p class="ar-err" id="ar-e" role="alert" hidden></p><button class="ar-go" id="ar-go">' + L('Ver a mi asistente', 'See my assistant') + '</button></form><p class="ar-n">' + L('Todavía no pedimos tarjeta', "We're not asking for a card yet") + '</p>', foco);
+    var pinta = function () {
+      box.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.g ? b.dataset.g === s.giro : s.mas); });
+      box.querySelectorAll('[data-m]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === s.giro); });
+      $('mas').hidden = !s.mas;
+    };
+    box.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { s.mas = !b.dataset.g; s.giro = b.dataset.g; $('e').hidden = true; pinta(); }; });
+    box.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { s.giro = b.dataset.m; $('e').hidden = true; pinta(); }; });
+    $('neg').oninput = function () { s.negocio = this.value; this.removeAttribute('aria-invalid'); };
+    $('sit').oninput = function () { s.sitio = this.value; };
+    $('f1').onsubmit = function (e) {
+      e.preventDefault(); s.negocio = s.negocio.trim();
+      var falta = !s.giro ? L('Elige qué haces.', 'Pick what you do.') : !s.negocio ? L('Escribe el nombre de tu negocio.', 'Type your business name.') : '';
+      if (falta) { $('e').textContent = falta; $('e').hidden = false; if (s.giro) { $('neg').setAttribute('aria-invalid', 'true'); $('neg').focus(); } else box.querySelector(s.mas ? '[data-m]' : '[data-g]').focus(); return; }
+      pedir($('go'), function () { ir(2); });
+    };
+  }
+
+  // Trae lo que contestaría su asistente con los datos que ya dio.
+  function pedir(boton, sigue) {
+    var t = boton.textContent; boton.disabled = true; boton.textContent = L('Armando…', 'Setting up…');
+    fetch(SD_ENDPOINT + '/alta/vista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ giro: s.giro, idioma: en ? 'en' : 'es', horario: s.horario }) })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (v) { vista = v; sigue(); }, function () {
+        boton.disabled = false; boton.textContent = t;
+        var e = $('e'); e.textContent = L('No pudimos cargarlo. Revisa tu conexión y toca otra vez.', "We couldn't load it. Check your connection and tap again."); e.hidden = false;
+      });
+  }
+
+  function platica(i) {
+    var r = ++turno, x = vista.respuestas[i], c = $('chat');
+    if (!x) { c.innerHTML = '<div class="ar-m b">' + L('Dime tu horario y te enseño cómo contesto.', "Tell me your hours and I'll show you how I reply.") + '</div>'; return; }
+    c.innerHTML = '<div class="ar-m c">' + esc(x.q) + '</div><div class="ar-m b ar-ty" aria-hidden="true"><i></i><i></i><i></i></div>';
+    setTimeout(function () { if (r !== turno || !$('chat')) return; c.innerHTML = '<div class="ar-m c">' + esc(x.q) + '</div><div class="ar-m b">' + esc(x.a) + '</div>'; }, 800);
+  }
+  function dos(foco, abre) {
+    var h = vista.faltaHorario && !s.horario;
+    marco(L('Así contesta por ti', 'This is how it replies for you'), '<p class="ar-p">' + L('Toca una pregunta, como si fueras tu cliente.', 'Tap a question, as if you were your customer.') + '</p><div class="ar-chat" id="ar-chat" aria-live="polite"></div><div class="ar-qs" role="group" aria-label="' + L('Preguntas de clientes', 'Customer questions') + '">' +
+      vista.respuestas.map(function (x, i) { return '<button type="button" class="ar-q" data-q="' + i + '">' + esc(x.q) + '</button>'; }).join('') + '</div>' +
+      (h ? '<form class="ar-h" id="ar-fh" novalidate><b>' + L('¿A qué hora abres?', 'When are you open?') + '</b><div class="ar-qs">' + HR.map(function (x) { return '<button type="button" class="ar-q" data-h="' + esc(x) + '">' + x + '</button>'; }).join('') + '</div><label for="ar-hor">' + L('O escríbelo', 'Or type it') + '</label><div class="ar-fila"><input class="ar-in" id="ar-hor" maxlength="160"><button class="ar-q">' + L('Listo', 'Done') + '</button></div></form>'
+        : s.horario ? '<div class="ar-h ok"><span>' + esc(s.horario) + '</span><button type="button" id="ar-ch">' + L('Cambiar', 'Change') + '</button></div>' : '') +
+      '<p class="ar-err" id="ar-e" role="alert" hidden></p><button type="button" class="ar-go" id="ar-go">' + L('Me gusta, seguir', 'I like it, continue') + '</button><p class="ar-n">' + L('Siempre avisa que es un asistente automático. Cambias lo que quieras después.', "It always says it's an automated assistant. You can change anything later.") + '</p>', foco);
+    box.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { platica(+b.dataset.q); }; });
+    var pon = function (v, b) {
+      if (!v) return; var antes = s.horario; s.horario = v;
+      pedir(b, function () {
+        // El servidor no aceptó ese texto (muy largo, con link…): se queda sin horario y se lo decimos.
+        if (vista.faltaHorario) { s.horario = antes; b.disabled = false; b.textContent = L('Listo', 'Done'); $('e').textContent = L('Escríbelo más corto, por ejemplo: lunes a sábado de 9 a 6.', 'Make it shorter, for example: Monday to Saturday, 9 to 6.'); $('e').hidden = false; return; }
+        dos(false, vista.respuestas.findIndex(function (x) { return x.a.indexOf(v) >= 0; }));
+      });
+    };
+    box.querySelectorAll('[data-h]').forEach(function (b) { b.onclick = function () { pon(b.dataset.h, b); }; });
+    if ($('fh')) $('fh').onsubmit = function (e) { e.preventDefault(); pon($('hor').value.trim(), this.querySelector('.ar-fila button')); };
+    if ($('ch')) $('ch').onclick = function () { s.horario = ''; pedir(this, function () { dos(false); $('hor').focus(); }); };
+    $('go').onclick = function () { ir(3); };
+    platica(abre > 0 ? abre : 0);
+  }
+
+  function tres(foco) {
+    var plan = old.querySelector('input[name=plan]:checked'), precio = plan ? plan.parentNode.querySelector('b').textContent : '';
+    marco(L('¿Dónde te escriben?', 'Where do people message you?'), '<p class="ar-p">' + L('Elige uno para empezar. Los demás los sumas después.', 'Pick one to start. Add the rest later.') + '</p><div class="ar-os" role="group" aria-label="' + L('Canal', 'Channel') + '">' +
+      CH.filter(function (c) { return wa || c[0] !== 'WhatsApp'; }).map(function (c) { return '<button type="button" class="ar-o" data-c="' + c[0] + '" aria-pressed="' + (c[0] === s.canal) + '">' + ic(c[1]) + '<span>' + c[0] + '</span></button>'; }).join('') + '</div>' +
+      '<form id="ar-f3" novalidate><label for="ar-wa">' + L('Tu celular', 'Your cell phone') + '</label><input class="ar-in" id="ar-wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" value="' + esc(s.wa) + '">' +
+      '<label for="ar-mail">' + L('Tu correo', 'Your email') + ' <span class="op">' + L('(ahí te llega tu link para entrar)', "(that's where your sign-in link goes)") + '</span></label><input class="ar-in" id="ar-mail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" value="' + esc(s.mail) + '">' +
+      '<div id="ar-per"></div><p class="ar-err" id="ar-e" role="alert" hidden></p><button class="ar-go" id="ar-go">' + L('Poner mi tarjeta y conectar', 'Add my card and connect') + '</button></form>' +
+      '<p class="ar-n">' + L('7 días gratis desde que lo prendes. Luego ', '7 days free from the day you turn it on. Then ') + esc(precio) + L(' al mes. Cancelas cuando quieras.', ' a month. Cancel anytime.') + '</p><div id="ar-priv"></div>', foco);
+    // El permiso y el aviso de privacidad son los mismos textos de la forma de siempre (una sola fuente).
+    var per = old.querySelector('#consent').closest('label').cloneNode(true), ck = per.querySelector('input'), pv = d.getElementById('privnote').cloneNode(true);
+    ck.id = 'ar-ok'; ck.removeAttribute('aria-describedby'); ck.name = ''; ck.checked = s.ok; pv.removeAttribute('id'); $('per').appendChild(per); $('priv').appendChild(pv);
+    ck.onchange = function () { s.ok = ck.checked; };
+    box.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { s.canal = b.dataset.c; box.querySelectorAll('[data-c]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
+    $('wa').oninput = function () { s.wa = this.value; this.removeAttribute('aria-invalid'); };
+    $('mail').oninput = function () { s.mail = this.value; this.removeAttribute('aria-invalid'); };
+    $('f3').onsubmit = function (e) {
+      e.preventDefault();
+      var di = function (t, el) { $('e').textContent = t; $('e').hidden = false; if (el) { if (el !== ck) el.setAttribute('aria-invalid', 'true'); el.focus(); } };
+      if (s.wa.replace(/\D/g, '').length < 10) return di(L('Revisa tu celular: son 10 dígitos.', 'Check your cell phone: it needs 10 digits.'), $('wa'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.mail.trim())) return di(L('Revisa tu correo.', 'Check your email.'), $('mail'));
+      if (!s.ok) return di(L('Falta tu permiso para usar estos datos.', 'We need your OK to use this information.'), ck);
+      mandar(di, plan);
+    };
+  }
+  function mandar(di, plan) {
+    var b = $('go'), t = b.textContent, dato = { rapida: true, aprobo: true, giroPre: s.giro, estilo: 'cercano', negocio: s.negocio, whatsapp: s.wa.trim(), correo: s.mail.trim(), donde: s.canal, consent: 'on', idioma: en ? 'en' : 'es', plan: plan ? plan.value : '', agenda: 'No' };
+    if (s.sitio.trim()) dato.sitio = s.sitio.trim();
+    if (s.horario) dato.horario = s.horario;
+    if (altaId) dato.id = altaId;
+    if (refCode) dato.ref = refCode;
+    if (srcCode) dato.origen = srcCode;
+    Object.keys(utm).forEach(function (k) { dato[k] = utm[k]; });
+    if (refHost) dato.referrer = 'https://' + refHost + '/';
+    dato.landing = location.pathname;
+    b.disabled = true; b.textContent = L('Guardando…', 'Saving…');
+    fetch(SD_ENDPOINT + '/intake', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dato) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) {
+        var j = r.j;
+        if (!r.ok) { b.disabled = false; b.textContent = t; return di(j.message || L('Revisa tus datos e intenta otra vez.', 'Check your details and try again.')); }
+        if (j.existing) return fin(L('Ese correo ya tiene un asistente', 'That email already has an assistant'), L('Te mandamos tu link para entrar. Revisa también spam.', 'We sent you your sign-in link. Check spam too.'), SD_ENDPOINT + '/entrar' + (en ? '?lang=en' : ''), L('Entrar', 'Sign in'));
+        track('signup_submitted', { giro: s.giro, product: 'bots', flujo: 'rapida' });
+        track('alta_recibida', { origen: srcCode || 'directo', meta: j.connect === 'open' ? 'open' : 'closed', product: 'bots', flujo: 'rapida', utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: utm.utm_campaign || '', referrer: refHost || '', canal: j.canal || '' });
+        if (j.connectUrl) { fin(L('Tu asistente está listo', 'Your assistant is ready'), L('Te llevamos a poner tu tarjeta. Hoy no se cobra nada.', "We're taking you to add your card. Nothing is charged today."), j.connectUrl, L('Continuar', 'Continue')); location.assign(j.connectUrl); return; }
+        fin(L('Recibimos tu alta', 'We got your sign-up'), L('Te mandamos un correo con el siguiente paso. Revisa también spam.', 'We emailed you the next step. Check spam too.'));
+      }).catch(function () { b.disabled = false; b.textContent = t; di(L('No se pudo guardar. Revisa tu conexión y toca otra vez.', "We couldn't save it. Check your connection and tap again.")); });
+  }
+  function fin(h, p, url, boton) {
+    box.innerHTML = '<h3 tabindex="-1">' + h + '</h3><p class="ar-p">' + p + '</p>' + (url ? '<p><a class="btn go" href="' + esc(url) + '">' + boton + '</a></p>' : '');
+    box.querySelector('h3').focus({ preventScroll: true });
+  }
+
+  function abrir() {
+    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/sd-alta-rapida.css?v=1217';
+    css.onload = function () {
+      // Si ya empezó a escribir en la forma de siempre, no se la quitamos.
+      if (['nombre', 'whatsapp', 'correo', 'negocio'].some(function (k) { return old.elements[k] && old.elements[k].value.trim(); }) && !q.get('correo')) return;
+      box = d.createElement('div'); box.className = 'ar ph-no-capture'; box.id = 'ar';
+      ['wizHead', 'f'].forEach(function (i) { d.getElementById(i).hidden = true; });
+      W.appendChild(box);
+      var sub = W.parentNode.querySelector('.sub'); if (sub) sub.textContent = L('Ve a tu asistente contestar antes de poner tu tarjeta.', 'See your assistant reply before you add your card.');
+      if (!wa) s.canal = 'Instagram';
+      s.mail = (q.get('correo') || '').trim().slice(0, 120);
+      ir(1, true);
+    };
+    d.head.appendChild(css);
+  }
+  fetch(SD_ENDPOINT + '/estado').then(function (r) { return r.ok ? r.json() : null; }).then(function (e) {
+    if (!e || !e.altaInmediata || e.altaInmediata.estado !== 'on') return;
+    wa = e.whatsapp === 'on'; abrir();
+  }).catch(function () {});
+})();

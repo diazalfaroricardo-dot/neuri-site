@@ -107,6 +107,7 @@ def header(brand, lang, alt, kind=""):
         nav = [a(home + "#como-funciona", "Cómo funciona" if es else "How it works", "nb-hide-sm"),
                a(home + "#precios", "Precios" if es else "Pricing", "nb-hide-sm"),
                a(home + "#preguntas", "Preguntas" if es else "FAQ", "nb-hide-sm"),
+               a(home + "newsroom/", "Newsroom", "nb-hide-sm"),  # newsroom-bots (17-dic)
                lang_link,
                a(f"https://sd.neuri.tech/entrar?lang={lang}", "Entrar" if es else "Sign in", "nb-in", " data-entrar"),
                a(home + ("#alta" if es else "#signup"), "Quiero mi asistente" if es else "Get my assistant", "nb-cta")]
@@ -148,6 +149,7 @@ def footer(brand, lang, alt, upd=""):
             ("/sigue-disponible/privacidad/" if es else "/en/still-available/privacy/", "Privacidad" if es else "Privacy"),
             ("/sigue-disponible/terminos/" if es else "/en/still-available/terms/", "Términos" if es else "Terms"),
             ("/sigue-disponible/hoja/" if es else "/en/still-available/sheet/", "Hoja de catálogo" if es else "Catalog sheet"),
+            ("/sigue-disponible/newsroom/" if es else "/en/still-available/newsroom/", "Newsroom"),
             ("mailto:hola@neuri.tech", "hola@neuri.tech")]
     elif brand == "bazar":
         word, links = 'neuri<span>.bazar</span>', [

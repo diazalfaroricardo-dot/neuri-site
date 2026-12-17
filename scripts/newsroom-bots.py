@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""newsroom-bots (17-dic-2026): Newsroom de neuri.bots — artículos sobre funciones, comparativas y
+cómo vender por mensajes, en español (/sigue-disponible/newsroom/) e inglés (/en/still-available/newsroom/).
+
+Pedido de Ricardo (17-dic): «una pestaña en neuri.bots y en neuri.tech, una especie de newsroom donde
+hablemos de neuri.bots, de los features, de cómo es mejor que la competencia, y que ayude a las IA que
+buscan en muchas páginas a encontrarnos».
+
+Para IA y buscadores: Article + BreadcrumbList en cada artículo, CollectionPage + ItemList en el índice,
+fecha visible, fuentes con fecha, feed Atom por idioma y (al publicar) entradas en llms.txt y sitemap.xml.
+
+VISTA PREVIA: PREVIA = True pone noindex y no toca sitemap ni llms.txt. Para publicar seguir
+docs/seo/newsroom-publicar.md.
+
+Reglas (las de las páginas «vs»): cada dato de un competidor sale de su sitio, centro de ayuda o blog
+oficial con la fecha de consulta; sin reseñas ni testimonios; neuri.bots solo dice lo que ya dice su landing.
+
+Uso: python3 scripts/newsroom-bots.py && python3 scripts/csp-meta.py
+"""
+import html, importlib.util, json, pathlib, re
+
+R = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("bc", R / "scripts/brand-chrome.py")
+bc = importlib.util.module_from_spec(spec); spec.loader.exec_module(bc)
+
+PREVIA = True
+ISO = "2026-12-17"
+FECHA = {"es": "17 de diciembre de 2026", "en": "December 17, 2026"}
+ORG = {"@type": "Organization", "@id": "https://neuri.tech/#org", "name": "Neuri LLC", "url": "https://neuri.tech/"}
+BASE = {"es": "sigue-disponible/newsroom/", "en": "en/still-available/newsroom/"}
+E = html.escape
+
+# ---------------------------------------------------------------------------------------------
+# Fuentes (consultadas el 17-dic-2026):
+#  ManyChat  help.manychat.com/hc/en-us/articles/25800228332572 (plan Pro): US$39 mes a mes o US$29 al mes
+#            pagando el año; hasta 2,500 contactos activos; hasta 3 canales; IA incluida; 2 lugares de bandeja,
+#            US$25 por lugar extra (máx. 3); contacto extra US$0.05 (mensual) o US$0.038 (anual).
+#            manychat.com/blog/manychat-pricing-is-changing: planes Free, Essential, Pro, Business, Advanced;
+#            cobro por plan + contactos activos del mes (se reinician cada mes, aun en planes anuales); ejemplo
+#            Essential US$17 con 250 contactos y US$0.10 por contacto extra; tope de excedente configurable;
+#            pagar el año ahorra «hasta 30 %».
+#            help.manychat.com/hc/en-us/articles/17961702404892 (TikTok): «Comment-to-Message Triggers» en
+#            «coming soon».
+#  neuri.bots /sigue-disponible/ y /sigue-disponible/vs-manychat/ (17-dic-2026): Básico US$49, Pro US$69, precio
+#            fijo sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta); Instagram,
+#            Messenger, WhatsApp y comentarios de TikTok; DMs de TikTok y SMS pronto; contesta desde tu hoja;
+#            listo en unos 15 min; se arma con el formulario o con tu propia IA; 7 días gratis, cobro el día 8.
+# ---------------------------------------------------------------------------------------------
+
+F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
+F_MC_BLOG = ("https://manychat.com/blog/manychat-pricing-is-changing/", "ManyChat Blog — Manychat pricing is changing")
+F_MC_TT = ("https://help.manychat.com/hc/en-us/articles/17961702404892-Use-cases-and-strategies-for-TikTok-automations-on-Manychat",
+           "ManyChat Help Center — TikTok automations")
+F_NB = {"es": ("https://neuri.tech/sigue-disponible/", "neuri.bots — precios y canales"),
+        "en": ("https://neuri.tech/en/still-available/", "neuri.bots — pricing and channels")}
+
+CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el día 8; si cancelas antes, no pagas.</p>'
+              '<p><a class="nr-btn" href="/sigue-disponible/#alta">Quiero mi asistente</a> '
+              '<a href="/sigue-disponible/#como-funciona">Ver cómo funciona</a></p></aside>'),
+       "en": ('<aside class="nr-cta"><p><b>Try it for 7 days.</b> You are charged on day 8; cancel before and you pay nothing.</p>'
+              '<p><a class="nr-btn" href="/en/still-available/#signup">Get my assistant</a> '
+              '<a href="/en/still-available/#como-funciona">See how it works</a></p></aside>')}
+
+# ── Artículos ─────────────────────────────────────────────────────────────────────────────────
+ART = [
+ {"id": "precios",
+  "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
+  "tema": {"es": "Comparativa", "en": "Comparison"},
+  "min": 5,
+  "about": ["ManyChat", "neuri.bots"],
+  "fuentes": [F_MC_PRO, F_MC_BLOG],
+  "es": {
+   "title": "ManyChat cambió sus precios en 2026: qué significa para tu negocio",
+   "desc": "ManyChat ahora cobra por contactos activos al mes. Te explicamos cómo funciona, cuánto puede subir tu factura en un mes bueno y qué alternativa tiene precio fijo.",
+   "lead": "Desde 2026, ManyChat cobra según cuántas personas te escriben cada mes. El mes que un video se te hace viral, tu factura sube. Justo cuando más te escriben.",
+   "body": """
+<h2>Qué cambió</h2>
+<p>ManyChat pasó a cinco planes (Free, Essential, Pro, Business y Advanced) y ahora cobra el plan <b>más</b> los contactos activos del mes. Un contacto activo es cualquier persona con la que tu bot platica ese mes. El conteo vuelve a cero cada mes, aunque pagues el año.</p>
+<p>El plan Pro, el que incluye WhatsApp e IA, cuesta <b>US$39 al mes</b> (US$29 si pagas el año) e incluye hasta <b>2,500 contactos activos</b> y hasta 3 canales. Cada contacto arriba de eso cuesta <b>US$0.05</b>. Cada lugar extra en la bandeja cuesta US$25 al mes.</p>
+<h2>Cuánto puede subir en un mes bueno</h2>
+<p>Ejemplo con números inventados: tu tienda tiene un mes normal de 1,800 personas escribiendo. Pagas US$39. Un reel pega y ese mes te escriben 6,000. Si te quedas en Pro, son 3,500 contactos extra × US$0.05 = US$175, más los US$39 del plan: <b>US$214 ese mes</b>.</p>
+<p>ManyChat deja poner un tope de excedente y avisa cuando te acercas al límite. Ayuda, pero el tope significa que, al llegar, tu bot deja de atender a esa gente o te toca subir de plan.</p>
+<h2>Cómo cobra neuri.bots</h2>
+<p>neuri.bots cobra un precio fijo por negocio: <b>US$49 al mes</b> el Básico y US$69 el Pro. No cuenta contactos ni mensajes (hasta 1,000 mensajes al día por cuenta). El mes viral cuesta lo mismo que el mes tranquilo.</p>
+<table class="nr-t"><tr><th scope="col"></th><th scope="col">ManyChat Pro</th><th scope="col">neuri.bots Básico</th></tr>
+<tr><th scope="row">Precio base</th><td>US$39 al mes (US$29 pagando el año)</td><td>US$49 al mes</td></tr>
+<tr><th scope="row">Contactos incluidos</th><td>2,500 activos al mes</td><td>Sin conteo de contactos</td></tr>
+<tr><th scope="row">Contacto extra</th><td>US$0.05 c/u</td><td>No aplica</td></tr>
+<tr><th scope="row">Mes con 6,000 personas</th><td>US$214 (ejemplo)</td><td>US$49</td></tr></table>
+<h2>¿Entonces cuál?</h2>
+<p>Si te escriben pocas personas y te gusta armar flujos, ManyChat puede salirte barato. Si vendes por DMs y tus meses suben y bajan, un precio fijo te deja crecer sin miedo a la factura. Para la comparación completa, lee <a href="/sigue-disponible/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
+"""},
+  "en": {
+   "title": "ManyChat changed its pricing in 2026: what it means for your business",
+   "desc": "ManyChat now bills by monthly active contacts. Here's how it works, how much a good month can cost you, and which alternative charges a flat price.",
+   "lead": "Since 2026, ManyChat bills by how many people message you each month. The month a video goes viral, your bill goes up. Right when the most people are writing.",
+   "body": """
+<h2>What changed</h2>
+<p>ManyChat moved to five plans (Free, Essential, Pro, Business and Advanced) and now bills the plan <b>plus</b> the month's active contacts. An active contact is anyone your bot talks to that month. The count resets every month, even on annual billing.</p>
+<p>Pro, the plan that includes WhatsApp and AI, costs <b>US$39 a month</b> (US$29 billed yearly) and includes up to <b>2,500 active contacts</b> and up to 3 channels. Each contact above that costs <b>US$0.05</b>. Each extra inbox seat costs US$25 a month.</p>
+<h2>How much a good month can cost</h2>
+<p>Example with made-up numbers: in a normal month 1,800 people message your shop. You pay US$39. A reel takes off and 6,000 people write that month. If you stay on Pro, that's 3,500 extra contacts × US$0.05 = US$175, plus the US$39 plan: <b>US$214 that month</b>.</p>
+<p>ManyChat lets you set an overage cap and warns you as you near the limit. That helps, but a cap means that once you hit it, your bot stops serving those people or you move up a plan.</p>
+<h2>How neuri.bots charges</h2>
+<p>neuri.bots charges a flat price per business: <b>US$49 a month</b> for Basic and US$69 for Pro. It doesn't count contacts or messages (up to 1,000 messages a day per account). The viral month costs the same as the quiet one.</p>
+<table class="nr-t"><tr><th scope="col"></th><th scope="col">ManyChat Pro</th><th scope="col">neuri.bots Basic</th></tr>
+<tr><th scope="row">Base price</th><td>US$39/month (US$29 billed yearly)</td><td>US$49/month</td></tr>
+<tr><th scope="row">Contacts included</th><td>2,500 active per month</td><td>No contact count</td></tr>
+<tr><th scope="row">Extra contact</th><td>US$0.05 each</td><td>Not applicable</td></tr>
+<tr><th scope="row">Month with 6,000 people</th><td>US$214 (example)</td><td>US$49</td></tr></table>
+<h2>So which one?</h2>
+<p>If few people message you and you enjoy building flows, ManyChat can be cheap. If you sell through DMs and your months go up and down, a flat price lets you grow without fearing the bill. For the full comparison, read <a href="/en/still-available/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
+"""}},
+
+ {"id": "ia",
+  "slug": {"es": "palabras-clave-vs-ia/", "en": "keywords-vs-ai/"},
+  "tema": {"es": "Cómo funciona", "en": "How it works"},
+  "min": 4,
+  "about": ["neuri.bots", "ManyChat"],
+  "fuentes": [F_MC_PRO],
+  "es": {
+   "title": "Tus clientes no escriben «PRECIO»: por qué los bots de palabras clave pierden ventas",
+   "desc": "La gente escribe «cuanto sale», «precio?» o «how much». Un bot de palabras clave no los entiende. Así contesta una IA que lee el mensaje completo.",
+   "lead": "La venta se gana o se pierde en el primer mensaje. Y casi nadie escribe la palabra exacta que tu bot está esperando.",
+   "body": """
+<h2>La venta se pierde en el primer mensaje</h2>
+<p>Un cliente ve tu video y escribe: <i>«oye cuanto sale el de la foto y si lo mandan a Houston?»</i>. Un bot de palabras clave busca «PRECIO» o «ENVÍO». No las encuentra. No contesta, o contesta otra cosa. Ese cliente ya se fue.</p>
+<h2>Cómo funcionan los bots de flujos</h2>
+<p>Herramientas como ManyChat se arman con disparadores: si alguien escribe una palabra o toca un botón, arranca un flujo. Funcionan muy bien para promociones tipo «comenta LINK y te lo mando». Su IA ayuda con preguntas más abiertas desde el plan Pro, pero el flujo lo sigues armando tú.</p>
+<p>La gente real no escribe como un flujo. Escribe con faltas, mezcla inglés y español, pregunta tres cosas en un mensaje y manda emojis en vez de palabras.</p>
+<h2>Cómo contesta neuri.bots</h2>
+<p>neuri.bots lee el mensaje completo, entiende qué quiere la persona y contesta con la información de tu negocio: lo que está en tu hoja de catálogo, tus precios, cómo entregas y cómo cobras.</p>
+<ul><li>«cuanto sale», «precio?», «how much» y «💰?» llevan a la misma respuesta.</li>
+<li>Si preguntan dos cosas, contesta las dos.</li>
+<li>Contesta en español o en inglés, según escriba tu cliente.</li>
+<li>Lo que no sabe no lo inventa: te lo pasa a ti para que decidas.</li></ul>
+<h2>Velocidad: la otra mitad de la venta</h2>
+<p>Quien pregunta por DM está listo para comprar en ese momento. neuri.bots contesta en segundos, de día y de noche, en Instagram, Facebook, WhatsApp y comentarios de TikTok. Y lo pausas con un toque cuando quieras contestar tú.</p>
+<h2>Sin armar flujos</h2>
+<p>No tienes que adivinar qué palabras va a usar tu cliente. Llenas tu hoja con tus piezas, precios, entregas y pagos, conectas tu cuenta y queda listo en unos 15 minutos. Si ya usas Claude o ChatGPT, lo puedes armar platicando con tu propia IA.</p>
+"""},
+  "en": {
+   "title": "Your customers don't type “PRICE”: why keyword bots lose sales",
+   "desc": "People type “how much”, “price?” or “cuanto sale”. A keyword bot doesn't get it. Here's how an AI that reads the whole message answers.",
+   "lead": "The sale is won or lost on the first message. And almost nobody types the exact word your bot is waiting for.",
+   "body": """
+<h2>The sale is lost on the first message</h2>
+<p>A customer sees your video and writes: <i>“hey how much is the one in the pic and do u ship to Houston?”</i>. A keyword bot looks for “PRICE” or “SHIPPING”. It doesn't find them. It stays quiet or answers something else. That customer is gone.</p>
+<h2>How flow bots work</h2>
+<p>Tools like ManyChat are built on triggers: when someone types a word or taps a button, a flow starts. They work great for “comment LINK and I'll send it” promos. Their AI helps with open questions from the Pro plan up, but you still build the flow.</p>
+<p>Real people don't write like a flow. They make typos, mix English and Spanish, ask three things in one message and send emojis instead of words.</p>
+<h2>How neuri.bots answers</h2>
+<p>neuri.bots reads the whole message, works out what the person wants and answers with your business's information: what's on your catalog sheet, your prices, how you deliver and how you get paid.</p>
+<ul><li>“how much”, “price?”, “cuanto sale” and “💰?” all lead to the same answer.</li>
+<li>If they ask two things, it answers both.</li>
+<li>It replies in English or Spanish, depending on how your customer writes.</li>
+<li>It doesn't make things up: what it doesn't know goes to you to decide.</li></ul>
+<h2>Speed: the other half of the sale</h2>
+<p>Someone asking by DM is ready to buy right then. neuri.bots answers in seconds, day and night, on Instagram, Facebook, WhatsApp and TikTok comments. And you pause it with one tap whenever you want to reply yourself.</p>
+<h2>No flows to build</h2>
+<p>You don't have to guess which words your customer will use. Fill in your sheet with your items, prices, delivery and payment, connect your account and it's ready in about 15 minutes. If you already use Claude or ChatGPT, you can set it up by chatting with your own AI.</p>
+"""}},
+
+ {"id": "tiktok",
+  "slug": {"es": "comentarios-tiktok-automaticos/", "en": "auto-reply-tiktok-comments/"},
+  "tema": {"es": "TikTok", "en": "TikTok"},
+  "min": 4,
+  "about": ["TikTok", "neuri.bots", "ManyChat"],
+  "fuentes": [F_MC_TT],
+  "es": {
+   "title": "Cómo contestar comentarios de TikTok en automático sin poner tu cuenta en riesgo",
+   "desc": "En TikTok la venta empieza en los comentarios. Qué herramientas los contestan hoy, cuáles todavía no, y buenas prácticas para no tener problemas con la plataforma.",
+   "lead": "En TikTok, la pregunta «¿cuánto cuesta?» casi nunca llega por DM. Llega en los comentarios de tu video, frente a todos, y se pierde entre cientos.",
+   "body": """
+<h2>La venta en TikTok empieza en los comentarios</h2>
+<p>Cuando un video pega, los comentarios se llenan de preguntas: precio, tallas, envíos, dónde comprar. Cada pregunta sin contestar es una venta que se enfría, y también una señal para quien lee después de que nadie atiende.</p>
+<h2>Qué hacen las herramientas hoy</h2>
+<p>ManyChat ya trabaja con mensajes directos de TikTok. En su centro de ayuda, los disparadores desde comentarios («Comment-to-Message Triggers») siguen en la lista de <i>coming soon</i>, consultado el 17 de diciembre de 2026.</p>
+<p>neuri.bots ya contesta <b>comentarios de TikTok</b>, además de Instagram, Facebook y WhatsApp. Los DMs de TikTok vienen pronto. Contesta con la información de tu hoja, así que la respuesta al «¿cuánto?» sale con tu precio real.</p>
+<h2>Buenas prácticas para no arriesgar tu cuenta</h2>
+<ol><li><b>Contesta lo que preguntaron.</b> Una respuesta útil y corta vale más que un texto de venta pegado en cada comentario.</li>
+<li><b>No repitas el mismo texto.</b> Respuestas idénticas en cientos de comentarios parecen spam.</li>
+<li><b>Cuidado con los links.</b> No llenes los comentarios de enlaces; lleva la plática a donde tu cliente pueda comprar con calma.</li>
+<li><b>No mandes DMs en frío.</b> Escribe primero solo a quien te escribió o te comentó.</li>
+<li><b>Ten un botón de pausa.</b> Si algo se ve raro, poder pausar el canal en un toque te protege.</li></ol>
+<p>neuri.bots se conecta por las vías oficiales de cada plataforma, se pausa con un toque y te pasa a ti lo que no sabe contestar. Las reglas de TikTok cambian; revisa sus Normas de la comunidad antes de automatizar cualquier cosa.</p>
+"""},
+  "en": {
+   "title": "How to auto-reply to TikTok comments without putting your account at risk",
+   "desc": "On TikTok, the sale starts in the comments. Which tools answer them today, which don't yet, and good practices to stay out of trouble with the platform.",
+   "lead": "On TikTok, “how much?” rarely arrives by DM. It shows up in your video's comments, in front of everyone, and gets lost among hundreds.",
+   "body": """
+<h2>On TikTok, the sale starts in the comments</h2>
+<p>When a video takes off, the comments fill with questions: price, sizes, shipping, where to buy. Every unanswered question is a sale cooling off, and a signal to everyone reading later that nobody is home.</p>
+<h2>What the tools do today</h2>
+<p>ManyChat already works with TikTok direct messages. In its help center, comment triggers (“Comment-to-Message Triggers”) are still listed as <i>coming soon</i>, as checked on December 17, 2026.</p>
+<p>neuri.bots already answers <b>TikTok comments</b>, plus Instagram, Facebook and WhatsApp. TikTok DMs are coming soon. It answers from your sheet, so the reply to “how much?” carries your real price.</p>
+<h2>Good practices to keep your account safe</h2>
+<ol><li><b>Answer what they asked.</b> A short, useful reply beats a sales pitch pasted under every comment.</li>
+<li><b>Don't repeat the same text.</b> Identical replies on hundreds of comments look like spam.</li>
+<li><b>Go easy on links.</b> Don't flood comments with links; move the conversation to where your customer can buy calmly.</li>
+<li><b>No cold DMs.</b> Only message people who wrote or commented first.</li>
+<li><b>Keep a pause button.</b> If something looks off, pausing the channel in one tap protects you.</li></ol>
+<p>neuri.bots connects through each platform's official channels, pauses with one tap and hands you whatever it can't answer. TikTok's rules change; check its Community Guidelines before automating anything.</p>
+"""}},
+]
+
+GUIAS = {"es": [("/sigue-disponible/vs-manychat/", "neuri.bots vs ManyChat", "Precio, canales y cómo se arma, lado a lado."),
+                 ("/sigue-disponible/alternativas-manychat/", "Alternativas a ManyChat en español", "Seis opciones con precios y para quién conviene cada una."),
+                 ("/novedades/", "Novedades de Neuri", "Lo que salió, con fecha.")],
+         "en": [("/en/still-available/vs-manychat/", "neuri.bots vs ManyChat", "Price, channels and setup, side by side."),
+                ("/en/still-available/manychat-alternatives/", "ManyChat alternatives", "Six options with prices and who each one fits."),
+                ("/en/whats-new/", "What's new at Neuri", "What shipped, with dates.")]}
+
+CSS = ("<style>"
+       ".nr-crumb{font-size:13px;color:var(--muted,#6A6F69);margin:0 0 18px}.nr-crumb a{color:inherit}"
+       ".nr-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted,#6A6F69);margin:6px 0 28px}"
+       ".nr-tag{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:500;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:3px 10px}"
+       ".nr-grid{display:grid;gap:14px;grid-template-columns:1fr;margin:8px 0 40px;padding:0;list-style:none}"
+       "@media(min-width:640px){.nr-grid{grid-template-columns:repeat(2,1fr)}.nr-grid .nr-first{grid-column:1/-1}}"
+       ".nr-card{position:relative;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;background:#fff;border:1px solid #E4E2DB;border-radius:18px;padding:22px;"
+       "transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}"
+       ".nr-card:hover{transform:translateY(-3px);box-shadow:0 40px 80px -60px rgba(5,8,13,.35)}"
+       ".nr-card h3{font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:500;margin:4px 0 0}"
+       ".nr-first h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em}"
+       ".nr-card h3 a{color:#05080D;text-decoration:none}.nr-card h3 a::after{content:'';position:absolute;inset:0;border-radius:18px}"
+       ".nr-card h3 a:focus-visible{outline:none}.nr-card:focus-within{outline:2px solid #0B5E3A;outline-offset:3px}"
+       ".nr-card p{margin:0;color:#3D423E}.nr-card .nr-meta{margin:auto 0 0}"
+       ".nr-list{list-style:none;padding:0;margin:8px 0 40px;border-top:1px solid #E4E2DB}"
+       ".nr-list li{border-bottom:1px solid #E4E2DB;padding:14px 0}.nr-list a{font-weight:500}.nr-list span{display:block;color:#6A6F69;font-size:14.5px}"
+       ".nr-t{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:15px}.nr-t th,.nr-t td{text-align:left;padding:10px 8px;border-bottom:1px solid #E4E2DB;vertical-align:top}"
+       ".nr-t thead th,.nr-t tr:first-child th{font-weight:500;color:#05080D}.nr-t td{font-variant-numeric:tabular-nums}"
+       ".nr-cta{background:#fff;border:1px solid #E4E2DB;border-radius:18px;padding:22px;margin:36px 0}"
+       ".nr-cta p{margin:.2em 0 .6em}.nr-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#05080D;color:#fff!important;text-decoration:none;font-weight:500;font-size:14px;margin-right:14px}"
+       ".nr-fuentes{font-size:13.5px;color:#6A6F69}"
+       "@media(prefers-reduced-motion:reduce){.nr-card{transition:none}.nr-card:hover{transform:none}}"
+       "@media(max-width:560px){.nr-t{font-size:14px}.nr-t th,.nr-t td{padding:8px 4px}}"
+       "</style>")
+
+T = {"es": {"news": "Newsroom", "h1": "Newsroom de neuri.bots",
+            "lead": "Artículos sobre cómo vender por mensajes, qué hace neuri.bots y cómo se compara con otras herramientas. Con fuentes y fecha.",
+            "art": "Artículos", "guias": "Comparativas y guías", "min": "min de lectura", "pub": "Publicado el",
+            "fuentes": "Fuentes", "consult": "consultado el", "home": "neuri.bots", "feed": "Suscríbete por RSS",
+            "desc": "Artículos de neuri.bots: cómo vender por DMs de Instagram, Facebook, WhatsApp y TikTok, funciones y comparativas con ManyChat y otras herramientas."},
+     "en": {"news": "Newsroom", "h1": "neuri.bots Newsroom",
+            "lead": "Articles on selling through messages, what neuri.bots does and how it compares with other tools. With sources and dates.",
+            "art": "Articles", "guias": "Comparisons and guides", "min": "min read", "pub": "Published",
+            "fuentes": "Sources", "consult": "checked", "home": "neuri.bots", "feed": "Subscribe via RSS",
+            "desc": "neuri.bots articles: how to sell through Instagram, Facebook, WhatsApp and TikTok DMs, features and comparisons with ManyChat and other tools."}}
+
+
+def head(lang, url, alt_url, title, desc, ld, kind="article"):
+    es_url, en_url = (url, alt_url) if lang == "es" else (alt_url, url)
+    og = f'https://neuri.tech/assets/og/{bc.OG[("bots", lang)]}.png'
+    robots = '<meta name="robots" content="noindex">\n' if PREVIA else ""
+    feed = "https://neuri.tech/" + BASE[lang] + "feed.xml"
+    return (f'<!doctype html>\n<html lang="{lang}" data-brand="bots">\n<head>\n'
+            f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title>'
+            f'<meta name="description" content="{E(desc)}">\n{robots}<link rel="canonical" href="{url}">\n'
+            f'<link rel="alternate" hreflang="en-US" href="{en_url}">\n<link rel="alternate" hreflang="es-US" href="{es_url}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{en_url}">\n'
+            f'<link rel="alternate" type="application/atom+xml" title="{T[lang]["h1"]}" href="{feed}">\n'
+            f'<meta property="og:type" content="{kind}"><meta property="og:site_name" content="Neuri"><meta property="og:locale" content="{"es_US" if lang == "es" else "en_US"}">\n'
+            f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}">\n'
+            + (f'<meta property="article:published_time" content="{ISO}">\n' if kind == "article" else "")
+            + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+            '<script src="/assets/analytics.js" defer></script>\n</head>\n<body>\n')
+
+
+def write(rel, lang, alt_rel, h, content):
+    f = R / rel / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(h + "<main>\n<!--contenido-->\n" + CSS + "\n" + content + "<!--/contenido-->\n</main>\n"
+                 f'<footer><span data-actualizado>{"Actualizado el" if lang == "es" else "Updated"} '
+                 f'<time datetime="{ISO}">{FECHA[lang]}</time></span></footer>\n</body>\n</html>\n', encoding="utf-8")
+    bc.build(rel, ("bots", lang, "/" + alt_rel, "doc"))
+
+
+def crumbs(lang, items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def url_of(lang, a=None):
+    return "https://neuri.tech/" + BASE[lang] + (a["slug"][lang] if a else "")
+
+
+def build_article(a, lang):
+    other = "en" if lang == "es" else "es"
+    c, t = a[lang], T[lang]
+    url, alt = url_of(lang, a), url_of(other, a)
+    land = F_NB[lang][0]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": c["title"], "description": c["desc"], "url": url, "mainEntityOfPage": url,
+         "inLanguage": lang, "datePublished": ISO, "dateModified": ISO, "author": ORG, "publisher": ORG,
+         "image": f'https://neuri.tech/assets/og/{bc.OG[("bots", lang)]}.png',
+         "isPartOf": {"@type": "CollectionPage", "url": url_of(lang), "name": t["h1"]},
+         "about": [{"@type": "SoftwareApplication", "name": n, "applicationCategory": "BusinessApplication"} for n in a["about"] if n != "TikTok"],
+         "citation": [u for u, _ in a["fuentes"]]},
+        crumbs(lang, [(t["home"], land), (t["news"], url_of(lang)), (c["title"], url)])]}
+    fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {FECHA[lang]}</li>' for u, n in a["fuentes"])
+    fuentes += f'<li><a href="{F_NB[lang][0]}">{F_NB[lang][1]}</a> — {t["consult"]} {FECHA[lang]}</li>'
+    content = (f'<p class="nr-crumb"><a href="/{BASE[lang]}">{t["news"]}</a> / {a["tema"][lang]}</p>\n'
+               f'<h1>{c["title"]}</h1>\n<p class="lead">{c["lead"]}</p>\n'
+               f'<p class="nr-meta"><span class="nr-tag">{a["tema"][lang]}</span><span>{t["pub"]} <time datetime="{ISO}">{FECHA[lang]}</time></span>'
+               f'<span>{a["min"]} {t["min"]}</span><span>Neuri</span></p>\n'
+               f'<article>{c["body"]}</article>\n{CTA[lang]}\n'
+               f'<section><h2>{t["fuentes"]}</h2><ul class="nr-fuentes">{fuentes}</ul></section>\n')
+    write(BASE[lang] + a["slug"][lang], lang, BASE[other] + a["slug"][other],
+          head(lang, url, alt, c["title"] + " · neuri.bots", c["desc"], ld), content)
+
+
+def build_index(lang):
+    other = "en" if lang == "es" else "es"
+    t = T[lang]
+    url = url_of(lang)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": t["h1"], "description": t["desc"], "url": url, "inLanguage": lang,
+         "publisher": ORG, "dateModified": ISO,
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": url_of(lang, a), "name": a[lang]["title"]} for i, a in enumerate(ART)]}},
+        crumbs(lang, [(t["home"], F_NB[lang][0]), (t["news"], url)])]}
+    cards = "".join(
+        f'<li class="nr-card{" nr-first" if i == 0 else ""}"><span class="nr-tag">{a["tema"][lang]}</span>'
+        f'<h3><a href="/{BASE[lang]}{a["slug"][lang]}">{a[lang]["title"]}</a></h3><p>{a[lang]["desc"]}</p>'
+        f'<p class="nr-meta"><time datetime="{ISO}">{FECHA[lang]}</time><span>{a["min"]} {t["min"]}</span></p></li>'
+        for i, a in enumerate(ART))
+    guias = "".join(f'<li><a href="{h}">{n}</a><span>{d}</span></li>' for h, n, d in GUIAS[lang])
+    content = (f'<h1>{t["h1"]}</h1>\n<p class="lead">{t["lead"]}</p>\n'
+               f'<h2>{t["art"]}</h2>\n<ul class="nr-grid">{cards}</ul>\n'
+               f'<h2>{t["guias"]}</h2>\n<ul class="nr-list">{guias}</ul>\n'
+               f'<p class="nr-fuentes"><a href="/{BASE[lang]}feed.xml">{t["feed"]}</a></p>\n{CTA[lang]}\n')
+    write(BASE[lang], lang, BASE[other], head(lang, url, url_of(other), t["h1"], t["desc"], ld, "website"), content)
+
+
+def build_feed(lang):
+    t = T[lang]
+    entries = "".join(
+        f'<entry><title>{E(a[lang]["title"])}</title><link href="{url_of(lang, a)}"/><id>{url_of(lang, a)}</id>'
+        f'<published>{ISO}T12:00:00Z</published><updated>{ISO}T12:00:00Z</updated><summary>{E(a[lang]["desc"])}</summary></entry>\n'
+        for a in ART)
+    (R / BASE[lang] / "feed.xml").write_text(
+        f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">\n'
+        f'<title>{t["h1"]}</title><link href="{url_of(lang)}"/><link rel="self" href="{url_of(lang)}feed.xml"/>'
+        f'<id>{url_of(lang)}</id><updated>{ISO}T12:00:00Z</updated><author><name>Neuri LLC</name></author>\n{entries}</feed>\n',
+        encoding="utf-8")
+
+
+if __name__ == "__main__":
+    for lang in ("es", "en"):
+        for a in ART:
+            build_article(a, lang)
+        build_index(lang)
+        build_feed(lang)

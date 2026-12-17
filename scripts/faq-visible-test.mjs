@@ -14,6 +14,9 @@ for (const path of ["/sigue-disponible/", "/en/still-available/", "/bazar/", "/e
     p.on("pageerror", (e) => errs.push(e.message));
     await p.goto(`${BASE}${path}?t=${Date.now()}`, { waitUntil: "networkidle" });
     await p.waitForTimeout(800);
+    // bots-movil-super-clean-1216: en celular la landing de bots enseña 5 preguntas y el resto tras «Ver todas las preguntas».
+    // Se toca como lo haría una persona: si el botón falta o no abre, la prueba falla.
+    if (w < 760 && !path.includes("bazar")) await p.locator('[data-mv-clase="todas"]').click({ timeout: 5000 }).catch((e) => errs.push(`no se pudo tocar «Ver todas las preguntas»: ${e.message.split("\n")[0]}`));
     const r = await p.evaluate(() => {
       const qs = [];
       for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {

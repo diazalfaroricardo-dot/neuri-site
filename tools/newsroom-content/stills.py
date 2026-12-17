@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Piezas fijas (carruseles 1080x1350 e imágenes) a partir de los artículos del Newsroom de neuri.bots.
+Estilo aprobado por Ricardo el 5-dic: fondo sólido del color de marca + objeto de producto (celular, recibo,
+tarjeta de comentarios), Geist, CTA por marca. Salida: html/<pieza>-<n>.html → render.mjs → png/."""
+import html, json, pathlib
+
+D = pathlib.Path(__file__).parent
+(D / "html").mkdir(exist_ok=True)
+E = html.escape
+
+CSS = """
+@font-face{font-family:Geist;src:url(../fonts/geist-latin-wght.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:GeistMono;src:url(../fonts/geist-mono-latin-wght.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Geist,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.g{background:radial-gradient(1100px 800px at 80% -10%,#167A4F 0%,#0B5E3A 55%,#084A2E 100%);color:#fff}
+.c{background:#F6F4EE;color:#05080D}
+.k{background:radial-gradient(1000px 700px at 20% 0%,#16202A 0%,#05080D 70%);color:#fff}
+.pad{position:absolute;inset:0;padding:88px 84px}
+.top{display:flex;justify-content:space-between;align-items:center;font:500 24px GeistMono,monospace;letter-spacing:.02em;opacity:.72}
+.mark{display:flex;align-items:center;gap:12px;font:700 30px Geist;letter-spacing:-.02em;opacity:1}
+.mark i{width:34px;height:34px;border-radius:10px;background:#8FE0B4;display:inline-block;position:relative}
+.c .mark i{background:#0B5E3A}
+.mark i::after{content:"";position:absolute;left:9px;top:9px;width:16px;height:13px;border-radius:4px 4px 4px 1px;background:#0B5E3A}
+.c .mark i::after{background:#F6F4EE}
+.mark b{font-weight:700}.mark span{color:#8FE0B4}.c .mark span{color:#0B5E3A}
+h1{font-weight:600;font-size:96px;line-height:.98;letter-spacing:-.045em;max-width:900px}
+h2{font-weight:600;font-size:76px;line-height:1.02;letter-spacing:-.04em;max-width:900px}
+.sub{font-size:36px;line-height:1.3;letter-spacing:-.01em;max-width:840px;opacity:.86;margin-top:28px}
+.src{position:absolute;left:84px;bottom:72px;font:400 22px GeistMono;opacity:.62;max-width:900px}
+.mint{color:#8FE0B4}.green{color:#0B5E3A}
+.obj{position:absolute;filter:drop-shadow(0 60px 80px rgba(0,0,0,.38)) drop-shadow(0 12px 18px rgba(0,0,0,.18))}
+.c .obj{filter:drop-shadow(0 50px 70px rgba(5,8,13,.18)) drop-shadow(0 10px 16px rgba(5,8,13,.08))}
+/* recibo */
+.rc{width:520px;background:#FFFDF8;color:#05080D;padding:44px 40px 54px;font:500 25px GeistMono;
+  -webkit-mask:radial-gradient(14px at 50% 100%,#0000 98%,#000) 50% 100%/36px 100% repeat-x}
+.rc .t{font:600 30px Geist;letter-spacing:-.02em;margin-bottom:6px}
+.rc .s{font-size:20px;color:#56635C;margin-bottom:26px}
+.rc .l{display:flex;justify-content:space-between;padding:12px 0;border-top:2px dashed #D8D6CF}
+.rc .tot{display:flex;justify-content:space-between;padding-top:20px;margin-top:8px;border-top:3px solid #05080D;font:700 40px Geist;letter-spacing:-.02em}
+.rc .note{margin-top:22px;font-size:18px;color:#56635C}
+/* celular */
+.ph{width:470px;height:960px;border-radius:72px;background:#05080D;padding:16px}
+.ph .sc{width:100%;height:100%;border-radius:58px;background:#F2F1EC;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.ph .bar{height:120px;background:#fff;border-bottom:1px solid #E1E3DC;display:flex;align-items:flex-end;gap:14px;padding:0 26px 18px;font:600 24px Geist;color:#05080D}
+.ph .av{width:44px;height:44px;border-radius:50%;background:#0B5E3A}
+.ph .bar small{display:block;font:400 17px Geist;color:#56635C}
+.ph .ms{flex:1;padding:26px 20px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end}
+.b{max-width:82%;padding:16px 20px;border-radius:26px;font:400 23px/1.32 Geist;color:#05080D}
+.b.in{background:#fff;align-self:flex-start;border-bottom-left-radius:8px}
+.b.out{background:#0B5E3A;color:#fff;align-self:flex-end;border-bottom-right-radius:8px}
+.b.wait{background:#fff;color:#8A938D;align-self:flex-end;font-style:italic}
+.tag{display:inline-block;font:500 16px GeistMono;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+/* comentarios */
+.cm{width:640px;background:#fff;color:#05080D;border-radius:36px;padding:34px 34px 20px}
+.cm .h{font:600 24px Geist;margin-bottom:18px;display:flex;justify-content:space-between}
+.cm .h span{font-weight:400;color:#56635C}
+.cr{display:flex;gap:16px;padding:14px 0}
+.cr .a{width:48px;height:48px;border-radius:50%;flex:none}
+.cr b{display:block;font:600 19px Geist;color:#56635C;margin-bottom:2px}
+.cr p{font:400 24px/1.3 Geist}
+.cr.rep{margin-left:64px}
+.cr.rep .a{background:#0B5E3A}
+.cr.rep b{color:#0B5E3A}
+.chips{display:flex;flex-wrap:wrap;gap:16px;max-width:880px}
+.chip{font:500 38px Geist;letter-spacing:-.02em;padding:18px 30px;border-radius:999px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.22)}
+.c .chip{background:#fff;border-color:#E1E3DC}
+.chip.x{text-decoration:line-through;opacity:.5}
+ol.rules{list-style:none;counter-reset:r;display:grid;gap:26px;margin-top:56px;max-width:900px}
+ol.rules li{counter-increment:r;display:flex;gap:26px;font:500 36px/1.25 Geist;letter-spacing:-.015em}
+ol.rules li::before{content:counter(r,decimal-leading-zero);font:500 26px GeistMono;color:#0B5E3A;padding-top:8px;flex:none}
+.cta{display:inline-flex;align-items:center;gap:16px;margin-top:48px;background:#fff;color:#05080D;font:600 34px Geist;padding:26px 40px;border-radius:999px}
+.g .cta{background:#fff}.c .cta{background:#05080D;color:#fff}
+.url{margin-top:28px;font:500 26px GeistMono;opacity:.75}
+.b.bot{background:#E4E3DE;color:#56635C;align-self:flex-end;border-bottom-right-radius:8px}
+.ap{padding:30px 26px;display:flex;flex-direction:column;gap:16px;background:#F6F4EE;flex:1}
+.ap .nh{font:600 20px Geist;color:#0B5E3A}.ap h4{font:600 32px/1.1 Geist;letter-spacing:-.03em;color:#05080D}
+.ap .ln{height:14px;border-radius:7px;background:#E1E3DC}.ap .ln.s{width:70%}
+.ap .btn{margin-top:10px;align-self:flex-start;background:#05080D;color:#fff;font:600 19px Geist;padding:12px 20px;border-radius:999px}
+.meter{width:560px;background:#fff;color:#05080D;border-radius:32px;padding:34px}
+.meter .t{font:500 22px GeistMono;color:#56635C}.meter .n{font:600 84px Geist;letter-spacing:-.04em;margin:6px 0 18px}
+.meter .bar{height:22px;border-radius:11px;background:#E3EFE7;position:relative;overflow:visible}
+.meter .bar i{position:absolute;left:0;top:0;height:22px;border-radius:11px;background:#0B5E3A;width:42%}
+.meter .bar u{position:absolute;left:42%;top:0;height:22px;border-radius:0 11px 11px 0;background:#9A3D12;width:58%;text-decoration:none}
+.meter .lg{display:flex;justify-content:space-between;margin-top:14px;font:500 20px GeistMono;color:#56635C}
+.bub{position:absolute;background:#fff;color:#05080D;font:500 44px Geist;letter-spacing:-.02em;padding:22px 34px;border-radius:40px 40px 40px 10px}
+"""
+
+
+def page(bg, body, n=None, tot=None, src=None):
+    top = (f'<div class="top"><div class="mark"><i></i><b>neuri<span>.bots</span></b></div>'
+           f'<div>{"Newsroom" if n is None else f"{n:02d} / {tot:02d}"}</div></div>')
+    s = f'<div class="src">{src}</div>' if src else ""
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head>'
+            f'<body class="{bg}"><div class="pad">{top}{body}</div>{s}</body></html>')
+
+
+def receipt(title, sub, lines, total, note=""):
+    ls = "".join(f'<div class="l"><span>{E(a)}</span><span>{E(b)}</span></div>' for a, b in lines)
+    return (f'<div class="rc"><div class="t">{E(title)}</div><div class="s">{E(sub)}</div>{ls}'
+            f'<div class="tot"><span>Total</span><span>{E(total)}</span></div>'
+            + (f'<div class="note">{E(note)}</div>' if note else "") + '</div>')
+
+
+def phone(name, msgs, status="en línea"):
+    ms = "".join(f'<div class="b {k}">{t}</div>' for k, t in msgs)
+    return (f'<div class="ph"><div class="sc"><div class="bar"><div class="av"></div><div>{E(name)}<small>{E(status)}</small></div></div>'
+            f'<div class="ms">{ms}</div></div></div>')
+
+
+def art_phone(tag, title):
+    return (f'<div class="ph"><div class="sc"><div class="bar"><div class="av"></div><div>neuri.tech<small>Newsroom</small></div></div>'
+            f'<div class="ap"><span class="tag">{E(tag)}</span><h4>{E(title)}</h4><div class="ln"></div><div class="ln"></div><div class="ln s"></div>'
+            f'<div class="ln"></div><div class="ln s"></div><div class="btn">Quiero mi asistente</div></div></div></div>')
+
+
+def comments(title, rows):
+    rs = ""
+    for who, txt, col, rep in rows:
+        rs += (f'<div class="cr{" rep" if rep else ""}"><div class="a" style="background:{col}"></div>'
+               f'<div><b>{E(who)}</b><p>{txt}</p></div></div>')
+    return f'<div class="cm"><div class="h">{E(title)}</div>{rs}</div>'
+
+
+SRC_MC = "Fuente: centro de ayuda de ManyChat (plan Pro), consultado el 17-dic-2026."
+ART = "neuri.tech › Newsroom"
+OUT = {}
+
+# ── A. Precios de ManyChat ──────────────────────────────────────────────────
+viral = receipt("ManyChat Pro", "Mes viral · 6,000 personas te escriben",
+                [("Plan Pro", "US$39.00"), ("2,500 contactos incluidos", "US$0.00"), ("3,500 extra × US$0.05", "US$175.00")],
+                "US$214.00", "Ejemplo con números inventados.")
+fijo = receipt("neuri.bots Básico", "Mes viral · 6,000 personas te escriben",
+               [("Plan Básico", "US$49.00"), ("Contactos", "Sin conteo"), ("Cobro por mensaje", "US$0.00")],
+               "US$49.00", "Precio fijo por negocio.")
+OUT["a-car"] = [
+    page("g", '<div style="margin-top:120px"><h1>Tu mes viral no debería costarte más.</h1>'
+              '<p class="sub">ManyChat cambió cómo cobra en 2026. Esto es lo que significa para tu negocio.</p></div>'
+              f'<div class="obj" style="right:-60px;bottom:-140px;transform:rotate(-7deg)">{viral}</div>', 1, 5),
+    page("c", '<div style="margin-top:110px"><h2>ManyChat ahora cobra por <span class="green">contacto activo</span>.</h2>'
+              '<p class="sub">Cada persona con la que tu bot platica en el mes cuenta. El plan Pro cuesta US$39 al mes e incluye 2,500. Cada contacto extra: US$0.05.</p></div>'
+              '<div class="obj" style="left:84px;bottom:170px"><div class="meter"><div class="t">Contactos activos · mes viral</div><div class="n">6,000</div>'
+              '<div class="bar"><i></i><u></u></div><div class="lg"><span>2,500 incluidos</span><span>+3,500 × US$0.05</span></div></div></div>',
+         2, 5, SRC_MC),
+    page("g", '<div style="margin-top:96px"><h2>Un reel pega. Te escriben 6,000.</h2></div>'
+              f'<div class="obj" style="left:50%;top:420px;transform:translateX(-50%) rotate(2deg)">{viral}</div>', 3, 5,
+         "Ejemplo con números inventados. Precios de ManyChat al 17-dic-2026."),
+    page("c", '<div style="margin-top:96px"><h2>Con <span class="green">neuri.bots</span>, el mes viral cuesta igual.</h2></div>'
+              f'<div class="obj" style="left:50%;top:420px;transform:translateX(-50%) rotate(-2deg)">{fijo}</div>', 4, 5,
+         "neuri.bots: US$49 al mes, hasta 1,000 mensajes al día por cuenta."),
+    page("g", '<div style="margin-top:110px;max-width:470px"><h1 style="font-size:84px">Crece sin miedo a la factura.</h1>'
+              '<p class="sub">Lee la comparación completa, con fuentes y fecha.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:330px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Comparativa", "ManyChat cambió sus precios en 2026")}</div>', 5, 5),
+]
+OUT["a-img"] = [page("c", '<div style="margin-top:40px"><h2>Mismo mes.<br>Dos facturas.</h2></div>'
+                     f'<div class="obj" style="left:40px;top:430px;transform:rotate(-5deg) scale(.86);transform-origin:top left">{viral}</div>'
+                     f'<div class="obj" style="right:40px;top:500px;transform:rotate(4deg) scale(.86);transform-origin:top right">{fijo}</div>',
+                     src="Ejemplo con números inventados. ManyChat Pro al 17-dic-2026.")]
+
+# ── B. Palabras clave vs IA ─────────────────────────────────────────────────
+q = "oye cuanto sale el de la foto y si lo mandan a Houston?"
+OUT["b-car"] = [
+    page("g", '<div style="margin-top:120px;max-width:560px"><h1 style="font-size:88px">Tus clientes no escriben «PRECIO».</h1></div>'
+              f'<div class="obj" style="right:10px;top:330px;transform:rotate(5deg)">{phone("Tu tienda", [("in", "hola!"), ("in", E(q))])}</div>', 1, 5),
+    page("c", '<div style="margin-top:110px;max-width:470px"><h2 style="font-size:58px">Un bot de palabras clave espera la palabra exacta.</h2>'
+              '<p class="sub">Si no la encuentra, no entiende. Y el cliente se va.</p></div>'
+              '<div class="obj" style="right:40px;top:330px;transform:rotate(-3deg) scale(.92);transform-origin:top right">'
+              + phone("Tu tienda", [("in", E(q)), ("bot", "No entendí tu mensaje. Escribe PRECIO para ver precios.")], "bot automático")
+              + '</div>', 2, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px"><h2>La gente real escribe así:</h2></div>'
+              '<div class="obj bub" style="left:84px;top:380px;transform:rotate(-4deg)">cuanto sale</div>'
+              '<div class="obj bub" style="left:520px;top:450px;transform:rotate(3deg)">precio?</div>'
+              '<div class="obj bub" style="left:150px;top:590px;transform:rotate(2deg)">how much 😍</div>'
+              '<div class="obj bub" style="left:610px;top:660px;transform:rotate(-5deg)">💰?</div>'
+              '<div class="obj bub" style="left:84px;top:790px;transform:rotate(-2deg)">q precio tiene el rosa</div>'
+              '<div class="obj bub" style="left:420px;top:930px;transform:rotate(4deg)">cuánto x 2??</div>'
+              '<p class="sub" style="position:absolute;left:84px;bottom:110px">Con faltas, en spanglish y con tres preguntas en un mensaje.</p>', 3, 5),
+    page("c", '<div style="margin-top:96px;max-width:520px"><h2 style="font-size:66px">neuri.bots lee el mensaje completo y contesta con tu información.</h2></div>'
+              '<div class="obj" style="right:30px;top:250px;transform:rotate(-3deg)">'
+              + phone("Tu tienda", [("in", E(q)), ("out", "¡Hola! Ese sale en US$35 y sí enviamos a Houston. ¿Te lo aparto?")], "contesta en segundos")
+              + '</div>', 4, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px;max-width:470px"><h1 style="font-size:84px">Que nadie se quede sin respuesta.</h1>'
+              '<p class="sub">Instagram, Facebook, WhatsApp y comentarios de TikTok. Lo que no sabe, te lo pasa a ti.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Cómo funciona", "Tus clientes no escriben «PRECIO»")}</div>', 5, 5),
+]
+OUT["b-img"] = [page("g", '<div style="margin-top:60px;max-width:520px"><h2 style="font-size:70px">«cuanto sale», «precio?», «how much».</h2>'
+                     '<p class="sub">Misma pregunta. Misma respuesta. En segundos.</p></div>'
+                     '<div class="obj" style="right:20px;top:240px;transform:rotate(4deg)">'
+                     + phone("Tu tienda", [("in", "how much?"), ("out", "Hi! It's US$35 and we ship to Houston 🙌"), ("in", "cuanto sale el rosa"),
+                                           ("out", "¡Hola! El rosa sale en US$35. ¿Te lo aparto?")], "contesta en segundos") + '</div>',
+                     src="Ejemplo de conversación.")]
+
+# ── C. Comentarios de TikTok ────────────────────────────────────────────────
+rows_q = [("andrea.m", "precio??", "#F3B38F", False), ("jose_tx", "tienen talla M?", "#8FE0B4", False),
+          ("lupita22", "envían a Texas?", "#C5D2CB", False), ("mike.r", "how much 😍", "#E6DBC9", False)]
+rows_r = [("andrea.m", "precio??", "#F3B38F", False), ("Tu tienda", "¡Hola Andrea! Sale en US$35.", "#0B5E3A", True),
+          ("jose_tx", "tienen talla M?", "#8FE0B4", False), ("Tu tienda", "Sí hay talla M 🙌", "#0B5E3A", True)]
+OUT["c-car"] = [
+    page("k", '<div style="margin-top:110px"><h1>En TikTok, la venta empieza en los comentarios.</h1></div>'
+              f'<div class="obj" style="left:84px;bottom:-60px;transform:rotate(-3deg)">{comments("312 comentarios", rows_q)}</div>', 1, 5),
+    page("c", '<div style="margin-top:110px"><h2>Cada pregunta sin contestar enfría una venta.</h2>'
+              '<p class="sub">Y le dice a quien lee después que nadie está atendiendo.</p></div>'
+              f'<div class="obj" style="right:60px;bottom:110px;transform:rotate(3deg) scale(.9);transform-origin:bottom right">{comments("Sin contestar", rows_q[:3])}</div>', 2, 5),
+    page("g", '<div style="margin-top:96px"><h2>neuri.bots ya contesta <span class="mint">comentarios de TikTok</span>.</h2>'
+              '<p class="sub">Con tu precio real, desde tu hoja.</p></div>'
+              f'<div class="obj" style="left:50%;top:560px;transform:translateX(-50%) rotate(-2deg) scale(.95)">{comments("Comentarios", rows_r)}</div>', 3, 5,
+         "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2>5 reglas para no arriesgar tu cuenta</h2></div>'
+              '<ol class="rules"><li>Contesta lo que preguntaron.</li><li>No repitas el mismo texto.</li><li>Cuidado con los links.</li>'
+              '<li>Nada de DMs en frío.</li><li>Ten un botón de pausa.</li></ol>', 4, 5,
+         "Revisa siempre las Normas de la comunidad de TikTok."),
+    page("k", '<div style="margin-top:110px;max-width:470px"><h1 style="font-size:84px">Que cada «¿cuánto?» tenga respuesta.</h1>'
+              '<p class="sub">Lee la guía completa en el Newsroom de neuri.bots.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("TikTok", "Comentarios de TikTok en automático, sin riesgo")}</div>', 5, 5),
+]
+OUT["c-img"] = [page("k", '<div style="margin-top:50px"><h2>312 comentarios.<br><span class="mint">Todos contestados.</span></h2></div>'
+                     f'<div class="obj" style="left:50%;top:480px;transform:translateX(-50%) rotate(2deg)">{comments("Comentarios", rows_r)}</div>',
+                     src="Ejemplo de conversación.")]
+
+for k, pages in OUT.items():
+    for i, h in enumerate(pages, 1):
+        (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")
+print(sum(len(v) for v in OUT.values()), "páginas")

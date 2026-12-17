@@ -1,0 +1,11 @@
+const { chromium } = require('playwright');
+(async()=>{
+const fs=require('fs'),path=require('path');
+const dir = path.resolve('html'); fs.mkdirSync('png',{recursive:true});
+const b = await chromium.launch(); const p = await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:1});
+for (const f of fs.readdirSync(dir).filter(f=>f.endsWith('.html')).sort()) {
+  await p.goto('file://'+path.join(dir,f)); await p.evaluate(()=>document.fonts.ready); await p.waitForTimeout(150);
+  await p.screenshot({path:'png/'+f.replace('.html','.png')});
+}
+await b.close(); console.log('ok');
+})();

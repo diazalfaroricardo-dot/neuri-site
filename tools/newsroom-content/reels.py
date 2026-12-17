@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Reels 1080x1920, 15 s, HyperFrames + GSAP, a partir de los artículos del Newsroom de neuri.bots.
+Estilo aprobado: color de marca + objeto de producto + gancho en el cuadro 0 + CTA. Sonido: efectos de la
+librería de HyperFrames en las acciones visibles (no hay fuente de música en este entorno)."""
+import html, pathlib, shutil
+
+D = pathlib.Path(__file__).parent
+SC = D.parent.parent
+SFX = pathlib.Path("/home/claude/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx")
+FONTS = D.parent / "stills" / "fonts"
+E = html.escape
+
+BASE_CSS = """
+@font-face{font-family:Geist;src:url(assets/fonts/geist-latin-wght.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:GeistMono;src:url(assets/fonts/geist-mono-latin-wght.woff2) format("woff2");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B5E3A}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Geist,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1300px 1100px at 85% 0%,#167A4F 0%,#0B5E3A 55%,#084A2E 100%)}
+.clip{position:absolute}
+.full{left:0;top:0;width:1080px;height:1920px}
+.mark{left:90px;top:270px;display:flex;align-items:center;gap:14px;font:700 34px Geist;letter-spacing:-.02em}
+.mark i{width:40px;height:40px;border-radius:12px;background:#8FE0B4;display:inline-block}
+.mark span{color:#8FE0B4}
+.hook{left:90px;top:520px;width:900px;font-weight:600;font-size:112px;line-height:.98;letter-spacing:-.045em}
+.cap{left:90px;bottom:300px;width:900px;font:400 26px GeistMono;opacity:.7}
+.obj{filter:drop-shadow(0 60px 80px rgba(0,0,0,.38)) drop-shadow(0 12px 18px rgba(0,0,0,.18))}
+.rc{width:640px;background:#FFFDF8;color:#05080D;padding:52px 48px 64px;font:500 30px GeistMono;
+  -webkit-mask:radial-gradient(16px at 50% 100%,#0000 98%,#000) 50% 100%/40px 100% repeat-x}
+.rc .t{font:600 38px Geist;letter-spacing:-.02em}.rc .s{font-size:24px;color:#56635C;margin:6px 0 30px}
+.rc .l{display:flex;justify-content:space-between;padding:14px 0;border-top:2px dashed #D8D6CF}
+.rc .tot{display:flex;justify-content:space-between;padding-top:22px;margin-top:8px;border-top:4px solid #05080D;font:700 52px Geist;letter-spacing:-.02em}
+.ph{width:600px;height:1180px;border-radius:88px;background:#05080D;padding:18px}
+.ph .sc{width:100%;height:100%;border-radius:72px;background:#F2F1EC;overflow:hidden;position:relative}
+.ph .bar{position:absolute;left:0;right:0;top:0;height:150px;background:#fff;border-bottom:1px solid #E1E3DC;display:flex;align-items:flex-end;gap:16px;padding:0 32px 22px;font:600 30px Geist;color:#05080D}
+.ph .av{width:54px;height:54px;border-radius:50%;background:#0B5E3A}
+.ph .bar small{display:block;font:400 21px Geist;color:#56635C}
+.bb{position:absolute;max-width:440px;padding:20px 26px;border-radius:30px;font:400 29px/1.32 Geist;color:#05080D}
+.bb.in{left:24px;background:#fff;border-bottom-left-radius:10px}
+.bb.out{right:24px;background:#0B5E3A;color:#fff;border-bottom-right-radius:10px}
+.bb.bot{right:24px;background:#E4E3DE;color:#56635C;border-bottom-right-radius:10px}
+.dots{right:24px;background:#fff;padding:22px 28px;border-radius:30px;display:flex;gap:10px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#8A938D;display:block}
+.cm{width:820px;background:#fff;color:#05080D;border-radius:44px;padding:40px 40px 24px}
+.cm .h{font:600 30px Geist;margin-bottom:12px}
+.cr{display:flex;gap:18px;padding:14px 0}
+.cr .a{width:58px;height:58px;border-radius:50%;flex:none}
+.cr b{display:block;font:600 22px Geist;color:#56635C}
+.cr p{font:400 30px/1.3 Geist}
+.cr.rep{margin-left:76px}.cr.rep .a{background:#0B5E3A}.cr.rep b{color:#0B5E3A}
+.end{left:90px;top:620px;width:900px}
+.end h2{font-weight:600;font-size:104px;line-height:1;letter-spacing:-.045em}
+.end p{font-size:40px;line-height:1.3;opacity:.86;margin-top:30px}
+.end .cta{display:inline-flex;margin-top:56px;background:#fff;color:#05080D;font:600 40px Geist;padding:30px 46px;border-radius:999px}
+.end .url{margin-top:30px;font:500 30px GeistMono;opacity:.75}
+"""
+
+
+def receipt(id_, title, sub, lines, total_id, total):
+    ls = "".join(f'<div class="l"><span>{E(a)}</span><span{f" id={i}" if i else ""}>{E(b)}</span></div>' for a, b, i in lines)
+    return (f'<div class="rc"><div class="t">{E(title)}</div><div class="s">{E(sub)}</div>{ls}'
+            f'<div class="tot"><span>Total</span><span id="{total_id}">{E(total)}</span></div></div>')
+
+
+def end_card(title, sub, start, dur=3.0):
+    return (f'<div id="end" class="clip end" data-start="{start}" data-duration="{dur}" data-track-index="9">'
+            f'<div id="endin"><h2>{title}</h2><p>{sub}</p><div class="cta">Link en el perfil →</div>'
+            f'<div class="url">neuri.tech › Newsroom</div></div></div>')
+
+
+def audio(items):
+    out = ""
+    for n, (f, t, vol) in enumerate(items):
+        dur = {"whoosh-short":.57,"whoosh":.57,"pop":.72,"typing":1.5,"click-soft":.36}[f]
+        out += (f'<audio id="s{n}" class="clip" src="assets/sfx/{f}.mp3" data-start="{t}" data-duration="{dur}" '
+                f'data-track-index="{20 + n}" data-volume="{vol}"></audio>\n')
+    return out
+
+
+def doc(title, body, script, sfx):
+    return f"""<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<title>{E(title)}</title><script src="assets/gsap.min.js"></script><style>{BASE_CSS}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+<div id="brand" class="clip mark" data-start="0" data-duration="15" data-track-index="1"><i></i><b>neuri<span>.bots</span></b></div>
+{body}
+{audio(sfx)}
+</div>
+<script>
+const tl = gsap.timeline({{ paused: true }});
+{script}
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>
+"""
+
+
+REELS = {}
+
+# ── A: precios ─────────────────────────────────────────────────────────────
+mc = receipt("mc", "ManyChat Pro", "Personas que te escriben este mes",
+             [("Plan Pro", "US$39.00", None), ("Contactos activos", "1,800", "cnt"), ("Extra × US$0.05", "US$0.00", "ext")],
+             "tot", "US$39.00")
+nb = receipt("nb", "neuri.bots Básico", "Personas que te escriben este mes",
+             [("Plan Básico", "US$49.00", None), ("Contactos activos", "6,000", None), ("Cobro por contacto", "US$0.00", None)],
+             "tot2", "US$49.00")
+REELS["a-precios"] = doc("Precios ManyChat 2026", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="2.6" data-track-index="2"><div id="hk">¿Tu bot te cobra más cuando te va bien?</div></div>
+<div id="r1" class="clip" data-start="2.4" data-duration="9.6" data-track-index="3" style="left:220px;top:640px;transform:scale(1.18);transform-origin:top center"><div id="r1in" class="obj">{mc}</div></div>
+<div id="lab1" class="clip cap" data-start="2.6" data-duration="9.4" data-track-index="4">Ejemplo con números inventados · ManyChat Pro al 17-dic-2026</div>
+<div id="r2" class="clip" data-start="8.0" data-duration="4.0" data-track-index="5" style="left:220px;top:720px;transform:scale(1.18);transform-origin:top center"><div id="r2in" class="obj">{nb}</div></div>
+<div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="6" style="top:400px;font-size:72px"><div id="t2in">Con neuri.bots, igual.</div></div>
+{end_card("Precio fijo.<br>Crece sin miedo.", "Lee la comparación completa en el Newsroom de neuri.bots.", 12.0)}
+""", """
+tl.fromTo("#hk",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},0.05);
+tl.to("#hk",{opacity:0,y:-30,duration:.35,ease:"power2.in"},2.2);
+tl.fromTo("#r1in",{y:900,rotation:-6},{y:0,rotation:-3,duration:.7,ease:"power3.out"},2.45);
+const c={v:1800};
+tl.to(c,{v:6000,duration:3.4,ease:"power1.inOut",onUpdate:()=>{
+  const n=Math.round(c.v);document.getElementById("cnt").textContent=n.toLocaleString("en-US");
+  const ex=Math.max(0,n-2500)*0.05;document.getElementById("ext").textContent="US$"+ex.toFixed(2);
+  document.getElementById("tot").textContent="US$"+(39+ex).toFixed(2);}},3.3);
+tl.fromTo("#tot",{scale:1},{scale:1.12,duration:.18,yoyo:true,repeat:1,ease:"power2.out"},6.7);
+tl.to("#r1in",{x:-260,y:-120,scale:.78,opacity:.45,rotation:-8,duration:.6,ease:"power2.inOut"},7.9);
+tl.fromTo("#r2in",{y:900,rotation:6},{y:0,rotation:3,duration:.7,ease:"power3.out"},8.05);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.3);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.6,ease:"power3.out"},12.05);
+""", [("whoosh-short", 2.42, 0.7), ("typing", 3.4, 0.35), ("typing", 4.95, 0.35), ("pop", 6.68, 0.8),
+      ("whoosh", 7.95, 0.7), ("pop", 8.7, 0.7), ("whoosh-short", 12.0, 0.6)])
+
+# ── B: palabras clave vs IA ─────────────────────────────────────────────────
+q = "oye cuanto sale el de la foto y si lo mandan a Houston?"
+REELS["b-palabras"] = doc("Palabras clave vs IA", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="2.6" data-track-index="2"><div id="hk">Tus clientes no escriben «PRECIO».</div></div>
+<div id="ph" class="clip" data-start="2.4" data-duration="9.6" data-track-index="3" style="left:240px;top:560px;transform:scale(.86);transform-origin:top center"><div id="phin" class="obj">
+<div class="ph"><div class="sc"><div class="bar"><div class="av"></div><div>Tu tienda<small style="position:relative;height:26px"><span id="st1" style="position:absolute;white-space:nowrap">bot de palabras clave</span><span id="st2" style="position:absolute;white-space:nowrap;opacity:0;color:#0B5E3A">neuri.bots · contesta en segundos</span></small></div></div>
+<div id="m1" class="bb in" style="top:430px">{E(q)}</div>
+<div id="m2" class="bb bot" style="top:640px">No entendí tu mensaje. Escribe PRECIO para ver precios.</div>
+<div id="m3" class="bb dots" style="top:640px;position:absolute"><i></i><i></i><i></i></div>
+<div id="m4" class="bb out" style="top:640px">¡Hola! Ese sale en US$35 y sí enviamos a Houston. ¿Te lo aparto?</div>
+</div></div></div></div>
+<div id="lab" class="clip cap" data-start="2.6" data-duration="9.4" data-track-index="4" style="bottom:260px">Ejemplo de conversación</div>
+<div id="t1" class="clip hook" data-start="5.0" data-duration="2.5" data-track-index="5" style="top:390px;font-size:64px;color:#F3B38F"><div id="t1in">Así pierdes la venta.</div></div>
+<div id="t2" class="clip hook" data-start="7.6" data-duration="4.4" data-track-index="6" style="top:390px;font-size:64px"><div id="t2in">neuri.bots entiende y contesta.</div></div>
+{end_card("Que nadie se quede sin respuesta.", "Instagram, Facebook, WhatsApp y comentarios de TikTok.", 12.0)}
+""", """
+tl.fromTo("#hk",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},0.05);
+tl.to("#hk",{opacity:0,y:-30,duration:.35,ease:"power2.in"},2.2);
+tl.fromTo("#phin",{y:1000,rotation:4},{y:0,rotation:2,duration:.75,ease:"power3.out"},2.45);
+tl.fromTo("#m1",{opacity:0,y:30},{opacity:1,y:0,duration:.35,ease:"power2.out"},3.4);
+tl.fromTo("#m2",{opacity:0,y:30},{opacity:1,y:0,duration:.35,ease:"power2.out"},4.7);
+tl.fromTo("#t1in",{opacity:0,y:20},{opacity:1,y:0,duration:.4},5.05);
+tl.to("#m2",{opacity:0,x:120,duration:.4,ease:"power2.in"},7.4);
+tl.to("#st1",{opacity:0,duration:.25},7.6);tl.to("#st2",{opacity:1,duration:.25},7.7);
+tl.fromTo("#m3",{opacity:0},{opacity:1,duration:.2},7.9);
+tl.fromTo("#m3 i",{y:0},{y:-10,duration:.25,stagger:.12,yoyo:true,repeat:3,ease:"sine.inOut"},8.0);
+tl.to("#m3",{opacity:0,duration:.15},9.3);
+tl.fromTo("#m4",{opacity:0,y:30,scale:.96},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.6)"},9.35);
+tl.fromTo("#t2in",{opacity:0,y:20},{opacity:1,y:0,duration:.4},7.65);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.6,ease:"power3.out"},12.05);
+""", [("whoosh-short", 2.42, 0.7), ("click-soft", 3.42, 0.8), ("click-soft", 4.72, 0.6), ("whoosh", 7.4, 0.6),
+      ("typing", 7.95, 0.35), ("pop", 9.37, 0.8), ("whoosh-short", 12.0, 0.6)])
+
+# ── C: comentarios de TikTok ───────────────────────────────────────────────
+qs = [("andrea.m", "precio??", "#F3B38F", "¡Hola Andrea! Sale en US$35."), ("jose_tx", "tienen talla M?", "#8FE0B4", "Sí hay talla M 🙌"),
+      ("lupita22", "envían a Texas?", "#C5D2CB", "Sí, enviamos a todo EE. UU.")]
+rows = ""
+for i, (w, t, c, r) in enumerate(qs):
+    rows += (f'<div id="q{i}" class="cr"><div class="a" style="background:{c}"></div><div><b>{w}</b><p>{t}</p></div></div>'
+             f'<div id="a{i}" class="cr rep"><div class="a"></div><div><b>Tu tienda</b><p>{r}</p></div></div>')
+REELS["c-tiktok"] = doc("Comentarios de TikTok", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="2.6" data-track-index="2"><div id="hk">312 comentarios. ¿Cuántos contestaste?</div></div>
+<div id="cm" class="clip" data-start="2.4" data-duration="9.6" data-track-index="3" style="left:130px;top:620px;transform:scale(1.05);transform-origin:top center"><div id="cmin" class="obj">
+<div class="cm"><div class="h"><span id="cnt">312</span> comentarios</div>{rows}</div></div></div>
+<div id="lab" class="clip cap" data-start="2.6" data-duration="9.4" data-track-index="4">Ejemplo de conversación</div>
+<div id="t1" class="clip hook" data-start="3.0" data-duration="3.6" data-track-index="5" style="top:380px;font-size:64px;color:#F3B38F"><div id="t1in">Cada uno es una venta esperando.</div></div>
+<div id="t2" class="clip hook" data-start="6.8" data-duration="5.2" data-track-index="6" style="top:380px;font-size:64px"><div id="t2in">neuri.bots contesta con tu precio real.</div></div>
+{end_card("Que cada «¿cuánto?» tenga respuesta.", "Lee la guía en el Newsroom de neuri.bots.", 12.0)}
+""", """
+tl.fromTo("#hk",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},0.05);
+tl.to("#hk",{opacity:0,y:-30,duration:.35,ease:"power2.in"},2.2);
+tl.fromTo("#cmin",{y:1000,rotation:-4},{y:0,rotation:-2,duration:.75,ease:"power3.out"},2.45);
+tl.set(["#a0","#a1","#a2"],{opacity:0},0);
+["#q0","#q1","#q2"].forEach((s,i)=>tl.fromTo(s,{opacity:0,x:-40},{opacity:1,x:0,duration:.3,ease:"power2.out"},3.2+i*0.45));
+tl.fromTo("#t1in",{opacity:0,y:20},{opacity:1,y:0,duration:.4},3.05);
+tl.to("#t1in",{opacity:0,duration:.3},6.3);
+tl.fromTo("#t2in",{opacity:0,y:20},{opacity:1,y:0,duration:.4},6.85);
+["#a0","#a1","#a2"].forEach((s,i)=>tl.fromTo(s,{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:"power2.out"},7.4+i*0.9));
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.6,ease:"power3.out"},12.05);
+""", [("whoosh-short", 2.42, 0.7), ("click-soft", 3.22, 0.6), ("click-soft", 3.67, 0.6), ("click-soft", 4.12, 0.6),
+      ("pop", 7.45, 0.7), ("pop", 8.35, 0.7), ("pop", 9.25, 0.7), ("whoosh-short", 12.0, 0.6)])
+
+for name, h in REELS.items():
+    p = D / name
+    (p / "assets" / "fonts").mkdir(parents=True, exist_ok=True)
+    (p / "assets" / "sfx").mkdir(exist_ok=True)
+    for f in FONTS.glob("*.woff2"):
+        shutil.copy(f, p / "assets" / "fonts" / f.name)
+    for f in ["whoosh-short", "whoosh", "pop", "typing", "click-soft"]:
+        shutil.copy(SFX / f"{f}.mp3", p / "assets" / "sfx" / f"{f}.mp3")
+    shutil.copy(SC / "node_modules/gsap/dist/gsap.min.js", p / "assets" / "gsap.min.js")
+    (p / "index.html").write_text(h, encoding="utf-8")
+    for extra in ["hyperframes.json", "meta.json", "package.json"]:
+        src = D.parent / "r1" / extra
+        if src.exists() and not (p / extra).exists():
+            shutil.copy(src, p / extra)
+print("ok", list(REELS))

@@ -1,0 +1,107 @@
+import html, pathlib
+D = pathlib.Path(__file__).parent
+E = html.escape
+U = "https://neuri.tech/sigue-disponible/newsroom/"
+
+
+def utm(slug, red, pieza):
+    return f"{U}{slug}/?utm_source={red}&utm_medium=social&utm_campaign=newsroom&utm_content={pieza}"
+
+
+ART = [
+ {"k": "a", "slug": "manychat-precios-2026", "tema": "Comparativa", "reel": "a-precios",
+  "title": "ManyChat cambió sus precios en 2026",
+  "ig": "ManyChat ahora cobra por cada persona que te escribe en el mes. El mes que un reel pega, la factura sube.\n\nCon neuri.bots pagas US$49 al mes, precio fijo, aunque te escriban 6,000.\n\nLa comparación completa, con fuentes y fecha, está en nuestro Newsroom (link en el perfil).\n\n#ventasporinstagram #emprendedoreshispanos #pequeñosnegocios",
+  "fb": "¿Tu bot te cobra más cuando te va bien? Desde 2026, ManyChat cobra por contactos activos al mes. Hicimos las cuentas de un mes viral (ejemplo con números inventados) y lo comparamos con el precio fijo de neuri.bots.",
+  "li": "ManyChat pasó a cobrar por contactos activos en 2026. Para un negocio que vende por DMs, eso convierte un mes viral en un mes caro. Comparamos su plan Pro con el precio fijo de neuri.bots, con fuentes y fecha.",
+  "tt": "tu mes viral no debería costarte más 👀 la comparación completa: neuri.tech › Newsroom"},
+ {"k": "b", "slug": "palabras-clave-vs-ia", "tema": "Cómo funciona", "reel": "b-palabras",
+  "title": "Tus clientes no escriben «PRECIO»",
+  "ig": "«cuanto sale», «precio?», «how much», «💰?»… la misma pregunta escrita de 20 formas. Un bot de palabras clave solo entiende una.\n\nneuri.bots lee el mensaje completo y contesta con tu información, en segundos. Lo que no sabe, te lo pasa a ti.\n\nLee el artículo en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #whatsappbusiness",
+  "fb": "Tus clientes no escriben «PRECIO». Escriben «oye cuanto sale el de la foto y si lo mandan a Houston?». Así es como un bot de palabras clave pierde la venta, y cómo la gana una IA que entiende.",
+  "li": "Los bots de palabras clave esperan la palabra exacta. La gente escribe con faltas, en spanglish y con tres preguntas en un mensaje. Por qué eso cuesta ventas y cómo lo resuelve neuri.bots.",
+  "tt": "nadie escribe «PRECIO» 😅 así contesta una IA que sí entiende"},
+ {"k": "c", "slug": "comentarios-tiktok-automaticos", "tema": "TikTok", "reel": "c-tiktok",
+  "title": "Comentarios de TikTok en automático, sin riesgo",
+  "ig": "En TikTok, la pregunta «¿cuánto?» casi nunca llega por DM. Llega en los comentarios, frente a todos.\n\nneuri.bots ya contesta comentarios de TikTok con tu precio real. Y te dejamos 5 reglas para no poner tu cuenta en riesgo.\n\nGuía completa en nuestro Newsroom (link en el perfil).\n\n#tiktokshop #vendeentiktok #emprendedoreshispanos",
+  "fb": "312 comentarios y cada uno es una venta esperando. Cómo contestar comentarios de TikTok en automático sin poner tu cuenta en riesgo: qué herramientas lo hacen hoy y 5 buenas prácticas.",
+  "li": "En TikTok la venta empieza en los comentarios. Revisamos qué herramientas los contestan hoy y dejamos 5 buenas prácticas para automatizar sin arriesgar la cuenta.",
+  "tt": "312 comentarios… ¿cuántos contestaste? 👀"},
+]
+
+cards = ""
+for a in ART:
+    k = a["k"]
+    slides = "".join(f'<figure><img src="img/{k}-car-{i}.jpg" alt="Carrusel {a["title"]}, lámina {i} de 5" loading="lazy"></figure>' for i in range(1, 6))
+    caps = [("Instagram (carrusel, imagen y reel)", a["ig"], "Link en el perfil al Newsroom + historia con sticker de link a " + utm(a["slug"], "instagram", "historia")),
+            ("Facebook", a["fb"], utm(a["slug"], "facebook", "post")),
+            ("LinkedIn", a["li"], utm(a["slug"], "linkedin", "post")),
+            ("TikTok (reel)", a["tt"], "Sin link: TikTok no lo permite en el texto y la regla de Neuri es no mandar links en comentarios.")]
+    capsh = "".join(f'<div class="cap"><h4>{E(n)}</h4><p>{E(t).replace(chr(10), "<br>")}</p><p class="lk">{E(l)}</p></div>' for n, t, l in caps)
+    cards += f"""
+<section class="art">
+  <div class="hd"><span class="tag">{E(a["tema"])}</span><h2>{E(a["title"])}</h2>
+  <a href="{U}{a["slug"]}/">Leer el artículo</a></div>
+  <div class="row">
+    <div class="reel"><video src="video/{a["reel"]}.mp4" poster="video/{a["reel"]}.jpg" controls playsinline preload="none"></video><small>Reel 9:16 · 15 s · con sonido</small></div>
+    <div class="one"><img src="img/{k}-img-1.jpg" alt="Imagen {a["title"]}" loading="lazy"><small>Imagen 4:5</small></div>
+  </div>
+  <h3>Carrusel · 5 láminas</h3>
+  <div class="car" tabindex="0" aria-label="Carrusel {E(a["title"])}">{slides}</div>
+  <h3>Textos y links por red</h3>
+  <div class="caps">{capsh}</div>
+</section>"""
+
+page = f"""<title>Contenido del Newsroom</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Vista previa del contenido para redes sociales hecho a partir de los artículos del Newsroom de neuri.bots: reels verticales, imágenes y carruseles con sus textos y links por red. Galería para revisar y aprobar publicaciones de Instagram, Facebook, LinkedIn y TikTok.">
+<style>
+@font-face{{font-family:Geist;src:url(fonts/geist-latin-wght.woff2) format("woff2");font-weight:100 900}}
+:root{{color-scheme:light dark;--bg:light-dark(#F6F4EE,#0C1210);--card:light-dark(#fff,#141c19);--ink:light-dark(#05080D,#EEF2EF);--muted:light-dark(#56635C,#A7B3AC);--line:light-dark(#E1E3DC,#24302B);--acc:light-dark(#0B5E3A,#8FE0B4)}}
+:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
+*{{box-sizing:border-box;min-width:0}}
+body{{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}}
+.band{{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}}
+.hero{{background:#0B5E3A;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}}
+.hero h1{{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.035em;margin:0 0 14px;max-width:18ch}}
+.hero p{{max-width:62ch;margin:0 0 10px;color:#DCEBE2}}
+.hero .strip{{display:flex;gap:12px;margin-top:26px;overflow-x:auto;padding-bottom:6px}}
+.hero .strip img,.hero .strip video{{height:220px;border-radius:14px;flex:none}}
+.wrap{{max-width:1240px;margin:0 auto}}
+.art{{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);margin-bottom:28px}}
+.hd{{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:18px}}
+.hd h2{{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.1;margin:0;flex:1 1 320px}}
+.hd a{{color:var(--acc);font-weight:600}}
+.tag{{font-size:13px;font-weight:500;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:3px 10px}}
+.row{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;max-width:760px}}
+.row video,.row img{{width:100%;border-radius:16px;display:block;background:#0B5E3A}}
+small{{display:block;color:var(--muted);font-size:13px;margin-top:6px}}
+h3{{font-size:17px;margin:28px 0 10px}}
+.car{{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}}
+.car figure{{margin:0;flex:0 0 min(78%,300px);scroll-snap-align:start}}
+.car img{{width:100%;border-radius:12px;display:block}}
+.caps{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}}
+.cap{{border:1px solid var(--line);border-radius:14px;padding:16px}}
+.cap h4{{margin:0 0 8px;font-size:15px}}.cap p{{margin:0 0 8px;font-size:15px}}
+.cap .lk{{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:0}}
+.notes{{max-width:760px}}.notes li{{margin-bottom:8px}}
+:focus-visible{{outline:3px solid var(--acc);outline-offset:3px}}
+</style>
+<header class="band hero"><div class="wrap">
+<h1>Contenido del Newsroom, listo para aprobar</h1>
+<p>Del Newsroom de neuri.bots salieron 9 piezas: por cada uno de los 3 artículos, un reel, una imagen y un carrusel. Todas llevan al artículo con su link de seguimiento.</p>
+<p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
+<div class="strip"><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+</div></header>
+<main class="band"><div class="wrap">
+{cards}
+<section class="notes"><h3>Cómo se liga cada pieza al artículo</h3><ul>
+<li>Facebook y LinkedIn: link directo al artículo en el texto, con UTM para medir en PostHog.</li>
+<li>Instagram: «link en el perfil» al Newsroom y una historia con sticker de link a cada artículo.</li>
+<li>TikTok: sin links. El texto nombra neuri.tech › Newsroom.</li>
+<li>Sonido de los reels: efectos de sonido en cada acción. No hay música: en este entorno no hay biblioteca de música con licencia.</li>
+</ul></section>
+</div></main>
+"""
+(D / "index.html").write_text(page, encoding="utf-8")
+print("ok")

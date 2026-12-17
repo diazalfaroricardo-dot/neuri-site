@@ -74,6 +74,86 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "regateo", "iso": "2026-12-17", "reel": "regateo",
+  "slug": {"es": "como-responder-regateo/", "en": "how-to-answer-lowball-offers/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["neuri.bots"],
+  "fuentes": [],
+  "es": {
+   "title": "«¿Cuánto es lo menos?»: qué contestar cuando te regatean por mensaje",
+   "seo": "Cómo responder cuando te regatean por mensaje",
+   "desc": "Seis respuestas para copiar cuando un cliente te pide descuento por DM, cómo fijar tu precio mínimo antes de contestar y qué hacer con los regateos de noche.",
+   "lead": "Quien pregunta «¿cuánto es lo menos?» ya vio tu precio y sigue ahí: le interesa. Lo que contestes en ese mensaje decide si vendes, a cuánto y con qué ganancia.",
+   "body": """
+<h2>Fija tu precio mínimo antes de contestar</h2>
+<p>Ejemplo con números inventados: vendes una chamarra en US$50 y a ti te cuesta US$30. Ganas US$20. Si la dejas en US$40, ganas US$10. Bajaste el precio 20 % y tu ganancia se fue a la mitad: ahora tienes que vender dos para ganar lo mismo.</p>
+<p>Por eso conviene decidir el número con calma, no con el cliente esperando. Anota junto a cada producto hasta dónde puedes bajar. Si no puedes bajar nada, anótalo también.</p>
+<h2>Seis respuestas para copiar</h2>
+<p>Cambia los precios por los tuyos. Los de aquí son ejemplos con números inventados.</p>
+<ul>
+<li><b>Precio firme:</b> «¡Hola! El precio es US$50 y ya es el final. Incluye la entrega en tu zona. ¿Te la aparto?»</li>
+<li><b>Descuento por llevar más:</b> «Por una, US$50. Si te llevas dos, te las dejo en US$90.»</li>
+<li><b>Descuento a cambio de algo:</b> «Te la dejo en US$45 si pasas por ella hoy y pagas completo.»</li>
+<li><b>Otra opción:</b> «Esa no la puedo bajar, pero tengo esta otra en US$35. ¿Te mando fotos?»</li>
+<li><b>Oferta muy baja:</b> «Gracias por tu oferta. En US$20 no me sale, pero en US$45 sí te la dejo.»</li>
+<li><b>Necesitas pensarlo:</b> «Déjame revisarlo y te confirmo hoy antes de las 6.» Y confirma antes de las 6.</li>
+</ul>
+<p>Casi todas terminan igual: con un precio claro y un siguiente paso. Un «no» solo cierra la plática. Un «no, pero tengo esto» la deja abierta.</p>
+<h2>Tres errores que salen caros</h2>
+<ul>
+<li>Bajar el precio en el primer mensaje. El cliente va a pensar que todavía hay espacio.</li>
+<li>Decir «es la última» cuando no lo es. Si la persona ve la misma pieza publicada al otro día, ya no te cree el precio tampoco.</li>
+<li>Dar un precio distinto a cada quien sin motivo. La gente se platica lo que pagó. Si hay descuento, que tenga una razón que puedas explicar: dos piezas, pago hoy, recoger en persona.</li>
+</ul>
+<h2>El regateo de las 11 de la noche</h2>
+<p>Estas preguntas también llegan cuando ya cerraste, y a veces vienen mezcladas: «¿sigue disponible?, ¿cuánto es lo menos?, ¿dónde entregas?». Dos de esas tres tienen respuesta fija. Solo una necesita que decidas tú.</p>
+<p>Así lo reparte <a href="/sigue-disponible/">neuri.bots</a>. Contesta en segundos la disponibilidad, el precio y la entrega con la información de tu hoja. Si alguien regatea, le dice que el precio lo decides tú, te pasa la oferta y te avisa por correo y en Mi asistente. No negocia por ti ni inventa descuentos.</p>
+<p>Si ya tienes un precio especial por dos piezas, ponlo en tu hoja como un producto más. Como el asistente <a href="/sigue-disponible/newsroom/palabras-clave-vs-ia/">lee el mensaje completo</a> y no busca una palabra exacta, tu cliente puede preguntar como le salga.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Escribe tu precio mínimo de los cinco productos que más te preguntan.</li>
+<li>Guarda dos de las respuestas de arriba en las notas de tu celular, con tus precios.</li>
+<li>Revisa los regateos que dejaste sin contestar esta semana y mándales una.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“What's your lowest?” How to answer lowball offers in your DMs",
+   "seo": "How to answer lowball offers in your DMs",
+   "desc": "Six replies you can copy when a customer asks for a discount by DM, how to set your lowest price before you answer, and what to do with late-night haggling.",
+   "lead": "Someone who asks “what's your lowest?” has seen your price and is still there. They're interested. Your next message decides whether you sell, for how much, and what you keep.",
+   "body": """
+<h2>Set your floor before you reply</h2>
+<p>Example with made-up numbers: you sell a jacket for US$50 and it costs you US$30. You make US$20. Let it go for US$40 and you make US$10. The price dropped 20% and your profit dropped by half, so now you have to sell two to make the same money.</p>
+<p>That's a number to pick when nobody is waiting on you. Next to each product, write down how low you can go. If the answer is “not at all,” write that down too.</p>
+<h2>Six replies you can copy</h2>
+<p>Swap in your own prices. These are examples with made-up numbers.</p>
+<ul>
+<li><b>Firm price:</b> “Hi! It's US$50, and that's my final price. Local delivery is included. Want me to hold it for you?”</li>
+<li><b>Buy more, pay less:</b> “It's US$50 for one. Take two and I'll do US$90.”</li>
+<li><b>Give a little, get a little:</b> “I can do US$45 if you pick it up today and pay in full.”</li>
+<li><b>Offer something else:</b> “I can't go lower on that one, but I have this one for US$35. Want pictures?”</li>
+<li><b>Very low offer:</b> “Thanks for the offer. I can't do US$20, but I can do US$45.”</li>
+<li><b>You need a minute:</b> “Let me check and I'll get back to you today before 6.” Then get back to them before 6.</li>
+</ul>
+<p>Most of them end the same way, with a clear price and a next step. A plain “no” ends the chat. “No, but I have this” keeps it going.</p>
+<h2>Three mistakes that cost you</h2>
+<ul>
+<li>Dropping your price in the first message. The buyer will figure there's still room.</li>
+<li>Saying “it's the last one” when it isn't. If they see the same item posted the next day, they won't believe your price either.</li>
+<li>Giving everyone a different price for no reason. People compare what they paid. If there's a discount, have a reason you can say out loud: two items, paying today, picking it up.</li>
+</ul>
+<h2>The 11 pm haggler</h2>
+<p>These messages also land after you've closed, and sometimes they come bundled: “still available? what's your lowest? where do you deliver?” Two of those three have a set answer. Only one needs you.</p>
+<p>That's how <a href="/en/still-available/">neuri.bots</a> splits the work. It answers availability, price and delivery in seconds, using the information on your sheet. If someone haggles, it tells them you decide the price, passes you the offer, and lets you know by email and in My assistant. It doesn't negotiate for you or make up discounts.</p>
+<p>Already have a two-item price? Add it to your sheet as its own product. The assistant <a href="/en/still-available/newsroom/keywords-vs-ai/">reads the whole message</a> instead of hunting for an exact word, so customers can ask however they like.</p>
+<h2>Start today</h2>
+<ol>
+<li>Write down your lowest price for the five products people ask about most.</li>
+<li>Save two of the replies above in your phone's notes, with your prices in them.</li>
+<li>Find the offers you left unanswered this week and send one back.</li>
+</ol>
+"""}},
  {"id": "precios", "iso": "2026-12-17", "reel": "precios",
   "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
   "tema": {"es": "Comparativa", "en": "Comparison"},

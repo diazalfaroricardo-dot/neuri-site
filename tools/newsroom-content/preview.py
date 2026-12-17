@@ -9,6 +9,13 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "d", "slug": "como-responder-regateo", "tema": "Vender por DM", "reel": "d-regateo", "solo_reel": True, "fecha": "17-dic · propuesta para el 18-dic en la mañana",
+  "title": "«¿Cuánto es lo menos?»",
+  "ig": "Le bajas 20 % al precio y tu ganancia se va a la mitad. Haz la cuenta antes de contestar «¿cuánto es lo menos?» (ejemplo con números inventados: lo vendes en US$50 y te cuesta US$30).\n\nSi vas a bajar, que sea a cambio de algo: dos piezas, pago hoy, recoger en persona.\n\nDejamos 6 respuestas para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
+  "fb": "«¿Cuánto es lo menos?» Antes de contestar, haz la cuenta: si vendes en US$50 algo que te cuesta US$30 y lo dejas en US$40, tu ganancia se va a la mitad (ejemplo con números inventados). Aquí van 6 respuestas para copiar.",
+  "li": "Un descuento de 20 % puede llevarse la mitad de tu ganancia. Ejemplo con números inventados: precio de US$50, costo de US$30. Escribimos seis respuestas para cuando un cliente pide descuento por mensaje, y qué decidir antes de mandarlas.",
+  "th": "¿Qué contestas cuando te escriben «cuánto es lo menos»? Juntamos 6 respuestas para copiar.",
+  "tt": "¿y tú qué contestas cuando te dicen «cuánto es lo menos»? (números de ejemplo)"},
  {"k": "a", "slug": "manychat-precios-2026", "tema": "Comparativa", "reel": "a-precios",
   "title": "Precio fijo vs. cobro por contacto",
   "ig": "Hay bots que cobran por cada persona que te escribe en el mes. El mes que un reel pega, la factura sube.\n\nCon neuri.bots pagas US$49 al mes, precio fijo, aunque te escriban 6,000.\n\nLa comparación completa, con fuentes y fecha, está en nuestro Newsroom (link en el perfil).\n\n#ventasporinstagram #emprendedoreshispanos #pequeñosnegocios",
@@ -36,8 +43,23 @@ for a in ART:
     caps = [("Instagram (carrusel, imagen y reel)", a["ig"], "Link en el perfil al Newsroom + historia con sticker de link a " + utm(a["slug"], "instagram", "historia")),
             ("Facebook", a["fb"], utm(a["slug"], "facebook", "post")),
             ("LinkedIn", a["li"], utm(a["slug"], "linkedin", "post")),
+            *([("Threads", a["th"], utm(a["slug"], "threads", a["reel"]))] if a.get("th") else []),
             ("TikTok (reel)", a["tt"], "Sin link: TikTok no lo permite en el texto y la regla de Neuri es no mandar links en comentarios.")]
+    if a.get("solo_reel"):  # una pieza por día (regla 9b): solo el reel, con utm_content = pieza
+        caps = [(n.replace("Instagram (carrusel, imagen y reel)", "Instagram (reel)"), t,
+                 l.replace("utm_content=post", "utm_content=" + a["reel"]).replace("utm_content=historia", "utm_content=" + a["reel"] + "-historia")) for n, t, l in caps]
     capsh = "".join(f'<div class="cap"><h4>{E(n)}</h4><p>{E(t).replace(chr(10), "<br>")}</p><p class="lk">{E(l)}</p></div>' for n, t, l in caps)
+    if a.get("solo_reel"):
+        cards += f"""
+<section class="art">
+  <div class="hd"><span class="tag">{E(a["tema"])}</span><h2>{E(a["title"])}</h2>
+  <a href="{U}{a["slug"]}/">Leer el artículo</a></div>
+  <small>{E(a["fecha"])}</small>
+  <div class="row"><div class="reel"><video src="video/{a["reel"]}.mp4" poster="video/{a["reel"]}.jpg" controls playsinline preload="none"></video><small>Reel 9:16 · 15 s · con sonido</small></div></div>
+  <h3>Textos y links por red</h3>
+  <div class="caps">{capsh}</div>
+</section>"""
+        continue
     cards += f"""
 <section class="art">
   <div class="hd"><span class="tag">{E(a["tema"])}</span><h2>{E(a["title"])}</h2>
@@ -89,14 +111,14 @@ h3{{font-size:17px;margin:28px 0 10px}}
 </style>
 <header class="band hero"><div class="wrap">
 <h1>Contenido del Newsroom, listo para aprobar</h1>
-<p>Del Newsroom de neuri.bots salieron 9 piezas: por cada uno de los 3 artículos, un reel, una imagen y un carrusel. Todas llevan al artículo con su link de seguimiento.</p>
+<p>Nuevo por aprobar: el reel «¿Cuánto es lo menos?». Abajo siguen las 9 piezas de los 3 primeros artículos, que ya aprobaste el 17-dic. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}
 <section class="notes"><h3>Cómo se liga cada pieza al artículo</h3><ul>
-<li>Facebook y LinkedIn: link directo al artículo en el texto, con UTM para medir en PostHog.</li>
+<li>Facebook, LinkedIn y Threads: link directo al artículo en el texto, con UTM para medir en PostHog.</li>
 <li>Instagram: «link en el perfil» al Newsroom y una historia con sticker de link a cada artículo.</li>
 <li>TikTok: sin links. El texto nombra neuri.tech › Newsroom.</li>
 <li>Sin riesgo legal: las piezas de redes no nombran a ninguna otra marca ni muestran precios de terceros; las comparaciones con nombre viven solo en los artículos, con fuente y fecha. Los ejemplos dicen «números inventados» o «ejemplo de conversación». Sin testimonios ni promesas de resultados.</li>

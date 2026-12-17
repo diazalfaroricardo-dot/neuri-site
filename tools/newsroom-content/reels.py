@@ -2,12 +2,13 @@
 """Reels 1080x1920, 15 s, HyperFrames + GSAP, a partir de los artículos del Newsroom de neuri.bots.
 Estilo aprobado: color de marca + objeto de producto + gancho en el cuadro 0 + CTA. Sonido: efectos de la
 librería de HyperFrames en las acciones visibles (no hay fuente de música en este entorno)."""
-import html, pathlib, shutil
+import html, os, pathlib, shutil, sys
 
 D = pathlib.Path(__file__).parent
-SC = D.parent.parent
-SFX = pathlib.Path("/home/claude/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx")
-FONTS = D.parent / "stills" / "fonts"
+SC = pathlib.Path(os.environ.get("NR_NODE", D.parent.parent))  # carpeta con node_modules (gsap, hyperframes)
+SFX = SC / "node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx"
+FONTS = pathlib.Path(os.environ.get("NR_FONTS", D.parent.parent / "assets/fonts"))
+OUT = pathlib.Path(os.environ.get("NR_OUT", D))
 E = html.escape
 
 BASE_CSS = """
@@ -190,8 +191,50 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.6,ease:"power3.out"
 """, [("whoosh-short", 2.42, 0.7), ("click-soft", 3.22, 0.6), ("click-soft", 3.67, 0.6), ("click-soft", 4.12, 0.6),
       ("pop", 7.45, 0.7), ("pop", 8.35, 0.7), ("pop", 9.25, 0.7), ("whoosh-short", 12.0, 0.6)])
 
+# ── D: regateo (17-dic) ────────────────────────────────────────────────────
+# Uso: NR_NODE=<carpeta con node_modules> NR_OUT=<salida> python3 reels.py d-regateo
+gan = receipt("gan", "Chamarra", "Lo que te queda por pieza",
+              [("Precio", "US$50.00", "pr"), ("Te cuesta", "US$30.00", None)], "tot", "US$20.00").replace("<span>Total</span>", "<span>Ganas</span>").replace('class="s"', 'class="s" style="font-size:28px"')
+REELS["d-regateo"] = doc("¿Cuánto es lo menos?", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="2.7" data-track-index="2" style="top:390px;font-size:128px"><div id="hk">«¿Cuánto es lo menos?»</div></div>
+<div id="b0" class="clip" data-start="0" data-duration="2.7" data-track-index="3" style="left:90px;top:860px"><div id="b0in" class="obj" style="width:820px;background:#fff;color:#05080D;border-radius:56px 56px 56px 14px;padding:44px 48px;font:400 54px/1.25 Geist">hola! me gustó la chamarra, en cuánto me la dejas?</div></div>
+<div id="b1" class="clip" data-start="1.0" data-duration="1.7" data-track-index="4" style="left:600px;top:1180px"><div id="b1in" class="obj" style="background:#8FE0B4;border-radius:56px 56px 14px 56px;padding:44px 52px;display:flex;gap:20px"><i class="dt"></i><i class="dt"></i><i class="dt"></i></div></div>
+<style>.dt{{width:26px;height:26px;border-radius:50%;background:#0B5E3A;display:block}}</style>
+<div id="t1" class="clip hook" data-start="2.7" data-duration="2.2" data-track-index="5" style="top:390px;font-size:88px"><div id="t1in">Antes de bajarlo, haz esta cuenta.</div></div>
+<div id="t2" class="clip hook" data-start="4.9" data-duration="2.7" data-track-index="5" style="top:390px;font-size:88px"><div id="t2in">Bajas 20 %.<br><span style="color:#F3B38F">Ganas la mitad.</span></div></div>
+<div id="r1" class="clip" data-start="2.7" data-duration="4.9" data-track-index="3" style="left:130px;top:760px;width:760px"><div id="r1in" class="obj" style="transform-origin:top left"><div style="zoom:1.2">{gan}</div></div></div>
+<div id="t3" class="clip hook" data-start="7.6" data-duration="4.4" data-track-index="5" style="top:390px;font-size:88px"><div id="t3in">Si bajas, que sea a cambio de algo.</div></div>
+<div id="m1" class="clip" data-start="7.6" data-duration="4.4" data-track-index="3" style="left:90px;top:760px"><div id="m1in" class="obj" style="width:700px;background:#fff;color:#05080D;border-radius:52px 52px 52px 14px;padding:38px 44px;font:400 48px/1.25 Geist">en cuánto me la dejas?</div></div>
+<div id="m2" class="clip" data-start="8.6" data-duration="3.4" data-track-index="4" style="left:140px;top:960px"><div id="m2in" class="obj" style="width:800px;background:#8FE0B4;color:#05080D;border-radius:52px 52px 14px 52px;padding:42px 46px;font:500 54px/1.25 Geist">Por una, US$50. Si te llevas dos, te las dejo en US$90.</div></div>
+<div id="lab" class="clip cap" data-start="2.8" data-duration="9.2" data-track-index="6" style="bottom:430px;font-size:30px;opacity:.85">Ejemplo con números inventados</div>
+{end_card("6 respuestas para copiar.", "Lee la guía en el Newsroom de neuri.bots.", 12.0)}
+""", """
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:2.2,ease:"none"},0);
+tl.fromTo("#b1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},1.0);
+tl.fromTo("#b1in .dt",{y:0},{y:-12,duration:.22,stagger:.11,yoyo:true,repeat:3,ease:"sine.inOut"},1.3);
+tl.to(["#hk","#b0in","#b1in"],{opacity:0,y:-40,duration:.28,ease:"power2.in"},2.4);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},2.75);
+tl.fromTo("#r1in",{y:900,rotation:-5},{y:0,rotation:-2,duration:.65,ease:"power3.out"},2.75);
+tl.to("#t1in",{opacity:0,duration:.2},4.68);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},5.5);
+const c={v:50};
+tl.to(c,{v:40,duration:1.0,ease:"power1.inOut",onUpdate:()=>{const n=Math.round(c.v);
+  document.getElementById("pr").textContent="US$"+n+".00";document.getElementById("tot").textContent="US$"+(n-30)+".00";}},4.4);
+tl.fromTo("#tot",{scale:1},{scale:1.14,transformOrigin:"right center",duration:.18,yoyo:true,repeat:1,ease:"power2.out"},5.45);
+tl.to(["#t2in","#r1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.33);
+tl.fromTo("#t3in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},7.65);
+tl.fromTo("#m1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},7.75);
+tl.fromTo("#m2in",{opacity:0,y:50},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.65);
+tl.to(["#t3in","#m1in","#m2in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("click-soft", 0.12, 0.6), ("typing", 1.0, 0.35), ("whoosh-short", 2.6, 0.7), ("pop", 5.45, 0.8),
+      ("whoosh", 7.35, 0.6), ("click-soft", 7.8, 0.6), ("pop", 8.7, 0.8), ("whoosh-short", 11.95, 0.6)])
+
+solo = sys.argv[1:]
 for name, h in REELS.items():
-    p = D / name
+    if solo and name not in solo:
+        continue
+    p = OUT / name
     (p / "assets" / "fonts").mkdir(parents=True, exist_ok=True)
     (p / "assets" / "sfx").mkdir(exist_ok=True)
     for f in FONTS.glob("*.woff2"):

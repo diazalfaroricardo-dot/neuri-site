@@ -1,5 +1,5 @@
 // bots-landing-las-dos-1208 + bots-seccion-espanol-landing-1208 (Ricardo 8-dic, «las dos» y sección en español):
-// - Ya no dice «sin llamadas ni citas» / «no calls, no meetings»: ahora «Se arma solo en 15 min, o lo armamos por ti gratis».
+// - Ya no dice «sin llamadas ni citas» / «no calls, no meetings»: «Míralo contestar como tu negocio antes de poner tu tarjeta» (Ricardo 18-dic 13:32; antes prometía 15 min, sin medir).
 // - Oferta: 7 días de prueba, desde US$49/mes. SMS sigue «pronto»; TikTok dice «comentarios» (Ricardo 10-dic: ya contesta comentarios de TikTok, DMs aún no).
 // - Sección #espanol dentro de la landing (ES y EN): «Tu negocio contesta en español, aunque tú estés en la cocina»,
 //   ejemplo rotulado como inventado, sin testimonios; con JS o sin JS los 4 mensajes se ven; movimiento reducido = todo visible.
@@ -9,8 +9,8 @@ const root = new URL("..", import.meta.url).pathname;
 let fail = 0;
 const ok = (c, m) => { if (!c) { fail++; console.log("✗", m); } else console.log("✓", m); };
 const P = [
-  ["sigue-disponible/index.html", "/sigue-disponible/", /Se arma solo en 15 min, o lo armamos por ti gratis/, /sin llamadas ni citas/, /Ejemplo con datos inventados/, /Desde US\$49/],
-  ["en/still-available/index.html", "/en/still-available/", /It sets itself up in 15 min, or we set it up for you, free/, /no calls, no meetings/, /Sample with made-up data/, /From US\$49/],
+  ["sigue-disponible/index.html", "/sigue-disponible/", /Míralo contestar como tu negocio antes de poner tu tarjeta/, /sin llamadas ni citas|15 min/, /Ejemplo con datos inventados/, /Desde US\$49/],
+  ["en/still-available/index.html", "/en/still-available/", /Watch it reply as your business before you add your card/, /no calls, no meetings|15 min/, /Sample with made-up data/, /From US\$49/],
 ];
 for (const [f, , si, no, ej, pr] of P) {
   const h = readFileSync(root + f, "utf8");

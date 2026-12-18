@@ -103,7 +103,7 @@ Q_ES = [
  ("¿Cuál conviene para una tienda que vende por Instagram?",
   "Si la mayoría de tus DMs son «¿sigue disponible?», precio, entrega y apartados, te conviene algo que conteste desde tu catálogo sin que armes flujos: eso hace neuri.bots. Si quieres armar campañas, sorteos o embudos a tu gusto, ManyChat o SendPulse te dan más control."),
  ("¿Cómo me cambio de ManyChat sin problemas?",
-  "Desconecta ManyChat de tu Instagram antes de conectar otro bot, para que no contesten dos a la vez. En neuri.bots solo necesitas tu cuenta de Instagram o tu página de Facebook y una hoja con tus piezas, precios, entregas y pagos; queda listo en unos 15 minutos y se conecta con la conexión oficial de Meta."),
+  "Desconecta ManyChat de tu Instagram antes de conectar otro bot, para que no contesten dos a la vez. En neuri.bots solo necesitas tu cuenta de Instagram o tu página de Facebook y una hoja con tus piezas, precios, entregas y pagos; lo ves contestar antes de poner tu tarjeta y se conecta con la conexión oficial de Meta."),
  ("¿Y si también vendo por WhatsApp?",
   "ManyChat (desde Pro), SendPulse, respond.io, Wati, Tidio y neuri.bots contestan en WhatsApp. En WhatsApp, Meta cobra algunos mensajes (por ejemplo, plantillas); ese cobro es aparte del precio de cada herramienta."),
 ]
@@ -186,7 +186,7 @@ Q_EN = [
  ("Is there a ManyChat alternative that answers in Spanish?",
   "Most tools on this list can reply in Spanish if you set them up that way, and SendPulse has a Spanish site. neuri.bots is built for shops in the US and Mexico that sell in Spanish and English, and replies in the buyer's language."),
  ("How do I switch from ManyChat?",
-  "Disconnect ManyChat from your Instagram before connecting another bot, so two bots don't reply at once. For neuri.bots you only need your Instagram account or Facebook Page and a sheet with your items, prices, delivery and payment options; setup takes about 15 minutes over Meta's official connection."),
+  "Disconnect ManyChat from your Instagram before connecting another bot, so two bots don't reply at once. For neuri.bots you only need your Instagram account or Facebook Page and a sheet with your items, prices, delivery and payment options; you see it reply before you add your card, and it connects through Meta's official connection."),
  ("What about WhatsApp?",
   "ManyChat (from Pro), SendPulse, respond.io, Wati, Tidio and neuri.bots answer on WhatsApp. Meta charges for some WhatsApp messages (such as templates); that fee is separate from each tool's price."),
 ]

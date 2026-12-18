@@ -70,6 +70,8 @@ for (const ruta of ["/", "/es/", "/en/still-available/", "/sigue-disponible/", "
     for (const y of [0.15, 0.4, 0.7, 1]) {
       await page.evaluate((y) => scrollTo({ top: document.documentElement.scrollHeight * y, behavior: "instant" }), y);
       await page.waitForTimeout(250);
+      // Ricardo 18-dic 09:00: en celular espera mientras el alta está en pantalla (y vuelve al salir de ahí).
+      if (width < 1024 && (await page.evaluate(() => { const z = document.getElementById("wiz")?.getBoundingClientRect(); return !!z && z.top < innerHeight && z.bottom > 0 && !!document.querySelector(".nc-bar.espera"); }))) continue;
       if (!(await page.evaluate(() => [...document.querySelectorAll(".nc-bar button")].every((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); })))) tapados.push(y);
     }
     ok(!tapados.length, `${q} Rechazar y Aceptar a la vista en todo el recorrido ${tapados}`);

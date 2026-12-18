@@ -50,6 +50,10 @@ E = html.escape
 #            pagar el año ahorra «hasta 30 %».
 #            help.manychat.com/hc/en-us/articles/17961702404892 (TikTok): «Comment-to-Message Triggers» en
 #            «coming soon».
+#  WhatsApp  (18-dic-2026) whatsappbusiness.com/es-la/…/automation-101-whatsapp-business-app: bienvenida automática a
+#            clientes nuevos; Herramientas > Mensaje de bienvenida. faq.whatsapp.com/2565868990219715: ausencia siempre,
+#            horario personalizado o fuera del horario (pide horario en el perfil); se elige quién lo recibe.
+#            faq.whatsapp.com/1791149784551042: hasta 50 respuestas rápidas, con «/».
 #  neuri.bots /sigue-disponible/ y /sigue-disponible/vs-manychat/ (17-dic-2026): Básico US$49, Pro US$69, precio
 #            fijo sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta); Instagram,
 #            Messenger, WhatsApp y comentarios de TikTok; DMs de TikTok y SMS pronto; contesta desde tu hoja;
@@ -61,6 +65,10 @@ F_MC_PLANES = ("https://manychat.com/pricing", "ManyChat — pricing")
 F_MC_BLOG = ("https://manychat.com/blog/manychat-pricing-is-changing/", "ManyChat Blog — Manychat pricing is changing")
 F_MC_TT = ("https://help.manychat.com/hc/en-us/articles/17961702404892-Use-cases-and-strategies-for-TikTok-automations-on-Manychat",
            "ManyChat Help Center — TikTok automations")
+F_WA_AUTO = ("https://whatsappbusiness.com/es-la/resources/resource-library/automation-101-whatsapp-business-app/",
+             "WhatsApp Business — guía de automatización de la app")
+F_WA_AUSENCIA = ("https://faq.whatsapp.com/2565868990219715/?cms_platform=android", "WhatsApp Help Center — away messages")
+F_WA_RAPIDAS = ("https://faq.whatsapp.com/1791149784551042/?cms_platform=android", "WhatsApp Help Center — quick replies")
 F_NB = {"es": ("https://neuri.tech/sigue-disponible/", "neuri.bots — precios y canales"),
         "en": ("https://neuri.tech/en/still-available/", "neuri.bots — pricing and channels")}
 
@@ -75,6 +83,94 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "wa-mensajes", "iso": "2026-12-18",
+  "slug": {"es": "mensajes-whatsapp-business/", "en": "whatsapp-business-messages/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["WhatsApp Business", "neuri.bots"],
+  "fuentes": [F_WA_AUTO, F_WA_AUSENCIA, F_WA_RAPIDAS],
+  "es": {
+   "title": "Mensajes para WhatsApp Business: 8 ejemplos de bienvenida, ausencia y precios para copiar",
+   "seo": "Mensaje de bienvenida WhatsApp Business: ejemplos",
+   "desc": "Ocho mensajes listos para copiar en WhatsApp Business: bienvenida, ausencia y respuestas rápidas. Dónde se activan y qué hacer con lo que no contestan.",
+   "lead": "«¡Hola! Gracias por escribirnos, en breve te atendemos.» Tu cliente preguntó un precio y eso no es un precio. Aquí van ocho mensajes para WhatsApp Business que sí adelantan la venta, listos para copiar.",
+   "body": """
+<p>Los nombres, horarios y precios son ejemplos con datos y números inventados. Cámbialos por los tuyos.</p>
+<h2>Mensaje de bienvenida: 2 ejemplos</h2>
+<p>Es el saludo automático para clientes nuevos. Se activa en <b>Herramientas &gt; Mensaje de bienvenida</b>. Úsalo para pedir el dato que te falta y así te ahorras una vuelta.</p>
+<ul>
+<li><b>Tienda:</b> «¡Hola! Soy Mariana, de Tienda de Mariana. Mándame la foto de lo que te gustó y tu talla, y te digo precio y entrega.»</li>
+<li><b>Citas:</b> «¡Hola! Para apartarte lugar dime qué servicio quieres, qué día y si prefieres mañana o tarde. Uñas en gel desde US$40.»</li>
+</ul>
+<h2>Mensaje de ausencia: 3 ejemplos</h2>
+<p>Sale cuando no estás. Está en <b>Herramientas &gt; Mensaje de ausencia</b>, y puede salir todo el tiempo, en un periodo que tú elijas o solo fuera de tu horario. Esa última opción aparece si ya pusiste tu horario en el perfil del negocio. También eliges quién lo recibe.</p>
+<ul>
+<li><b>De noche:</b> «Ya cerramos por hoy. Abrimos mañana a las 10 am. Déjame tu pregunta y te contesto antes de las 11.»</li>
+<li><b>Días cerrados:</b> «Cerramos el 24 y 25 de diciembre. Los pedidos que lleguen esos días los confirmo el 26 por la mañana.»</li>
+<li><b>Con las manos ocupadas:</b> «Estoy atendiendo a un cliente. Contesto mensajes a la 1 y a las 5. Si es para hoy, escribe HOY y te busco primero.»</li>
+</ul>
+<p>Promete una hora solo si la vas a cumplir. Si dices «antes de las 11» y contestas a las 4, hubiera sido mejor no poner hora.</p>
+<h2>Respuestas rápidas: 3 ejemplos</h2>
+<p>Son textos guardados que tú mandas con un atajo: escribes «/» en el chat y eliges. Se crean en <b>Herramientas &gt; Respuestas rápidas</b> y puedes guardar hasta 50.</p>
+<ul>
+<li><b>/precio:</b> «La docena está en US$18 y la media en US$10. ¿Para qué día la quieres?»</li>
+<li><b>/entrega:</b> «Entrego en tu zona de lunes a sábado, de 5 a 8 pm, por US$5. También puedes recoger sin costo. ¿Qué te queda mejor?»</li>
+<li><b>/pago:</b> «Acepto efectivo y Zelle. Con la mitad te lo aparto y el resto lo pagas al recibir.»</li>
+</ul>
+<p>Los tres terminan en un siguiente paso o en una condición clara. Así el cliente sabe qué contestar.</p>
+<h2>Lo que estos mensajes no hacen</h2>
+<p>La bienvenida y la ausencia son textos fijos: quien pregunta «¿tienes en negro?» recibe lo mismo que quien pregunta «¿dónde estás?». Las respuestas rápidas sí contestan la pregunta, pero alguien tiene que abrir el chat y mandarlas.</p>
+<p>Si te llegan pocos mensajes y casi siempre traes el celular a la mano, con esto te puede bastar. Empieza por aquí.</p>
+<p>Si se te juntan mientras trabajas o duermes, ahí entra <a href="/sigue-disponible/">neuri.bots</a>. Lee la pregunta y contesta en segundos con los precios, horarios y entregas de tu hoja, en español o en inglés. Le avisa al cliente que habla con un asistente automático. Lo que no sabe te lo pasa a ti, y lo pausas con un toque. Funciona en WhatsApp, Instagram, Messenger y comentarios de TikTok por un precio fijo desde US$49 al mes. En WhatsApp, Meta puede cobrar algunos mensajes; ese cobro va en tu cuenta de WhatsApp Business.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Pon tu horario en el perfil del negocio y activa el mensaje de ausencia fuera de ese horario.</li>
+<li>Abre tus últimos 20 chats y anota las tres preguntas que más se repiten. Esas son tus primeras respuestas rápidas.</li>
+<li>Escríbete desde otro teléfono y lee lo que recibe tu cliente.</li>
+</ol>
+<p>¿Una de esas tres preguntas es «¿cuánto es lo menos?»? Tenemos <a href="/sigue-disponible/newsroom/como-responder-regateo/">seis respuestas para el regateo</a>.</p>
+"""},
+  "en": {
+   "title": "WhatsApp Business messages: 8 greeting, away and price replies you can copy",
+   "seo": "WhatsApp Business greeting message examples",
+   "desc": "Eight messages you can copy into WhatsApp Business: greetings, away messages and quick replies. Where to turn each one on, and what to do about the rest.",
+   "lead": "“Hi! Thanks for reaching out, we'll be with you shortly.” Your customer asked for a price, and that isn't one. Here are eight WhatsApp Business messages that move the sale along, ready to copy.",
+   "body": """
+<p>Names, hours and prices are examples with made-up details and numbers. Swap in your own.</p>
+<h2>Greeting message: 2 examples</h2>
+<p>This is the automatic hello for new customers. Turn it on in <b>Tools &gt; Greeting message</b>. Use it to ask for the one detail you always end up asking for anyway.</p>
+<ul>
+<li><b>Shop:</b> “Hi! This is Mariana from Mariana's Shop. Send me a photo of what you liked and your size, and I'll get you price and delivery.”</li>
+<li><b>Appointments:</b> “Hi! To save you a spot, tell me which service, which day, and morning or afternoon. Gel nails start at US$40.”</li>
+</ul>
+<h2>Away message: 3 examples</h2>
+<p>This one goes out when you can't answer. It's in <b>Tools &gt; Away message</b>, and you can schedule it for all the time, for a period you pick, or only outside business hours. That last option shows up once your hours are in your business profile. You also choose who gets it.</p>
+<ul>
+<li><b>At night:</b> “We're closed for today and open at 10 am tomorrow. Leave your question and I'll answer before 11.”</li>
+<li><b>Days off:</b> “We're closed December 24 and 25. I'll confirm any orders from those days on the morning of the 26th.”</li>
+<li><b>Hands full:</b> “I'm with a customer right now. I check messages at 1 and at 5. If you need it today, write TODAY and I'll get to you first.”</li>
+</ul>
+<p>Only promise a time you'll keep. If you say “before 11” and answer at 4, you'd have been better off not giving a time.</p>
+<h2>Quick replies: 3 examples</h2>
+<p>These are saved messages you send with a shortcut: type “/” in the chat and pick one. Create them in <b>Tools &gt; Quick replies</b>. You can save up to 50.</p>
+<ul>
+<li><b>/price:</b> “A dozen is US$18 and a half dozen is US$10. What day do you need them?”</li>
+<li><b>/delivery:</b> “I deliver locally Monday to Saturday, 5 to 8 pm, for US$5. Pickup is free. Which works better for you?”</li>
+<li><b>/payment:</b> “I take cash and Zelle. Half holds it for you, and you pay the rest when you get it.”</li>
+</ul>
+<p>Each one ends with a next step or a clear condition, so the customer knows what to say back.</p>
+<h2>What these messages won't do</h2>
+<p>Greeting and away messages are fixed text. Someone asking “do you have it in black?” gets the same words as someone asking “where are you located?” Quick replies do answer the question, but a person has to open the chat and send them.</p>
+<p>If you only get a few messages and your phone is usually in your hand, this may be all you need. Start here.</p>
+<p>If messages pile up while you work or sleep, that's the job <a href="/en/still-available/">neuri.bots</a> does. It reads the question and answers in seconds with the prices, hours and delivery details on your sheet, in English or Spanish. It tells customers they're talking to an automated assistant, hands you whatever it doesn't know, and pauses with one tap. It works on WhatsApp, Instagram, Messenger and TikTok comments for a flat price from US$49 a month. On WhatsApp, Meta may charge for some messages; that goes on your own WhatsApp Business account.</p>
+<h2>Start today</h2>
+<ol>
+<li>Add your hours to your business profile and turn on the away message outside those hours.</li>
+<li>Open your last 20 chats and write down the three questions that repeat most. Those are your first quick replies.</li>
+<li>Message yourself from another phone and read what your customer gets.</li>
+</ol>
+<p>Is one of the three “what's your lowest?” Here are <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">six replies for lowball offers</a>.</p>
+"""}},
  {"id": "regateo", "iso": "2026-12-17", "reel": "regateo",
   "slug": {"es": "como-responder-regateo/", "en": "how-to-answer-lowball-offers/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},
@@ -156,6 +252,8 @@ ART = [
 </ol>
 """}},
  {"id": "precios", "iso": "2026-12-17", "reel": "precios",
+  # Carrusel del 18-dic; cambiar al reel cuando salga (programado 21-dic).
+  "posts": {"Instagram": "https://www.instagram.com/p/DhGJ86gJ_CL/"},
   "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
   "tema": {"es": "Comparativa", "en": "Comparison"},
   "min": 5,
@@ -308,6 +406,22 @@ ART = [
 REDES = [("Instagram", "https://www.instagram.com/neuri.tech"), ("TikTok", "https://www.tiktok.com/@neuri.bots"),
          ("Facebook", "https://www.facebook.com/neuri.tech")]
 MEDIA = "/sigue-disponible/newsroom/media/"
+# Iconos de redes (trazos de simple-icons 13, CC0). Van junto al título del índice y en el pie de todo el Newsroom.
+ICONOS = {
+    "Instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",
+    "TikTok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+    "Facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",
+}
+
+
+def redes_iconos(lang, cls="", a=None):
+    """Iconos de redes. Con un artículo, cada icono lleva al post de ese tema; sin post publicado, al perfil."""
+    posts = (a or {}).get("posts", {})
+    sig = "Síguenos en" if lang == "es" else "Follow us on"
+    ver = "Ver este tema en" if lang == "es" else "See this topic on"
+    return (f'<div class="nr-soc{cls}">' + "".join(
+        f'<a href="{posts.get(n, u)}" rel="noopener" aria-label="{ver if n in posts else sig} {n}" title="{ver if n in posts else sig} {n}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'
+        f'<path fill="currentColor" d="{ICONOS[n]}"/></svg></a>' for n, u in REDES) + "</div>")
 
 
 def redes_links(a, lang):
@@ -355,6 +469,10 @@ CSS = ("<style>"
        ".nr-reels{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}"
        ".nr-reels a{display:block;text-decoration:none;color:#05080D;font-size:14px;font-weight:500;line-height:1.3}"
        ".nr-reels img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block;margin-bottom:8px}"
+       ".nr-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin:18px 0 12px}.nb-wrap .nr-top h1{margin:0}"
+       ".nr-soc{display:flex;gap:10px}.nr-soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border-radius:999px;border:1px solid #D5D3CB;background:#fff;color:#05080D;text-decoration:none;transition:background .2s,color .2s}"
+       ".nr-soc a:hover{background:#0B5E3A;border-color:#0B5E3A;color:#fff}.nr-soc a:focus-visible{outline:2px solid #0B5E3A;outline-offset:3px}"
+       ".nb-foot .nr-soc a{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}.nb-foot .nr-soc a:hover{background:#fff;color:#05080D}.nb-foot .nr-soc a:focus-visible{outline-color:#fff}"
        ".nr-band{background:#0B5E3A;border-radius:18px;padding:16px 18px;margin:0 0 40px}"
        "@media(prefers-reduced-motion:reduce){.nr-card{transition:none}.nr-card:hover{transform:none}}"
        "@media(max-width:560px){.nr-t{font-size:14px}.nr-t th,.nr-t td{padding:8px 4px}}"
@@ -392,7 +510,7 @@ def head(lang, url, alt_url, title, desc, ld, kind="article", iso=None):
             '<script src="/assets/analytics.js" defer></script>\n</head>\n<body>\n')
 
 
-def write(rel, lang, alt_rel, h, content, iso=None):
+def write(rel, lang, alt_rel, h, content, iso=None, art=None):
     iso = iso or ISO
     f = R / rel / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -400,6 +518,11 @@ def write(rel, lang, alt_rel, h, content, iso=None):
                  f'<footer><span data-actualizado>{"Actualizado el" if lang == "es" else "Updated"} '
                  f'<time datetime="{iso}">{fecha(iso, lang)}</time></span></footer>\n</body>\n</html>\n', encoding="utf-8")
     bc.build(rel, ("bots", lang, "/" + alt_rel, "doc"))
+    # Redes en el pie, solo en el Newsroom (el pie común vive en brand-chrome.py).
+    p = f.read_text(encoding="utf-8")
+    pie = '</nav><p class="nb-foot-legal">'
+    assert p.count(pie) == 1, rel
+    f.write_text(p.replace(pie, "</nav>" + redes_iconos(lang, a=art) + pie[6:]), encoding="utf-8")
 
 
 def crumbs(lang, items):
@@ -443,7 +566,7 @@ def build_article(a, lang):
                f'<article>{c["body"]}</article>\n{vid}{CTA[lang]}\n'
                f'<section><h2>{t["fuentes"]}</h2><ul class="nr-fuentes">{fuentes}</ul></section>\n')
     write(BASE[lang] + a["slug"][lang], lang, BASE[other] + a["slug"][other],
-          head(lang, url, alt, c.get("seo", c["title"]) + " · neuri.bots", c["desc"], ld, iso=iso), content, iso=iso)
+          head(lang, url, alt, c.get("seo", c["title"]) + " · neuri.bots", c["desc"], ld, iso=iso), content, iso=iso, art=a)
 
 
 def build_index(lang):
@@ -468,7 +591,7 @@ def build_index(lang):
     band = (f'<h2>{redes_h}</h2>\n<ul class="nr-reels">{reels}</ul>\n<div class="nr-band"><div class="nr-reds">'
             + "".join(f'<a class="nr-red" href="{u}" rel="noopener">{"Síguenos en" if lang == "es" else "Follow us on"} {n}</a>' for n, u in REDES)
             + '</div></div>\n') if reels else ""
-    content = (f'<h1>{t["h1"]}</h1>\n<p class="lead">{t["lead"]}</p>\n'
+    content = (f'<div class="nr-top"><h1>{t["h1"]}</h1>{redes_iconos(lang)}</div>\n<p class="lead">{t["lead"]}</p>\n'
                f'<h2>{t["art"]}</h2>\n<ul class="nr-grid">{cards}</ul>\n{band}'
                f'<h2>{t["guias"]}</h2>\n<ul class="nr-list">{guias}</ul>\n'
                f'<p class="nr-fuentes"><a href="/{BASE[lang]}feed.xml">{t["feed"]}</a></p>\n{CTA[lang]}\n')

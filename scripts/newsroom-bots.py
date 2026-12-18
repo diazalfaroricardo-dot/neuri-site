@@ -57,6 +57,7 @@ E = html.escape
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
+F_MC_PLANES = ("https://manychat.com/pricing", "ManyChat — pricing")
 F_MC_BLOG = ("https://manychat.com/blog/manychat-pricing-is-changing/", "ManyChat Blog — Manychat pricing is changing")
 F_MC_TT = ("https://help.manychat.com/hc/en-us/articles/17961702404892-Use-cases-and-strategies-for-TikTok-automations-on-Manychat",
            "ManyChat Help Center — TikTok automations")
@@ -159,7 +160,7 @@ ART = [
   "tema": {"es": "Comparativa", "en": "Comparison"},
   "min": 5,
   "about": ["ManyChat", "neuri.bots"],
-  "fuentes": [F_MC_PRO, F_MC_BLOG],
+  "fuentes": [F_MC_PRO, F_MC_PLANES, F_MC_BLOG],
   "es": {
    "title": "ManyChat cambió sus precios en 2026: qué significa para tu negocio",
    "seo": "Precios de ManyChat 2026: qué cambió y cuánto cuesta",
@@ -170,7 +171,7 @@ ART = [
 <p>ManyChat pasó a cinco planes (Free, Essential, Pro, Business y Advanced) y ahora cobra el plan <b>más</b> los contactos activos del mes. Un contacto activo es cualquier persona con la que tu bot platica ese mes. El conteo vuelve a cero cada mes, aunque pagues el año.</p>
 <p>El plan Pro, el que incluye WhatsApp e IA, cuesta <b>US$39 al mes</b> (US$29 si pagas el año) e incluye hasta <b>2,500 contactos activos</b> y hasta 3 canales. Cada contacto arriba de eso cuesta <b>US$0.05</b>. Cada lugar extra en la bandeja cuesta US$25 al mes.</p>
 <h2>Cuánto puede subir en un mes bueno</h2>
-<p>Ejemplo con números inventados: tu tienda tiene un mes normal de 1,800 personas escribiendo. Pagas US$39. Un reel pega y ese mes te escriben 6,000. Si te quedas en Pro, son 3,500 contactos extra × US$0.05 = US$175, más los US$39 del plan: <b>US$214 ese mes</b>.</p>
+<p>Ejemplo con números inventados: tu tienda tiene un mes normal de 1,800 personas escribiendo. Pagas US$39. Un reel pega y ese mes te escriben 6,000. Si te quedas en Pro, son 3,500 contactos extra × US$0.05 = US$175, más los US$39 del plan: <b>US$214 ese mes</b>. Si ese mes subes al plan Business (US$99, hasta 7,500 contactos activos), pagas <b>US$99</b>.</p>
 <p>ManyChat deja poner un tope de excedente y avisa cuando te acercas al límite. Ayuda, pero el tope significa que, al llegar, tu bot deja de atender a esa gente o te toca subir de plan.</p>
 <h2>Cómo cobra neuri.bots</h2>
 <p>neuri.bots cobra un precio fijo por negocio: <b>US$49 al mes</b> el Básico y US$69 el Pro. No cuenta contactos ni mensajes (hasta 1,000 mensajes al día por cuenta). El mes viral cuesta lo mismo que el mes tranquilo.</p>
@@ -178,7 +179,7 @@ ART = [
 <tr><th scope="row">Precio base</th><td>US$39 al mes (US$29 pagando el año)</td><td>US$49 al mes</td></tr>
 <tr><th scope="row">Contactos incluidos</th><td>2,500 activos al mes</td><td>Sin conteo de contactos</td></tr>
 <tr><th scope="row">Contacto extra</th><td>US$0.05 c/u</td><td>No aplica</td></tr>
-<tr><th scope="row">Mes con 6,000 personas</th><td>US$214 (ejemplo)</td><td>US$49</td></tr></table></div>
+<tr><th scope="row">Mes con 6,000 personas</th><td>US$99 si subes a Business; US$214 si te quedas en Pro (ejemplo)</td><td>US$49</td></tr></table></div>
 <h2>¿Entonces cuál?</h2>
 <p>Si te escriben pocas personas y te gusta armar flujos, ManyChat puede salirte barato. Si vendes por DMs y tus meses suben y bajan, un precio fijo te deja crecer sin miedo a la factura. Para la comparación completa, lee <a href="/sigue-disponible/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
 """},
@@ -192,7 +193,7 @@ ART = [
 <p>ManyChat moved to five plans (Free, Essential, Pro, Business and Advanced) and now bills the plan <b>plus</b> the month's active contacts. An active contact is anyone your bot talks to that month. The count resets every month, even on annual billing.</p>
 <p>Pro, the plan that includes WhatsApp and AI, costs <b>US$39 a month</b> (US$29 billed yearly) and includes up to <b>2,500 active contacts</b> and up to 3 channels. Each contact above that costs <b>US$0.05</b>. Each extra inbox seat costs US$25 a month.</p>
 <h2>How much a good month can cost</h2>
-<p>Example with made-up numbers: in a normal month 1,800 people message your shop. You pay US$39. A reel takes off and 6,000 people write that month. If you stay on Pro, that's 3,500 extra contacts × US$0.05 = US$175, plus the US$39 plan: <b>US$214 that month</b>.</p>
+<p>Example with made-up numbers: in a normal month 1,800 people message your shop. You pay US$39. A reel takes off and 6,000 people write that month. If you stay on Pro, that's 3,500 extra contacts × US$0.05 = US$175, plus the US$39 plan: <b>US$214 that month</b>. If you move up to the Business plan that month (US$99, up to 7,500 active contacts), you pay <b>US$99</b>.</p>
 <p>ManyChat lets you set an overage cap and warns you as you near the limit. That helps, but a cap means that once you hit it, your bot stops serving those people or you move up a plan.</p>
 <h2>How neuri.bots charges</h2>
 <p>neuri.bots charges a flat price per business: <b>US$49 a month</b> for Basic and US$69 for Pro. It doesn't count contacts or messages (up to 1,000 messages a day per account). The viral month costs the same as the quiet one.</p>
@@ -200,7 +201,7 @@ ART = [
 <tr><th scope="row">Base price</th><td>US$39/month (US$29 billed yearly)</td><td>US$49/month</td></tr>
 <tr><th scope="row">Contacts included</th><td>2,500 active per month</td><td>No contact count</td></tr>
 <tr><th scope="row">Extra contact</th><td>US$0.05 each</td><td>Not applicable</td></tr>
-<tr><th scope="row">Month with 6,000 people</th><td>US$214 (example)</td><td>US$49</td></tr></table></div>
+<tr><th scope="row">Month with 6,000 people</th><td>US$99 if you move up to Business; US$214 if you stay on Pro (example)</td><td>US$49</td></tr></table></div>
 <h2>So which one?</h2>
 <p>If few people message you and you enjoy building flows, ManyChat can be cheap. If you sell through DMs and your months go up and down, a flat price lets you grow without fearing the bill. For the full comparison, read <a href="/en/still-available/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
 """}},

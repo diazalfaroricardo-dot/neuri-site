@@ -33,6 +33,8 @@ async function abrir(path, w, on) {
     if (u.pathname === "/intake") st.enviado = JSON.parse(r.request().postData());
     if (process.env.SD) { const x = await fetch(process.env.SD + u.pathname + u.search, { method: r.request().method(), headers: { "content-type": "application/json" }, body: r.request().postData() || undefined, redirect: "manual" }); return r.fulfill({ status: x.status, headers: { ...cors, "content-type": x.headers.get("content-type") || "text/plain" }, body: await x.text() }); }
     if (u.pathname === "/alta/vista") { const q = JSON.parse(r.request().postData()); return json({ ok: true, giro: q.giro, faltaHorario: !q.horario, respuestas: [...(q.horario ? [{ q: "¿A qué hora abren?", a: `Nuestro horario es ${q.horario}.` }] : []), { q: "¿Cuánto cuesta?", a: "Depende; dime cuál <b>quieres</b>." }] }); }
+    if (u.pathname === "/alta/previa") return json(JSON.parse(r.request().postData()).pre === "ok" ? { ok: true, whatsapp: "+16025550142", correo: "" } : { ok: false }, 200);
+    if (u.pathname === "/intake" && /^ya\+/.test(st.enviado.correo)) return json({ id: "qa", existing: true });
     if (u.pathname === "/intake") return json({ id: "qa", status: "awaiting_connection", missing: [], connect: "open", connectUrl: "https://sd.neuri.tech/conectar?t=qa" });
     return r.fulfill({ status: 200, contentType: "text/html", body: "<h1>tarjeta</h1>" });
   });
@@ -70,5 +72,16 @@ for (const [l, path] of [["es", "/sigue-disponible/"], ["en", "/en/still-availab
     assert.equal(st.enviado.giroPre, "salon"); assert.equal(st.enviado.donde, "WhatsApp"); assert.equal(st.enviado.consent, "on"); assert.equal(st.enviado.idioma, l); assert.match(st.enviado.horario, /10/); assert.match(st.enviado.plan, /49/);
     assert.deepEqual(st.errs, [], d); console.log("OK", d); await p.close();
   }
+}
+// 17-dic 20:43 y 20:45 (Ricardo): el cierre se queda a la vista y con diseño; el celular llega de WhatsApp sellado.
+for (const [l, path] of [["es", "/sigue-disponible/"], ["en", "/en/still-available/"]]) {
+  const { p, st } = await abrir(path + "?pre=ok&utm_source=wa#x", 390, true);
+  await p.waitForSelector("#ar"); assert.ok(!p.url().includes("pre="), `${l}: el sello se quita de la dirección`); assert.ok(p.url().includes("utm_source=wa"), `${l}: lo demás se queda`);
+  await p.click('[data-g="salon"]'); await p.fill("#ar-neg", "Ana Nails"); await p.click("#ar-go"); await p.waitForSelector("#ar-chat"); await p.click("#ar-go"); await p.waitForSelector("#ar-wa");
+  assert.equal(await p.locator("#ar-wa").inputValue(), "+16025550142", `${l}: su celular ya viene puesto`); assert.ok(await p.locator(".ar-pre").isVisible()); await revisa(p, 390, l + " prellenado");
+  await p.fill("#ar-mail", "ya+qa@resend.dev"); await p.check("#ar-ok"); await p.click("#ar-go"); await p.waitForSelector(".ar-fin"); await p.waitForTimeout(700);
+  const y = await p.locator(".ar-fin h3").evaluate((e) => e.getBoundingClientRect().top); assert.ok(y > 0 && y < 600, `${l}: el cierre queda a la vista (${y})`);
+  await revisa(p, 390, l + " cierre"); await p.click("#ar-otro"); await p.waitForSelector("#ar-f3"); assert.equal(await p.locator("#ar-mail").inputValue(), "");
+  assert.deepEqual(st.errs, [], l); console.log("OK", l, "cierre y prellenado"); await p.close();
 }
 await b.close(); srv.close();

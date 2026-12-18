@@ -34,5 +34,12 @@
 .legacy .ar .ar-os{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.legacy .ar .ar-o{flex-direction:column;justify-content:center;text-align:center;font-size:15px;min-height:78px;padding:8px 4px}
 .legacy .ar .check{display:flex;margin:18px 0 0;font-size:15px;font-weight:400}
 .legacy .ar .privnote{margin-top:12px}
+.legacy .ar .ar-fin{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 0 8px;animation:ar-in .5s var(--e)}
+.legacy .ar .ar-fin h3{margin-top:18px}.legacy .ar .ar-fin .ar-p{max-width:34ch;margin-bottom:0}
+.legacy .ar .ar-ok{width:84px;height:84px;border-radius:50%;background:var(--m);color:var(--v);display:grid;place-items:center;box-shadow:0 0 0 10px var(--t)}.legacy .ar .ar-ok svg{width:38px;stroke-width:2.2}
+.legacy .ar .ar-mail{margin:14px 0 0;padding:8px 16px;border-radius:999px;background:var(--t);font-weight:500;font-size:15.5px;overflow-wrap:anywhere}
+.legacy .ar a.ar-go{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff}
+.legacy .ar .ar-otro{border:0;background:none;color:var(--v);min-height:48px;margin-top:6px;font-family:inherit;font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.legacy .ar .ar-pre{display:flex;align-items:center;gap:6px;color:var(--v);font-size:14.5px;margin:6px 0 0}.legacy .ar .ar-pre svg{width:18px;flex:none;stroke-width:2.2}
 .legacy .ar :focus-visible{outline:3px solid var(--v);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.legacy .ar *{animation:none!important;transition:none!important}}

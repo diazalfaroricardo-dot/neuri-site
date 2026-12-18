@@ -31,8 +31,8 @@ for (const [f, t] of [["index.html", "Book a 15-min demo"], ["es/index.html", "A
 }
 // venta-sin-llamada-1212 (Ricardo 13-dic, opción A «publicar los 4 cambios»; PR #22 / ee7c615): la landing de
 // neuri.bots ya no ofrece demo ni llamada. Sin links a Calendly ni texto de link «agenda una demo» / «book a demo»;
-// el hero lleva al alta con «empieza tus 7 días» (#alta) / «start your 7 days» (#signup).
-for (const [f, alta, txt] of [["sigue-disponible/index.html", "#alta", "empieza tus 7 días"], ["en/still-available/index.html", "#signup", "start your 7 days"]]) {
+// el hero lleva al alta con «Empieza tus 7 días» (#alta) / «Start your 7 days» (#signup).
+for (const [f, alta, txt] of [["sigue-disponible/index.html", "#alta", "Empieza tus 7 días"], ["en/still-available/index.html", "#signup", "Start your 7 days"]]) {
   const h = readFileSync(root + f, "utf8");
   ok(!/calendly\.com/i.test(h), `${f}: sin links a Calendly (venta sin llamadas)`);
   const textos = [...h.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, " "));

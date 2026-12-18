@@ -156,6 +156,8 @@ ART = [
 </ol>
 """}},
  {"id": "precios", "iso": "2026-12-17", "reel": "precios",
+  # Carrusel del 18-dic; cambiar al reel cuando salga (programado 21-dic).
+  "posts": {"Instagram": "https://www.instagram.com/p/DhGJ86gJ_CL/"},
   "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
   "tema": {"es": "Comparativa", "en": "Comparison"},
   "min": 5,
@@ -316,10 +318,13 @@ ICONOS = {
 }
 
 
-def redes_iconos(lang, cls=""):
+def redes_iconos(lang, cls="", a=None):
+    """Iconos de redes. Con un artículo, cada icono lleva al post de ese tema; sin post publicado, al perfil."""
+    posts = (a or {}).get("posts", {})
     sig = "Síguenos en" if lang == "es" else "Follow us on"
+    ver = "Ver este tema en" if lang == "es" else "See this topic on"
     return (f'<div class="nr-soc{cls}">' + "".join(
-        f'<a href="{u}" rel="noopener" aria-label="{sig} {n}" title="{n}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'
+        f'<a href="{posts.get(n, u)}" rel="noopener" aria-label="{ver if n in posts else sig} {n}" title="{ver if n in posts else sig} {n}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'
         f'<path fill="currentColor" d="{ICONOS[n]}"/></svg></a>' for n, u in REDES) + "</div>")
 
 
@@ -409,7 +414,7 @@ def head(lang, url, alt_url, title, desc, ld, kind="article", iso=None):
             '<script src="/assets/analytics.js" defer></script>\n</head>\n<body>\n')
 
 
-def write(rel, lang, alt_rel, h, content, iso=None):
+def write(rel, lang, alt_rel, h, content, iso=None, art=None):
     iso = iso or ISO
     f = R / rel / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -421,7 +426,7 @@ def write(rel, lang, alt_rel, h, content, iso=None):
     p = f.read_text(encoding="utf-8")
     pie = '</nav><p class="nb-foot-legal">'
     assert p.count(pie) == 1, rel
-    f.write_text(p.replace(pie, "</nav>" + redes_iconos(lang) + pie[6:]), encoding="utf-8")
+    f.write_text(p.replace(pie, "</nav>" + redes_iconos(lang, a=art) + pie[6:]), encoding="utf-8")
 
 
 def crumbs(lang, items):
@@ -465,7 +470,7 @@ def build_article(a, lang):
                f'<article>{c["body"]}</article>\n{vid}{CTA[lang]}\n'
                f'<section><h2>{t["fuentes"]}</h2><ul class="nr-fuentes">{fuentes}</ul></section>\n')
     write(BASE[lang] + a["slug"][lang], lang, BASE[other] + a["slug"][other],
-          head(lang, url, alt, c.get("seo", c["title"]) + " · neuri.bots", c["desc"], ld, iso=iso), content, iso=iso)
+          head(lang, url, alt, c.get("seo", c["title"]) + " · neuri.bots", c["desc"], ld, iso=iso), content, iso=iso, art=a)
 
 
 def build_index(lang):

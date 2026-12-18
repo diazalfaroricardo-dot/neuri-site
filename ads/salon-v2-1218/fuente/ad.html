@@ -1,0 +1,127 @@
+<!doctype html><html lang=es><meta charset=utf8><title>Salón v2</title><style>
+@font-face{font-family:G;src:url(geist-latin-wght.woff2);font-weight:100 900}
+@font-face{font-family:S;src:url(instrument-serif-latin-400-italic.woff2);font-style:italic}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#FCD6BE;font-family:G;color:#05080D}
+canvas#c{position:absolute;inset:0;width:1080px;height:1920px}
+.a{position:absolute;left:70px;right:70px;will-change:transform}
+#brand{top:272px;font-size:38px;font-weight:600;letter-spacing:-.03em;display:flex;align-items:center;gap:14px}
+#brand i{width:24px;height:24px;border-radius:50%;background:#0B5E3A}#brand span{margin-left:auto;font-size:30px;font-weight:450;letter-spacing:-.01em}
+.t{top:336px;font-weight:660;font-size:103px;line-height:.96;letter-spacing:-.052em}
+.t em,#end em{font-family:S;font-weight:400;letter-spacing:-.015em;color:#7A2E0C;font-size:1.12em}
+#end{top:336px}#end h1{font-weight:660;font-size:138px;line-height:.93;letter-spacing:-.055em}
+#end .p{font-size:96px;font-weight:660;letter-spacing:-.05em;line-height:1;margin-top:46px}
+#end .q{font-size:46px;font-weight:450;line-height:1.26;letter-spacing:-.022em;margin-top:18px}
+#end .w{display:inline-block;background:#0B5E3A;color:#fff;border-radius:99px;font-size:58px;font-weight:600;letter-spacing:-.035em;padding:30px 52px 35px;margin-top:42px;transform-origin:0 50%}
+</style><canvas id=c width=1080 height=1920></canvas>
+<div id=brand class=a><i></i>neuri.bots<span id=ej>Chat de ejemplo</span></div>
+<div class="a t" style="font-size:86px;line-height:1.04">¿Quién contesta tu salón<br><em style="font-size:1.3em;line-height:.9">mientras atiendes?</em></div>
+<div class="a t">Neuri contesta<br><em>con tus precios.</em></div>
+<div class="a t">Y te aparta<br><em>la cita.</em></div>
+<div class="a t">Pruébalo primero<br><em>aquí, en el chat.</em></div>
+<div id=end class=a><h1 class=e>Mándanos<br><em>3 precios.</em></h1><div class="p e">US$69 al mes</div><div class="q e">Con agenda. 7 días de prueba, con tarjeta.<br>Primer cobro el día 8.</div><div class="w e">Escríbenos por WhatsApp</div></div>
+<script type=importmap>{"imports":{"three":"./package/build/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';
+import {RoundedBoxGeometry} from './package/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from './package/examples/jsm/environments/RoomEnvironment.js';
+await Promise.all([document.fonts.load('600 40px G'),document.fonts.load('italic 40px S')]);
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>x<=0?0:x>=1?1:1-Math.pow(2,-10*x),es=x=>{x=cl(x);return x*x*(3-2*x)},bk=x=>x<=0?0:x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2),mix=(a,b,k)=>a+(b-a)*k;
+const BG='#FCD6BE',R=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(1080,1920,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;
+const S=new T.Scene();S.background=new T.Color(BG);const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.03).texture;
+const cam=new T.PerspectiveCamera(24,1080/1920,1,100);
+// luz: una ventana grande arriba a la izquierda
+const sun=new T.DirectionalLight('#fff1e2',1.95);sun.position.set(-6,11,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=9;sun.shadow.blurSamples=16;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:8,bottom:-3,near:1,far:40});S.add(sun);
+const P=(col,o={})=>new T.MeshPhysicalMaterial({color:col,roughness:.35,envMapIntensity:.55,...o});
+const add=(g,m,p=S,sh=1)=>{const x=new T.Mesh(g,m);x.castShadow=!!sh;x.receiveShadow=true;p.add(x);return x};
+// mesa y fondo: solo reciben sombra, el color es el de la marca
+const fl=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({color:'#7A2E0C',opacity:.34}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+const desk=new T.Mesh(new T.PlaneGeometry(60,20),new T.MeshBasicMaterial({color:'#F6BF9F'}));desk.rotation.x=-Math.PI/2;desk.position.set(0,-.01,8.2);S.add(desk);
+// teléfono
+const ph=new T.Group();S.add(ph);const PW=3.75,PH=5.7;
+const body=add(new RoundedBoxGeometry(PW,PH,.36,8,.17),P('#0b0f0d',{roughness:.28,metalness:.5,envMapIntensity:.9}),ph);
+const rr=(x,X,Y,W,H,r)=>{x.beginPath();x.roundRect(X,Y,W,H,r)};
+const tex=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return[k.getContext('2d'),t,k]};
+const [sx,st,sk]=tex(1050,1620);
+function screen(n){sx.fillStyle='#0b0f0d';sx.fillRect(0,0,1050,1620);sx.save();rr(sx,0,0,1050,1620,96);sx.clip();sx.fillStyle='#F6F4EE';sx.fillRect(0,0,1050,1620);
+ sx.fillStyle='#fff';sx.fillRect(0,0,1050,210);sx.fillStyle='#E4DFD3';sx.fillRect(0,208,1050,3);
+ sx.fillStyle=n?'#0B5E3A':'#9A3D12';sx.beginPath();sx.arc(125,112,58,0,7);sx.fill();sx.fillStyle='#fff';sx.font='650 62px G';sx.textAlign='center';sx.fillText(n?'n':'S',125,n?130:134);sx.textAlign='left';
+ sx.fillStyle='#05080D';sx.font='620 56px G';sx.letterSpacing='-1.5px';sx.fillText(n?'neuri.bots':'Tu salón',212,104);sx.fillStyle='#56635C';sx.font='450 38px G';sx.letterSpacing='-.5px';sx.fillText('Asistente automático',212,156);
+ sx.restore();st.needsUpdate=true}
+const scr=new T.Mesh(new T.PlaneGeometry(PW-.2,PH-.2),new T.MeshBasicMaterial({map:st}));scr.position.z=.186;ph.add(scr);
+// burbujas: placas que salen de la pantalla
+const U=1/205;
+function bub(lines,kind,small){const f=51,lh=59,px=36,m=document.createElement('canvas').getContext('2d');m.font=`500 ${f}px G`;m.letterSpacing='-1.6px';
+ let w=Math.max(...lines.map(l=>m.measureText(l).width))+px*2+(kind=='card'?120:0),h=lines.length*lh+46+(small?44:0);const pad=50,q=2;
+ const [x,t,k]=tex((w+pad*2)*q,(h+pad*2)*q);x.scale(q,q);x.shadowColor='rgba(90,35,8,.34)';x.shadowBlur=34*q;x.shadowOffsetY=15*q;
+ x.fillStyle={in:'#fff',ou:'#0B5E3A',card:'#05080D'}[kind];x.beginPath();x.roundRect(pad,pad,w,h,kind=='in'?[36,36,36,9]:kind=='ou'?[36,36,9,36]:40);x.fill();x.shadowColor='transparent';
+ let y=pad+23+46,X=pad+px;if(kind=='card'){X+=118;const cy=pad+h/2,cx=pad+px+42;x.fillStyle='#8FE0B4';x.beginPath();x.arc(cx,cy,42,0,7);x.fill();x.strokeStyle='#05080D';x.lineWidth=9;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(cx-18,cy+1);x.lineTo(cx-5,cy+14);x.lineTo(cx+19,cy-13);x.stroke()}
+ if(small){x.fillStyle='#B8C2BC';x.font='450 34px G';x.letterSpacing='-.6px';x.fillText(small,X,y-8);y+=44}
+ x.fillStyle=kind=='in'?'#05080D':'#fff';x.font=`500 ${f}px G`;x.letterSpacing='-1.6px';lines.forEach((l,i)=>x.fillText(l,X,y+i*lh));
+ const g=new T.Mesh(new T.PlaneGeometry((w+pad*2)*U,(h+pad*2)*U),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));ph.add(g);g.userData={w:w*U,h:h*U,kind};return g}
+// [lineas, tipo, entra, y por tiempos [[t,y]...], sale, chico]   y = px desde arriba de la pantalla útil
+const B=[
+ [['¿Tienes lugar mañana?'],'in',-.6,[[0,0]],4.15],
+ [['¿Cuánto por acrílicas?'],'in',-.13,[[0,124]],4.15],
+ [['Sí, 11:00 o 4:30.','Acrílicas desde $45.','¿Cuál te aparto?'],'ou',1.2,[[0,248],[4.15,0]],5.75],
+ [['A las 4:30, porfa'],'in',4.35,[[0,244],[5.75,0]],7.75],
+ [['Listo. Mañana, 4:30.'],'ou',5.1,[[0,368],[5.75,124]],7.75],
+ [['Acrílicas, mañana 4:30'],'card',6.0,[[0,262]],7.75,'Ya está en tu agenda'],
+ [['Uñas 45, corte 35,','cejas 15'],'in',8.25,[[0,0]],10.9],
+ [['Listo. Ahora escríbeme','como tu clienta','más difícil.'],'ou',9.15,[[0,184]],10.9]
+].map(b=>({m:bub(b[0],b[1],b[5]),a:b[2],y:b[3],z:b[4],k:b[1]}));
+const dots=new T.Group();ph.add(dots);{const g=bub(['      '],'ou');dots.add(g);for(let i=0;i<3;i++){const d=new T.Mesh(new T.CircleGeometry(.052,32),new T.MeshBasicMaterial({color:'#8FE0B4',transparent:true}));d.renderOrder=4;d.position.z=.02;dots.add(d)}}
+// frascos de esmalte
+const bottles=[];const prof=[[0,0],[.5,0],[.62,.07],[.66,.22],[.66,.95],[.58,1.14],[.3,1.26],[.27,1.4],[0,1.4]].map(p=>new T.Vector2(...p));
+function bottle(col,x,z,s){const g=new T.Group();add(new T.LatheGeometry(prof,72),P(col,{roughness:.12,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.75}),g);
+ const cap=add(new T.CylinderGeometry(.27,.35,1.55,56),P('#10140f',{roughness:.32,envMapIntensity:.8}),g);cap.position.y=2.1;add(new T.SphereGeometry(.27,40,20,0,7,0,Math.PI/2),cap.material,g).position.y=2.87;g.children[2].scale.y=.28;
+ g.position.set(x,0,z);g.scale.setScalar(s);S.add(g);bottles.push(g);return g}
+bottle('#0B5E3A',-2.28,.95,.92);bottle('#E9A92B',2.3,.6,.98);bottle('#8FE0B4',-2.62,-1.2,.9);bottle('#9A3D12',1.75,1.75,.74);
+// base con cinco uñas de práctica
+const bar=add(new RoundedBoxGeometry(4.9,.34,.8,6,.14),P('#FFF8EF',{roughness:.5}));bar.position.set(0,.17,3.1);
+const nailG=o=>{const g=new T.PlaneGeometry(1,1,44,60),p=g.attributes.position,L=1.72;for(let i=0;i<p.count;i++){const u=p.getX(i)*2,v=p.getY(i)+.5;let w=.37*(v<.14?Math.sqrt(1-Math.pow((.14-v)/.14,2)*.62):1)*(v>.5?Math.sqrt(Math.max(0,1-Math.pow((v-.5)/.5,2.5)))*.98+.02:1);const an=u*1.15;p.setXYZ(i,Math.sin(an)/Math.sin(1.15)*(w+o),v*L,(Math.cos(an)-.4)*w*.85+.16*Math.sin(v*Math.PI)*.8+o*1.4)}g.computeVertexNormals();return g};
+const NG=nailG(0),PG=nailG(.014),COL=['#0B5E3A','#8A330E','#E39F20','#0B5E3A','#8A330E'],nails=COL.map((col,i)=>{const g=new T.Group();g.position.set((i-2)*.93,.3,3.12);g.rotation.x=-.2;S.add(g);
+ add(NG,P('#FBE3D2',{side:T.DoubleSide,roughness:.4,clearcoat:.4}),g);const pr={value:new T.Vector3(-1,-1,-1)};
+ const m=P(col,{side:T.DoubleSide,roughness:.16,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:.9});
+ m.onBeforeCompile=s=>{s.uniforms.pr=pr;s.vertexShader='varying vec2 q;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nq=uv;');
+  s.fragmentShader='uniform vec3 pr;varying vec2 q;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>',`float w0=sin(q.y*23.)*.012;float a=step(abs(q.x-.5+w0),.17)*pr.x;float b=step(q.x,.36+w0)*pr.y;float d=step(.64+w0,q.x)*pr.z;
+  float lim=max(a-pow(abs(q.x-.5)*3.,2.)*.10,max(b-pow(abs(q.x-.2)*3.,2.)*.10,d-pow(abs(q.x-.8)*3.,2.)*.10));if(q.y>lim||q.y<.035)discard;`)};
+ add(PG,m,g,0);return{g,pr}});
+// pincel
+const br=new T.Group();S.add(br);const capM=P('#10140f',{roughness:.3,envMapIntensity:.9});
+br.scale.setScalar(.74);const bri=add(new T.CylinderGeometry(.075,.13,.46,28),P('#0B5E3A',{roughness:.25,clearcoat:1}),br);bri.position.y=.21;bri.scale.z=.5;add(new T.CylinderGeometry(.042,.042,.95,20),P('#e8e4da',{roughness:.3}),br).position.y=.85;
+const c1=add(new T.CylinderGeometry(.3,.35,2.5,56),capM,br);c1.position.y=2.5;const c2=add(new T.SphereGeometry(.3,40,20,0,7,0,Math.PI/2),capM,br);c2.position.y=3.75;c2.scale.y=.3;c1.castShadow=c2.castShadow=false;
+br.rotation.order='ZXY';
+// cada uña: tres pasadas. La primera ya va a la mitad en el cuadro 0
+const N0=-.22,ND=2.06,STK=.44,off=[0,-.24,.24];
+function paint(t){let idx=Math.floor((t-N0)/ND),q=(t-N0)-idx*ND;nails.forEach((n,i)=>{const z=(t-N0)-i*ND;for(let j=0;j<3;j++)n.pr.value.setComponent(j,es((z-j*.56)/STK)*1.12)});
+ const L=1.72;let x,y,up=0;const at=(i,j,k)=>[(i-2)*.93+off[j]*(1-.55*k*k),k*L];
+ if(idx>4||idx<0){idx=4;q=1.6}
+ const j=Math.min(2,Math.floor(q/.56)),w=q-j*.56;
+ if(w<STK)[x,y]=at(idx,j,es(w/STK));else{const nj=j<2?j+1:0,ni=j<2?idx:Math.min(4,idx+1),span=j<2?.56-STK:ND-1.12-STK,k=es((w-STK)/span);const a=at(idx,j,1),b=at(ni,nj,0);x=mix(a[0],b[0],k);y=mix(a[1],b[1],k);up=Math.sin(Math.PI*k)*(j<2?.22:.6)}
+ const out=es((t-10.0)/.7);br.visible=out<1;const tilt=.2;br.position.set(x+out*3,.3+y*Math.cos(tilt)+up*.5+out*2.5,3.12-y*Math.sin(tilt)+.34+up*.5+out);br.rotation.set(.3,0,-1.27+.07*Math.sin(t*3));
+ bri.material.color.set(COL[Math.min(4,idx+(w>STK&&j==2?1:0))])}
+const ttl=[...document.querySelectorAll('.t')],TT=[[-9,2.25],[2.4,5.8],[5.95,7.75],[7.9,10.85]],E=11.0,BZ=[0,4.35,8.25];let cur=-1;
+window.seek=t=>{
+ const n=t>=7.95?1:0;if(n!=cur)screen(cur=n);
+ const inn=eo(t/1.5),e=t-E;
+ // cámara: arranca pegada a la uña y se abre; al final baja
+ const ek=es((e+.15)/1.0);const Y=mix(mix(4.02,3.78,inn),4.08,ek),d=mix(21.4,23.4,inn)-.10*t;cam.position.set(Math.sin(t*.35)*.55+(1-inn)*.8,Y+3.2,d);cam.lookAt(-.45*(1-inn),Y,0);
+ let bz=0;for(const b of BZ){const q=t-b;if(q>=0&&q<.5)bz+=Math.sin(q*95)*Math.pow(1-q/.5,1.5)}
+ // teléfono: vibra con cada mensaje; gira al cambiar de plática; se acuesta al final
+ const fl1=es((t-7.6)/.75);ph.rotation.order='YXZ';const fall=e<0?0:Math.min(1,e*e*5.2),bo=e>.44?Math.abs(Math.sin((e-.44)*9))*.06*Math.exp(-(e-.44)*5):0;
+ ph.rotation.set(-.15-(1.42-bo)*fall,-.10+.05*Math.sin(t*.8)+fl1*Math.PI*2,bz*.014);ph.position.set(bz*.03,0,-.35);
+ body.position.y=PH/2;scr.position.y=PH/2;
+ for(const b of B){const k=bk((t-b.a)/.34),o=es((t-b.z)/.2);let y=b.y[0][1];for(let i=1;i<b.y.length;i++)y=mix(y,b.y[i][1],eo((t-b.y[i][0])/.45));const u=b.m.userData,vis=Math.min(1,k*3)*(1-o);b.m.visible=vis>.003&&!(fl1>.22&&fl1<.8);b.m.material.opacity=vis;
+  const side=b.k=='in'?-1:b.k=='ou'?1:0,sc=.72+.28*k;b.m.scale.setScalar(sc);
+  b.m.position.set(side*(1.94-u.w/2)+side*(1-sc)*u.w/2,PH-.98-(y*U)-u.h/2-(1-k)*.25+o*.35,.34+.10*k+(b.k=='card'?.16:0));b.m.renderOrder=b.k=='card'?5:2}
+{const D=[[.42,1.22],[4.7,5.1],[8.75,9.15]].find(d=>t>=d[0]&&t<d[1]);dots.visible=!!D;if(D){const k=bk((t-D[0])/.25),by=D[0]<1?248:D[0]<5?368:184,u=dots.children[0].userData;dots.position.set(1.94-u.w/2,PH-.98-by*U-u.h/2,.44);dots.scale.setScalar(.6+.4*k);for(let i=0;i<3;i++){const m=dots.children[i+1];m.position.x=(i-1)*.17;m.position.y=.05*Math.max(0,Math.sin(t*13-i*.9))}}}
+ bottles.forEach((g,i)=>{g.rotation.z=bz*.02*(i%2?1:-1);g.position.y=Math.abs(bz)*.025+(e>.44?Math.max(0,Math.sin((e-.44-i*.03)*11))*.16*Math.exp(-(e-.44)*6):0)});
+ paint(t);sun.position.x=-6+9*es((e-.8)/3);
+ ttl.forEach((x,i)=>{const[a,b]=TT[i],k=i?eo((t-a)/.45):1,o=es((t-b)/.16);x.style.opacity=k*(1-o);x.style.transform=`translateY(${(1-k)*46-o*30}px)`});
+ ej.style.opacity=1-es((e+.1)/.2);
+ document.querySelectorAll('.e').forEach((x,i)=>{const k=eo((e-.1-i*.14)/.5);x.style.opacity=k;x.style.transform=`translateY(${(1-k)*70}px)`+(i==3&&e>1.3?` scale(${1+.03*Math.max(0,Math.sin((e-1.3)*4.6))})`:'')});
+ R.render(S,cam)};
+seek(+new URLSearchParams(location.search).get('t')||0);window.ok=1;
+</script></html>

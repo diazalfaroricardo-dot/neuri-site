@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join } from "node:path";
 import { chromium } from "playwright-core";
+if (!process.env.SD) { console.log("SALTADA: necesita un sd-setup local (SD=)"); process.exit(0); }
 const ROOT = new URL("..", import.meta.url).pathname, { SD, CLIENTES, SHOTS } = process.env, PRE = JSON.parse(readFileSync(process.env.PRE, "utf8"));
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const srv = createServer((q, r) => {

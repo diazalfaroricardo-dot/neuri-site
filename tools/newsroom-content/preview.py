@@ -10,7 +10,7 @@ def utm(slug, red, pieza):
 
 ART = [
  {"k": "e", "slug": "mensajes-whatsapp-business", "tema": "Vender por DM", "reel": "e-mensajes", "solo_carrusel": True,
-  "fecha": "Artículo del 18-dic. Por aprobar. Primera mañana libre del plan: jueves 24-dic, 9:13 am.",
+  "fecha": "Artículo del 18-dic. Aprobado el 18-dic para el jueves 24-dic, 9:13 am. Falta programarlo.",
   "title": "«En breve te atendemos» no es un precio",
   "ig": "«Gracias por escribirnos, en breve te atendemos.» Tu cliente preguntó un precio y se quedó igual.\n\nTu mensaje automático puede pedir la foto, la talla o el día. Y si ya cerraste, puede decir a qué hora contestas.\n\nDejamos 8 mensajes para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
   "fb": "«En breve te atendemos» no es un precio. Escribimos 8 mensajes para copiar: bienvenida, ausencia y las respuestas que más repites. Cámbiales el nombre, el horario y los precios, y listo.",
@@ -134,7 +134,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 </style>
 <header class="band hero"><div class="wrap">
 <h1>Contenido del Newsroom, listo para aprobar</h1>
-<p>Nuevo por aprobar: el carrusel «En breve te atendemos» no es un precio. Abajo siguen las 10 piezas que ya aprobaste el 17-dic. Todas llevan al artículo con su link de seguimiento.</p>
+<p>Nada pendiente de aprobar. El carrusel «En breve te atendemos» no es un precio se aprobó el 18-dic y las otras 10 piezas el 17-dic. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
 <div class="strip"><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>

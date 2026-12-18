@@ -83,7 +83,7 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
- {"id": "wa-mensajes", "iso": "2026-12-18",
+ {"id": "wa-mensajes", "iso": "2026-12-18", "reel": "mensajes",
   "slug": {"es": "mensajes-whatsapp-business/", "en": "whatsapp-business-messages/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},
   "min": 4,

@@ -63,6 +63,8 @@
     'transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,visibility 0s .45s}' +
     '.nc-bar.arriba{z-index:var(--nc-z,9999);bottom:auto;top:var(--nc-top);transform:translateY(-12px)}' +
     '.nc-bar.on{transform:none;opacity:1;visibility:visible;transition-delay:0s}' +
+    // Mientras llenan el alta en celular, espera (Ricardo 18-dic): sin respuesta no se carga ningún anuncio.
+    '@media (max-width:1023px){.nc-bar.on.espera{visibility:hidden;opacity:0;transform:translateY(16px)}}' +
     '@media (min-width:720px){.nc-bar{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:10px 12px 10px 20px;left:16px;right:16px;bottom:16px}}' +
     '@media (prefers-reduced-motion:reduce){.nc-bar{transition:none}}' +
     '.nc-bar h2{display:flex;align-items:center;gap:9px;margin:0 0 3px;font-family:inherit;font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.02em;text-wrap:balance;color:var(--nc-ink)}' +
@@ -124,8 +126,15 @@
     pie.style.paddingBottom = px ? piePad + px + 'px' : '';
   }
   function cerrar() { bar.classList.remove('on'); reservar(0); }
+  // Solo el aviso que sale solo: quien lo abre desde el pie lo ve siempre. Termina al llegar al cierre del alta.
+  function esperarAlta() {
+    var z = d.getElementById('wiz'); if (!z || !w.IntersectionObserver) return;
+    var dentro = false, pinta = function () { bar.classList.toggle('espera', dentro && !z.querySelector('.ar-fin')); };
+    new IntersectionObserver(function (e) { dentro = e[e.length - 1].isIntersecting; pinta(); }).observe(z);
+    if (w.MutationObserver) new MutationObserver(pinta).observe(z, { childList: true, subtree: true });
+  }
   function show() {
-    if (bar) { colocar(); bar.classList.add('on'); return; }
+    if (bar) { bar.classList.remove('espera'); colocar(); bar.classList.add('on'); return; }
     var c = P[brand()];
     var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
     bar = d.createElement('section');
@@ -162,7 +171,7 @@
     if (optOut) return;
     var c = read();
     if (c === 'granted') loadPixel();
-    else if (c === null) setTimeout(show, 1200);
+    else if (c === null) setTimeout(function () { show(); esperarAlta(); }, 1200);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();

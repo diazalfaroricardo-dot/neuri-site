@@ -84,4 +84,18 @@ for (const [l, path] of [["es", "/sigue-disponible/"], ["en", "/en/still-availab
   await revisa(p, 390, l + " cierre"); await p.click("#ar-otro"); await p.waitForSelector("#ar-f3"); assert.equal(await p.locator("#ar-mail").inputValue(), "");
   assert.deepEqual(st.errs, [], l); console.log("OK", l, "cierre y prellenado"); await p.close();
 }
+// 18-dic 09:00 (Ricardo «A»): en celular el aviso de anuncios espera a que terminen el alta.
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } }); let pixel = 0;
+  await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { const u = r.request().url(); if (u.includes("facebook")) pixel++; const j = (o) => r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" }, body: JSON.stringify(o) });
+    return u.endsWith("/estado") ? j({ whatsapp: "on", altaInmediata: { estado: "on" } }) : u.endsWith("/alta/vista") ? j({ ok: true, giro: "salon", faltaHorario: false, respuestas: [{ q: "q", a: "a" }] }) : u.endsWith("/intake") ? j({ id: "qa", existing: true }) : r.abort(); });
+  await p.addInitScript(() => { window.__NEURI_ANALYTICS_FORCE = true; });
+  await p.goto(BASE + "/sigue-disponible/#alta", { waitUntil: "domcontentloaded" }); await p.waitForSelector("#ar"); if (!(await p.locator('script[src*="consent.js"]').count())) await p.addScriptTag({ url: "/assets/consent.js" });
+  await p.waitForSelector(".nc-bar.on", { state: "attached" }); await p.locator("#wiz").scrollIntoViewIfNeeded(); await p.waitForTimeout(900);
+  const ve = () => p.locator(".nc-bar").isVisible();
+  assert.equal(await ve(), false, "el aviso no tapa el alta");
+  await p.click('[data-g="salon"]'); await p.fill("#ar-neg", "Ana"); await p.click("#ar-go"); await p.waitForSelector("#ar-chat"); await p.click("#ar-go"); await p.fill("#ar-wa", "6025550100"); await p.fill("#ar-mail", "a@b.co"); await p.check("#ar-ok"); assert.equal(await ve(), false);
+  await p.click("#ar-go"); await p.waitForSelector(".ar-fin"); await p.waitForTimeout(900); assert.equal(await ve(), true, "al terminar sí pregunta");
+  assert.equal(pixel, 0, "sin respuesta no hay pixel"); console.log("OK aviso de anuncios espera al alta"); await p.close();
+}
 await b.close(); srv.close();

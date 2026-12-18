@@ -21,7 +21,7 @@
   var MAS = [['perfumeria', L('Perfumes', 'Perfume')], ['bienes_raices', L('Bienes raíces', 'Real estate')], ['fitness', L('Gimnasio', 'Gym')], ['otro', L('Ninguno de estos', 'None of these')]];
   var HR = [L('Lunes a viernes de 9 a 5', 'Monday to Friday, 9 to 5'), L('Martes a sábado de 10 a 6', 'Tuesday to Saturday, 10 to 6'), L('Todos los días de 9 a 7', 'Every day, 9 to 7')];
   var CH = [['WhatsApp', 'M4 20l1.5-4A8 8 0 1 1 9 19.2z'], ['Instagram', 'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM12 9a3 3 0 1 0 .1 0'], ['Facebook', 'M14 21v-8h3l1-4h-4V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8']];
-  var s = { giro: '', mas: false, negocio: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false }, paso = 1, vista = null, turno = 0, wa = true, box;
+  var s = { giro: '', mas: false, negocio: '', vendes: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false }, paso = 1, vista = null, turno = 0, wa = true, box;
   var $ = function (i) { return d.getElementById('ar-' + i); };
   var track = function (n, p) { if (window.nTrack) window.nTrack(n, p); };
 
@@ -38,11 +38,21 @@
     if (!quieto) track('signup_step', { step: n, giro: s.giro, product: 'bots', flujo: 'rapida' });
   }
 
+  // bots-alta-inmediata-datos-demo-1217: el nombre y los productos que ya escribió en la demo (o que trae su link) llegan
+  // aquí sin volver a escribirlos. Los productos se enseñan para que los revise antes de mandarlos.
+  // Lo que el dueño ya cambió aquí no se pisa.
+  var tomado = { negocio: '', vendes: '' };
+  function deDemo() {
+    var m = window.__nbDemo || {}, de = function (a, b, c) { return String(a || q.get(b) || q.get(c) || '').trim(); };
+    if (s.negocio === tomado.negocio) s.negocio = tomado.negocio = de(m.name, 'negocio', 'business').slice(0, 80);
+    if (s.vendes === tomado.vendes) s.vendes = tomado.vendes = de(m.prods, 'productos', 'products').slice(0, 160);
+  }
   function uno(foco) {
     marco(L('¿Qué haces?', 'What do you do?'), '<p class="ar-p">' + L('Con esto tu asistente ya sabe qué te preguntan.', 'That tells your assistant what people ask you.') + '</p><div class="ar-gs" role="group" aria-label="' + L('Tipo de negocio', 'Type of business') + '">' +
       G.map(function (g) { return '<button type="button" class="ar-g" data-g="' + g[0] + '" aria-pressed="' + (g[0] ? g[0] === s.giro : s.mas) + '">' + ic(g[2]) + '<span>' + g[1] + '</span></button>'; }).join('') + '</div>' +
       '<div class="ar-qs" id="ar-mas" role="group" aria-label="' + L('Más tipos de negocio', 'More types of business') + '"' + (s.mas ? '' : ' hidden') + '>' + MAS.map(function (g) { return '<button type="button" class="ar-q" data-m="' + g[0] + '" aria-pressed="' + (g[0] === s.giro) + '">' + g[1] + '</button>'; }).join('') + '</div>' +
       '<form id="ar-f1" novalidate><label for="ar-neg">' + L('¿Cómo se llama tu negocio?', "What's your business called?") + '</label><input class="ar-in" id="ar-neg" maxlength="80" autocomplete="organization" autocapitalize="words" enterkeyhint="next" value="' + esc(s.negocio) + '">' +
+      (s.vendes ? '<label for="ar-ven">' + L('Lo que vendes', 'What you sell') + ' <span class="op">' + L('(lo tomamos de tu prueba)', '(from the demo you tried)') + '</span></label><input class="ar-in" id="ar-ven" maxlength="160" value="' + esc(s.vendes) + '">' : '') +
       '<label for="ar-sit">' + L('Tu página web', 'Your website') + ' <span class="op">' + L('(opcional, de ahí tomamos más datos)', '(optional, we pull more details from it)') + '</span></label><input class="ar-in" id="ar-sit" maxlength="300" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" value="' + esc(s.sitio) + '">' +
       '<p class="ar-err" id="ar-e" role="alert" hidden></p><button class="ar-go" id="ar-go">' + L('Ver a mi asistente', 'See my assistant') + '</button></form><p class="ar-n">' + L('Todavía no pedimos tarjeta', "We're not asking for a card yet") + '</p>', foco);
     var pinta = function () {
@@ -53,6 +63,7 @@
     box.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { s.mas = !b.dataset.g; s.giro = b.dataset.g; $('e').hidden = true; pinta(); }; });
     box.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { s.giro = b.dataset.m; $('e').hidden = true; pinta(); }; });
     $('neg').oninput = function () { s.negocio = this.value; this.removeAttribute('aria-invalid'); };
+    if ($('ven')) $('ven').oninput = function () { s.vendes = this.value; };
     $('sit').oninput = function () { s.sitio = this.value; };
     $('f1').onsubmit = function (e) {
       e.preventDefault(); s.negocio = s.negocio.trim();
@@ -128,6 +139,7 @@
   }
   function mandar(di, plan) {
     var b = $('go'), t = b.textContent, dato = { rapida: true, aprobo: true, giroPre: s.giro, estilo: 'cercano', negocio: s.negocio, whatsapp: s.wa.trim(), correo: s.mail.trim(), donde: s.canal, consent: 'on', idioma: en ? 'en' : 'es', plan: plan ? plan.value : '', agenda: 'No' };
+    if (s.vendes.trim()) dato.vendes = s.vendes.trim();
     if (s.sitio.trim()) dato.sitio = s.sitio.trim();
     if (s.horario) dato.horario = s.horario;
     if (altaId) dato.id = altaId;
@@ -165,7 +177,12 @@
       var sub = W.parentNode.querySelector('.sub'); if (sub) sub.textContent = L('Ve a tu asistente contestar antes de poner tu tarjeta.', 'See your assistant reply before you add your card.');
       if (!wa) s.canal = 'Instagram';
       s.mail = (q.get('correo') || '').trim().slice(0, 120);
-      ir(1, true);
+      deDemo(); ir(1, true);
+      // Sigue jugando con la demo de la página: el paso 1 se pone al día.
+      d.addEventListener('input', function (e) {
+        if (paso !== 1 || box.contains(e.target)) return;
+        setTimeout(function () { var a = s.negocio + '|' + s.vendes; deDemo(); if (paso === 1 && a !== s.negocio + '|' + s.vendes) uno(false); }, 0);
+      });
     };
     d.head.appendChild(css);
   }

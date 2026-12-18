@@ -47,11 +47,33 @@ const revisa = async (p, w, donde) => {
 for (const [l, path] of [["es", "/sigue-disponible/"], ["en", "/en/still-available/"]]) {
   { const { p } = await abrir(path, 390, false); await p.waitForTimeout(900); assert.ok(await p.locator("#f").isVisible(), `${l}: apagada debe quedar la forma de siempre`); assert.equal(await p.locator("#ar").count(), 0); await p.close(); }
   { const { p } = await abrir(path + "?alta=abc", 390, true); await p.waitForTimeout(900); assert.ok(await p.locator("#f").isVisible(), `${l}: un alta empezada sigue en su forma`); await p.close(); }
+  // bots-alta-inmediata-datos-demo-1217: lo de la demo llega al alta nueva (mismos casos que alta-prefill-test.mjs).
+  for (const [w, qs, neg, ven] of l === "es"
+    ? [[390, "productos=Silla%20de%20madera%20%24450%20MXN&negocio=Bazar%20Prueba&src=demo-qr", "Bazar Prueba", "Silla de madera $450 MXN"], [1280, "productos=Lampara%20%24300&src=demo-wa", "", "Lampara $300"], [390, "negocio=Muebles+Chuy&productos=Silla+%24450%3B+Mesa+%24900&src=seguimiento-correo&lang=es&moneda=usd", "Muebles Chuy", "Silla $450; Mesa $900"], [360, "negocio=A%22%3E%3Cimg%20src%3Dx%3E&productos=%3Cb%3Ex%3C%2Fb%3E", 'A"><img src=x>', "<b>x</b>"]]
+    : [[390, "products=Wood%20chair%20%2445%20USD&business=Test%20Bazaar&src=demo-qr", "Test Bazaar", "Wood chair $45 USD"], [1280, "products=Lamp%20%2430&src=demo-copy", "", "Lamp $30"], [390, "business=Oak+Shop&products=Chair+%2445%3B+Table+%2490&src=seguimiento-correo&lang=en", "Oak Shop", "Chair $45; Table $90"]]) {
+    const d = `${l} ${w} demo`, { p, st } = await abrir(`${path}?${qs}`, w, true);
+    await p.waitForSelector("#ar"); await revisa(p, w, d);
+    if (process.env.SHOTS) await p.locator("#wiz").screenshot({ path: `${process.env.SHOTS}/${l}-${w}-demo.png` });
+    assert.equal(await p.locator("#ar-neg").inputValue(), neg, `${d}: nombre de la demo`); assert.equal(await p.locator("#ar-ven").inputValue(), ven, `${d}: productos de la demo`);
+    if (!neg) await p.fill("#ar-neg", "Ana QA");
+    await p.click('[data-g="salon"]'); await p.click("#ar-go"); await p.waitForSelector("#ar-chat"); await p.click("#ar-back");
+    assert.equal(await p.locator("#ar-ven").inputValue(), ven, `${d}: regresar no lo borra`); await p.click("#ar-go"); await p.waitForSelector("#ar-chat"); await p.click("#ar-go");
+    await p.fill("#ar-wa", "602 555 0100"); await p.fill("#ar-mail", "delivered@resend.dev"); await p.check("#ar-ok"); await p.click("#ar-go"); await p.waitForURL(/sd\.neuri\.tech\/conectar/);
+    assert.equal(st.enviado.vendes, ven); assert.equal(st.enviado.negocio, neg || "Ana QA"); assert.deepEqual(st.errs, [], d); console.log("OK", d); await p.close();
+  }
+  { // Escribe en la demo con la página ya abierta: el paso 1 se pone al día, sin pisar lo que cambió aquí.
+    const { p, st } = await abrir(path, 390, true); await p.waitForSelector("#ar");
+    const demo = (n, v) => p.evaluate(([k, x]) => { window.__nbDemo = { ...window.__nbDemo, [k]: x }; const i = document.body.appendChild(document.createElement("input")); i.dispatchEvent(new Event("input", { bubbles: true })); i.remove(); }, [n, v]);
+    await p.click('[data-g="salon"]'); await demo("name", "Uñas Lupe"); await demo("prods", "Gel $35"); await p.waitForSelector("#ar-ven");
+    assert.equal(await p.locator("#ar-neg").inputValue(), "Uñas Lupe"); assert.equal(await p.locator("#ar-ven").inputValue(), "Gel $35"); assert.equal(await p.locator('[data-g="salon"]').getAttribute("aria-pressed"), "true");
+    await p.fill("#ar-neg", "Lupe Nails"); await demo("name", "Otro"); await p.waitForTimeout(50); assert.equal(await p.locator("#ar-neg").inputValue(), "Lupe Nails", `${l}: no pisa lo que cambió`);
+    assert.deepEqual(st.errs, []); console.log("OK", l, "demo en vivo"); await p.close();
+  }
   for (const w of [360, 390, 1280]) {
     const d = `${l} ${w}`, { p, st } = await abrir(path, w, true);
     const foto = async (n) => { if (process.env.SHOTS) { await p.waitForTimeout(950); await p.locator("#wiz").screenshot({ path: `${process.env.SHOTS}/${l}-${w}-${n}.png` }); } };
     await p.waitForSelector("#ar"); assert.ok(!(await p.locator("#f").isVisible()), `${d}: la forma vieja no debe verse`);
-    await revisa(p, w, d + " paso 1"); await foto(1);
+    assert.equal(await p.locator("#ar-ven").count(), 0, `${d}: sin demo no sale otro campo`); await revisa(p, w, d + " paso 1"); await foto(1);
     await p.click("#ar-go"); assert.ok(await p.locator("#ar-e").isVisible(), `${d}: avisa si falta el giro`);
     await p.click('[data-g=""]'); assert.ok(await p.locator('[data-m="otro"]').isVisible(), `${d}: Otro abre más giros`);
     await p.click('[data-g="salon"]'); await p.click("#ar-go"); assert.equal(await p.locator("#ar-neg").getAttribute("aria-invalid"), "true");
@@ -68,7 +90,7 @@ for (const [l, path] of [["es", "/sigue-disponible/"], ["en", "/en/still-availab
     assert.equal(await p.locator("#ar-wa").inputValue(), "602 555 0100", `${d}: regresar no borra lo escrito`);
     await p.check("#ar-ok"); await p.click("#ar-go"); await p.waitForURL(/sd\.neuri\.tech\/conectar/);
     assert.equal(st.enviado.giroPre, "salon"); assert.equal(st.enviado.donde, "WhatsApp"); assert.equal(st.enviado.consent, "on"); assert.equal(st.enviado.idioma, l); assert.match(st.enviado.horario, /10/); assert.match(st.enviado.plan, /49/);
-    assert.deepEqual(st.errs, [], d); console.log("OK", d); await p.close();
+    assert.ok(!("vendes" in st.enviado), d); assert.deepEqual(st.errs, [], d); console.log("OK", d); await p.close();
   }
 }
 await b.close(); srv.close();

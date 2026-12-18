@@ -21,7 +21,7 @@
   var MAS = [['perfumeria', L('Perfumes', 'Perfume')], ['bienes_raices', L('Bienes raíces', 'Real estate')], ['fitness', L('Gimnasio', 'Gym')], ['otro', L('Ninguno de estos', 'None of these')]];
   var HR = [L('Lunes a viernes de 9 a 5', 'Monday to Friday, 9 to 5'), L('Martes a sábado de 10 a 6', 'Tuesday to Saturday, 10 to 6'), L('Todos los días de 9 a 7', 'Every day, 9 to 7')];
   var CH = [['WhatsApp', 'M4 20l1.5-4A8 8 0 1 1 9 19.2z'], ['Instagram', 'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM12 9a3 3 0 1 0 .1 0'], ['Facebook', 'M14 21v-8h3l1-4h-4V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8']];
-  var s = { giro: '', mas: false, negocio: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false, previo: false }, paso = 1, vista = null, turno = 0, wa = true, box;
+  var s = { giro: '', mas: false, negocio: '', vendes: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false, previo: false }, paso = 1, vista = null, turno = 0, wa = true, giroNuevo = false, box;
   var FL = '<span class="ar-fl" aria-hidden="true">' + ic('M5 12h13M13 6.5l5.5 5.5-5.5 5.5') + '</span>', GIRO = '<span class="ar-fl" aria-hidden="true">' + ic('M12 4a8 8 0 1 1-8 8') + '</span>';
   var $ = function (i) { return d.getElementById('ar-' + i); };
   var track = function (n, p) { if (window.nTrack) window.nTrack(n, p); };
@@ -39,11 +39,21 @@
     if (!quieto) track('signup_step', { step: n, giro: s.giro, product: 'bots', flujo: 'rapida' });
   }
 
+  // bots-alta-inmediata-datos-demo-1217: el nombre y los productos que ya escribió en la demo (o que trae su link) llegan
+  // aquí sin volver a escribirlos. Los productos se enseñan para que los revise antes de mandarlos.
+  // Lo que el dueño ya cambió aquí no se pisa.
+  var tomado = { negocio: '', vendes: '' };
+  function deDemo() {
+    var m = window.__nbDemo || {}, de = function (a, b, c) { return String(a || q.get(b) || q.get(c) || '').trim(); };
+    if (s.negocio === tomado.negocio) s.negocio = tomado.negocio = de(m.name, 'negocio', 'business').slice(0, 80);
+    if (s.vendes === tomado.vendes) s.vendes = tomado.vendes = de(m.prods, 'productos', 'products').slice(0, 160);
+  }
   function uno(foco) {
     marco(L('¿Qué haces?', 'What do you do?'), '<p class="ar-p">' + L('Con esto tu asistente ya sabe qué te preguntan.', 'That tells your assistant what people ask you.') + '</p><div class="ar-gs" role="group" aria-label="' + L('Tipo de negocio', 'Type of business') + '">' +
       G.map(function (g) { return '<button type="button" class="ar-g" data-g="' + g[0] + '" aria-pressed="' + (g[0] ? g[0] === s.giro : s.mas) + '">' + ic(g[2]) + '<span>' + g[1] + '</span></button>'; }).join('') + '</div>' +
       '<div class="ar-qs" id="ar-mas" role="group" aria-label="' + L('Más tipos de negocio', 'More types of business') + '"' + (s.mas ? '' : ' hidden') + '>' + MAS.map(function (g) { return '<button type="button" class="ar-q" data-m="' + g[0] + '" aria-pressed="' + (g[0] === s.giro) + '">' + g[1] + '</button>'; }).join('') + '</div>' +
       '<form id="ar-f1" novalidate><label for="ar-neg">' + L('¿Cómo se llama tu negocio?', "What's your business called?") + '</label><input class="ar-in" id="ar-neg" maxlength="80" autocomplete="organization" autocapitalize="words" enterkeyhint="next" value="' + esc(s.negocio) + '">' +
+      (s.vendes ? '<label for="ar-ven">' + L('Lo que vendes', 'What you sell') + ' <span class="op">' + L('(lo tomamos de tu prueba)', '(from the demo you tried)') + '</span></label><input class="ar-in" id="ar-ven" maxlength="160" value="' + esc(s.vendes) + '">' : '') +
       '<label for="ar-sit">' + L('Tu página web', 'Your website') + ' <span class="op">' + L('(opcional, de ahí tomamos más datos)', '(optional, we pull more details from it)') + '</span></label><input class="ar-in" id="ar-sit" maxlength="300" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" value="' + esc(s.sitio) + '">' +
       '<p class="ar-err" id="ar-e" role="alert" hidden></p><button class="ar-go" id="ar-go">' + L('Ver a mi asistente', 'See my assistant') + FL + '</button></form><p class="ar-n">' + L('Todavía no pedimos tarjeta', "We're not asking for a card yet") + '</p>', foco);
     var pinta = function () {
@@ -54,19 +64,21 @@
     box.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { s.mas = !b.dataset.g; s.giro = b.dataset.g; $('e').hidden = true; pinta(); }; });
     box.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { s.giro = b.dataset.m; $('e').hidden = true; pinta(); }; });
     $('neg').oninput = function () { s.negocio = this.value; this.removeAttribute('aria-invalid'); };
+    if ($('ven')) $('ven').oninput = function () { s.vendes = this.value; };
     $('sit').oninput = function () { s.sitio = this.value; };
+    $('sit').onchange = function () { var u = this.value.trim(); if (giroNuevo && u.indexOf('.') > 0) leer(u); };
     $('f1').onsubmit = function (e) {
       e.preventDefault(); s.negocio = s.negocio.trim();
       var falta = !s.giro ? L('Elige qué haces.', 'Pick what you do.') : !s.negocio ? L('Escribe el nombre de tu negocio.', 'Type your business name.') : '';
       if (falta) { $('e').textContent = falta; $('e').hidden = false; if (s.giro) { $('neg').setAttribute('aria-invalid', 'true'); $('neg').focus(); } else box.querySelector(s.mas ? '[data-m]' : '[data-g]').focus(); return; }
-      pedir($('go'), function () { ir(2); });
+      prepara($('go'), function () { ir(2); });
     };
   }
 
   // Trae lo que contestaría su asistente con los datos que ya dio.
   function pedir(boton, sigue) {
     var t = boton.innerHTML; boton.disabled = true; boton.innerHTML = L('Armando…', 'Setting up…') + (boton.className === 'ar-go' ? GIRO : '');
-    fetch(SD_ENDPOINT + '/alta/vista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ giro: s.giro, idioma: en ? 'en' : 'es', horario: s.horario }) })
+    fetch(SD_ENDPOINT + '/alta/vista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo()) })
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
       .then(function (v) { vista = v; sigue(); }, function () {
         boton.disabled = false; boton.innerHTML = t;
@@ -80,7 +92,137 @@
     c.innerHTML = '<div class="ar-m c">' + esc(x.q) + '</div><div class="ar-m b ar-ty" aria-hidden="true"><i></i><i></i><i></i></div>';
     setTimeout(function () { if (r !== turno || !$('chat')) return; c.innerHTML = '<div class="ar-m c">' + esc(x.q) + '</div><div class="ar-m b">' + esc(x.a) + '</div>'; }, 800);
   }
+  // bots-alta-calidad-giro-1218: pantalla 2 editable (diseño aprobado por Ricardo 18-dic). Solo si /alta/vista trae
+  // `detalle`. El servidor arma cada respuesta: lo que se ve aquí es lo que su asistente contesta. `x` es lo del dueño.
+  var OK = 'M5 12.5l4.5 4.5L19 7.5', MA = 'M12 5v14M5 12h14', TOPE = 5, NOTAS = 10, PILA = [['hours', L('Horario', 'Hours'), 'M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM12 8v4.5l3 2'], ['pickup_address', L('Dirección', 'Address'), 'M12 21c4-5 6-8 6-11a6 6 0 0 0-12 0c0 3 2 6 6 11zM12 8.5a1.7 1.7 0 1 0 .1 0'], ['payment_methods', L('Pagos', 'Payments'), 'M4 7h16v11H4zM4 11h16']];
+  var x = null, pide = 0, sitios = {}, calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function nuevo() { return { giro: s.giro, sitio: '', host: '', datos: {}, zonas: [], notas: [], conf: {}, opc: {}, fq: {}, quita: {}, mias: [], n: 0, k: 0, sel: [], otra: false, act: '', ed: '', form: '' }; }
+  function cuerpo(mas) {
+    var b = { giro: s.giro, idioma: en ? 'en' : 'es', horario: s.horario };
+    if (x) { b.datos = x.datos; b.conf = x.conf; }
+    for (var k in mas) b[k] = mas[k];
+    return b;
+  }
+  var manda = function (ruta, b) { return fetch(SD_ENDPOINT + ruta, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }); };
+  // Lee su página desde que termina de escribirla. Una vez por dirección; si falla, se sigue sin ella.
+  function leer(u) { return sitios[u] = sitios[u] || manda('/alta/sitio', { sitio: u, idioma: en ? 'en' : 'es' }).catch(function () { return { ok: false }; }); }
+  function prepara(boton, sigue) {
+    if (!giroNuevo) return pedir(boton, sigue);
+    if (!x || x.giro !== s.giro) { var antes = x; x = nuevo(); if (antes) { x.notas = antes.notas; } }
+    var u = s.sitio.trim();
+    if (u === x.sitio) return pedir(boton, sigue);
+    var t = boton.innerHTML; boton.disabled = true; boton.innerHTML = (u ? L('Leyendo tu página…', 'Reading your website…') : L('Armando…', 'Setting up…')) + GIRO;
+    Promise.race([u ? leer(u) : { ok: false }, new Promise(function (ok) { setTimeout(function () { ok({ ok: false }); }, 7000); })]).then(function (r) {
+      x.sitio = u; x.host = r.ok ? r.host : ''; x.datos = r.ok ? r.datos : {}; x.zonas = r.ok ? r.zonas : []; x.conf = {}; x.k = 0; x.sel = [];
+      boton.innerHTML = t; pedir(boton, sigue);
+    });
+  }
+  var resps = function () { return vista.detalle.respuestas.filter(function (r) { return !x.quita[r.id]; }).map(function (r) { var e = x.fq[r.id]; return e ? { id: r.id, q: e.q, a: e.a } : r; }).concat(x.mias); };
+  var actual = function () { var l = resps(); return l.filter(function (r) { return r.id === x.act; })[0] || l[0]; };
+  // Vuelve a pedir la vista con lo que cambió. Si falla, deja todo como estaba.
+  function cambia(hace, luego, mas) {
+    var antes = JSON.stringify(x), r = ++pide; hace(); $('e').hidden = true;
+    manda('/alta/vista', cuerpo(mas)).then(function (v) { if (r !== pide) return; vista = v; if ($('cf')) luego(v); }, function () {
+      if (r !== pide) return; x = JSON.parse(antes); if (!$('cf')) return; todo(); aviso(L('No se guardó. Revisa tu conexión y toca otra vez.', "That didn't save. Check your connection and try again."));
+    });
+  }
+  function aviso(t) { $('e').textContent = t; $('e').hidden = false; }
+  function dice(r) { var a = esc(r.a); return r.marca ? a.replace(esc(r.marca), function (m) { return '<mark>' + m + '</mark>'; }) : a; }
+  function habla(id, ya) {
+    x.form = ''; x.act = id || ''; var p = actual(), r = ++turno, c = $('chat'); chips();
+    if (!p) { c.innerHTML = '<div class="ar-m b">' + L('Agrega una pregunta y dime qué contesto.', 'Add a question and tell me how to reply.') + '</div>'; return; }
+    x.act = p.id; chips(); var q = '<div class="ar-m c">' + esc(p.q) + '</div>';
+    var fin = function () { if (r !== turno || !$('chat')) return; c.innerHTML = q + '<div class="ar-m b">' + dice(p) + '</div><button type="button" class="ar-lz" id="ar-lz">' + L('Editar respuesta', 'Edit reply') + '</button>'; $('lz').onclick = function () { editor(actual()); }; };
+    if (ya || calma) return fin();
+    c.innerHTML = q + '<div class="ar-m b ar-ty" aria-hidden="true"><i></i><i></i><i></i></div>'; setTimeout(fin, 700);
+  }
+  function chips() {
+    var l = resps(), act = actual();
+    $('pq').innerHTML = x.form ? '' : l.map(function (r, i) { return '<button type="button" class="ar-q" data-q="' + i + '" aria-pressed="' + (r === act || (act && r.id === act.id)) + '">' + esc(r.q) + '</button>'; }).join('') + (x.mias.length < TOPE ? '<button type="button" class="ar-q ar-nv" id="ar-nva">' + ic(MA) + L('Agregar pregunta', 'Add a question') + '</button>' : '');
+    $('pq').querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { habla(l[+b.dataset.q].id); baja(); }; });
+    if ($('nva')) $('nva').onclick = function () { editor(); };
+  }
+  function baja() { var y = $('chat').getBoundingClientRect(); if (y.top < 70 || y.bottom > innerHeight - 90) window.scrollTo({ top: scrollY + y.top - 90, behavior: calma ? 'auto' : 'smooth' }); }
+  function editor(p) {
+    turno++; x.form = p ? 'edita' : 'nueva'; chips();
+    $('chat').innerHTML = '<form class="ar-ed" id="ar-fo" novalidate><label for="ar-fq">' + (p ? L('Pregunta', 'Question') : L('¿Qué te preguntan seguido?', 'What do people often ask you?')) + '</label><input class="ar-in" id="ar-fq" maxlength="90" value="' + (p ? esc(p.q) : '') + '"><label for="ar-fa">' + L('Tu respuesta', 'Your reply') + '</label><textarea class="ar-in" id="ar-fa" maxlength="200">' + (p ? esc(p.a) : '') + '</textarea><p class="ar-err" id="ar-fe" role="alert" hidden></p><div class="ar-ac"><button class="ar-q ar-ls">' + L('Guardar', 'Save') + '</button><button type="button" class="ar-no" id="ar-no">' + L('Cancelar', 'Cancel') + '</button>' + (p ? '<button type="button" class="ar-no del" id="ar-del">' + L('Quitar', 'Remove') + '</button>' : '') + '</div></form>';
+    $(p ? 'fa' : 'fq').focus({ preventScroll: true }); baja();
+    $('no').onclick = function () { habla(x.act, true); };
+    if (p) $('del').onclick = function () { x.mias = x.mias.filter(function (m) { return m.id !== p.id; }); if (!/^m\d/.test(p.id)) { x.quita[p.id] = 1; delete x.fq[p.id]; } habla(''); };
+    $('fo').oninput = function (e) { e.target.removeAttribute('aria-invalid'); $('fe').hidden = true; };
+    $('fo').onsubmit = function (e) {
+      e.preventDefault(); var q = $('fq').value.trim(), a = $('fa').value.trim(), b = this.querySelector('.ar-ls');
+      var mal = function (t, el) { b.disabled = false; $('fe').textContent = t; $('fe').hidden = false; if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } };
+      if (!q) return mal(L('Escribe la pregunta.', 'Type the question.'), $('fq')); if (!a) return mal(L('Escribe qué debe contestar.', 'Type how it should reply.'), $('fa'));
+      b.disabled = true; var f = this;
+      // El servidor dice cómo queda guardada; eso es lo que se enseña.
+      manda('/alta/vista', cuerpo({ prueba: { q: q, a: a } })).then(function (v) {
+        if ($('fo') !== f) return; var g = v.prueba;
+        if (!g) return mal(L('Esa respuesta no se puede guardar. Quita ligas y símbolos raros.', "That reply can't be saved. Remove links and unusual symbols."), $('fa'));
+        if (resps().some(function (r) { return r.q.toLowerCase() === g.q.toLowerCase() && (!p || r.id !== p.id); })) return mal(L('Esa pregunta ya está en tu lista.', 'That question is already on your list.'), $('fq'));
+        var m = p && x.mias.filter(function (r) { return r.id === p.id; })[0];
+        if (m) { m.q = g.q; m.a = g.a; habla(p.id); } else if (p) { x.fq[p.id] = { q: g.q, a: g.a }; habla(p.id); } else { var n = { id: 'm' + ++x.n, q: g.q, a: g.a }; x.mias.push(n); habla(n.id); }
+      }, function () { if ($('fo') === f) mal(L('No se guardó. Revisa tu conexión y toca otra vez.', "That didn't save. Check your connection and try again.")); });
+    };
+  }
+  function leido() {
+    var f = PILA.filter(function (p) { return x.datos[p[0]] || x.ed === p[0]; }).map(function (p) { return [p[0], p[2], x.datos[p[0]] || '', p[1]]; }).concat(x.notas.map(function (t, i) { return ['n' + i, OK, t, L('Dato', 'Detail')]; }));
+    if (x.ed === 'nuevo') f.push(['nuevo', OK, '', L('Dato nuevo', 'New detail')]);
+    $('ld').innerHTML = '<div class="ar-ld">' + (f.length ? '<ul aria-label="' + L('Datos de tu negocio', 'Your business details') + '">' + f.map(function (p) {
+      return '<li>' + ic(p[1]) + (x.ed === p[0] ? '<input id="ar-ed" aria-label="' + p[3] + '" maxlength="150" value="' + esc(p[2]) + '"' + (p[0] === 'nuevo' ? ' placeholder="' + L('Hay estacionamiento atrás', 'Parking in the back') + '"' : '') + '><button type="button" id="ar-eo">' + L('Listo', 'Done') + '</button>' : '<span>' + esc(p[2]) + '</span><button type="button" data-ed="' + p[0] + '" aria-label="' + L('Corregir ', 'Edit ') + esc(p[3].toLowerCase() + ': ' + p[2]) + '">' + L('Corregir', 'Edit') + '</button>') + '</li>';
+    }).join('') + '</ul>' : '') + (!x.ed && x.notas.length < NOTAS ? '<button type="button" class="ar-mas" id="ar-md">' + ic(MA) + L('Agregar un dato', 'Add a detail') + '</button>' : '') + '</div>';
+    $('ld').querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { x.ed = b.dataset.ed; leido(); }; });
+    if ($('md')) $('md').onclick = function () { x.ed = 'nuevo'; leido(); };
+    if (!$('ed')) return; $('ed').focus(); $('eo').onclick = guarda; $('ed').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); guarda(); } };
+  }
+  function guarda() {
+    var v = $('ed').value.replace(/\s+/g, ' ').trim(), j = x.ed;
+    if (j === 'nuevo') { if (v) x.notas.push(v); x.ed = ''; return leido(); }
+    if (/^n\d/.test(j)) { var i = +j.slice(1); if (v) x.notas[i] = v; else x.notas.splice(i, 1); x.ed = ''; return leido(); }
+    // Horario, dirección o pagos: el servidor los revisa, porque de ahí salen respuestas.
+    var viejo = x.datos[j];
+    cambia(function () { if (v) x.datos[j] = v; else delete x.datos[j]; x.ed = ''; if (j === 'hours') { delete x.fq.horario; delete x.quita.horario; } }, function (r) {
+      if (v && !r.detalle.datos[j]) { x.datos[j] = viejo; x.ed = j; leido(); $('ed').value = v; return aviso(L('Escríbelo más corto y sin ligas.', 'Make it shorter, with no links.')); }
+      if (v) x.datos[j] = r.detalle.datos[j]; leido(); var f = falta(); x.k = f; x.sel = []; tarjeta(); habla(j === 'hours' && v ? 'horario' : x.act);
+    });
+  }
+  var falta = function () { var C = vista.detalle.confirma, i = 0; while (i < C.length && x.conf[C[i].id]) i++; return i; };
+  function tarjeta() {
+    var C = vista.detalle.confirma, c = C[x.k], z = $('cf');
+    if (!c) {
+      z.innerHTML = '<div class="ar-cf"><div class="ar-he" role="status">' + ic(OK) + '<b>' + L('Tu asistente ya contesta con tus datos', 'Your assistant now replies with your details') + '</b></div><ul class="ar-re">' + C.map(function (p, i) { return '<li><span>' + esc(p.n) + ': <b>' + esc(x.conf[p.id].join(', ')) + '</b></span><button type="button" data-re="' + i + '" aria-label="' + L('Cambiar: ', 'Change: ') + esc(p.t) + '">' + L('Cambiar', 'Change') + '</button></li>'; }).join('') + '</ul></div>';
+      z.querySelectorAll('[data-re]').forEach(function (b) { b.onclick = function () { x.k = +b.dataset.re; x.sel = x.conf[C[x.k].id].slice(); tarjeta(); }; });
+      return;
+    }
+    var o = c.o.concat(c.id === 'zonas' ? x.zonas : [], x.opc[c.id] || []), abre = x.otra || !o.length;
+    z.innerHTML = '<div class="ar-cf"><div class="ar-fi"><b id="ar-cq">' + esc(c.t) + '</b><small>' + (x.k + 1) + L(' de ', ' of ') + C.length + '</small></div><div class="ar-qs" role="group" aria-labelledby="ar-cq">' +
+      o.map(function (t, i) { return '<button type="button" class="ar-q" data-o="' + i + '"' + (c.multi || x.conf[c.id] ? ' aria-pressed="' + (x.sel.indexOf(t) >= 0) + '"' : '') + '>' + esc(t) + '</button>'; }).join('') +
+      (abre ? '' : '<button type="button" class="ar-q ar-nv" id="ar-ot">' + ic(MA) + L('Otra', 'Other') + '</button>') + (c.multi && o.length ? '<button type="button" class="ar-q ar-ls" id="ar-li"' + (x.sel.length ? '' : ' disabled') + '>' + L('Listo', 'Done') + '</button>' : '') + '</div>' +
+      (abre ? '<form class="ar-es" id="ar-fp" novalidate><label for="ar-op">' + (c.multi ? L('Escríbela; separa varias con comas', 'Type it; separate several with commas') : L('Escríbela', 'Type it')) + '</label><div><input class="ar-in" id="ar-op" maxlength="' + (c.multi ? 120 : 80) + '"><button class="ar-q ar-ls">' + L('Agregar', 'Add') + '</button></div></form>' : '') + '</div>';
+    z.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var t = o[+b.dataset.o], i = x.sel.indexOf(t); if (!c.multi) return confirma(c, [t]); if (i < 0) x.sel.push(t); else x.sel.splice(i, 1); b.setAttribute('aria-pressed', i < 0); $('li').disabled = !x.sel.length; }; });
+    if ($('ot')) $('ot').onclick = function () { x.otra = true; tarjeta(); $('op').focus(); };
+    if ($('li')) $('li').onclick = function () { confirma(c, x.sel.slice()); };
+    if ($('fp')) $('fp').onsubmit = function (e) {
+      e.preventDefault(); var l = $('op').value.split(c.multi ? ',' : '\n').map(function (t) { t = t.replace(/[<>{}|]/g, ' ').replace(/\s+/g, ' ').trim(); return t && t.charAt(0).toUpperCase() + t.slice(1, 80); }).filter(Boolean); if (!l.length) return $('op').focus();
+      l = l.map(function (t) { var y = o.filter(function (z) { return z.toLowerCase() === t.toLowerCase(); })[0]; if (!y) (x.opc[c.id] = x.opc[c.id] || []).push(t); return y || t; });
+      x.otra = false; if (!c.multi) return confirma(c, [l[0]]);
+      l.forEach(function (t) { if (x.sel.indexOf(t) < 0) x.sel.push(t); }); tarjeta(); $('li').focus();
+    };
+  }
+  function confirma(c, v) {
+    $('cf').querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    cambia(function () { x.conf[c.id] = v; delete x.fq[c.id]; delete x.quita[c.id]; x.sel = []; x.otra = false; }, function () { x.k = falta(); tarjeta(); habla(c.id); baja(); track('alta_confirma', { giro: s.giro, pregunta: c.id, product: 'bots', flujo: 'rapida' }); });
+  }
+  function todo() { leido(); tarjeta(); habla(x.act, true); }
+  function dosB(foco) {
+    marco(L('Así contesta por ti', 'This is how it replies for you'), '<p class="ar-p">' + (x.host ? L('Esto sacamos de ', 'This is what we found on ') + esc(x.host) + '.' : x.sitio ? L('No pudimos leer tu página. Contesta tres cosas y míralo trabajar.', "We couldn't read your website. Answer three things and watch it work.") : L('Contesta tres cosas y míralo trabajar.', 'Answer three things and watch it work.')) + '</p>' +
+      (x.host ? '<div id="ar-ld"></div>' : '') + '<div class="ar-chat" id="ar-chat" aria-live="polite"></div><p class="ar-err" id="ar-e" role="alert" hidden></p><div id="ar-cf"></div><div class="ar-qs" id="ar-pq" role="group" aria-label="' + L('Preguntas de clientes', 'Customer questions') + '"></div>' + (x.host ? '' : '<div id="ar-ld" class="ab"></div>') +
+      '<div class="ar-pie"><button type="button" class="ar-go" id="ar-go">' + L('Me gusta, seguir', 'I like it, continue') + FL + '</button></div><p class="ar-n">' + L('Siempre avisa que es un asistente automático. Cambias lo que quieras después.', "It always says it's an automated assistant. You can change anything later.") + '</p>', foco);
+    x.ed = ''; x.otra = false; x.k = falta(); leido(); tarjeta(); habla(x.act);
+    $('go').onclick = function () { ir(3); };
+  }
   function dos(foco, abre) {
+    if (vista.detalle && x) return dosB(foco);
     var h = vista.faltaHorario && !s.horario;
     marco(L('Así contesta por ti', 'This is how it replies for you'), '<p class="ar-p">' + L('Toca una pregunta, como si fueras tu cliente.', 'Tap a question, as if you were your customer.') + '</p><div class="ar-chat" id="ar-chat" aria-live="polite"></div><div class="ar-qs" role="group" aria-label="' + L('Preguntas de clientes', 'Customer questions') + '">' +
       vista.respuestas.map(function (x, i) { return '<button type="button" class="ar-q" data-q="' + i + '">' + esc(x.q) + '</button>'; }).join('') + '</div>' +
@@ -130,7 +272,12 @@
   }
   function mandar(di, plan) {
     var b = $('go'), t = b.innerHTML, dato = { rapida: true, aprobo: true, giroPre: s.giro, estilo: 'cercano', negocio: s.negocio, whatsapp: s.wa.trim(), correo: s.mail.trim(), donde: s.canal, consent: 'on', idioma: en ? 'en' : 'es', plan: plan ? plan.value : '', agenda: 'No' };
+    if (s.vendes.trim()) dato.vendes = s.vendes.trim();
     if (s.sitio.trim()) dato.sitio = s.sitio.trim();
+    if (x && vista.detalle) {
+      dato.detalle = { datos: x.datos, conf: x.conf, notas: x.notas, leido: !!x.host, respuestas: resps().map(function (r) { return { q: r.q, a: r.a }; }) };
+      s.horario = x.datos.hours || (x.conf.horario || [''])[0];
+    }
     if (s.horario) dato.horario = s.horario;
     if (altaId) dato.id = altaId;
     if (refCode) dato.ref = refCode;
@@ -179,7 +326,7 @@
   }
 
   function abrir() {
-    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/sd-alta-rapida.css?v=1218';
+    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/sd-alta-rapida.css?v=1218b';
     css.onload = function () {
       // Si ya empezó a escribir en la forma de siempre, no se la quitamos.
       if (['nombre', 'whatsapp', 'correo', 'negocio'].some(function (k) { return old.elements[k] && old.elements[k].value.trim(); }) && !q.get('correo')) return;
@@ -189,12 +336,22 @@
       var sub = W.parentNode.querySelector('.sub'); if (sub) sub.textContent = L('Ve a tu asistente contestar antes de poner tu tarjeta.', 'See your assistant reply before you add your card.');
       if (!wa) s.canal = 'Instagram';
       s.mail = (q.get('correo') || '').trim().slice(0, 120);
-      previa(); ir(1, true);
+      deDemo(); previa(); ir(1, true);
+      // Sigue jugando con la demo de la página: el paso 1 se pone al día.
+      d.addEventListener('input', function (e) {
+        if (paso !== 1 || box.contains(e.target)) return;
+        setTimeout(function () { var a = s.negocio + '|' + s.vendes; deDemo(); if (paso === 1 && a !== s.negocio + '|' + s.vendes) uno(false); }, 0);
+      });
     };
     d.head.appendChild(css);
   }
   fetch(SD_ENDPOINT + '/estado').then(function (r) { return r.ok ? r.json() : null; }).then(function (e) {
     if (!e || !e.altaInmediata || e.altaInmediata.estado !== 'on') return;
-    wa = e.whatsapp === 'on'; abrir();
+    wa = e.whatsapp === 'on';
+    if (e.altaGiro && e.altaGiro.estado === 'on') {
+      giroNuevo = true; G[0][1] = L('Uñas', 'Nails');
+      G.unshift(['cabello', L('Cabello', 'Hair'), 'M7 3v7a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V3M7 3h10M10 3v5M14 3v5M12 13v8']);
+    }
+    abrir();
   }).catch(function () {});
 })();

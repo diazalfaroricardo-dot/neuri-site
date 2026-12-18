@@ -221,6 +221,39 @@ OUT["c-img"] = [page("k", '<div style="margin-top:50px"><h2>312 comentarios.<br>
                      f'<div class="obj" style="left:50%;top:480px;transform:translateX(-50%) rotate(2deg)">{comments("Comentarios", rows_r)}</div>',
                      src="Ejemplo de conversación.")]
 
+# ── E. Mensajes automáticos de bienvenida y ausencia (18-dic, artículo mensajes-whatsapp-business) ──
+def saved(rows):
+    rs = "".join(f'<div style="padding:26px 0;border-top:2px solid #E1E3DC"><div style="font:600 30px Geist;color:#0B5E3A;margin-bottom:8px">{E(a)}</div>'
+                 f'<p style="font:400 32px/1.3 Geist;letter-spacing:-.01em">{E(b)}</p></div>' for a, b in rows)
+    return f'<div class="cm" style="width:912px;padding:40px 48px 22px"><div class="h" style="font-size:30px">Respuestas guardadas</div>{rs}</div>'
+
+
+OUT["e-car"] = [
+    page("g", '<div style="margin-top:110px"><h1>«En breve te atendemos» no es un precio.</h1></div>'
+              '<div class="obj" style="right:84px;top:560px;transform:rotate(4deg)">'
+              + phone("Tu tienda", [("in", "hola, cuánto sale la docena?"), ("bot", "¡Hola! Gracias por escribirnos. En breve te atendemos."), ("in", "ok 😕")], "mensaje automático").replace('class="ms"', 'class="ms" style="justify-content:flex-start;gap:18px"')
+              + '</div><p class="sub" style="position:absolute;left:84px;top:640px;max-width:380px">Tu mensaje automático puede hacer más que saludar.</p>', 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px;max-width:900px"><h2>En la bienvenida, pide el dato que te falta.</h2></div>'
+              '<div class="obj" style="right:84px;top:440px;width:840px"><div class="b out" style="max-width:none;font-size:54px;line-height:1.25;padding:56px 58px;border-radius:52px 52px 14px 52px">'
+              '¡Hola! Mándame la foto de lo que te gustó y tu talla, y te digo precio y entrega.</div></div>'
+              '<div class="obj" style="left:84px;top:880px;width:700px"><div class="b in" style="max-width:none;font-size:54px;line-height:1.25;padding:48px 54px;border-radius:52px 52px 52px 14px">'
+              'Esta! Talla M. Es para el sábado</div></div>', 2, 5, "Ejemplo de conversación."),
+    page("k", '<div style="margin-top:110px"><div style="font:600 150px Geist;letter-spacing:-.05em;line-height:1" class="mint">11:42 pm</div>'
+              '<h2 style="margin-top:28px">Si ya cerraste, di a qué hora contestas.</h2></div>'
+              '<div class="obj" style="left:84px;top:690px;width:540px"><div class="b in" style="max-width:none;font-size:40px;padding:30px 38px;border-radius:44px 44px 44px 12px">siguen abiertos?</div></div>'
+              '<div class="obj" style="right:84px;top:830px;width:800px"><div class="b out" style="max-width:none;font-size:42px;line-height:1.3;padding:42px 46px;border-radius:48px 48px 12px 48px">'
+              'Ya cerramos por hoy. Abrimos mañana a las 10 am. Déjame tu pregunta y te contesto antes de las&nbsp;11.</div></div>', 3, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2>Guarda las tres que más te preguntan.</h2></div>'
+              '<div class="obj" style="left:84px;top:440px">'
+              + saved([("/precio", "La docena está en US$18 y la media en US$10. ¿Para qué día la quieres?"),
+                       ("/entrega", "Entrego en tu zona de lunes a sábado, de 5 a 8 pm, por US$5."),
+                       ("/pago", "Acepto efectivo y transferencia. Con la mitad te lo aparto.")]) + '</div>', 4, 5, "Ejemplo con números inventados."),
+    page("g", '<div style="margin-top:110px;max-width:480px"><h1 style="font-size:84px">8 mensajes listos para copiar.</h1>'
+              '<p class="sub" style="max-width:430px">¿Y lo que no cabe en un mensaje fijo? neuri.bots lee la pregunta y contesta con tus precios.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Vender por DM", "8 mensajes de bienvenida, ausencia y precios para copiar")}</div>', 5, 5),
+]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

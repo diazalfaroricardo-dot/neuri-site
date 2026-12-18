@@ -330,7 +330,7 @@ ART = [
 <h2>Velocidad: la otra mitad de la venta</h2>
 <p>Quien pregunta por DM está listo para comprar en ese momento. neuri.bots contesta en segundos, de día y de noche, en Instagram, Facebook, WhatsApp y comentarios de TikTok. Y lo pausas con un toque cuando quieras contestar tú.</p>
 <h2>Sin armar flujos</h2>
-<p>No tienes que adivinar qué palabras va a usar tu cliente. Llenas tu hoja con tus piezas, precios, entregas y pagos, conectas tu cuenta y queda listo en unos 15 minutos. Si ya usas Claude o ChatGPT, lo puedes armar platicando con tu propia IA.</p>
+<p>No tienes que adivinar qué palabras va a usar tu cliente. Llenas tu hoja con tus piezas, precios, entregas y pagos, lo ves contestar antes de poner tu tarjeta y conectas tu cuenta. Si ya usas Claude o ChatGPT, lo puedes armar platicando con tu propia IA.</p>
 """},
   "en": {
    "title": "Your customers don't type “PRICE”: why keyword bots lose sales",
@@ -352,7 +352,7 @@ ART = [
 <h2>Speed: the other half of the sale</h2>
 <p>Someone asking by DM is ready to buy right then. neuri.bots answers in seconds, day and night, on Instagram, Facebook, WhatsApp and TikTok comments. And you pause it with one tap whenever you want to reply yourself.</p>
 <h2>No flows to build</h2>
-<p>You don't have to guess which words your customer will use. Fill in your sheet with your items, prices, delivery and payment, connect your account and it's ready in about 15 minutes. If you already use Claude or ChatGPT, you can set it up by chatting with your own AI.</p>
+<p>You don't have to guess which words your customer will use. Fill in your sheet with your items, prices, delivery and payment, see it reply before you add your card, then connect your account. If you already use Claude or ChatGPT, you can set it up by chatting with your own AI.</p>
 """}},
 
  {"id": "tiktok", "iso": "2026-12-17", "reel": "tiktok",

@@ -50,6 +50,10 @@ E = html.escape
 #            pagar el año ahorra «hasta 30 %».
 #            help.manychat.com/hc/en-us/articles/17961702404892 (TikTok): «Comment-to-Message Triggers» en
 #            «coming soon».
+#  WhatsApp  (18-dic-2026) whatsappbusiness.com/es-la/…/automation-101-whatsapp-business-app: bienvenida automática a
+#            clientes nuevos; Herramientas > Mensaje de bienvenida. faq.whatsapp.com/2565868990219715: ausencia siempre,
+#            horario personalizado o fuera del horario (pide horario en el perfil); se elige quién lo recibe.
+#            faq.whatsapp.com/1791149784551042: hasta 50 respuestas rápidas, con «/».
 #  neuri.bots /sigue-disponible/ y /sigue-disponible/vs-manychat/ (17-dic-2026): Básico US$49, Pro US$69, precio
 #            fijo sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta); Instagram,
 #            Messenger, WhatsApp y comentarios de TikTok; DMs de TikTok y SMS pronto; contesta desde tu hoja;
@@ -61,6 +65,10 @@ F_MC_PLANES = ("https://manychat.com/pricing", "ManyChat — pricing")
 F_MC_BLOG = ("https://manychat.com/blog/manychat-pricing-is-changing/", "ManyChat Blog — Manychat pricing is changing")
 F_MC_TT = ("https://help.manychat.com/hc/en-us/articles/17961702404892-Use-cases-and-strategies-for-TikTok-automations-on-Manychat",
            "ManyChat Help Center — TikTok automations")
+F_WA_AUTO = ("https://whatsappbusiness.com/es-la/resources/resource-library/automation-101-whatsapp-business-app/",
+             "WhatsApp Business — guía de automatización de la app")
+F_WA_AUSENCIA = ("https://faq.whatsapp.com/2565868990219715/?cms_platform=android", "WhatsApp Help Center — away messages")
+F_WA_RAPIDAS = ("https://faq.whatsapp.com/1791149784551042/?cms_platform=android", "WhatsApp Help Center — quick replies")
 F_NB = {"es": ("https://neuri.tech/sigue-disponible/", "neuri.bots — precios y canales"),
         "en": ("https://neuri.tech/en/still-available/", "neuri.bots — pricing and channels")}
 
@@ -75,6 +83,94 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "wa-mensajes", "iso": "2026-12-18",
+  "slug": {"es": "mensajes-whatsapp-business/", "en": "whatsapp-business-messages/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["WhatsApp Business", "neuri.bots"],
+  "fuentes": [F_WA_AUTO, F_WA_AUSENCIA, F_WA_RAPIDAS],
+  "es": {
+   "title": "Mensajes para WhatsApp Business: 8 ejemplos de bienvenida, ausencia y precios para copiar",
+   "seo": "Mensaje de bienvenida WhatsApp Business: ejemplos",
+   "desc": "Ocho mensajes listos para copiar en WhatsApp Business: bienvenida, ausencia y respuestas rápidas. Dónde se activan y qué hacer con lo que no contestan.",
+   "lead": "«¡Hola! Gracias por escribirnos, en breve te atendemos.» Tu cliente preguntó un precio y eso no es un precio. Aquí van ocho mensajes para WhatsApp Business que sí adelantan la venta, listos para copiar.",
+   "body": """
+<p>Los nombres, horarios y precios son ejemplos con datos y números inventados. Cámbialos por los tuyos.</p>
+<h2>Mensaje de bienvenida: 2 ejemplos</h2>
+<p>Es el saludo automático para clientes nuevos. Se activa en <b>Herramientas &gt; Mensaje de bienvenida</b>. Úsalo para pedir el dato que te falta y así te ahorras una vuelta.</p>
+<ul>
+<li><b>Tienda:</b> «¡Hola! Soy Mariana, de Tienda de Mariana. Mándame la foto de lo que te gustó y tu talla, y te digo precio y entrega.»</li>
+<li><b>Citas:</b> «¡Hola! Para apartarte lugar dime qué servicio quieres, qué día y si prefieres mañana o tarde. Uñas en gel desde US$40.»</li>
+</ul>
+<h2>Mensaje de ausencia: 3 ejemplos</h2>
+<p>Sale cuando no estás. Está en <b>Herramientas &gt; Mensaje de ausencia</b>, y puede salir todo el tiempo, en un periodo que tú elijas o solo fuera de tu horario. Esa última opción aparece si ya pusiste tu horario en el perfil del negocio. También eliges quién lo recibe.</p>
+<ul>
+<li><b>De noche:</b> «Ya cerramos por hoy. Abrimos mañana a las 10 am. Déjame tu pregunta y te contesto antes de las 11.»</li>
+<li><b>Días cerrados:</b> «Cerramos el 24 y 25 de diciembre. Los pedidos que lleguen esos días los confirmo el 26 por la mañana.»</li>
+<li><b>Con las manos ocupadas:</b> «Estoy atendiendo a un cliente. Contesto mensajes a la 1 y a las 5. Si es para hoy, escribe HOY y te busco primero.»</li>
+</ul>
+<p>Promete una hora solo si la vas a cumplir. Si dices «antes de las 11» y contestas a las 4, hubiera sido mejor no poner hora.</p>
+<h2>Respuestas rápidas: 3 ejemplos</h2>
+<p>Son textos guardados que tú mandas con un atajo: escribes «/» en el chat y eliges. Se crean en <b>Herramientas &gt; Respuestas rápidas</b> y puedes guardar hasta 50.</p>
+<ul>
+<li><b>/precio:</b> «La docena está en US$18 y la media en US$10. ¿Para qué día la quieres?»</li>
+<li><b>/entrega:</b> «Entrego en tu zona de lunes a sábado, de 5 a 8 pm, por US$5. También puedes recoger sin costo. ¿Qué te queda mejor?»</li>
+<li><b>/pago:</b> «Acepto efectivo y Zelle. Con la mitad te lo aparto y el resto lo pagas al recibir.»</li>
+</ul>
+<p>Los tres terminan en un siguiente paso o en una condición clara. Así el cliente sabe qué contestar.</p>
+<h2>Lo que estos mensajes no hacen</h2>
+<p>La bienvenida y la ausencia son textos fijos: quien pregunta «¿tienes en negro?» recibe lo mismo que quien pregunta «¿dónde estás?». Las respuestas rápidas sí contestan la pregunta, pero alguien tiene que abrir el chat y mandarlas.</p>
+<p>Si te llegan pocos mensajes y casi siempre traes el celular a la mano, con esto te puede bastar. Empieza por aquí.</p>
+<p>Si se te juntan mientras trabajas o duermes, ahí entra <a href="/sigue-disponible/">neuri.bots</a>. Lee la pregunta y contesta en segundos con los precios, horarios y entregas de tu hoja, en español o en inglés. Le avisa al cliente que habla con un asistente automático. Lo que no sabe te lo pasa a ti, y lo pausas con un toque. Funciona en WhatsApp, Instagram, Messenger y comentarios de TikTok por un precio fijo desde US$49 al mes. En WhatsApp, Meta puede cobrar algunos mensajes; ese cobro va en tu cuenta de WhatsApp Business.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Pon tu horario en el perfil del negocio y activa el mensaje de ausencia fuera de ese horario.</li>
+<li>Abre tus últimos 20 chats y anota las tres preguntas que más se repiten. Esas son tus primeras respuestas rápidas.</li>
+<li>Escríbete desde otro teléfono y lee lo que recibe tu cliente.</li>
+</ol>
+<p>¿Una de esas tres preguntas es «¿cuánto es lo menos?»? Tenemos <a href="/sigue-disponible/newsroom/como-responder-regateo/">seis respuestas para el regateo</a>.</p>
+"""},
+  "en": {
+   "title": "WhatsApp Business messages: 8 greeting, away and price replies you can copy",
+   "seo": "WhatsApp Business greeting message examples",
+   "desc": "Eight messages you can copy into WhatsApp Business: greetings, away messages and quick replies. Where to turn each one on, and what to do about the rest.",
+   "lead": "“Hi! Thanks for reaching out, we'll be with you shortly.” Your customer asked for a price, and that isn't one. Here are eight WhatsApp Business messages that move the sale along, ready to copy.",
+   "body": """
+<p>Names, hours and prices are examples with made-up details and numbers. Swap in your own.</p>
+<h2>Greeting message: 2 examples</h2>
+<p>This is the automatic hello for new customers. Turn it on in <b>Tools &gt; Greeting message</b>. Use it to ask for the one detail you always end up asking for anyway.</p>
+<ul>
+<li><b>Shop:</b> “Hi! This is Mariana from Mariana's Shop. Send me a photo of what you liked and your size, and I'll get you price and delivery.”</li>
+<li><b>Appointments:</b> “Hi! To save you a spot, tell me which service, which day, and morning or afternoon. Gel nails start at US$40.”</li>
+</ul>
+<h2>Away message: 3 examples</h2>
+<p>This one goes out when you can't answer. It's in <b>Tools &gt; Away message</b>, and you can schedule it for all the time, for a period you pick, or only outside business hours. That last option shows up once your hours are in your business profile. You also choose who gets it.</p>
+<ul>
+<li><b>At night:</b> “We're closed for today and open at 10 am tomorrow. Leave your question and I'll answer before 11.”</li>
+<li><b>Days off:</b> “We're closed December 24 and 25. I'll confirm any orders from those days on the morning of the 26th.”</li>
+<li><b>Hands full:</b> “I'm with a customer right now. I check messages at 1 and at 5. If you need it today, write TODAY and I'll get to you first.”</li>
+</ul>
+<p>Only promise a time you'll keep. If you say “before 11” and answer at 4, you'd have been better off not giving a time.</p>
+<h2>Quick replies: 3 examples</h2>
+<p>These are saved messages you send with a shortcut: type “/” in the chat and pick one. Create them in <b>Tools &gt; Quick replies</b>. You can save up to 50.</p>
+<ul>
+<li><b>/price:</b> “A dozen is US$18 and a half dozen is US$10. What day do you need them?”</li>
+<li><b>/delivery:</b> “I deliver locally Monday to Saturday, 5 to 8 pm, for US$5. Pickup is free. Which works better for you?”</li>
+<li><b>/payment:</b> “I take cash and Zelle. Half holds it for you, and you pay the rest when you get it.”</li>
+</ul>
+<p>Each one ends with a next step or a clear condition, so the customer knows what to say back.</p>
+<h2>What these messages won't do</h2>
+<p>Greeting and away messages are fixed text. Someone asking “do you have it in black?” gets the same words as someone asking “where are you located?” Quick replies do answer the question, but a person has to open the chat and send them.</p>
+<p>If you only get a few messages and your phone is usually in your hand, this may be all you need. Start here.</p>
+<p>If messages pile up while you work or sleep, that's the job <a href="/en/still-available/">neuri.bots</a> does. It reads the question and answers in seconds with the prices, hours and delivery details on your sheet, in English or Spanish. It tells customers they're talking to an automated assistant, hands you whatever it doesn't know, and pauses with one tap. It works on WhatsApp, Instagram, Messenger and TikTok comments for a flat price from US$49 a month. On WhatsApp, Meta may charge for some messages; that goes on your own WhatsApp Business account.</p>
+<h2>Start today</h2>
+<ol>
+<li>Add your hours to your business profile and turn on the away message outside those hours.</li>
+<li>Open your last 20 chats and write down the three questions that repeat most. Those are your first quick replies.</li>
+<li>Message yourself from another phone and read what your customer gets.</li>
+</ol>
+<p>Is one of the three “what's your lowest?” Here are <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">six replies for lowball offers</a>.</p>
+"""}},
  {"id": "regateo", "iso": "2026-12-17", "reel": "regateo",
   "slug": {"es": "como-responder-regateo/", "en": "how-to-answer-lowball-offers/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},

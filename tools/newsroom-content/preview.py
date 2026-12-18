@@ -9,14 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
- {"k": "e", "slug": "mensajes-whatsapp-business", "tema": "Vender por DM", "reel": "e-mensajes", "solo_carrusel": True,
-  "fecha": "Artículo del 18-dic. Aprobado el 18-dic para el jueves 24-dic, 9:13 am. Falta programarlo.",
+ {"k": "e", "slug": "mensajes-whatsapp-business", "tema": "Vender por DM", "reel": "e-mensajes", "piezas": True,
+  "fecha": "Artículo del 18-dic. Imagen: sábado 19-dic, 12:47 pm. Reel: sábado 19-dic, 7:23 pm. Carrusel: jueves 24-dic, 9:13 am.",
   "title": "«En breve te atendemos» no es un precio",
   "ig": "«Gracias por escribirnos, en breve te atendemos.» Tu cliente preguntó un precio y se quedó igual.\n\nTu mensaje automático puede pedir la foto, la talla o el día. Y si ya cerraste, puede decir a qué hora contestas.\n\nDejamos 8 mensajes para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
   "fb": "«En breve te atendemos» no es un precio. Escribimos 8 mensajes para copiar: bienvenida, ausencia y las respuestas que más repites. Cámbiales el nombre, el horario y los precios, y listo.",
   "li": "El mensaje automático de muchos negocios saluda y no pregunta nada. Si pide el dato que falta (foto, talla, día), la plática ya va adelantada cuando contestas. Juntamos ocho ejemplos para copiar.",
   "th": "¿Qué dice tu mensaje automático cuando ya cerraste? Juntamos 8 para copiar.",
-  "tt": ""},
+  "img_ig": "Son las 11:42 pm y alguien te escribe. Si tu mensaje dice a qué hora contestas, esa persona sabe cuándo volver.\n\nDi cuándo abres, pide la pregunta y pon una hora que sí vayas a cumplir.\n\nHay 8 mensajes para copiar en nuestro Newsroom (link en el perfil).\n\n#atencionalcliente #emprendedoreshispanos #pequeñosnegocios",
+  "img_fb": "¿Qué dice tu mensaje automático cuando ya cerraste? Di cuándo abres, pide la pregunta y pon una hora que sí vayas a cumplir. Aquí van 8 mensajes para copiar.",
+  "reel_ig": "Te preguntan cuánto cuesta y tu mensaje automático contesta «en breve te atendemos».\n\nCámbialo por uno que pida la foto, la talla o el día.\n\nHay 8 para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #negocioshispanos #atencionalcliente",
+  "reel_fb": "Tu cliente preguntó un precio y recibió «en breve te atendemos». Tres cambios para que tu mensaje automático adelante la venta, y 8 ejemplos para copiar.",
+  "tt": "¿qué dice tu mensaje automático? (ejemplo de conversación)"},
  {"k": "d", "slug": "como-responder-regateo", "tema": "Vender por DM", "reel": "d-regateo", "solo_reel": True, "fecha": "Artículo del 17-dic. Aprobado el 17-dic y programado para el viernes 25-dic.",
   "title": "«¿Cuánto es lo menos?»",
   "ig": "Le bajas 20 % al precio y tu ganancia se va a la mitad. Haz la cuenta antes de contestar «¿cuánto es lo menos?» (ejemplo con números inventados: lo vendes en US$50 y te cuesta US$30).\n\nSi vas a bajar, que sea a cambio de algo: dos piezas, pago hoy, recoger en persona.\n\nDejamos 6 respuestas para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
@@ -52,26 +56,18 @@ for a in ART:
             ("Facebook", a["fb"], utm(a["slug"], "facebook", "post")),
             ("LinkedIn", a["li"], utm(a["slug"], "linkedin", "post")),
             *([("Threads", a["th"], utm(a["slug"], "threads", a["reel"]))] if a.get("th") else []),
-            *([] if a.get("solo_carrusel") else [("TikTok (reel)", a["tt"], "Sin link: TikTok no lo permite en el texto y la regla de Neuri es no mandar links en comentarios.")])]
-    if a.get("solo_carrusel"):
-        caps = [(n.replace("Instagram (carrusel, imagen y reel)", "Instagram (carrusel)"), t,
-                 l.replace("utm_content=post", f"utm_content={k}-car").replace("utm_content=historia", f"utm_content={k}-car-historia").replace("utm_content=" + a["reel"], f"utm_content={k}-car")) for n, t, l in caps]
+            *([("TikTok (reel)", a["tt"], "Sin link: TikTok no lo permite en el texto y la regla de Neuri es no mandar links en comentarios.")])]
+    if a.get("piezas"):  # un artículo → carrusel, imagen y reel, cada uno con su texto y su UTM
+        perfil = lambda p: "Link en el perfil al Newsroom"
+        caps = [("Carrusel · Instagram", a["ig"], perfil("car")), ("Carrusel · Facebook", a["fb"], utm(a["slug"], "facebook", f"{k}-car")),
+                ("Imagen · Instagram", a["img_ig"], perfil("img")), ("Imagen · Facebook", a["img_fb"], utm(a["slug"], "facebook", f"{k}-img")),
+                ("Reel · Instagram", a["reel_ig"], perfil("reel")), ("Reel · Facebook", a["reel_fb"], utm(a["slug"], "facebook", f"{k}-reel")),
+                ("Reel · TikTok", a["tt"], "Sin link."),
+                ("LinkedIn", a["li"], utm(a["slug"], "linkedin", f"{k}-car")), ("Threads", a["th"], utm(a["slug"], "threads", f"{k}-car"))]
     if a.get("solo_reel"):  # una pieza por día (regla 9b): solo el reel, con utm_content = pieza
         caps = [(n.replace("Instagram (carrusel, imagen y reel)", "Instagram (reel)"), t,
                  l.replace("utm_content=post", "utm_content=" + a["reel"]).replace("utm_content=historia", "utm_content=" + a["reel"] + "-historia")) for n, t, l in caps]
     capsh = "".join(f'<div class="cap"><h4>{E(n)}</h4><p>{E(t).replace(chr(10), "<br>")}</p><p class="lk">{E(l)}</p></div>' for n, t, l in caps)
-    if a.get("solo_carrusel"):  # una pieza por día: solo el carrusel
-        cards += f"""
-<section class="art">
-  <div class="hd"><span class="tag">{E(a["tema"])}</span><h2>{E(a["title"])}</h2>
-  <a href="{U}{a["slug"]}/">Leer el artículo</a></div>
-  <small>{E(a["fecha"])}</small>
-  <h3>Carrusel · 5 láminas</h3>
-  <div class="car" tabindex="0" aria-label="Carrusel {E(a["title"])}">{slides}</div>
-  <h3>Textos y links por red</h3>
-  <div class="caps">{capsh}</div>
-</section>"""
-        continue
     if a.get("solo_reel"):
         cards += f"""
 <section class="art">
@@ -87,6 +83,7 @@ for a in ART:
 <section class="art">
   <div class="hd"><span class="tag">{E(a["tema"])}</span><h2>{E(a["title"])}</h2>
   <a href="{U}{a["slug"]}/">Leer el artículo</a></div>
+  {f'<small style="margin:0 0 14px">{E(a["fecha"])}</small>' if a.get("fecha") else ""}
   <div class="row">
     <div class="reel"><video src="video/{a["reel"]}.mp4" poster="video/{a["reel"]}.jpg" controls playsinline preload="none"></video><small>Reel 9:16 · 15 s · con sonido</small></div>
     <div class="one"><img src="img/{k}-img-1.jpg" alt="Imagen {a["title"]}" loading="lazy"><small>Imagen 4:5</small></div>
@@ -133,8 +130,8 @@ h3{{font-size:17px;margin:28px 0 10px}}
 :focus-visible{{outline:3px solid var(--acc);outline-offset:3px}}
 </style>
 <header class="band hero"><div class="wrap">
-<h1>Contenido del Newsroom, listo para aprobar</h1>
-<p>Nada pendiente de aprobar. El carrusel «En breve te atendemos» no es un precio se aprobó el 18-dic y las otras 10 piezas el 17-dic. Todas llevan al artículo con su link de seguimiento.</p>
+<h1>Contenido del Newsroom</h1>
+<p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
 <div class="strip"><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>

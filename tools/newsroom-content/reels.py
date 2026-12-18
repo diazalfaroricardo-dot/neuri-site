@@ -230,6 +230,42 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
 """, [("click-soft", 0.12, 0.6), ("typing", 1.0, 0.35), ("whoosh-short", 2.6, 0.7), ("pop", 5.45, 0.8),
       ("whoosh", 7.35, 0.6), ("click-soft", 7.8, 0.6), ("pop", 8.7, 0.8), ("whoosh-short", 11.95, 0.6)])
 
+# ── E: mensajes automáticos (18-dic) ───────────────────────────────────────
+def bub(id_, txt, side, w, size=50, bg=None):
+    bg = bg or ("#fff" if side == "in" else "#8FE0B4")
+    r = "52px 52px 52px 14px" if side == "in" else "52px 52px 14px 52px"
+    return (f'<div id="{id_}" class="obj" style="width:{w}px;background:{bg};color:#05080D;border-radius:{r};padding:40px 46px;'
+            f'font:400 {size}px/1.25 Geist">{txt}</div>')
+
+
+REELS["e-mensajes"] = doc("Mensajes automáticos que sí adelantan la venta", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="2.9" data-track-index="2" style="top:390px;font-size:116px"><div id="hk">«En breve te atendemos» no es un precio.</div></div>
+<div id="b0" class="clip" data-start="0" data-duration="2.9" data-track-index="3" style="left:90px;top:900px">{bub("b0in", "hola, cuánto sale la docena?", "in", 720, 54)}</div>
+<div id="b1" class="clip" data-start="0.7" data-duration="2.2" data-track-index="4" style="left:150px;top:1150px">{bub("b1in", "¡Hola! Gracias por escribirnos. En breve te atendemos.", "out", 760, 54, "#D5DDD8")}</div>
+<div id="t1" class="clip hook" data-start="2.9" data-duration="4.5" data-track-index="5" style="top:390px;font-size:96px"><div id="t1in">Mejor pide el dato que te falta.</div></div>
+<div id="c1" class="clip" data-start="3.3" data-duration="4.1" data-track-index="3" style="left:150px;top:760px">{bub("c1in", "¡Hola! Mándame la foto de lo que te gustó y tu talla, y te digo precio y entrega.", "out", 840, 56)}</div>
+<div id="c2" class="clip" data-start="4.9" data-duration="2.5" data-track-index="4" style="left:90px;top:1150px">{bub("c2in", "Esta! Talla M. Es para el sábado", "in", 720, 56)}</div>
+<div id="t2" class="clip hook" data-start="7.4" data-duration="4.6" data-track-index="5" style="top:390px;font-size:96px"><div id="t2in"><span class="mint" style="color:#8FE0B4">11:42 pm.</span><br>Di a qué hora contestas.</div></div>
+<div id="d1" class="clip" data-start="7.8" data-duration="4.2" data-track-index="3" style="left:90px;top:800px">{bub("d1in", "siguen abiertos?", "in", 540, 56)}</div>
+<div id="d2" class="clip" data-start="8.9" data-duration="3.1" data-track-index="4" style="left:150px;top:1000px">{bub("d2in", "Ya cerramos por hoy. Abrimos mañana a las 10 am. Déjame tu pregunta y te contesto antes de las 11.", "out", 840, 56)}</div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="6" style="bottom:400px;font-size:30px;opacity:.85">Ejemplo de conversación</div>
+{end_card("8 mensajes para copiar.", "Bienvenida, ausencia y precios.", 12.0)}
+""", """
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:2.4,ease:"none"},0);
+tl.fromTo("#b1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},0.75);
+tl.to(["#hk","#b0in","#b1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},2.63);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},2.95);
+tl.fromTo("#c1in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},3.35);
+tl.fromTo("#c2in",{opacity:0,y:60},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.95);
+tl.to(["#t1in","#c1in","#c2in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.12);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},7.45);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},7.85);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.95);
+tl.to(["#t2in","#d1in","#d2in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("pop", 0.78, 0.6), ("whoosh-short", 2.6, 0.7), ("pop", 3.4, 0.7), ("click-soft", 5.0, 0.8),
+      ("whoosh", 7.1, 0.6), ("click-soft", 7.9, 0.7), ("pop", 9.0, 0.8), ("whoosh-short", 11.95, 0.6)])
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

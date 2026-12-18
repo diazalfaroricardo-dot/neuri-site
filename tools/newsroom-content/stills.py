@@ -254,6 +254,12 @@ OUT["e-car"] = [
               f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Vender por DM", "8 mensajes de bienvenida, ausencia y precios para copiar")}</div>', 5, 5),
 ]
 
+OUT["e-img"] = [page("c", '<div style="margin-top:70px"><h2 style="font-size:84px">¿Qué dice tu mensaje cuando ya cerraste?</h2></div>'
+                     '<div class="obj" style="left:84px;top:500px;width:700px"><div class="b bot" style="max-width:none;font-size:46px;padding:40px 46px;border-radius:48px 48px 48px 12px"><s>En breve te atendemos.</s></div></div>'
+                     '<div class="obj" style="right:84px;top:700px;width:840px"><div class="b out" style="max-width:none;font-size:58px;line-height:1.24;padding:58px 60px;border-radius:56px 56px 14px 56px">'
+                     'Ya cerramos. Abrimos mañana a las 10 am. Déjame tu pregunta y te contesto antes de las&nbsp;11.</div></div>',
+                     src="Mensaje de ejemplo. Hay 8 para copiar en neuri.tech › Newsroom.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

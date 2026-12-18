@@ -51,7 +51,7 @@ PAGES = {
 }
 
 ICON = {
-    "bots": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 3C10.6 3 3 9.9 3 18.4c0 4.6 2.2 8.7 5.7 11.5L7 37l8.2-4.1c1.5.4 3.1.6 4.8.6 9.4 0 17-6.9 17-15.1S29.4 3 20 3z%22 fill=%22%230B5E3A%22/%3E%3C/svg%3E",
+    "bots": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22136%22 fill=%22%2305080D%22/%3E%3Ccircle cx=%22256%22 cy=%22256%22 r=%2285%22 fill=%22%238FE0B4%22/%3E%3Ccircle cx=%22392%22 cy=%22153%22 r=%2234%22 fill=%22%23E9EEF2%22/%3E%3C/svg%3E",
     "bazar": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 22%22%3E%3Cpath d=%22M9 0h21a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H9L0 11z%22 fill=%22%23B4441A%22/%3E%3Ccircle cx=%229%22 cy=%2211%22 r=%222.6%22 fill=%22%23F7F1E8%22/%3E%3C/svg%3E",
     "home": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Crect width=%2230%22 height=%2230%22 rx=%228%22 fill=%22%2304060A%22/%3E%3Ccircle cx=%2215%22 cy=%2215%22 r=%225%22 fill=%22%238FE0B4%22/%3E%3Ccircle cx=%2223%22 cy=%229%22 r=%222%22 fill=%22%23E9EEF2%22/%3E%3C/svg%3E",
 }

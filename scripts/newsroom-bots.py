@@ -17,7 +17,7 @@ oficial con la fecha de consulta; sin reseñas ni testimonios; neuri.bots solo d
 
 Uso: python3 scripts/newsroom-bots.py && python3 scripts/csp-meta.py
 """
-import html, importlib.util, json, pathlib, re
+import html, importlib.util, json, pathlib, re, urllib.parse
 
 R = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("bc", R / "scripts/brand-chrome.py")
@@ -424,6 +424,27 @@ def redes_iconos(lang, cls="", a=None):
         f'<path fill="currentColor" d="{ICONOS[n]}"/></svg></a>' for n, u in REDES) + "</div>")
 
 
+# Compartir el artículo (no confundir con «síguenos»): cada botón lleva el link de ESTE artículo.
+COMP = {
+    "WhatsApp": ("https://wa.me/?text={tu}", "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"),
+    "Facebook": ("https://www.facebook.com/sharer/sharer.php?u={u}", ICONOS["Facebook"]),
+    "X": ("https://twitter.com/intent/tweet?text={t}&url={u}", "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"),
+}
+
+
+def compartir(a, lang):
+    q = lambda x: urllib.parse.quote(x, safe="")
+    url, tit = url_of(lang, a), html.unescape(a[lang]["title"])
+    h, en, cop, ok, mas = (("Comparte", "Compartir en", "Copiar link", "Link copiado", "Más opciones") if lang == "es"
+                           else ("Share", "Share on", "Copy link", "Link copied", "More options"))
+    links = "".join(
+        f'<a href="{E(u.format(u=q(url), t=q(tit), tu=q(tit + " " + url)))}" target="_blank" rel="noopener nofollow" aria-label="{en} {n}" title="{en} {n}">'
+        f'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="{d}"/></svg></a>' for n, (u, d) in COMP.items())
+    return (f'<div class="nr-share" role="group" aria-label="{h}" data-url="{url}" data-titulo="{E(tit)}"><b>{h}</b>{links}'
+            f'<button type="button" data-copiar data-ok="{ok}" hidden><span>{cop}</span></button>'
+            f'<button type="button" data-menu hidden><span>{mas}</span></button><i role="status"></i></div>\n')
+
+
 def redes_links(a, lang):
     posts = a.get("posts", {})
     ver = "Ver en" if lang == "es" else "See it on"
@@ -473,6 +494,11 @@ CSS = ("<style>"
        ".nr-soc{display:flex;gap:10px}.nr-soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border-radius:999px;border:1px solid #D5D3CB;background:#fff;color:#05080D;text-decoration:none;transition:background .2s,color .2s}"
        ".nr-soc a:hover{background:#0B5E3A;border-color:#0B5E3A;color:#fff}.nr-soc a:focus-visible{outline:2px solid #0B5E3A;outline-offset:3px}"
        ".nb-foot .nr-soc a{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}.nb-foot .nr-soc a:hover{background:#fff;color:#05080D}.nb-foot .nr-soc a:focus-visible{outline-color:#fff}"
+       ".nr-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 28px}.nr-share b{font-weight:500;font-size:14.5px;margin-right:4px}"
+       ".nr-share a,.nr-share button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-width:44px;border-radius:999px;border:1px solid #D5D3CB;background:#fff;color:#05080D;font:500 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .25s,color .25s,border-color .25s}"
+       ".nr-share button{padding:0 18px}.nr-share [hidden]{display:none}.nr-share a:hover,.nr-share button:hover{background:#0B5E3A;border-color:#0B5E3A;color:#fff}"
+       ".nr-share a:focus-visible,.nr-share button:focus-visible{outline:2px solid #0B5E3A;outline-offset:3px}.nr-share i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+       "article+.nr-share{border-top:1px solid #E4E2DB;padding-top:22px;margin-top:32px}"
        ".nr-band{background:#0B5E3A;border-radius:18px;padding:16px 18px;margin:0 0 40px}"
        "@media(prefers-reduced-motion:reduce){.nr-card{transition:none}.nr-card:hover{transform:none}}"
        "@media(max-width:560px){.nr-t{font-size:14px}.nr-t th,.nr-t td{padding:8px 4px}}"
@@ -562,9 +588,9 @@ def build_article(a, lang):
     content = (f'<p class="nr-crumb"><a href="/{BASE[lang]}">{t["news"]}</a> / {a["tema"][lang]}</p>\n'
                f'<h1>{c["title"]}</h1>\n<p class="lead">{c["lead"]}</p>\n'
                f'<p class="nr-meta"><span class="nr-tag">{a["tema"][lang]}</span><span>{t["pub"]} <time datetime="{iso}">{fecha(iso, lang)}</time></span>'
-               f'<span>{a["min"]} {t["min"]}</span><span>Neuri</span></p>\n'
-               f'<article>{c["body"]}</article>\n{vid}{CTA[lang]}\n'
-               f'<section><h2>{t["fuentes"]}</h2><ul class="nr-fuentes">{fuentes}</ul></section>\n')
+               f'<span>{a["min"]} {t["min"]}</span><span>Neuri</span></p>\n{compartir(a, lang)}'
+               f'<article>{c["body"]}</article>\n{compartir(a, lang)}{vid}{CTA[lang]}\n'
+               f'<section><h2>{t["fuentes"]}</h2><ul class="nr-fuentes">{fuentes}</ul></section>\n<script src="/assets/compartir.js" defer></script>\n')
     write(BASE[lang] + a["slug"][lang], lang, BASE[other] + a["slug"][other],
           head(lang, url, alt, c.get("seo", c["title"]) + " · neuri.bots", c["desc"], ld, iso=iso), content, iso=iso, art=a)
 

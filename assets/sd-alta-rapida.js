@@ -21,7 +21,7 @@
   var MAS = [['perfumeria', L('Perfumes', 'Perfume')], ['bienes_raices', L('Bienes raíces', 'Real estate')], ['fitness', L('Gimnasio', 'Gym')], ['otro', L('Ninguno de estos', 'None of these')]];
   var HR = [L('Lunes a viernes de 9 a 5', 'Monday to Friday, 9 to 5'), L('Martes a sábado de 10 a 6', 'Tuesday to Saturday, 10 to 6'), L('Todos los días de 9 a 7', 'Every day, 9 to 7')];
   var CH = [['WhatsApp', 'M4 20l1.5-4A8 8 0 1 1 9 19.2z'], ['Instagram', 'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM12 9a3 3 0 1 0 .1 0'], ['Facebook', 'M14 21v-8h3l1-4h-4V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8']];
-  var s = { giro: '', mas: false, negocio: '', vendes: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false, previo: false }, paso = 1, vista = null, turno = 0, wa = true, giroNuevo = false, box;
+  var s = { giro: '', mas: false, negocio: '', vendes: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false, previo: false }, paso = 1, vista = null, turno = 0, wa = true, giroNuevo = false, conFoto = false, foto = null, box;
   var FL = '<span class="ar-fl" aria-hidden="true">' + ic('M5 12h13M13 6.5l5.5 5.5-5.5 5.5') + '</span>', GIRO = '<span class="ar-fl" aria-hidden="true">' + ic('M12 4a8 8 0 1 1-8 8') + '</span>';
   var $ = function (i) { return d.getElementById('ar-' + i); };
   var track = function (n, p) { if (window.nTrack) window.nTrack(n, p); };
@@ -54,7 +54,7 @@
       '<div class="ar-qs" id="ar-mas" role="group" aria-label="' + L('Más tipos de negocio', 'More types of business') + '"' + (s.mas ? '' : ' hidden') + '>' + MAS.map(function (g) { return '<button type="button" class="ar-q" data-m="' + g[0] + '" aria-pressed="' + (g[0] === s.giro) + '">' + g[1] + '</button>'; }).join('') + '</div>' +
       '<form id="ar-f1" novalidate><label for="ar-neg">' + L('¿Cómo se llama tu negocio?', "What's your business called?") + '</label><input class="ar-in" id="ar-neg" maxlength="80" autocomplete="organization" autocapitalize="words" enterkeyhint="next" value="' + esc(s.negocio) + '">' +
       (s.vendes ? '<label for="ar-ven">' + L('Lo que vendes', 'What you sell') + ' <span class="op">' + L('(lo tomamos de tu prueba)', '(from the demo you tried)') + '</span></label><input class="ar-in" id="ar-ven" maxlength="160" value="' + esc(s.vendes) + '">' : '') +
-      '<label for="ar-sit">' + L('Tu página web', 'Your website') + ' <span class="op">' + L('(opcional, de ahí tomamos más datos)', '(optional, we pull more details from it)') + '</span></label><input class="ar-in" id="ar-sit" maxlength="300" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" value="' + esc(s.sitio) + '">' +
+      '<label for="ar-sit">' + L('Tu página web', 'Your website') + ' <span class="op">' + L('(opcional, de ahí tomamos más datos)', '(optional, we pull more details from it)') + '</span></label><input class="ar-in" id="ar-sit" maxlength="300" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" value="' + esc(s.sitio) + '">' + (conFoto ? '<div class="ar-ft" id="ar-ft"></div><input type="file" accept="image/*" id="ar-fot" tabindex="-1" aria-hidden="true" hidden>' : '') +
       '<p class="ar-err" id="ar-e" role="alert" hidden></p><button class="ar-go" id="ar-go">' + L('Ver a mi asistente', 'See my assistant') + FL + '</button></form><p class="ar-n">' + L('Todavía no pedimos tarjeta', "We're not asking for a card yet") + '</p>', foco);
     var pinta = function () {
       box.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.g ? b.dataset.g === s.giro : s.mas); });
@@ -67,12 +67,47 @@
     if ($('ven')) $('ven').oninput = function () { s.vendes = this.value; };
     $('sit').oninput = function () { s.sitio = this.value; };
     $('sit').onchange = function () { var u = this.value.trim(); if (giroNuevo && u.indexOf('.') > 0) leer(u); };
+    if (conFoto) { pintaFoto(); $('fot').onchange = function () { var a = this.files && this.files[0]; this.value = ''; if (a) tomaFoto(a); }; }
     $('f1').onsubmit = function (e) {
       e.preventDefault(); s.negocio = s.negocio.trim();
       var falta = !s.giro ? L('Elige qué haces.', 'Pick what you do.') : !s.negocio ? L('Escribe el nombre de tu negocio.', 'Type your business name.') : '';
       if (falta) { $('e').textContent = falta; $('e').hidden = false; if (s.giro) { $('neg').setAttribute('aria-invalid', 'true'); $('neg').focus(); } else box.querySelector(s.mas ? '[data-m]' : '[data-g]').focus(); return; }
       prepara($('go'), function () { ir(2); });
     };
+  }
+
+  // bots-carrera-setup-1218 (BOTS_ALTA_FOTO; Ricardo 18-dic 13:32): una foto de su lista de precios, menú o letrero
+  // llena la pantalla 2. Se achica aquí, el servidor la lee y la tira, y él corrige todo antes de seguir.
+  var CAM = 'M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 .1 0';
+  function pintaFoto() {
+    var z = $('ft'); if (!z) return; var e = foto ? foto.estado : '', r = foto && foto.r;
+    var halla = r && r.ok ? [r.datos.hours && L('tu horario', 'your hours'), r.datos.pickup_address && L('tu dirección', 'your address'), r.datos.payment_methods && L('tus formas de pago', 'your payment options'), r.precios.length && (r.precios.length === 1 ? L('1 precio', '1 price') : r.precios.length + L(' precios', ' prices'))].filter(Boolean) : [];
+    z.innerHTML = '<button type="button" class="ar-o ar-fb" id="ar-fb"' + (e === 'lee' ? ' disabled' : '') + '>' + ic(e === 'ok' ? 'M5 12.5l4.5 4.5L19 7.5' : CAM) + '<span>' + (e === 'lee' ? L('Leyendo tu foto…', 'Reading your photo…') : e === 'ok' ? L('Cambiar la foto', 'Change the photo') : L('O toma una foto', 'Or take a photo')) + '</span></button>' +
+      '<p class="ar-fn" role="status">' + (e === 'ok' ? L('Encontramos ', 'We found ') + halla.join(', ') + L('. Lo revisas en el siguiente paso.', '. You review it in the next step.') : e === 'mal' ? L('No pudimos leerla. Prueba con más luz o sigue sin foto.', "We couldn't read it. Try with more light, or continue without it.") : L('De tu lista de precios, menú o letrero. La leemos y no la guardamos.', "Of your price list, menu or sign. We read it and don't keep it.")) + '</p>';
+    $('fb').onclick = function () { $('fot').click(); };
+  }
+  function achica(a) {
+    return new Promise(function (ok) {
+      var u = URL.createObjectURL(a), i = new Image(), fin = function (b) { URL.revokeObjectURL(u); ok(b); };
+      i.onload = function () { var k = Math.min(1, 1600 / Math.max(i.width, i.height)), c = d.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); c.toBlob(function (b) { fin(b || a); }, 'image/jpeg', .85); };
+      i.onerror = function () { fin(a); }; i.src = u;
+    });
+  }
+  function tomaFoto(a) {
+    var f = foto = { estado: 'lee', r: null }; pintaFoto();
+    f.espera = achica(a).then(function (b) { return fetch(SD_ENDPOINT + '/alta/foto?idioma=' + (en ? 'en' : 'es'), { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: b }); })
+      .then(function (r) { return r.ok ? r.json() : { ok: false }; }).catch(function () { return { ok: false }; })
+      .then(function (r) { f.r = r; f.estado = r.ok ? 'ok' : 'mal'; if (f === foto) pintaFoto(); track('alta_foto', { ok: !!r.ok, giro: s.giro, product: 'bots', flujo: 'rapida' }); });
+  }
+  // Lo de la foto manda sobre lo de su página: es lo más reciente que él eligió. Sus precios entran como preguntas suyas.
+  function ponFoto() {
+    if (x.foto === foto) return;
+    x.mias = x.mias.filter(function (m) { return !m.foto; }); x.foto = foto;
+    var r = foto && foto.r; if (!r || !r.ok) return;
+    for (var k in r.datos) x.datos[k] = r.datos[k];
+    r.precios.slice(0, TOPE - x.mias.length).forEach(function (p) { x.mias.push({ id: 'm' + ++x.n, q: p.q, a: p.a, foto: true }); });
+    var suya = x.mias.filter(function (m) { return m.foto; })[0]; if (suya) x.act = suya.id;
+    x.conf = {}; x.k = 0; x.sel = [];
   }
 
   // Trae lo que contestaría su asistente con los datos que ya dio.
@@ -110,10 +145,16 @@
     if (!giroNuevo) return pedir(boton, sigue);
     if (!x || x.giro !== s.giro) { var antes = x; x = nuevo(); if (antes) { x.notas = antes.notas; } }
     var u = s.sitio.trim();
-    if (u === x.sitio) return pedir(boton, sigue);
+    // Si la foto todavía se está leyendo, se espera un poco; si tarda de más, se sigue sin ella.
+    if (foto && foto.estado === 'lee' && !foto.tarde) {
+      var tx = boton.innerHTML, f = foto; boton.disabled = true; boton.innerHTML = L('Leyendo tu foto…', 'Reading your photo…') + GIRO;
+      Promise.race([f.espera, new Promise(function (ok) { setTimeout(ok, 14000); })]).then(function () { f.tarde = true; boton.disabled = false; boton.innerHTML = tx; prepara(boton, sigue); });
+      return;
+    }
+    if (u === x.sitio) { ponFoto(); return pedir(boton, sigue); }
     var t = boton.innerHTML; boton.disabled = true; boton.innerHTML = (u ? L('Leyendo tu página…', 'Reading your website…') : L('Armando…', 'Setting up…')) + GIRO;
     Promise.race([u ? leer(u) : { ok: false }, new Promise(function (ok) { setTimeout(function () { ok({ ok: false }); }, 7000); })]).then(function (r) {
-      x.sitio = u; x.host = r.ok ? r.host : ''; x.datos = r.ok ? r.datos : {}; x.zonas = r.ok ? r.zonas : []; x.conf = {}; x.k = 0; x.sel = [];
+      x.sitio = u; x.host = r.ok ? r.host : ''; x.datos = r.ok ? r.datos : {}; x.zonas = r.ok ? r.zonas : []; x.conf = {}; x.k = 0; x.sel = []; x.foto = null; ponFoto();
       boton.innerHTML = t; pedir(boton, sigue);
     });
   }
@@ -214,9 +255,10 @@
     cambia(function () { x.conf[c.id] = v; delete x.fq[c.id]; delete x.quita[c.id]; x.sel = []; x.otra = false; }, function () { x.k = falta(); tarjeta(); habla(c.id); baja(); track('alta_confirma', { giro: s.giro, pregunta: c.id, product: 'bots', flujo: 'rapida' }); });
   }
   function todo() { leido(); tarjeta(); habla(x.act, true); }
+  var deFoto = function () { return !!(x.foto && x.foto.r && x.foto.r.ok); };
   function dosB(foco) {
-    marco(L('Así contesta por ti', 'This is how it replies for you'), '<p class="ar-p">' + (x.host ? L('Esto sacamos de ', 'This is what we found on ') + esc(x.host) + '.' : x.sitio ? L('No pudimos leer tu página. Contesta tres cosas y míralo trabajar.', "We couldn't read your website. Answer three things and watch it work.") : L('Contesta tres cosas y míralo trabajar.', 'Answer three things and watch it work.')) + '</p>' +
-      (x.host ? '<div id="ar-ld"></div>' : '') + '<div class="ar-chat" id="ar-chat" aria-live="polite"></div><p class="ar-err" id="ar-e" role="alert" hidden></p><div id="ar-cf"></div><div class="ar-qs" id="ar-pq" role="group" aria-label="' + L('Preguntas de clientes', 'Customer questions') + '"></div>' + (x.host ? '' : '<div id="ar-ld" class="ab"></div>') +
+    marco(L('Así contesta por ti', 'This is how it replies for you'), '<p class="ar-p">' + (deFoto() ? L('Esto sacamos de tu foto. Corrige lo que no esté bien.', 'This is what we found in your photo. Fix anything that is off.') : x.host ? L('Esto sacamos de ', 'This is what we found on ') + esc(x.host) + '.' : x.sitio ? L('No pudimos leer tu página. Contesta tres cosas y míralo trabajar.', "We couldn't read your website. Answer three things and watch it work.") : L('Contesta tres cosas y míralo trabajar.', 'Answer three things and watch it work.')) + '</p>' +
+      (x.host || deFoto() ? '<div id="ar-ld"></div>' : '') + '<div class="ar-chat" id="ar-chat" aria-live="polite"></div><p class="ar-err" id="ar-e" role="alert" hidden></p><div id="ar-cf"></div><div class="ar-qs" id="ar-pq" role="group" aria-label="' + L('Preguntas de clientes', 'Customer questions') + '"></div>' + (x.host || deFoto() ? '' : '<div id="ar-ld" class="ab"></div>') +
       '<div class="ar-pie"><button type="button" class="ar-go" id="ar-go">' + L('Me gusta, seguir', 'I like it, continue') + FL + '</button></div><p class="ar-n">' + L('Siempre avisa que es un asistente automático. Cambias lo que quieras después.', "It always says it's an automated assistant. You can change anything later.") + '</p>', foco);
     x.ed = ''; x.otra = false; x.k = falta(); leido(); tarjeta(); habla(x.act);
     $('go').onclick = function () { ir(3); };
@@ -326,7 +368,7 @@
   }
 
   function abrir() {
-    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/sd-alta-rapida.css?v=1218b';
+    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/sd-alta-rapida.css?v=1218c';
     css.onload = function () {
       // Si ya empezó a escribir en la forma de siempre, no se la quitamos.
       if (['nombre', 'whatsapp', 'correo', 'negocio'].some(function (k) { return old.elements[k] && old.elements[k].value.trim(); }) && !q.get('correo')) return;
@@ -349,7 +391,7 @@
     if (!e || !e.altaInmediata || e.altaInmediata.estado !== 'on') return;
     wa = e.whatsapp === 'on';
     if (e.altaGiro && e.altaGiro.estado === 'on') {
-      giroNuevo = true; G[0][1] = L('Uñas', 'Nails');
+      giroNuevo = true; conFoto = e.altaFoto === 'on'; G[0][1] = L('Uñas', 'Nails');
       G.unshift(['cabello', L('Cabello', 'Hair'), 'M7 3v7a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V3M7 3h10M10 3v5M14 3v5M12 13v8']);
     }
     abrir();

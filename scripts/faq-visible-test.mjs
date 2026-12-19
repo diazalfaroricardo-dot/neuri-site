@@ -7,7 +7,7 @@ const BASE = process.argv[2] || "https://neuri.tech";
 const exe = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const b = await chromium.launch({ executablePath: exe, args: ["--headless=new"] });
 let fail = 0;
-for (const path of ["/sigue-disponible/", "/en/still-available/", "/bazar/", "/en/bazar/"]) {
+for (const path of ["/sigue-disponible/", "/en/still-available/", "/bazar/", "/en/bazar/", "/sigue-disponible/citas/", "/en/still-available/appointments/"]) {
   for (const w of [390, 1280]) {
     const p = await b.newPage({ viewport: { width: w, height: 844 } });
     const errs = [];
@@ -16,7 +16,7 @@ for (const path of ["/sigue-disponible/", "/en/still-available/", "/bazar/", "/e
     await p.waitForTimeout(800);
     // bots-movil-super-clean-1216: en celular la landing de bots enseña 5 preguntas y el resto tras «Ver todas las preguntas».
     // Se toca como lo haría una persona: si el botón falta o no abre, la prueba falla.
-    if (w < 760 && !path.includes("bazar")) await p.locator('[data-mv-clase="todas"]').click({ timeout: 5000 }).catch((e) => errs.push(`no se pudo tocar «Ver todas las preguntas»: ${e.message.split("\n")[0]}`));
+    if (w < 760 && !/bazar|citas|appointments/.test(path)) await p.locator('[data-mv-clase="todas"]').click({ timeout: 5000 }).catch((e) => errs.push(`no se pudo tocar «Ver todas las preguntas»: ${e.message.split("\n")[0]}`));
     const r = await p.evaluate(() => {
       const qs = [];
       for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {

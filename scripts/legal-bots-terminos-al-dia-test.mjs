@@ -46,13 +46,13 @@ const casos = [
   {
     p: "sigue-disponible/privacidad/index.html",
     rev: "En revisión de abogado",
-    t: ["Versión 1.36 (vigente", "(v1.34) de neuri.bots", "<b>v1.25 · 1-dic-2026:</b>", "data-privacy-recibo", "el identificador de la última factura con recibo", "data-privacy-sms-help", "Si respondes HELP (o AYUDA)", "data-privacy-aviso-bot", "bots de California (SB 1001)", "data-privacy-mandar-archivo"],
+    t: ["Versión 1.37 (vigente", "(v1.34) de neuri.bots", "<b>v1.25 · 1-dic-2026:</b>", "data-privacy-recibo", "el identificador de la última factura con recibo", "data-privacy-sms-help", "Si respondes HELP (o AYUDA)", "data-privacy-aviso-bot", "bots de California (SB 1001)", "data-privacy-mandar-archivo"],
     marcados: ["data-privacy-recibo", "data-privacy-sms-help", "data-privacy-aviso-bot"],
   },
   {
     p: "en/still-available/privacy/index.html",
     rev: "Under attorney review",
-    t: ["Version 1.36 (in force", "in force (v1.34)", "<b>v1.25 · Dec 1, 2026:</b>", "data-privacy-recibo", "the ID of the last invoice we sent a receipt for", "data-privacy-sms-help", "If you reply HELP", "data-privacy-aviso-bot", "California's bot disclosure law (SB 1001)", "data-privacy-mandar-archivo"],
+    t: ["Version 1.37 (in force", "in force (v1.34)", "<b>v1.25 · Dec 1, 2026:</b>", "data-privacy-recibo", "the ID of the last invoice we sent a receipt for", "data-privacy-sms-help", "If you reply HELP", "data-privacy-aviso-bot", "California's bot disclosure law (SB 1001)", "data-privacy-mandar-archivo"],
     marcados: ["data-privacy-recibo", "data-privacy-sms-help", "data-privacy-aviso-bot"],
   },
 ];

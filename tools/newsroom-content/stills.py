@@ -260,6 +260,53 @@ OUT["e-img"] = [page("c", '<div style="margin-top:70px"><h2 style="font-size:84p
                      'Ya cerramos. Abrimos mañana a las 10 am. Déjame tu pregunta y te contesto antes de las&nbsp;11.</div></div>',
                      src="Mensaje de ejemplo. Hay 8 para copiar en neuri.tech › Newsroom.")]
 
+# ── F. Citas por Instagram (19-dic, artículo agendar-citas-por-instagram) ──────────────────────────
+def bb(txt, side, w, size, pos, bg=None):
+    r_ = "52px 52px 52px 14px" if side == "in" else "52px 52px 14px 52px"
+    st = f"background:{bg};color:#05080D;" if bg else ""
+    return (f'<div class="obj" style="{pos};width:{w}px"><div class="b {side}" style="max-width:none;font-size:{size}px;line-height:1.26;'
+            f'padding:{int(size * .9)}px {size}px;border-radius:{r_};{st}">{txt}</div></div>')
+
+
+def ticket(w=860):
+    rows = [("Servicio", "Uñas en gel"), ("Día", "Sábado"), ("Hora", "12:30"), ("Precio", "US$45"), ("Dónde", "Calle 7, local 4")]
+    ls = "".join(f'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:19px 0;border-top:2px solid #E1E3DC">'
+                 f'<span style="font:400 36px Geist;color:#56635C">{a}</span><span style="font:600 50px Geist;letter-spacing:-.03em">{b}</span></div>' for a, b in rows)
+    return (f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:44px 54px 30px">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px"><span style="font:600 46px Geist;letter-spacing:-.03em">Listo, Andrea</span>'
+            f'<span style="font:500 28px Geist;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:12px 24px">Cita apartada</span></div>{ls}</div>')
+
+
+def horas(rows):
+    return "".join(f'<div style="display:flex;justify-content:space-between;align-items:center;width:{w}px;background:{bg};color:{fg};border-radius:34px;padding:34px 44px;margin-bottom:22px;font:600 64px Geist;letter-spacing:-.04em">'
+                   f'<span>{h}</span><span style="font:500 32px Geist;letter-spacing:-.01em">{t}</span></div>' for h, t, bg, fg, w in rows)
+
+
+OUT["f-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:112px">Decir «sí» no agenda la cita.</h1></div>'
+              + bb("Hola! Tienes lugar el sábado?", "in", 760, 54, "left:84px;top:550px")
+              + bb("Sí 😊", "out", 260, 54, "right:84px;top:780px", "#8FE0B4")
+              + bb("ok, y a qué hora? cuánto sale?", "in", 760, 54, "left:84px;top:950px"), 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:88px">Ofrece dos o tres horas.</h2><p class="sub">Tu cliente solo escoge.</p></div>'
+              '<div class="obj" style="left:84px;top:506px;width:912px">'
+              + horas([("10:00", "libre", "#fff", "#05080D", 912), ("12:30", "la quiero", "#0B5E3A", "#fff", 912), ("4:00", "libre", "#fff", "#05080D", 912)]) + '</div>'
+              + bb("¿Cuál te queda y qué servicio quieres?", "out", 780, 44, "right:84px;top:1050px"), 2, 5, "Ejemplo con horarios inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:88px">Da el precio <span class="mint">con la duración.</span></h2></div>'
+              + bb("cuánto el gel?", "in", 470, 52, "left:84px;top:500px")
+              + bb("El gel está en US$45 y toma como hora y media. El sábado tengo 12:30 o 4:00. ¿Te aparto una?", "out", 860, 60, "right:84px;top:700px", "#8FE0B4"), 3, 5, "Ejemplo con números inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:88px">¿Lleno? Ofrece otro día y haz una lista.</h2></div>'
+              + bb("El sábado ya no tengo lugar. Tengo el viernes a las 5:00 o el martes a las 11:00.", "out", 860, 54, "right:84px;top:530px")
+              + bb("Si prefieres el sábado, te anoto y te aviso si se libera.", "out", 860, 54, "right:84px;top:850px"), 4, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:84px">7 mensajes para agendar por DM.</h1>'
+              '<p class="sub" style="max-width:430px">¿Con las manos ocupadas? neuri.bots ofrece tus horas libres y aparta la que escojan.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Uñas y barberías", "7 mensajes para agendar citas por Instagram")}</div>', 5, 5),
+]
+OUT["f-img"] = [page("g", '<div style="margin-top:64px"><h2 style="font-size:92px">Confirma la cita en un solo mensaje.</h2>'
+                     '<p class="sub">Con estos cinco datos, nadie busca en el chat.</p></div>'
+                     f'<div class="obj" style="left:110px;top:540px;transform:rotate(-2deg)">{ticket()}</div>',
+                     src="Ejemplo con datos y números inventados.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

@@ -266,6 +266,46 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
 """, [("pop", 0.78, 0.6), ("whoosh-short", 2.6, 0.7), ("pop", 3.4, 0.7), ("click-soft", 5.0, 0.8),
       ("whoosh", 7.1, 0.6), ("click-soft", 7.9, 0.7), ("pop", 9.0, 0.8), ("whoosh-short", 11.95, 0.6)])
 
+# ── F: citas por DM (19-dic) ───────────────────────────────────────────────
+def slot(id_, h, t):
+    return (f'<div id="{id_}" style="position:relative;display:flex;justify-content:space-between;align-items:center;width:810px;background:#fff;color:#05080D;border-radius:40px;'
+            f'padding:40px 50px;margin-bottom:24px;font:600 76px Geist;letter-spacing:-.04em"><span>{h}</span><span id="{id_}t" style="font:500 38px Geist;letter-spacing:-.01em">{t}</span></div>')
+
+
+REELS["f-citas"] = doc("¿Tienes lugar el sábado?", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="4.4" data-track-index="2" style="top:390px;font-size:108px"><div id="hk">Seis mensajes y todavía sin cita.</div></div>
+<div id="b0" class="clip" data-start="0" data-duration="4.4" data-track-index="3" style="left:90px;top:660px">{bub("b0in", "tienes lugar el sábado?", "in", 690, 52)}</div>
+<div id="b1" class="clip" data-start="0" data-duration="4.4" data-track-index="4" style="left:630px;top:810px">{bub("b1in", "Sí 😊", "out", 270, 52, "#D5DDD8")}</div>
+<div id="b2" class="clip" data-start="0.7" data-duration="3.7" data-track-index="5" style="left:90px;top:960px">{bub("b2in", "a qué hora?", "in", 400, 52)}</div>
+<div id="b3" class="clip" data-start="1.3" data-duration="3.1" data-track-index="6" style="left:300px;top:1110px">{bub("b3in", "A qué hora puedes?", "out", 600, 52, "#D5DDD8")}</div>
+<div id="b4" class="clip" data-start="1.9" data-duration="2.5" data-track-index="7" style="left:90px;top:1260px">{bub("b4in", "en la tarde, qué tienes?", "in", 660, 52)}</div>
+<div id="b5" class="clip" data-start="2.5" data-duration="1.9" data-track-index="8" style="left:500px;top:1410px">{bub("b5in", "Déjame ver", "out", 400, 52, "#D5DDD8")}</div>
+<div id="t1" class="clip hook" data-start="4.4" data-duration="3.4" data-track-index="2" style="top:390px;font-size:108px"><div id="t1in">Mejor ofrece tus horas libres.</div></div>
+<div id="h1" class="clip" data-start="4.5" data-duration="3.3" data-track-index="3" style="left:90px;top:700px"><div id="h1in" class="obj">{slot("s1", "10:00", "libre")}{slot("s2", "12:30", "libre")}{slot("s3", "4:00", "libre")}</div></div>
+<div id="t2" class="clip hook" data-start="7.8" data-duration="4.2" data-track-index="2" style="top:390px;font-size:96px"><div id="t2in">neuri.bots las ofrece y aparta <span style="color:#8FE0B4">mientras trabajas.</span></div></div>
+<div id="c1" class="clip" data-start="8.0" data-duration="4.0" data-track-index="3" style="left:90px;top:800px">{bub("c1in", "la de 12:30 porfa!", "in", 560, 56)}</div>
+<div id="c2" class="clip" data-start="9.0" data-duration="3.0" data-track-index="4" style="left:120px;top:970px">{bub("c2in", "Listo, Andrea: gel, sábado 12:30, US$45. Te espero.", "out", 780, 58)}</div>
+<div id="c3" class="clip" data-start="10.0" data-duration="2.0" data-track-index="5" style="left:530px;top:1235px"><div id="c3in" style="background:#fff;color:#0B5E3A;font:600 40px Geist;padding:24px 40px;border-radius:999px">Cita apartada</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:270px;font-size:30px;opacity:.85">Ejemplo con datos y números inventados</div>
+{end_card("7 mensajes para agendar por DM.", "Para uñas, pestañas y barberías.", 12.0)}
+""", """
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:4,ease:"none"},0);
+[["#b2in",.75],["#b3in",1.35],["#b4in",1.95],["#b5in",2.55]].forEach(([s,t])=>tl.fromTo(s,{opacity:0,y:40},{opacity:1,y:0,duration:.32,ease:"power3.out"},t));
+tl.to(["#hk","#b0in","#b1in","#b2in","#b3in","#b4in","#b5in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},4.1);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.45);
+tl.fromTo(["#s1","#s2","#s3"],{opacity:0,y:70},{opacity:1,y:0,duration:.4,stagger:.16,ease:"power3.out"},4.6);
+tl.to("#s2",{backgroundColor:"#8FE0B4",scale:1.04,duration:.3,ease:"power2.out"},6.2);
+tl.to("#s2t",{opacity:0,duration:.1},6.2);tl.set("#s2t",{textContent:"la quiero"},6.31);tl.to("#s2t",{opacity:1,duration:.15},6.32);
+tl.to(["#t1in","#h1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.52);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},7.85);
+tl.fromTo("#c1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.1);
+tl.fromTo("#c2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},9.05);
+tl.fromTo("#c3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"back.out(1.6)"},10.05);
+tl.to(["#t2in","#c1in","#c2in","#c3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("click-soft", 0.78, 0.6), ("click-soft", 1.38, 0.6), ("click-soft", 1.98, 0.6), ("click-soft", 2.58, 0.6), ("whoosh-short", 4.05, 0.7),
+      ("pop", 6.2, 0.8), ("whoosh", 7.45, 0.6), ("click-soft", 8.15, 0.7), ("pop", 9.1, 0.8), ("pop", 10.08, 0.5), ("whoosh-short", 11.95, 0.6)])
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

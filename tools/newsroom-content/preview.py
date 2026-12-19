@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "f", "slug": "agendar-citas-por-instagram", "tema": "Uñas y barberías", "reel": "f-citas", "piezas": True,
+  "fecha": "Artículo del 19-dic. Carrusel: domingo 20-dic, 12:47 pm. Reel: domingo 20-dic, 7:23 pm. Imagen: lunes 21-dic, 12:47 pm.",
+  "title": "Decir «sí» no agenda la cita",
+  "ig": "«¿Tienes lugar el sábado?» Si contestas solo «sí», faltan la hora, el servicio y el precio.\n\nOfrece dos o tres horas libres, da el precio con la duración y, si ya estás lleno, propón otro día y haz una lista.\n\nDejamos 7 mensajes para copiar en nuestro Newsroom (link en el perfil).\n\n#uñas #barberia #negocioshispanos",
+  "fb": "Decir «sí» no agenda la cita. Si haces uñas, pestañas o cortes, aquí van 7 mensajes para copiar: ofrecer horas, dar precio, pedir anticipo, confirmar y qué decir cuando ya estás lleno.",
+  "li": "En un negocio de citas, contestar «sí, hay lugar» deja pendientes la hora, el servicio y el precio. Juntamos siete mensajes para resolverlo por DM con menos vueltas.",
+  "th": "Te escriben «¿tienes lugar el sábado?». ¿Contestas «sí» o contestas con horas? Juntamos 7 mensajes para copiar.",
+  "img_ig": "Servicio, día, hora, precio y dirección. Cinco datos en un solo mensaje, y nadie tiene que buscar hacia arriba en el chat.\n\nGuarda esta imagen para tu próxima confirmación (ejemplo con datos inventados).\n\nHay 7 mensajes para copiar en nuestro Newsroom (link en el perfil).\n\n#uñas #pestañas #barberia",
+  "img_fb": "Una confirmación de cita completa lleva cinco datos: servicio, día, hora, precio y dirección. Aquí está el mensaje para copiar, junto con otros seis para agendar por DM.",
+  "reel_ig": "Seis mensajes y todavía sin cita. ¿Te suena?\n\nOfrece tus horas libres desde la primera respuesta. Y si tienes las manos ocupadas, neuri.bots las ofrece y aparta la que escojan (la agenda viene en el plan Pro).\n\nLa guía está en nuestro Newsroom (link en el perfil).\n\n#barberia #uñas #citas",
+  "reel_fb": "Seis mensajes y todavía sin cita. Ofrece tus horas libres desde la primera respuesta, o deja que neuri.bots lo haga mientras trabajas (la agenda viene en el plan Pro). La guía, con 7 mensajes para copiar:",
+  "tt": "¿cuántos mensajes te toma agendar una cita? (ejemplo con datos inventados)"},
  {"k": "e", "slug": "mensajes-whatsapp-business", "tema": "Vender por DM", "reel": "e-mensajes", "piezas": True,
   "fecha": "Artículo del 18-dic. Imagen: sábado 19-dic, 12:47 pm. Reel: sábado 19-dic, 7:23 pm. Carrusel: jueves 24-dic, 9:13 am.",
   "title": "«En breve te atendemos» no es un precio",
@@ -133,7 +145,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

@@ -6,7 +6,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var en = document.documentElement.lang === 'en';
   var T = en ? {
-    bots: ['Is the dresser still available?', 'Yes! $1,800. Want me to hold it until Saturday?', '✓ Answered in <em>2.8 s</em>'],
+    bots: ['Is the dresser still available?', 'Yes! $180. Want me to hold it until Saturday?', '✓ Answered in <em>2.8 s</em>'],
     bazar: ['Sale · Brass lamp <em>$450</em>', 'Booth 12 · Rosa <em>+$450</em> to her balance', 'Weekly rent <em>−$300</em> taken out automatically'],
     mk: ['<em>30</em> posts ready for the month', 'Approved with one tap ✓'],
     cs: ['AI Score', 'Copy email data to CRM <em>6.5 h/wk</em>', '90-day plan ready ✓']

@@ -1,6 +1,6 @@
 // bots-landing-las-dos-1208 + bots-seccion-espanol-landing-1208 (Ricardo 8-dic, «las dos» y sección en español):
 // - Ya no dice «sin llamadas ni citas» / «no calls, no meetings»: «Míralo contestar como tu negocio antes de poner tu tarjeta» (Ricardo 18-dic 13:32; antes prometía 15 min, sin medir).
-// - Oferta: 7 días de prueba, desde US$49/mes. SMS sigue «pronto»; TikTok dice «comentarios» (Ricardo 10-dic: ya contesta comentarios de TikTok, DMs aún no).
+// - Oferta: 7 días de prueba, desde US$49/mes. SMS sigue «pronto»; TikTok también dice «pronto» (Ricardo 19-dic: sigue abierto solo para cuentas de prueba).
 // - Sección #espanol dentro de la landing (ES y EN): «Tu negocio contesta en español, aunque tú estés en la cocina»,
 //   ejemplo rotulado como inventado, sin testimonios; con JS o sin JS los 4 mensajes se ven; movimiento reducido = todo visible.
 import { readFileSync } from "node:fs";
@@ -17,7 +17,7 @@ for (const [f, , si, no, ej, pr] of P) {
   ok(si.test(h) && !no.test(h), `${f}: «las dos» en lugar de «sin llamadas»`);
   ok(/Tu negocio contesta en español, <em>aunque tú estés en la cocina\.<\/em>/.test(h), `${f}: sección en español con su titular`);
   ok(ej.test(h) && pr.test(h), `${f}: ejemplo rotulado y oferta desde US$49`);
-  ok(/TikTok<small>(comentarios|comments)<\/small>/.test(h), `${f}: TikTok dice «comentarios» (DMs aún no)`);
+  ok(/TikTok<small>(pronto|soon)<\/small>/.test(h), `${f}: TikTok dice «pronto»`);
   ok(h.match(/id="espanol"/g).length === 1, `${f}: una sola sección #espanol`);
 }
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });

@@ -502,6 +502,15 @@ CSS = ("<style>"
        ".nr-band{background:#0B5E3A;border-radius:18px;padding:16px 18px;margin:0 0 40px}"
        "@media(prefers-reduced-motion:reduce){.nr-card{transition:none}.nr-card:hover{transform:none}}"
        "@media(max-width:560px){.nr-t{font-size:14px}.nr-t th,.nr-t td{padding:8px 4px}}"
+       # Pulido premium 18-dic: aire entre título, entrada y artículos; texto a medida de lectura.
+       ".nr-top{margin:10px 0 18px;gap:16px 24px}.nb-wrap .nr-top+.lead{max-width:46ch;margin-bottom:44px}"
+       ".nr-grid{gap:18px;margin:16px 0 64px}.nr-card{padding:26px;border-radius:20px}.nr-first .nr-card{padding:34px}"
+       ".nr-first h3{max-width:22ch;text-wrap:balance}.nr-card p{text-wrap:pretty}"
+       ".nb-wrap .nr-meta{margin:0 0 22px}.nb-wrap .nr-card .nr-meta{margin:auto 0 0;padding-top:8px}"
+       "article{font-size:18px;line-height:1.65}article>h2,article section>h2{font-size:26px!important;letter-spacing:-.025em!important;font-weight:500!important;margin:48px 0 14px!important}"
+       "article p,article li{color:#3D423E}article li{margin:0 0 10px}article li b,article li strong{font-weight:600;color:#05080D}"
+       ".nr-share{margin:0 0 40px}"
+       "@media(max-width:560px){.nr-card{padding:22px}.nr-first .nr-card{padding:24px}article{font-size:17px}article>h2,article section>h2{font-size:23px!important;margin-top:40px!important}}"
        "</style>")
 
 T = {"es": {"news": "Newsroom", "h1": "Newsroom de neuri.bots", "seo": "Newsroom de neuri.bots: artículos y guías",

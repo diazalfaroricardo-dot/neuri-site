@@ -2045,12 +2045,12 @@ Build my bot
       <fieldset class="paso" data-step="3" style="border:0" hidden>
         <legend class="sr">Step 3: How you handle buyers</legend>
         <h3 tabindex="-1">How do you handle your buyers?</h3>
-        <p class="why" id="why3">We do need your payment methods to turn your assistant on (not if you're a creator). The rest: fill it in now and your assistant is ready sooner; otherwise we'll ask you by text.</p>
+        <p class="why" id="why3">If you sell pieces or clothing, we do need your payment methods to turn your assistant on. The rest is optional: fill it in now and your assistant is ready sooner; otherwise we'll ask you by text.</p>
         <div class="fields">
-          <div class="f"><label for="horario">Business hours <span class="opt" data-req="citas comida otro">(optional)</span></label><input type="text" id="horario" name="horario" placeholder="Mon–Sat, 10 am to 7 pm"></div>
-          <div class="f"><label for="entrega">Pickup or delivery <span class="opt" data-req="citas comida otro">(optional)</span></label><textarea id="entrega" name="entrega" aria-describedby="h-entrega" placeholder="Pickup in Mesa near Main &amp; Dobson. I deliver in the East Valley for $40; Phoenix I quote."></textarea><p class="help" id="h-entrega">Area, pickup spot, whether you deliver or ship and what it costs.</p></div>
+          <div class="f"><label for="horario">Business hours <span class="opt" data-req="">(optional)</span></label><input type="text" id="horario" name="horario" placeholder="Mon–Sat, 10 am to 7 pm"></div>
+          <div class="f"><label for="entrega">Pickup or delivery <span class="opt" data-req="">(optional)</span></label><textarea id="entrega" name="entrega" aria-describedby="h-entrega" placeholder="Pickup in Mesa near Main &amp; Dobson. I deliver in the East Valley for $40; Phoenix I quote."></textarea><p class="help" id="h-entrega">Area, pickup spot, whether you deliver or ship and what it costs.</p></div>
           <div class="f" id="apartadoBox" hidden><label for="apartado">How do you hold an item? <span class="opt">(optional)</span></label><input type="text" id="apartado" name="apartado" maxlength="200" aria-describedby="h-apartado" placeholder="I can hold it for 24 hours, no deposit"><p class="help" id="h-apartado">Your assistant tells this to anyone who asks you to hold something. If you leave it blank, it holds for 24 hours.</p></div>
-          <div class="f"><span class="lab" id="l-pagos">Payment methods <span class="opt" data-req="bazar ropa citas comida otro">(needed to turn it on; optional for creators)</span></span><div class="pills" id="pagosPills" role="group" aria-labelledby="l-pagos"></div><input type="hidden" id="pagos" name="pagos"></div>
+          <div class="f"><span class="lab" id="l-pagos">Payment methods <span class="opt" data-req="bazar ropa">(resale and clothing: needed to turn it on; optional for the rest)</span></span><div class="pills" id="pagosPills" role="group" aria-labelledby="l-pagos"></div><input type="hidden" id="pagos" name="pagos"></div>
           <div class="f"><span class="lab" id="l-agenda">Should it book pickups, visits or deliveries?</span><div class="pills" role="radiogroup" aria-labelledby="l-agenda">
             <label class="pill"><input type="radio" name="agenda" value="Sí"><span>Yes, book them (Pro plan)</span></label>
             <label class="pill"><input type="radio" name="agenda" value="No" checked><span>No, just answer</span></label></div></div>
@@ -2124,7 +2124,7 @@ Build my bot
 <script src="/assets/dc-lite.js"></script>
 <script src="/assets/demo-qr.js" defer></script>
 <script src="/assets/sd-demo.en.js?v=vivo1130"></script>
-<script src="/assets/sd-alta.en.js?v=b580db73"></script>
+<script src="/assets/sd-alta.en.js?v=6b3e172f"></script>
 <script src="/assets/sd-alta-rapida.js?v=1218d"></script>
 <script src="/assets/bots-v3.js?v=ob1124" defer></script>
 <script src="/assets/menu-esc.js" defer></script>

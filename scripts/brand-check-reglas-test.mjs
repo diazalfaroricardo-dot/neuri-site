@@ -50,7 +50,7 @@ const conGoogle = base.replace("</head>", '<link rel="stylesheet" href="https://
 ok(staticIssues("/sigue-disponible/", conGoogle).some((m) => /Google Fonts/.test(m)), "pedir fuentes a Google avisa");
 const sinGeist = base.replaceAll("/assets/fonts/geist-latin-wght.woff2", "/x.woff2");
 ok(staticIssues("/sigue-disponible/", sinGeist).some((m) => /Geist autoalojada/.test(m)), "sin Geist autoalojada avisa");
-const sinIcono = base.replace(/<link rel="icon"[^>]*>/, "");
+const sinIcono = base.replace(/<link rel="icon"[^>]*>/g, "");
 ok(staticIssues("/sigue-disponible/", sinIcono).includes("sin favicon"), "sin favicon avisa");
 const sinPie = base.replace(/<footer/g, "<div");
 ok(staticIssues("/sigue-disponible/", sinPie).includes("sin <footer>"), "sin pie avisa");

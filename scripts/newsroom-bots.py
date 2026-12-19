@@ -362,7 +362,8 @@ ART = [
 """}},
  {"id": "precios", "iso": "2026-12-17", "reel": "precios",
   # Carrusel del 18-dic; cambiar al reel cuando salga (programado 21-dic).
-  "posts": {"Instagram": "https://www.instagram.com/p/DhGJ86gJ_CL/"},
+  "posts": {"Instagram": "https://www.instagram.com/p/DhGJ86gJ_CL/",
+            "Facebook": "https://www.facebook.com/1555055923316016/posts/1578107781010830"},
   "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
   "tema": {"es": "Comparativa", "en": "Comparison"},
   "min": 5,
@@ -416,7 +417,8 @@ ART = [
  {"id": "ia", "iso": "2026-12-17", "reel": "palabras",
   # Reel del 19-dic.
   "posts": {"Instagram": "https://www.instagram.com/reel/DhIu0cLBf9L/",
-            "TikTok": "https://www.tiktok.com/@neuri.bots/video/7720372534675328287"},
+            "TikTok": "https://www.tiktok.com/@neuri.bots/video/7720372534675328287",
+            "Facebook": "https://www.facebook.com/reel/1169989555635402/"},
   "slug": {"es": "palabras-clave-vs-ia/", "en": "keywords-vs-ai/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},
   "min": 4,

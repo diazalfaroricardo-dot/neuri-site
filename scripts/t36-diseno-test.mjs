@@ -47,6 +47,17 @@ for (const width of [360, 390, 1024, 1280, 1440, 1536, 1920]) {
     if (!MENUS.includes(path)) continue;
     const summaries = page.locator("header details > summary, nav details > summary").filter({ visible: true });
     const n = await summaries.count();
+    // premium/pulido-1218: en celular la portada cambia los desplegables por un botón «Menú» que abre una hoja.
+    // Se toca de verdad y debe seguir abierta 3 s, con los 4 productos y los 2 idiomas a la vista.
+    const hoja = page.locator("button.mb").filter({ visible: true });
+    if (!n && (await hoja.count())) {
+      await hoja.first().click();
+      await page.waitForTimeout(3000);
+      const vistos = await page.locator(".msheet a, .msheet button").filter({ visible: true }).allTextContents();
+      for (const q of ["neuri.bots", "neuri.bazar", "neuri.consulting", "neuri.marketing", "EN", "ES"])
+        if (!vistos.some((v) => v.trim().startsWith(q))) fails.push(`${width}px ${path}: el menú de celular no enseña «${q}»`);
+      continue;
+    }
     if (!n) fails.push(`${width}px ${path}: no hay menú visible en la cabecera`);
     for (let i = 0; i < n; i++) {
       const s = summaries.nth(i);

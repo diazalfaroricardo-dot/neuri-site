@@ -17,7 +17,7 @@ const server = createServer((req, res) => {
   if (!f.startsWith(ROOT)) return res.writeHead(403).end();
   if (existsSync(f) && statSync(f).isDirectory()) f = join(f, "index.html");
   if (!existsSync(f)) return res.writeHead(404).end("no");
-  res.writeHead(200, { "content-type": extname(f) === ".html" ? "text/html; charset=utf-8" : "application/octet-stream" });
+  res.writeHead(200, { "content-type": extname(f) === ".html" ? "text/html; charset=utf-8" : extname(f) === ".css" ? "text/css" : "application/octet-stream" });
   createReadStream(f).pipe(res);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -43,6 +43,23 @@ for (const width of [390, 1280]) {
   for (const c of CASES) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
     await page.goto(base + c.path, { waitUntil: "domcontentloaded" });
+    // dz-1212: en celular la portada lleva «Entrar» dentro del botón Menú (hoja con los 4 productos).
+    if (c.path === "/es/" && width <= 760) {
+      await page.waitForLoadState("load");
+      const mb = page.locator("#mb");
+      await mb.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(600);
+      for (const h of c.hrefs) if (!(await page.locator(`#msheet a[href="${h}"]`).isVisible())) bad(`${c.path}@${width}: falta ${h} en el menú`);
+      const sb = await page.locator("#msheet").boundingBox();
+      if (!sb || sb.x < 0 || sb.x + sb.width > width) bad(`${c.path}@${width}: el menú se sale de la pantalla`);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(600);
+      if (await page.locator("#msheet").isVisible()) bad(`${c.path}@${width}: Escape no cierra el menú`);
+      if (!(await mb.evaluate((e) => e === document.activeElement))) bad(`${c.path}@${width}: tras Escape el foco no regresa a Menú`);
+      await page.close();
+      continue;
+    }
     const el = page.locator("header [data-entrar]").first();
     if (!(await el.count())) { bad(`${c.path}@${width}: sin «Entrar» en el encabezado`); await page.close(); continue; }
     const target = c.menu ? el.locator("summary") : el;

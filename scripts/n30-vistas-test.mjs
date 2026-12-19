@@ -54,7 +54,7 @@ for (const [p, lang] of Object.entries(PIES)) {
   if (/<style id="bots-v3">/.test(h)) {
     const inl = h.slice(h.indexOf('<style id="bots-v3">'), h.indexOf("</style>", h.indexOf('<style id="bots-v3">')));
     if (!inl.includes(bloque.trim())) bad(`${p}: el CSS pegado del pie no es copia de assets/bots-v3.css`);
-  } else if (!h.includes('/assets/bots-v3.css?v=2"')) bad(`${p}: no pide bots-v3.css?v=2 (caché del CSS nuevo)`);
+  } else if (!h.includes('/assets/bots-v3.css?v=3"')) bad(`${p}: no pide bots-v3.css?v=3 (caché del CSS nuevo)`);
 }
 
 // 2 · «escribiendo» en vendedor.js

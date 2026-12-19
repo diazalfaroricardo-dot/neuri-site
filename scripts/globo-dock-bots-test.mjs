@@ -42,8 +42,14 @@ for (const ruta of ["/sigue-disponible/", "/en/still-available/"]) {
       const launch = document.getElementById("neuri-vendedor")?.shadowRoot?.querySelector(".l");
       return { btn: btn && R(btn), launch: launch && R(launch) };
     });
-    const ok = m.btn && m.launch && m.launch.w > 0 && (m.launch.b <= m.btn.t || m.launch.l >= m.btn.r);
-    console.log(`${ok ? "OK" : "FALLA"} ${ruta} ${w} ${JSON.stringify(m)}`);
+    // bots-movil-super-clean-1216: en celular el globo ya no flota; el asistente se abre desde el menú.
+    await page.locator(".burger").evaluate((b) => b.click());
+    const menu = await page.locator(".sheet .mv-preg").isVisible();
+    await page.locator(".sheet .mv-preg").click();
+    await page.waitForTimeout(700);
+    const panel = await page.evaluate(() => { const r = document.getElementById("neuri-vendedor").shadowRoot.querySelector("section.p").getBoundingClientRect(); return r.width > 200; });
+    const ok = m.btn && m.launch && m.launch.w === 0 && menu && panel;
+    console.log(`${ok ? "OK" : "FALLA"} ${ruta} ${w} ${JSON.stringify({ ...m, menu, panel })}`);
     if (!ok) fallas++;
     await ctx.close();
   }

@@ -54,13 +54,13 @@ PAGES = {
 }
 
 ICON = {
-    "bots": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 3C10.6 3 3 9.9 3 18.4c0 4.6 2.2 8.7 5.7 11.5L7 37l8.2-4.1c1.5.4 3.1.6 4.8.6 9.4 0 17-6.9 17-15.1S29.4 3 20 3z%22 fill=%22%230B5E3A%22/%3E%3C/svg%3E",
+    "bots": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22136%22 fill=%22%2305080D%22/%3E%3Ccircle cx=%22256%22 cy=%22256%22 r=%2285%22 fill=%22%238FE0B4%22/%3E%3Ccircle cx=%22392%22 cy=%22153%22 r=%2234%22 fill=%22%23E9EEF2%22/%3E%3C/svg%3E",
     "bazar": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 22%22%3E%3Cpath d=%22M9 0h21a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H9L0 11z%22 fill=%22%23B4441A%22/%3E%3Ccircle cx=%229%22 cy=%2211%22 r=%222.6%22 fill=%22%23F7F1E8%22/%3E%3C/svg%3E",
     "home": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Crect width=%2230%22 height=%2230%22 rx=%228%22 fill=%22%2304060A%22/%3E%3Ccircle cx=%2215%22 cy=%2215%22 r=%225%22 fill=%22%238FE0B4%22/%3E%3Ccircle cx=%2223%22 cy=%229%22 r=%222%22 fill=%22%23E9EEF2%22/%3E%3C/svg%3E",
 }
-THEME = {"bots": "#0B5E3A", "bazar": "#B4441A", "home": "#04060A", "marketing": "#C2341D"}
+THEME = {"bots": "#0B5E3A", "bazar": "#B4441A", "home": "#F6F4EE", "marketing": "#C2341D"}
 ICON["marketing"] = ICON["home"]
-SCHEME = {"bots": "light", "bazar": "light", "home": "dark", "marketing": "light dark"}
+SCHEME = {"bots": "light", "bazar": "light", "home": "light", "marketing": "light dark"}
 OG = {("bots", "es"): "bots-es", ("bots", "en"): "bots-en", ("bazar", "es"): "bazar-es", ("bazar", "en"): "bazar-en",
       ("home", "es"): "neuri", ("home", "en"): "neuri",
       ("marketing", "es"): "marketing-es", ("marketing", "en"): "marketing-en"}
@@ -80,9 +80,9 @@ ADDR = {"es": "© 2026 Neuri LLC · 5818 W Raymond St, Phoenix, AZ 85043, EE. UU
 TILE = {
     "bots": '<span class="nb-tile"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5 4z"></path></svg></span>',
     "bazar": '<span class="nb-tile"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"></path><path d="M5 13v7h14v-7"></path></svg></span>',
-    "home": '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="none" stroke="#8FE0B4" stroke-width="1.5" opacity=".5"></circle><circle cx="15" cy="15" r="5" fill="#8FE0B4"></circle><circle cx="26" cy="9" r="2" fill="#E9EEF2"></circle></svg>',
+    "home": '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#0B5E3A" stroke-width="1.2" opacity=".45"></circle><circle cx="11" cy="11" r="3.6" fill="#0B5E3A"></circle><circle cx="18.2" cy="6.4" r="1.5" fill="#05080D"></circle></svg>',
+    "marketing": '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#C2341D" stroke-width="1.2" opacity=".45"></circle><circle cx="11" cy="11" r="3.6" fill="#C2341D"></circle><circle cx="18.2" cy="6.4" r="1.5" fill="currentColor"></circle></svg>',
 }
-TILE["marketing"] = TILE["home"]
 
 
 def landing(brand, lang):
@@ -95,6 +95,11 @@ def landing(brand, lang):
 def a(href, text, cls="", extra=""):
     c = f' class="{cls}"' if cls else ""
     return f'<a{c} href="{href}"{extra}>{text}</a>'
+
+
+def corto(largo, breve):
+    """Botón del encabezado: texto completo, y uno breve en celular para que quepa en un renglón."""
+    return f'<span class="nb-l">{largo}</span><span class="nb-s" aria-hidden="true">{breve}</span>'
 
 
 def header(brand, lang, alt, kind=""):
@@ -110,9 +115,10 @@ def header(brand, lang, alt, kind=""):
         nav = [a(home + "#como-funciona", "Cómo funciona" if es else "How it works", "nb-hide-sm"),
                a(home + "#precios", "Precios" if es else "Pricing", "nb-hide-sm"),
                a(home + "#preguntas", "Preguntas" if es else "FAQ", "nb-hide-sm"),
+               a(home + "newsroom/", "Newsroom", "nb-hide-sm"),  # newsroom-bots (17-dic)
                lang_link,
                a(f"https://sd.neuri.tech/entrar?lang={lang}", "Entrar" if es else "Sign in", "nb-in", " data-entrar"),
-               a(home + ("#alta" if es else "#signup"), "Quiero mi asistente" if es else "Get my assistant", "nb-cta")]
+               a(home + ("#alta" if es else "#signup"), corto("Quiero mi asistente", "Empezar") if es else corto("Get my assistant", "Start"), "nb-cta")]
     elif brand == "bazar":
         word = 'neuri<span>.bazar</span>'
         nav = [a(home + "#funciones", "Funciones" if es else "Features", "nb-hide-sm"),
@@ -120,9 +126,9 @@ def header(brand, lang, alt, kind=""):
                a("/bazar/recorrido/" if es else "/en/bazar/tour/", "Recorrido" if es else "Tour", "nb-hide-sm"),
                lang_link,
                a(f"https://bazar.neuri.tech/login?lang={lang}", "Entrar" if es else "Sign in", "nb-in", " data-entrar"),
-               a(home + "#prueba", "Prueba gratis" if es else "Free trial", "nb-cta")]
+               a(home + "#prueba", corto("Prueba gratis", "Probar") if es else corto("Free trial", "Try it"), "nb-cta")]
     else:
-        word = "neuri"
+        word = "neuri<span>.marketing</span>" if brand == "marketing" else "neuri"
         menu = "".join(
             f'<a role="menuitem" href="{h}">{t}</a>' for h, t in [
                 (f"https://bazar.neuri.tech/login?lang={lang}", "neuri.bazar"),
@@ -151,6 +157,7 @@ def footer(brand, lang, alt, upd=""):
             ("/sigue-disponible/privacidad/" if es else "/en/still-available/privacy/", "Privacidad" if es else "Privacy"),
             ("/sigue-disponible/terminos/" if es else "/en/still-available/terms/", "Términos" if es else "Terms"),
             ("/sigue-disponible/hoja/" if es else "/en/still-available/sheet/", "Hoja de catálogo" if es else "Catalog sheet"),
+            ("/sigue-disponible/newsroom/" if es else "/en/still-available/newsroom/", "Newsroom"),
             ("mailto:hola@neuri.tech", "hola@neuri.tech")]
     elif brand == "bazar":
         word, links = 'neuri<span>.bazar</span>', [

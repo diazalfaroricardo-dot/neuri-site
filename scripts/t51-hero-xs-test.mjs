@@ -17,7 +17,7 @@ const server = createServer((req, res) => {
   if (!f.startsWith(ROOT)) return res.writeHead(403).end();
   if (existsSync(f) && statSync(f).isDirectory()) f = join(f, "index.html");
   if (!existsSync(f)) return res.writeHead(404).end("no");
-  res.writeHead(200, { "content-type": extname(f) === ".html" ? "text/html; charset=utf-8" : "application/octet-stream" });
+  res.writeHead(200, { "content-type": extname(f) === ".html" ? "text/html; charset=utf-8" : extname(f) === ".css" ? "text/css" : "application/octet-stream" });
   createReadStream(f).pipe(res);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));

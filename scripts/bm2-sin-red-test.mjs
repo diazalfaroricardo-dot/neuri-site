@@ -26,6 +26,9 @@ for (const [lang, w, path] of cases) {
       await r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ id: "qa-mock", connect: "closed" }) });
     });
   else p.on("request", (r) => { if (r.url().endsWith("/intake") && r.method() === "POST") sent = JSON.parse(r.postData() || "{}"); });
+  // bots-alta-inmediata-1217: con altaInmediata «on» en vivo la página abre el alta nueva (alta-rapida-1217-test.mjs) y
+  // esconde esta forma. Aquí se prueba la de 4 pasos, que sigue para altas empezadas, otro negocio y si la bandera se apaga.
+  await p.route("https://sd.neuri.tech/estado", (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ meta: "open", whatsapp: "on", altaInmediata: { estado: "off" } }) }));
   await p.goto(`${BASE}${path}?src=visita-31oct`, { waitUntil: "networkidle" });
   await p.evaluate(() => { window.__ev = []; window.nTrack = (n, pr) => window.__ev.push([n, pr]); });
   const form = p.locator("form:has(fieldset[data-step])").first();

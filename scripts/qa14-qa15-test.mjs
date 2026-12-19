@@ -37,7 +37,8 @@ for (const w of [390, 1280]) {
       }
       return { out, hint: document.getElementById("h-wa")?.textContent.trim() ?? "" };
     });
-    const linkOk = res.out.length > 0 && res.out.every((x) => x.right <= x.card && x.right <= x.vw);
+    // bots-movil-super-clean-1216: en celular el cierre con ese link no sale; si sale, tiene que caber.
+    const linkOk = (res.out.length > 0 || w < 700) && res.out.every((x) => x.right <= x.card && x.right <= x.vw);
     const hintOk = hint.test(res.hint);
     if (!linkOk || !hintOk) fail++;
     console.log(linkOk && hintOk ? "OK  " : "FAIL", w, path, JSON.stringify(res.out), "|", res.hint);

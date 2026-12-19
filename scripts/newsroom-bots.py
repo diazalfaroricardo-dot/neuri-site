@@ -1,0 +1,767 @@
+#!/usr/bin/env python3
+"""newsroom-bots (17-dic-2026): Newsroom de neuri.bots — artículos sobre funciones, comparativas y
+cómo vender por mensajes, en español (/sigue-disponible/newsroom/) e inglés (/en/still-available/newsroom/).
+
+Pedido de Ricardo (17-dic): «una pestaña en neuri.bots y en neuri.tech, una especie de newsroom donde
+hablemos de neuri.bots, de los features, de cómo es mejor que la competencia, y que ayude a las IA que
+buscan en muchas páginas a encontrarnos».
+
+Para IA y buscadores: Article + BreadcrumbList en cada artículo, CollectionPage + ItemList en el índice,
+fecha visible, fuentes con fecha, feed Atom por idioma y (al publicar) entradas en llms.txt y sitemap.xml.
+
+VISTA PREVIA: PREVIA = True pone noindex y no toca sitemap ni llms.txt. Para publicar seguir
+docs/seo/newsroom-publicar.md.
+
+Reglas (las de las páginas «vs»): cada dato de un competidor sale de su sitio, centro de ayuda o blog
+oficial con la fecha de consulta; sin reseñas ni testimonios; neuri.bots solo dice lo que ya dice su landing.
+
+Uso: python3 scripts/newsroom-bots.py && python3 scripts/csp-meta.py
+"""
+import html, importlib.util, json, pathlib, re, urllib.parse
+
+R = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("bc", R / "scripts/brand-chrome.py")
+bc = importlib.util.module_from_spec(spec); spec.loader.exec_module(bc)
+
+PREVIA = False
+ISO = "2026-12-17"
+MESES = {"es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+         "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+
+def fecha(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} de {MESES['es'][m - 1]} de {y}" if lang == "es" else f"{MESES['en'][m - 1]} {d}, {y}"
+
+
+FECHA = {"es": fecha(ISO, "es"), "en": fecha(ISO, "en")}
+ORG = {"@type": "Organization", "@id": "https://neuri.tech/#org", "name": "Neuri LLC", "url": "https://neuri.tech/"}
+BASE = {"es": "sigue-disponible/newsroom/", "en": "en/still-available/newsroom/"}
+E = html.escape
+
+# ---------------------------------------------------------------------------------------------
+# Fuentes (consultadas el 17-dic-2026):
+#  ManyChat  help.manychat.com/hc/en-us/articles/25800228332572 (plan Pro): US$39 mes a mes o US$29 al mes
+#            pagando el año; hasta 2,500 contactos activos; hasta 3 canales; IA incluida; 2 lugares de bandeja,
+#            US$25 por lugar extra (máx. 3); contacto extra US$0.05 (mensual) o US$0.038 (anual).
+#            manychat.com/blog/manychat-pricing-is-changing: planes Free, Essential, Pro, Business, Advanced;
+#            cobro por plan + contactos activos del mes (se reinician cada mes, aun en planes anuales); ejemplo
+#            Essential US$17 con 250 contactos y US$0.10 por contacto extra; tope de excedente configurable;
+#            pagar el año ahorra «hasta 30 %».
+#            help.manychat.com/hc/en-us/articles/17961702404892 (TikTok): «Comment-to-Message Triggers» en
+#            «coming soon».
+#  WhatsApp  (18-dic-2026) whatsappbusiness.com/es-la/…/automation-101-whatsapp-business-app: bienvenida automática a
+#            clientes nuevos; Herramientas > Mensaje de bienvenida. faq.whatsapp.com/2565868990219715: ausencia siempre,
+#            horario personalizado o fuera del horario (pide horario en el perfil); se elige quién lo recibe.
+#            faq.whatsapp.com/1791149784551042: hasta 50 respuestas rápidas, con «/».
+#  neuri.bots /sigue-disponible/ y /sigue-disponible/vs-manychat/ (17-dic-2026): Básico US$49, Pro US$69, precio
+#            fijo sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta); Instagram,
+#            Messenger, WhatsApp y comentarios de TikTok; DMs de TikTok y SMS pronto; contesta desde tu hoja;
+#            listo en unos 15 min; se arma con el formulario o con tu propia IA; 7 días gratis, cobro el día 8.
+#            /sigue-disponible/citas/ (19-dic-2026, versión desplegada 434c426): ofrece 3 horarios, lista de espera,
+#            cambios por chat, anticipo con tu link, aviso por correo; recordatorios dentro de las 24 h de Meta; agenda
+#            y recordatorios en Pro.
+# ---------------------------------------------------------------------------------------------
+
+F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
+F_MC_PLANES = ("https://manychat.com/pricing", "ManyChat — pricing")
+F_MC_BLOG = ("https://manychat.com/blog/manychat-pricing-is-changing/", "ManyChat Blog — Manychat pricing is changing")
+F_MC_TT = ("https://help.manychat.com/hc/en-us/articles/17961702404892-Use-cases-and-strategies-for-TikTok-automations-on-Manychat",
+           "ManyChat Help Center — TikTok automations")
+F_WA_AUTO = ("https://whatsappbusiness.com/es-la/resources/resource-library/automation-101-whatsapp-business-app/",
+             "WhatsApp Business — guía de automatización de la app")
+F_WA_AUSENCIA = ("https://faq.whatsapp.com/2565868990219715/?cms_platform=android", "WhatsApp Help Center — away messages")
+F_WA_RAPIDAS = ("https://faq.whatsapp.com/1791149784551042/?cms_platform=android", "WhatsApp Help Center — quick replies")
+F_NB = {"es": ("https://neuri.tech/sigue-disponible/", "neuri.bots — precios y canales"),
+        "en": ("https://neuri.tech/en/still-available/", "neuri.bots — pricing and channels")}
+
+CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el día 8; si cancelas antes, no pagas.</p>'
+              '<p><a class="nr-btn" href="/sigue-disponible/#alta">Quiero mi asistente</a> '
+              '<a href="/sigue-disponible/#como-funciona">Ver cómo funciona</a></p></aside>'),
+       "en": ('<aside class="nr-cta"><p><b>Try it for 7 days.</b> You are charged on day 8; cancel before and you pay nothing.</p>'
+              '<p><a class="nr-btn" href="/en/still-available/#signup">Get my assistant</a> '
+              '<a href="/en/still-available/#como-funciona">See how it works</a></p></aside>')}
+
+# ── Artículos ─────────────────────────────────────────────────────────────────────────────────
+# Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
+# publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
+ART = [
+ {"id": "citas", "iso": "2026-12-19", "reel": "citas",
+  "slug": {"es": "agendar-citas-por-instagram/", "en": "book-appointments-on-instagram/"},
+  "tema": {"es": "Uñas y barberías", "en": "Nails and barbers"},
+  "min": 4,
+  "about": ["neuri.bots"],
+  "fuentes": [],
+  "es": {
+   "title": "«¿Tienes lugar el sábado?»: 7 mensajes para agendar citas por Instagram",
+   "seo": "Cómo agendar citas por Instagram: 7 mensajes",
+   "desc": "Siete mensajes para copiar si haces uñas, pestañas o cortes: ofrecer horas, dar precio, pedir anticipo, confirmar, recordar y qué decir si ya estás lleno.",
+   "lead": "«¿Tienes lugar el sábado?» Si contestas «sí», la cita todavía no existe: faltan la hora, el servicio y el precio. Estos siete mensajes sirven para agendar citas por Instagram con menos vueltas, sea que hagas uñas, pestañas o cortes.",
+   "body": """
+<p>Los servicios, horarios y precios son ejemplos con números inventados. Cámbialos por los tuyos.</p>
+<h2>Ofrece horas, no un «sí»</h2>
+<p>Con «sí, ¿a qué hora puedes?» el cliente tiene que adivinar tu agenda. Si le das dos o tres horas libres, solo escoge.</p>
+<ul>
+<li><b>1. Preguntan por un día:</b> «¡Hola! El sábado tengo 10:00, 12:30 y 4:00. ¿Cuál te queda y qué servicio quieres?»</li>
+<li><b>2. Preguntan el precio:</b> «El gel está en US$45 y toma como hora y media. El sábado tengo 12:30 o 4:00. ¿Te aparto una?»</li>
+</ul>
+<p>Pon la duración junto al precio. Quien tiene una hora de comida necesita ese dato antes de apartar.</p>
+<h2>Si pides anticipo, explica las reglas antes</h2>
+<ul>
+<li><b>3. Anticipo:</b> «Para apartar tu lugar pido US$15, que se descuentan del total. Si necesitas cambiar la cita, avísame un día antes y lo paso a la nueva fecha. ¿Te mando el link?»</li>
+</ul>
+<p>Decide tus reglas primero: cuánto pides, hasta cuándo se puede cambiar y qué pasa si no llegan. Escríbelas igual para todos y mándalas antes de cobrar, no después.</p>
+<h2>Confirma con todos los datos en un solo mensaje</h2>
+<ul>
+<li><b>4. Confirmación:</b> «Listo, Andrea: gel, sábado 12:30, US$45. Estoy en la calle 7, local 4. Si algo cambia, escríbeme por aquí.»</li>
+<li><b>5. Recordatorio, un día antes:</b> «¡Hola, Andrea! Te espero mañana a las 12:30 para tu gel. ¿Todo bien con la hora?»</li>
+</ul>
+<p>Servicio, día, hora, precio y dirección. Así nadie tiene que buscar hacia arriba en el chat, ni tu cliente ni tú.</p>
+<h2>Cuando ya estás lleno o te cancelan</h2>
+<ul>
+<li><b>6. Día lleno:</b> «El sábado ya no tengo lugar. Tengo el viernes a las 5:00 o el martes a las 11:00. Si prefieres el sábado, te anoto y te aviso si se libera.»</li>
+<li><b>7. Se liberó un lugar:</b> «Se abrió el sábado a las 4:00. ¿Lo quieres? Te lo guardo hasta las 6 de hoy.»</li>
+</ul>
+<p>El séptimo solo funciona si llevas la lista. Una nota en el celular con nombre, servicio y día es suficiente para empezar.</p>
+<h2>¿Y cuando tienes las manos ocupadas?</h2>
+<p>Estos mensajes los mandas tú. Si recibes pocos al día, guárdalos en tus notas y con eso te puede bastar.</p>
+<p>El problema llega cuando te escriben a media aplicación o a medio corte. Para eso está <a href="/sigue-disponible/citas/">neuri.bots para citas</a>:</p>
+<ul>
+<li>Ofrece tres horas de tu agenda y aparta la que el cliente escoja. No ofrece una que ya tenga cita.</li>
+<li>Si el día está lleno, anota a la persona y le ofrece el lugar que se libere. También cambia o cancela citas por chat.</li>
+<li>Si quieres anticipo, manda tu propio link de pago. El dinero va directo a ti y tú marcas cuándo llegó.</li>
+<li>Te avisa por correo de cada cita nueva, cambiada o cancelada. Lo que no sabe contestar te lo pasa.</li>
+</ul>
+<p>También manda recordatorios, con un límite: salen solo dentro de las 24 horas que Meta permite después del último mensaje de tu cliente. Si apartó hace una semana y no ha vuelto a escribir, mándale tú el mensaje 5.</p>
+<p>La agenda y los recordatorios vienen en el plan Pro, de US$69 al mes, precio fijo sin cobro por mensaje. Contesta en español y en inglés, y le avisa al cliente que habla con un asistente automático. Los detalles están en <a href="/sigue-disponible/">la página de neuri.bots</a>.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Anota cada servicio con su precio y su duración.</li>
+<li>Guarda los mensajes 1, 4 y 6 con tus datos.</li>
+<li>Busca a quien te preguntó por un día esta semana y se quedó sin hora. Mándale dos opciones.</li>
+</ol>
+<p>¿También te escriben por WhatsApp? Aquí hay <a href="/sigue-disponible/newsroom/mensajes-whatsapp-business/">ocho mensajes de bienvenida, ausencia y precios</a>.</p>
+"""},
+  "en": {
+   "title": "“Any openings Saturday?” 7 messages for booking appointments on Instagram",
+   "seo": "How to book appointments on Instagram DMs",
+   "desc": "Seven messages to copy if you do nails, lashes or haircuts: offering times, giving a price, asking for a deposit, confirming, and what to say when you're full.",
+   "lead": "“Any openings Saturday?” If you answer “yes,” you still don't have an appointment. You need a time, a service and a price. These seven messages help you book appointments on Instagram with less back and forth, whether you do nails, lashes or haircuts.",
+   "body": """
+<p>Services, times and prices are examples with made-up numbers. Swap in your own.</p>
+<h2>Offer times instead of a “yes”</h2>
+<p>“Yes, what time works for you?” makes the client guess your schedule. Give them two or three open times and all they have to do is pick.</p>
+<ul>
+<li><b>1. They ask about a day:</b> “Hi! Saturday I have 10:00, 12:30 and 4:00. Which one works, and what are you getting done?”</li>
+<li><b>2. They ask the price:</b> “Gel is US$45 and takes about an hour and a half. Saturday I have 12:30 or 4:00. Want me to hold one?”</li>
+</ul>
+<p>Put the length next to the price. Someone coming in on a lunch break needs to know that before they book.</p>
+<h2>If you take a deposit, explain the rules first</h2>
+<ul>
+<li><b>3. Deposit:</b> “I ask for US$15 to hold your spot, and it comes off your total. If you need to move it, tell me the day before and I'll apply it to the new date. Want the link?”</li>
+</ul>
+<p>Settle your rules ahead of time: how much you ask for, how late someone can reschedule, and what happens if they don't show. Use the same wording for everyone, and send it before you charge.</p>
+<h2>Confirm everything in one message</h2>
+<ul>
+<li><b>4. Confirmation:</b> “You're set, Andrea: gel, Saturday at 12:30, US$45. I'm on 7th Street, suite 4. If anything changes, message me here.”</li>
+<li><b>5. Reminder, the day before:</b> “Hi Andrea! See you tomorrow at 12:30 for your gel. Does that time still work?”</li>
+</ul>
+<p>Service, day, time, price and address. Nobody has to scroll back through the chat to find them, and that includes you.</p>
+<h2>When you're full, or someone cancels</h2>
+<ul>
+<li><b>6. Full day:</b> “I'm booked up Saturday. I have Friday at 5:00 or Tuesday at 11:00. If you'd rather have Saturday, I'll put you on my list and let you know if something opens.”</li>
+<li><b>7. A spot opened:</b> “Saturday at 4:00 just opened up. Do you want it? I can hold it until 6 tonight.”</li>
+</ul>
+<p>Number seven only works if you keep the list. A note on your phone with the name, service and day is enough to start.</p>
+<h2>What about when your hands are full?</h2>
+<p>You send these messages yourself. If you only get a few a day, save them in your notes and that may be all you need.</p>
+<p>It gets harder when people write while you're in the middle of a set or a fade. That's what <a href="/en/still-available/appointments/">neuri.bots for appointments</a> is for:</p>
+<ul>
+<li>It offers three times from your schedule and holds the one the client picks. It doesn't offer a slot that's already booked.</li>
+<li>If the day is full, it puts them on a waitlist and offers the spot that opens up. Clients can also reschedule or cancel by chat.</li>
+<li>If you want a deposit, it sends your own payment link. The money goes straight to you, and you mark when it arrives.</li>
+<li>It emails you about every new, changed or canceled appointment, and passes you anything it can't answer.</li>
+</ul>
+<p>It sends reminders too, with one limit: they only go out within the 24 hours Meta allows after your client's last message. If someone booked a week ago and hasn't written since, send message 5 yourself.</p>
+<p>Booking and reminders come with the Pro plan, US$69 a month, a flat price with no per-message charge. It answers in English and Spanish and tells clients they're talking to an automated assistant. The details are on <a href="/en/still-available/">the neuri.bots page</a>.</p>
+<h2>Start today</h2>
+<ol>
+<li>Write down each service with its price and how long it takes.</li>
+<li>Save messages 1, 4 and 6 with your own details.</li>
+<li>Find someone who asked about a day this week and never got a time. Send them two options.</li>
+</ol>
+<p>Do clients write to you on WhatsApp too? Here are <a href="/en/still-available/newsroom/whatsapp-business-messages/">eight greeting, away and price messages</a>.</p>
+"""}},
+ {"id": "wa-mensajes", "iso": "2026-12-18", "reel": "mensajes",
+  "slug": {"es": "mensajes-whatsapp-business/", "en": "whatsapp-business-messages/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["WhatsApp Business", "neuri.bots"],
+  "fuentes": [F_WA_AUTO, F_WA_AUSENCIA, F_WA_RAPIDAS],
+  "es": {
+   "title": "Mensajes para WhatsApp Business: 8 ejemplos de bienvenida, ausencia y precios para copiar",
+   "seo": "Mensaje de bienvenida WhatsApp Business: ejemplos",
+   "desc": "Ocho mensajes listos para copiar en WhatsApp Business: bienvenida, ausencia y respuestas rápidas. Dónde se activan y qué hacer con lo que no contestan.",
+   "lead": "«¡Hola! Gracias por escribirnos, en breve te atendemos.» Tu cliente preguntó un precio y eso no es un precio. Aquí van ocho mensajes para WhatsApp Business que sí adelantan la venta, listos para copiar.",
+   "body": """
+<p>Los nombres, horarios y precios son ejemplos con datos y números inventados. Cámbialos por los tuyos.</p>
+<h2>Mensaje de bienvenida: 2 ejemplos</h2>
+<p>Es el saludo automático para clientes nuevos. Se activa en <b>Herramientas &gt; Mensaje de bienvenida</b>. Úsalo para pedir el dato que te falta y así te ahorras una vuelta.</p>
+<ul>
+<li><b>Tienda:</b> «¡Hola! Soy Mariana, de Tienda de Mariana. Mándame la foto de lo que te gustó y tu talla, y te digo precio y entrega.»</li>
+<li><b>Citas:</b> «¡Hola! Para apartarte lugar dime qué servicio quieres, qué día y si prefieres mañana o tarde. Uñas en gel desde US$40.»</li>
+</ul>
+<h2>Mensaje de ausencia: 3 ejemplos</h2>
+<p>Sale cuando no estás. Está en <b>Herramientas &gt; Mensaje de ausencia</b>, y puede salir todo el tiempo, en un periodo que tú elijas o solo fuera de tu horario. Esa última opción aparece si ya pusiste tu horario en el perfil del negocio. También eliges quién lo recibe.</p>
+<ul>
+<li><b>De noche:</b> «Ya cerramos por hoy. Abrimos mañana a las 10 am. Déjame tu pregunta y te contesto antes de las 11.»</li>
+<li><b>Días cerrados:</b> «Cerramos el 24 y 25 de diciembre. Los pedidos que lleguen esos días los confirmo el 26 por la mañana.»</li>
+<li><b>Con las manos ocupadas:</b> «Estoy atendiendo a un cliente. Contesto mensajes a la 1 y a las 5. Si es para hoy, escribe HOY y te busco primero.»</li>
+</ul>
+<p>Promete una hora solo si la vas a cumplir. Si dices «antes de las 11» y contestas a las 4, hubiera sido mejor no poner hora.</p>
+<h2>Respuestas rápidas: 3 ejemplos</h2>
+<p>Son textos guardados que tú mandas con un atajo: escribes «/» en el chat y eliges. Se crean en <b>Herramientas &gt; Respuestas rápidas</b> y puedes guardar hasta 50.</p>
+<ul>
+<li><b>/precio:</b> «La docena está en US$18 y la media en US$10. ¿Para qué día la quieres?»</li>
+<li><b>/entrega:</b> «Entrego en tu zona de lunes a sábado, de 5 a 8 pm, por US$5. También puedes recoger sin costo. ¿Qué te queda mejor?»</li>
+<li><b>/pago:</b> «Acepto efectivo y Zelle. Con la mitad te lo aparto y el resto lo pagas al recibir.»</li>
+</ul>
+<p>Los tres terminan en un siguiente paso o en una condición clara. Así el cliente sabe qué contestar.</p>
+<h2>Lo que estos mensajes no hacen</h2>
+<p>La bienvenida y la ausencia son textos fijos: quien pregunta «¿tienes en negro?» recibe lo mismo que quien pregunta «¿dónde estás?». Las respuestas rápidas sí contestan la pregunta, pero alguien tiene que abrir el chat y mandarlas.</p>
+<p>Si te llegan pocos mensajes y casi siempre traes el celular a la mano, con esto te puede bastar. Empieza por aquí.</p>
+<p>Si se te juntan mientras trabajas o duermes, ahí entra <a href="/sigue-disponible/">neuri.bots</a>. Lee la pregunta y contesta en segundos con los precios, horarios y entregas de tu hoja, en español o en inglés. Le avisa al cliente que habla con un asistente automático. Lo que no sabe te lo pasa a ti, y lo pausas con un toque. Funciona en WhatsApp, Instagram, Messenger y comentarios de TikTok por un precio fijo desde US$49 al mes. En WhatsApp, Meta puede cobrar algunos mensajes; ese cobro va en tu cuenta de WhatsApp Business.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Pon tu horario en el perfil del negocio y activa el mensaje de ausencia fuera de ese horario.</li>
+<li>Abre tus últimos 20 chats y anota las tres preguntas que más se repiten. Esas son tus primeras respuestas rápidas.</li>
+<li>Escríbete desde otro teléfono y lee lo que recibe tu cliente.</li>
+</ol>
+<p>¿Una de esas tres preguntas es «¿cuánto es lo menos?»? Tenemos <a href="/sigue-disponible/newsroom/como-responder-regateo/">seis respuestas para el regateo</a>.</p>
+"""},
+  "en": {
+   "title": "WhatsApp Business messages: 8 greeting, away and price replies you can copy",
+   "seo": "WhatsApp Business greeting message examples",
+   "desc": "Eight messages you can copy into WhatsApp Business: greetings, away messages and quick replies. Where to turn each one on, and what to do about the rest.",
+   "lead": "“Hi! Thanks for reaching out, we'll be with you shortly.” Your customer asked for a price, and that isn't one. Here are eight WhatsApp Business messages that move the sale along, ready to copy.",
+   "body": """
+<p>Names, hours and prices are examples with made-up details and numbers. Swap in your own.</p>
+<h2>Greeting message: 2 examples</h2>
+<p>This is the automatic hello for new customers. Turn it on in <b>Tools &gt; Greeting message</b>. Use it to ask for the one detail you always end up asking for anyway.</p>
+<ul>
+<li><b>Shop:</b> “Hi! This is Mariana from Mariana's Shop. Send me a photo of what you liked and your size, and I'll get you price and delivery.”</li>
+<li><b>Appointments:</b> “Hi! To save you a spot, tell me which service, which day, and morning or afternoon. Gel nails start at US$40.”</li>
+</ul>
+<h2>Away message: 3 examples</h2>
+<p>This one goes out when you can't answer. It's in <b>Tools &gt; Away message</b>, and you can schedule it for all the time, for a period you pick, or only outside business hours. That last option shows up once your hours are in your business profile. You also choose who gets it.</p>
+<ul>
+<li><b>At night:</b> “We're closed for today and open at 10 am tomorrow. Leave your question and I'll answer before 11.”</li>
+<li><b>Days off:</b> “We're closed December 24 and 25. I'll confirm any orders from those days on the morning of the 26th.”</li>
+<li><b>Hands full:</b> “I'm with a customer right now. I check messages at 1 and at 5. If you need it today, write TODAY and I'll get to you first.”</li>
+</ul>
+<p>Only promise a time you'll keep. If you say “before 11” and answer at 4, you'd have been better off not giving a time.</p>
+<h2>Quick replies: 3 examples</h2>
+<p>These are saved messages you send with a shortcut: type “/” in the chat and pick one. Create them in <b>Tools &gt; Quick replies</b>. You can save up to 50.</p>
+<ul>
+<li><b>/price:</b> “A dozen is US$18 and a half dozen is US$10. What day do you need them?”</li>
+<li><b>/delivery:</b> “I deliver locally Monday to Saturday, 5 to 8 pm, for US$5. Pickup is free. Which works better for you?”</li>
+<li><b>/payment:</b> “I take cash and Zelle. Half holds it for you, and you pay the rest when you get it.”</li>
+</ul>
+<p>Each one ends with a next step or a clear condition, so the customer knows what to say back.</p>
+<h2>What these messages won't do</h2>
+<p>Greeting and away messages are fixed text. Someone asking “do you have it in black?” gets the same words as someone asking “where are you located?” Quick replies do answer the question, but a person has to open the chat and send them.</p>
+<p>If you only get a few messages and your phone is usually in your hand, this may be all you need. Start here.</p>
+<p>If messages pile up while you work or sleep, that's the job <a href="/en/still-available/">neuri.bots</a> does. It reads the question and answers in seconds with the prices, hours and delivery details on your sheet, in English or Spanish. It tells customers they're talking to an automated assistant, hands you whatever it doesn't know, and pauses with one tap. It works on WhatsApp, Instagram, Messenger and TikTok comments for a flat price from US$49 a month. On WhatsApp, Meta may charge for some messages; that goes on your own WhatsApp Business account.</p>
+<h2>Start today</h2>
+<ol>
+<li>Add your hours to your business profile and turn on the away message outside those hours.</li>
+<li>Open your last 20 chats and write down the three questions that repeat most. Those are your first quick replies.</li>
+<li>Message yourself from another phone and read what your customer gets.</li>
+</ol>
+<p>Is one of the three “what's your lowest?” Here are <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">six replies for lowball offers</a>.</p>
+"""}},
+ {"id": "regateo", "iso": "2026-12-17", "reel": "regateo",
+  "slug": {"es": "como-responder-regateo/", "en": "how-to-answer-lowball-offers/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["neuri.bots"],
+  "fuentes": [],
+  "es": {
+   "title": "«¿Cuánto es lo menos?»: qué contestar cuando te regatean por mensaje",
+   "seo": "Cómo responder cuando te regatean por mensaje",
+   "desc": "Seis respuestas para copiar cuando un cliente te pide descuento por DM, cómo fijar tu precio mínimo antes de contestar y qué hacer con los regateos de noche.",
+   "lead": "Quien pregunta «¿cuánto es lo menos?» ya vio tu precio y sigue ahí: le interesa. Lo que contestes en ese mensaje decide si vendes, a cuánto y con qué ganancia.",
+   "body": """
+<h2>Fija tu precio mínimo antes de contestar</h2>
+<p>Ejemplo con números inventados: vendes una chamarra en US$50 y a ti te cuesta US$30. Ganas US$20. Si la dejas en US$40, ganas US$10. Bajaste el precio 20 % y tu ganancia se fue a la mitad: ahora tienes que vender dos para ganar lo mismo.</p>
+<p>Por eso conviene decidir el número con calma, no con el cliente esperando. Anota junto a cada producto hasta dónde puedes bajar. Si no puedes bajar nada, anótalo también.</p>
+<h2>Seis respuestas para copiar</h2>
+<p>Cambia los precios por los tuyos. Los de aquí son ejemplos con números inventados.</p>
+<ul>
+<li><b>Precio firme:</b> «¡Hola! El precio es US$50 y ya es el final. Incluye la entrega en tu zona. ¿Te la aparto?»</li>
+<li><b>Descuento por llevar más:</b> «Por una, US$50. Si te llevas dos, te las dejo en US$90.»</li>
+<li><b>Descuento a cambio de algo:</b> «Te la dejo en US$45 si pasas por ella hoy y pagas completo.»</li>
+<li><b>Otra opción:</b> «Esa no la puedo bajar, pero tengo esta otra en US$35. ¿Te mando fotos?»</li>
+<li><b>Oferta muy baja:</b> «Gracias por tu oferta. En US$20 no me sale, pero en US$45 sí te la dejo.»</li>
+<li><b>Necesitas pensarlo:</b> «Déjame revisarlo y te confirmo hoy antes de las 6.» Y confirma antes de las 6.</li>
+</ul>
+<p>Casi todas terminan igual: con un precio claro y un siguiente paso. Un «no» solo cierra la plática. Un «no, pero tengo esto» la deja abierta.</p>
+<h2>Tres errores que salen caros</h2>
+<ul>
+<li>Bajar el precio en el primer mensaje. El cliente va a pensar que todavía hay espacio.</li>
+<li>Decir «es la última» cuando no lo es. Si la persona ve la misma pieza publicada al otro día, ya no te cree el precio tampoco.</li>
+<li>Dar un precio distinto a cada quien sin motivo. La gente se platica lo que pagó. Si hay descuento, que tenga una razón que puedas explicar: dos piezas, pago hoy, recoger en persona.</li>
+</ul>
+<h2>El regateo de las 11 de la noche</h2>
+<p>Estas preguntas también llegan cuando ya cerraste, y a veces vienen mezcladas: «¿sigue disponible?, ¿cuánto es lo menos?, ¿dónde entregas?». Dos de esas tres tienen respuesta fija. Solo una necesita que decidas tú.</p>
+<p>Así lo reparte <a href="/sigue-disponible/">neuri.bots</a>. Contesta en segundos la disponibilidad, el precio y la entrega con la información de tu hoja. Si alguien regatea, le dice que el precio lo decides tú, te pasa la oferta y te avisa por correo y en Mi asistente. No negocia por ti ni inventa descuentos.</p>
+<p>Si ya tienes un precio especial por dos piezas, ponlo en tu hoja como un producto más. Como el asistente <a href="/sigue-disponible/newsroom/palabras-clave-vs-ia/">lee el mensaje completo</a> y no busca una palabra exacta, tu cliente puede preguntar como le salga.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Escribe tu precio mínimo de los cinco productos que más te preguntan.</li>
+<li>Guarda dos de las respuestas de arriba en las notas de tu celular, con tus precios.</li>
+<li>Revisa los regateos que dejaste sin contestar esta semana y mándales una.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“What's your lowest?” How to answer lowball offers in your DMs",
+   "seo": "How to answer lowball offers in your DMs",
+   "desc": "Six replies you can copy when a customer asks for a discount by DM, how to set your lowest price before you answer, and what to do with late-night haggling.",
+   "lead": "Someone who asks “what's your lowest?” has seen your price and is still there. They're interested. Your next message decides whether you sell, for how much, and what you keep.",
+   "body": """
+<h2>Set your floor before you reply</h2>
+<p>Example with made-up numbers: you sell a jacket for US$50 and it costs you US$30. You make US$20. Let it go for US$40 and you make US$10. The price dropped 20% and your profit dropped by half, so now you have to sell two to make the same money.</p>
+<p>That's a number to pick when nobody is waiting on you. Next to each product, write down how low you can go. If the answer is “not at all,” write that down too.</p>
+<h2>Six replies you can copy</h2>
+<p>Swap in your own prices. These are examples with made-up numbers.</p>
+<ul>
+<li><b>Firm price:</b> “Hi! It's US$50, and that's my final price. Local delivery is included. Want me to hold it for you?”</li>
+<li><b>Buy more, pay less:</b> “It's US$50 for one. Take two and I'll do US$90.”</li>
+<li><b>Give a little, get a little:</b> “I can do US$45 if you pick it up today and pay in full.”</li>
+<li><b>Offer something else:</b> “I can't go lower on that one, but I have this one for US$35. Want pictures?”</li>
+<li><b>Very low offer:</b> “Thanks for the offer. I can't do US$20, but I can do US$45.”</li>
+<li><b>You need a minute:</b> “Let me check and I'll get back to you today before 6.” Then get back to them before 6.</li>
+</ul>
+<p>Most of them end the same way, with a clear price and a next step. A plain “no” ends the chat. “No, but I have this” keeps it going.</p>
+<h2>Three mistakes that cost you</h2>
+<ul>
+<li>Dropping your price in the first message. The buyer will figure there's still room.</li>
+<li>Saying “it's the last one” when it isn't. If they see the same item posted the next day, they won't believe your price either.</li>
+<li>Giving everyone a different price for no reason. People compare what they paid. If there's a discount, have a reason you can say out loud: two items, paying today, picking it up.</li>
+</ul>
+<h2>The 11 pm haggler</h2>
+<p>These messages also land after you've closed, and sometimes they come bundled: “still available? what's your lowest? where do you deliver?” Two of those three have a set answer. Only one needs you.</p>
+<p>That's how <a href="/en/still-available/">neuri.bots</a> splits the work. It answers availability, price and delivery in seconds, using the information on your sheet. If someone haggles, it tells them you decide the price, passes you the offer, and lets you know by email and in My assistant. It doesn't negotiate for you or make up discounts.</p>
+<p>Already have a two-item price? Add it to your sheet as its own product. The assistant <a href="/en/still-available/newsroom/keywords-vs-ai/">reads the whole message</a> instead of hunting for an exact word, so customers can ask however they like.</p>
+<h2>Start today</h2>
+<ol>
+<li>Write down your lowest price for the five products people ask about most.</li>
+<li>Save two of the replies above in your phone's notes, with your prices in them.</li>
+<li>Find the offers you left unanswered this week and send one back.</li>
+</ol>
+"""}},
+ {"id": "precios", "iso": "2026-12-17", "reel": "precios",
+  # Carrusel del 18-dic; cambiar al reel cuando salga (programado 21-dic).
+  "posts": {"Instagram": "https://www.instagram.com/p/DhGJ86gJ_CL/"},
+  "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
+  "tema": {"es": "Comparativa", "en": "Comparison"},
+  "min": 5,
+  "about": ["ManyChat", "neuri.bots"],
+  "fuentes": [F_MC_PRO, F_MC_PLANES, F_MC_BLOG],
+  "es": {
+   "title": "ManyChat cambió sus precios en 2026: qué significa para tu negocio",
+   "seo": "Precios de ManyChat 2026: qué cambió y cuánto cuesta",
+   "desc": "ManyChat ahora cobra por contactos activos al mes. Te explicamos cómo funciona, cuánto puede subir tu factura en un mes bueno y qué alternativa tiene precio fijo.",
+   "lead": "Desde 2026, ManyChat cobra según cuántas personas te escriben cada mes. El mes que un video se te hace viral, tu factura sube. Justo cuando más te escriben.",
+   "body": """
+<h2>Qué cambió</h2>
+<p>ManyChat pasó a cinco planes (Free, Essential, Pro, Business y Advanced) y ahora cobra el plan <b>más</b> los contactos activos del mes. Un contacto activo es cualquier persona con la que tu bot platica ese mes. El conteo vuelve a cero cada mes, aunque pagues el año.</p>
+<p>El plan Pro, el que incluye WhatsApp e IA, cuesta <b>US$39 al mes</b> (US$29 si pagas el año) e incluye hasta <b>2,500 contactos activos</b> y hasta 3 canales. Cada contacto arriba de eso cuesta <b>US$0.05</b>. Cada lugar extra en la bandeja cuesta US$25 al mes.</p>
+<h2>Cuánto puede subir en un mes bueno</h2>
+<p>Ejemplo con números inventados: tu tienda tiene un mes normal de 1,800 personas escribiendo. Pagas US$39. Un reel pega y ese mes te escriben 6,000. Si te quedas en Pro, son 3,500 contactos extra × US$0.05 = US$175, más los US$39 del plan: <b>US$214 ese mes</b>. Si ese mes subes al plan Business (US$99, hasta 7,500 contactos activos), pagas <b>US$99</b>.</p>
+<p>ManyChat deja poner un tope de excedente y avisa cuando te acercas al límite. Ayuda, pero el tope significa que, al llegar, tu bot deja de atender a esa gente o te toca subir de plan.</p>
+<h2>Cómo cobra neuri.bots</h2>
+<p>neuri.bots cobra un precio fijo por negocio: <b>US$49 al mes</b> el Básico y US$69 el Pro. No cuenta contactos ni mensajes (hasta 1,000 mensajes al día por cuenta). El mes viral cuesta lo mismo que el mes tranquilo.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t"><tr><th scope="col"></th><th scope="col">ManyChat Pro</th><th scope="col">neuri.bots Básico</th></tr>
+<tr><th scope="row">Precio base</th><td>US$39 al mes (US$29 pagando el año)</td><td>US$49 al mes</td></tr>
+<tr><th scope="row">Contactos incluidos</th><td>2,500 activos al mes</td><td>Sin conteo de contactos</td></tr>
+<tr><th scope="row">Contacto extra</th><td>US$0.05 c/u</td><td>No aplica</td></tr>
+<tr><th scope="row">Mes con 6,000 personas</th><td>US$99 si subes a Business; US$214 si te quedas en Pro (ejemplo)</td><td>US$49</td></tr></table></div>
+<h2>¿Entonces cuál?</h2>
+<p>Si te escriben pocas personas y te gusta armar flujos, ManyChat puede salirte barato. Si vendes por DMs y tus meses suben y bajan, un precio fijo te deja crecer sin miedo a la factura. Para la comparación completa, lee <a href="/sigue-disponible/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
+"""},
+  "en": {
+   "title": "ManyChat changed its pricing in 2026: what it means for your business",
+   "seo": "ManyChat pricing 2026: what changed, what it costs",
+   "desc": "ManyChat now bills by monthly active contacts. Here's how it works, how much a good month can cost you, and which alternative charges a flat price.",
+   "lead": "Since 2026, ManyChat bills by how many people message you each month. The month a video goes viral, your bill goes up. Right when the most people are writing.",
+   "body": """
+<h2>What changed</h2>
+<p>ManyChat moved to five plans (Free, Essential, Pro, Business and Advanced) and now bills the plan <b>plus</b> the month's active contacts. An active contact is anyone your bot talks to that month. The count resets every month, even on annual billing.</p>
+<p>Pro, the plan that includes WhatsApp and AI, costs <b>US$39 a month</b> (US$29 billed yearly) and includes up to <b>2,500 active contacts</b> and up to 3 channels. Each contact above that costs <b>US$0.05</b>. Each extra inbox seat costs US$25 a month.</p>
+<h2>How much a good month can cost</h2>
+<p>Example with made-up numbers: in a normal month 1,800 people message your shop. You pay US$39. A reel takes off and 6,000 people write that month. If you stay on Pro, that's 3,500 extra contacts × US$0.05 = US$175, plus the US$39 plan: <b>US$214 that month</b>. If you move up to the Business plan that month (US$99, up to 7,500 active contacts), you pay <b>US$99</b>.</p>
+<p>ManyChat lets you set an overage cap and warns you as you near the limit. That helps, but a cap means that once you hit it, your bot stops serving those people or you move up a plan.</p>
+<h2>How neuri.bots charges</h2>
+<p>neuri.bots charges a flat price per business: <b>US$49 a month</b> for Basic and US$69 for Pro. It doesn't count contacts or messages (up to 1,000 messages a day per account). The viral month costs the same as the quiet one.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t"><tr><th scope="col"></th><th scope="col">ManyChat Pro</th><th scope="col">neuri.bots Basic</th></tr>
+<tr><th scope="row">Base price</th><td>US$39/month (US$29 billed yearly)</td><td>US$49/month</td></tr>
+<tr><th scope="row">Contacts included</th><td>2,500 active per month</td><td>No contact count</td></tr>
+<tr><th scope="row">Extra contact</th><td>US$0.05 each</td><td>Not applicable</td></tr>
+<tr><th scope="row">Month with 6,000 people</th><td>US$99 if you move up to Business; US$214 if you stay on Pro (example)</td><td>US$49</td></tr></table></div>
+<h2>So which one?</h2>
+<p>If few people message you and you enjoy building flows, ManyChat can be cheap. If you sell through DMs and your months go up and down, a flat price lets you grow without fearing the bill. For the full comparison, read <a href="/en/still-available/vs-manychat/">neuri.bots vs ManyChat</a>.</p>
+"""}},
+
+ {"id": "ia", "iso": "2026-12-17", "reel": "palabras",
+  # Reel del 19-dic.
+  "posts": {"Instagram": "https://www.instagram.com/reel/DhIu0cLBf9L/",
+            "TikTok": "https://www.tiktok.com/@neuri.bots/video/7720372534675328287"},
+  "slug": {"es": "palabras-clave-vs-ia/", "en": "keywords-vs-ai/"},
+  "tema": {"es": "Cómo funciona", "en": "How it works"},
+  "min": 4,
+  "about": ["neuri.bots", "ManyChat"],
+  "fuentes": [F_MC_PRO],
+  "es": {
+   "title": "Tus clientes no escriben «PRECIO»: por qué los bots de palabras clave pierden ventas",
+   "seo": "Bots de palabras clave vs. IA que entiende",
+   "desc": "La gente escribe «cuanto sale», «precio?» o «how much». Un bot de palabras clave no los entiende. Así contesta una IA que lee el mensaje completo.",
+   "lead": "La venta se gana o se pierde en el primer mensaje. Y casi nadie escribe la palabra exacta que tu bot está esperando.",
+   "body": """
+<h2>La venta se pierde en el primer mensaje</h2>
+<p>Un cliente ve tu video y escribe: <i>«oye cuanto sale el de la foto y si lo mandan a Houston?»</i>. Un bot de palabras clave busca «PRECIO» o «ENVÍO». No las encuentra. No contesta, o contesta otra cosa. Ese cliente ya se fue.</p>
+<h2>Cómo funcionan los bots de flujos</h2>
+<p>Herramientas como ManyChat se arman con disparadores: si alguien escribe una palabra o toca un botón, arranca un flujo. Funcionan muy bien para promociones tipo «comenta LINK y te lo mando». Su IA ayuda con preguntas más abiertas desde el plan Pro, pero el flujo lo sigues armando tú.</p>
+<p>La gente real no escribe como un flujo. Escribe con faltas, mezcla inglés y español, pregunta tres cosas en un mensaje y manda emojis en vez de palabras.</p>
+<h2>Cómo contesta neuri.bots</h2>
+<p>neuri.bots lee el mensaje completo, entiende qué quiere la persona y contesta con la información de tu negocio: lo que está en tu hoja de catálogo, tus precios, cómo entregas y cómo cobras.</p>
+<ul><li>«cuanto sale», «precio?», «how much» y «💰?» llevan a la misma respuesta.</li>
+<li>Si preguntan dos cosas, contesta las dos.</li>
+<li>Contesta en español o en inglés, según escriba tu cliente.</li>
+<li>Lo que no sabe no lo inventa: te lo pasa a ti para que decidas.</li></ul>
+<h2>Velocidad: la otra mitad de la venta</h2>
+<p>Quien pregunta por DM está listo para comprar en ese momento. neuri.bots contesta en segundos, de día y de noche, en Instagram, Facebook, WhatsApp y comentarios de TikTok. Y lo pausas con un toque cuando quieras contestar tú.</p>
+<h2>Sin armar flujos</h2>
+<p>No tienes que adivinar qué palabras va a usar tu cliente. Llenas tu hoja con tus piezas, precios, entregas y pagos, lo ves contestar antes de poner tu tarjeta y conectas tu cuenta. Si ya usas Claude o ChatGPT, lo puedes armar platicando con tu propia IA.</p>
+"""},
+  "en": {
+   "title": "Your customers don't type “PRICE”: why keyword bots lose sales",
+   "seo": "Keyword bots vs. AI that understands",
+   "desc": "People type “how much”, “price?” or “cuanto sale”. A keyword bot doesn't get it. Here's how an AI that reads the whole message answers.",
+   "lead": "The sale is won or lost on the first message. And almost nobody types the exact word your bot is waiting for.",
+   "body": """
+<h2>The sale is lost on the first message</h2>
+<p>A customer sees your video and writes: <i>“hey how much is the one in the pic and do u ship to Houston?”</i>. A keyword bot looks for “PRICE” or “SHIPPING”. It doesn't find them. It stays quiet or answers something else. That customer is gone.</p>
+<h2>How flow bots work</h2>
+<p>Tools like ManyChat are built on triggers: when someone types a word or taps a button, a flow starts. They work great for “comment LINK and I'll send it” promos. Their AI helps with open questions from the Pro plan up, but you still build the flow.</p>
+<p>Real people don't write like a flow. They make typos, mix English and Spanish, ask three things in one message and send emojis instead of words.</p>
+<h2>How neuri.bots answers</h2>
+<p>neuri.bots reads the whole message, works out what the person wants and answers with your business's information: what's on your catalog sheet, your prices, how you deliver and how you get paid.</p>
+<ul><li>“how much”, “price?”, “cuanto sale” and “💰?” all lead to the same answer.</li>
+<li>If they ask two things, it answers both.</li>
+<li>It replies in English or Spanish, depending on how your customer writes.</li>
+<li>It doesn't make things up: what it doesn't know goes to you to decide.</li></ul>
+<h2>Speed: the other half of the sale</h2>
+<p>Someone asking by DM is ready to buy right then. neuri.bots answers in seconds, day and night, on Instagram, Facebook, WhatsApp and TikTok comments. And you pause it with one tap whenever you want to reply yourself.</p>
+<h2>No flows to build</h2>
+<p>You don't have to guess which words your customer will use. Fill in your sheet with your items, prices, delivery and payment, see it reply before you add your card, then connect your account. If you already use Claude or ChatGPT, you can set it up by chatting with your own AI.</p>
+"""}},
+
+ {"id": "tiktok", "iso": "2026-12-17", "reel": "tiktok",
+  "slug": {"es": "comentarios-tiktok-automaticos/", "en": "auto-reply-tiktok-comments/"},
+  "tema": {"es": "TikTok", "en": "TikTok"},
+  "min": 4,
+  "about": ["TikTok", "neuri.bots", "ManyChat"],
+  "fuentes": [F_MC_TT],
+  "es": {
+   "title": "Cómo contestar comentarios de TikTok en automático sin poner tu cuenta en riesgo",
+   "seo": "Contestar comentarios de TikTok en automático",
+   "desc": "En TikTok la venta empieza en los comentarios. Qué herramientas los contestan hoy, cuáles todavía no, y buenas prácticas para no tener problemas con la plataforma.",
+   "lead": "En TikTok, la pregunta «¿cuánto cuesta?» casi nunca llega por DM. Llega en los comentarios de tu video, frente a todos, y se pierde entre cientos.",
+   "body": """
+<h2>La venta en TikTok empieza en los comentarios</h2>
+<p>Cuando un video pega, los comentarios se llenan de preguntas: precio, tallas, envíos, dónde comprar. Cada pregunta sin contestar es una venta que se enfría, y también una señal para quien lee después de que nadie atiende.</p>
+<h2>Qué hacen las herramientas hoy</h2>
+<p>ManyChat ya trabaja con mensajes directos de TikTok. En su centro de ayuda, los disparadores desde comentarios («Comment-to-Message Triggers») siguen en la lista de <i>coming soon</i>, consultado el 17 de diciembre de 2026.</p>
+<p>neuri.bots ya contesta <b>comentarios de TikTok</b>, además de Instagram, Facebook y WhatsApp. Los DMs de TikTok vienen pronto. Contesta con la información de tu hoja, así que la respuesta al «¿cuánto?» sale con tu precio real.</p>
+<h2>Buenas prácticas para no arriesgar tu cuenta</h2>
+<ol><li><b>Contesta lo que preguntaron.</b> Una respuesta útil y corta vale más que un texto de venta pegado en cada comentario.</li>
+<li><b>No repitas el mismo texto.</b> Respuestas idénticas en cientos de comentarios parecen spam.</li>
+<li><b>Cuidado con los links.</b> No llenes los comentarios de enlaces; lleva la plática a donde tu cliente pueda comprar con calma.</li>
+<li><b>No mandes DMs en frío.</b> Escribe primero solo a quien te escribió o te comentó.</li>
+<li><b>Ten un botón de pausa.</b> Si algo se ve raro, poder pausar el canal en un toque te protege.</li></ol>
+<p>neuri.bots se conecta por las vías oficiales de cada plataforma, se pausa con un toque y te pasa a ti lo que no sabe contestar. Las reglas de TikTok cambian; revisa sus Normas de la comunidad antes de automatizar cualquier cosa.</p>
+"""},
+  "en": {
+   "title": "How to auto-reply to TikTok comments without putting your account at risk",
+   "seo": "How to auto-reply to TikTok comments safely",
+   "desc": "On TikTok, the sale starts in the comments. Which tools answer them today, which don't yet, and good practices to stay out of trouble with the platform.",
+   "lead": "On TikTok, “how much?” rarely arrives by DM. It shows up in your video's comments, in front of everyone, and gets lost among hundreds.",
+   "body": """
+<h2>On TikTok, the sale starts in the comments</h2>
+<p>When a video takes off, the comments fill with questions: price, sizes, shipping, where to buy. Every unanswered question is a sale cooling off, and a signal to everyone reading later that nobody is home.</p>
+<h2>What the tools do today</h2>
+<p>ManyChat already works with TikTok direct messages. In its help center, comment triggers (“Comment-to-Message Triggers”) are still listed as <i>coming soon</i>, as checked on December 17, 2026.</p>
+<p>neuri.bots already answers <b>TikTok comments</b>, plus Instagram, Facebook and WhatsApp. TikTok DMs are coming soon. It answers from your sheet, so the reply to “how much?” carries your real price.</p>
+<h2>Good practices to keep your account safe</h2>
+<ol><li><b>Answer what they asked.</b> A short, useful reply beats a sales pitch pasted under every comment.</li>
+<li><b>Don't repeat the same text.</b> Identical replies on hundreds of comments look like spam.</li>
+<li><b>Go easy on links.</b> Don't flood comments with links; move the conversation to where your customer can buy calmly.</li>
+<li><b>No cold DMs.</b> Only message people who wrote or commented first.</li>
+<li><b>Keep a pause button.</b> If something looks off, pausing the channel in one tap protects you.</li></ol>
+<p>neuri.bots connects through each platform's official channels, pauses with one tap and hands you whatever it can't answer. TikTok's rules change; check its Community Guidelines before automating anything.</p>
+"""}},
+]
+
+# Redes de neuri.bots (las mismas que el sameAs del sitio + TikTok). Cuando una pieza ya está publicada, el artículo
+# lleva "posts": {"Instagram": url, ...} y el link va directo al post; si no, al perfil.
+REDES = [("Instagram", "https://www.instagram.com/neuri.tech"), ("TikTok", "https://www.tiktok.com/@neuri.bots"),
+         ("Facebook", "https://www.facebook.com/neuri.tech")]
+MEDIA = "/sigue-disponible/newsroom/media/"
+# Iconos de redes (trazos de simple-icons 13, CC0). Van junto al título del índice y en el pie de todo el Newsroom.
+ICONOS = {
+    "Instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",
+    "TikTok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+    "Facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",
+}
+
+
+def redes_iconos(lang, cls="", a=None):
+    """Iconos de redes. Con un artículo, cada icono lleva al post de ese tema; sin post publicado, al perfil."""
+    posts = (a or {}).get("posts", {})
+    sig = "Síguenos en" if lang == "es" else "Follow us on"
+    ver = "Ver este tema en" if lang == "es" else "See this topic on"
+    return (f'<div class="nr-soc{cls}">' + "".join(
+        f'<a href="{posts.get(n, u)}" rel="noopener" aria-label="{ver if n in posts else sig} {n}" title="{ver if n in posts else sig} {n}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'
+        f'<path fill="currentColor" d="{ICONOS[n]}"/></svg></a>' for n, u in REDES) + "</div>")
+
+
+# Compartir el artículo (no confundir con «síguenos»): cada botón lleva el link de ESTE artículo.
+COMP = {
+    "WhatsApp": ("https://wa.me/?text={tu}", "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"),
+    "Facebook": ("https://www.facebook.com/sharer/sharer.php?u={u}", ICONOS["Facebook"]),
+    "X": ("https://twitter.com/intent/tweet?text={t}&url={u}", "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"),
+}
+
+
+def compartir(a, lang):
+    q = lambda x: urllib.parse.quote(x, safe="")
+    url, tit = url_of(lang, a), html.unescape(a[lang]["title"])
+    h, en, cop, ok, mas = (("Comparte", "Compartir en", "Copiar link", "Link copiado", "Más opciones") if lang == "es"
+                           else ("Share", "Share on", "Copy link", "Link copied", "More options"))
+    links = "".join(
+        f'<a href="{E(u.format(u=q(url), t=q(tit), tu=q(tit + " " + url)))}" target="_blank" rel="noopener nofollow" aria-label="{en} {n}" title="{en} {n}">'
+        f'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="{d}"/></svg></a>' for n, (u, d) in COMP.items())
+    return (f'<div class="nr-share" role="group" aria-label="{h}" data-url="{url}" data-titulo="{E(tit)}"><b>{h}</b>{links}'
+            f'<button type="button" data-copiar data-ok="{ok}" hidden><span>{cop}</span></button>'
+            f'<button type="button" data-menu hidden><span>{mas}</span></button><i role="status"></i></div>\n')
+
+
+def redes_links(a, lang):
+    posts = a.get("posts", {})
+    ver = "Ver en" if lang == "es" else "See it on"
+    sig = "Síguenos en" if lang == "es" else "Follow us on"
+    return "".join(f'<a class="nr-red" href="{posts.get(n, u)}" rel="noopener">{ver if n in posts else sig} {n}</a>' for n, u in REDES)
+
+
+GUIAS = {"es": [("/sigue-disponible/vs-manychat/", "neuri.bots vs ManyChat", "Precio, canales y cómo se arma, lado a lado."),
+                 ("/sigue-disponible/alternativas-manychat/", "Alternativas a ManyChat en español", "Seis opciones con precios y para quién conviene cada una."),
+                 ("/novedades/", "Novedades de Neuri", "Lo que salió, con fecha.")],
+         "en": [("/en/still-available/vs-manychat/", "neuri.bots vs ManyChat", "Price, channels and setup, side by side."),
+                ("/en/still-available/manychat-alternatives/", "ManyChat alternatives", "Six options with prices and who each one fits."),
+                ("/en/whats-new/", "What's new at Neuri", "What shipped, with dates.")]}
+
+CSS = ("<style>"
+       ".nr-crumb{font-size:13px;color:var(--muted,#6A6F69);margin:0 0 18px}.nr-crumb a{color:inherit}"
+       ".nr-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted,#6A6F69);margin:6px 0 28px}"
+       ".nr-tag{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:500;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:3px 10px}"
+       ".nr-grid{display:grid;gap:14px;grid-template-columns:1fr;margin:8px 0 40px;padding:0;list-style:none}"
+       "@media(min-width:640px){.nr-grid{grid-template-columns:repeat(2,1fr)}.nr-grid .nr-first{grid-column:1/-1}}"
+       ".nr-card{position:relative;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;background:#fff;border:1px solid #E4E2DB;border-radius:18px;padding:22px;"
+       "transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}"
+       ".nr-card:hover{transform:translateY(-3px);box-shadow:0 40px 80px -60px rgba(5,8,13,.35)}"
+       ".nr-card h3{font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:500;margin:4px 0 0}"
+       ".nr-first h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em}"
+       ".nr-card h3 a{color:#05080D;text-decoration:none}.nr-card h3 a::after{content:'';position:absolute;inset:0;border-radius:18px}"
+       ".nr-card h3 a:focus-visible{outline:none}.nr-card:focus-within{outline:2px solid #0B5E3A;outline-offset:3px}"
+       ".nr-card p{margin:0;color:#3D423E}.nr-card .nr-meta{margin:auto 0 0}"
+       ".nr-list{list-style:none;padding:0;margin:8px 0 40px;border-top:1px solid #E4E2DB}"
+       ".nr-list li{border-bottom:1px solid #E4E2DB;padding:14px 0}.nr-list a{font-weight:500}.nr-list span{display:block;color:#6A6F69;font-size:14.5px}"
+       ".nr-tw{overflow-x:auto;max-width:100%}.nr-t{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse;margin:14px 0 8px;font-size:15px}.nr-t th,.nr-t td{overflow-wrap:anywhere;text-align:left;padding:10px 8px;border-bottom:1px solid #E4E2DB;vertical-align:top}"
+       ".nr-t thead th,.nr-t tr:first-child th{font-weight:500;color:#05080D}.nr-t td{font-variant-numeric:tabular-nums}"
+       ".nr-cta{background:#fff;border:1px solid #E4E2DB;border-radius:18px;padding:22px;margin:36px 0}"
+       ".nr-cta p{margin:.2em 0 .6em}.nr-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#05080D;color:#fff!important;text-decoration:none;font-weight:500;font-size:14px;margin-right:14px}"
+       ".nr-fuentes{font-size:13.5px;color:#6A6F69}"
+       ".nr-video{display:grid;gap:18px;grid-template-columns:1fr;align-items:center;background:#0B5E3A;color:#fff;border-radius:18px;padding:22px;margin:36px 0}"
+       "@media(min-width:640px){.nr-video{grid-template-columns:minmax(0,260px) 1fr}}"
+       ".nr-video video{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:14px;background:#084A2E;display:block}"
+       ".nb-wrap .nr-video h2{color:#fff;margin:0 0 6px}.nb-wrap .nr-video p{color:#DCEBE2;margin:0 0 14px}"
+       ".nr-reds{display:flex;flex-wrap:wrap;gap:10px}"
+       ".nr-red{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff!important;text-decoration:none;font-weight:500;font-size:14.5px}"
+       ".nr-red:hover{background:rgba(255,255,255,.12)}"
+       ".nr-reels{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}"
+       ".nr-reels a{display:block;text-decoration:none;color:#05080D;font-size:14px;font-weight:500;line-height:1.3}"
+       ".nr-reels img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block;margin-bottom:8px}"
+       ".nr-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin:18px 0 12px}.nb-wrap .nr-top h1{margin:0}"
+       ".nr-soc{display:flex;gap:10px}.nr-soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border-radius:999px;border:1px solid #D5D3CB;background:#fff;color:#05080D;text-decoration:none;transition:background .2s,color .2s}"
+       ".nr-soc a:hover{background:#0B5E3A;border-color:#0B5E3A;color:#fff}.nr-soc a:focus-visible{outline:2px solid #0B5E3A;outline-offset:3px}"
+       ".nb-foot .nr-soc a{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}.nb-foot .nr-soc a:hover{background:#fff;color:#05080D}.nb-foot .nr-soc a:focus-visible{outline-color:#fff}"
+       ".nr-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 28px}.nr-share b{font-weight:500;font-size:14.5px;margin-right:4px}"
+       ".nr-share a,.nr-share button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-width:44px;border-radius:999px;border:1px solid #D5D3CB;background:#fff;color:#05080D;font:500 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .25s,color .25s,border-color .25s}"
+       ".nr-share button{padding:0 18px}.nr-share [hidden]{display:none}.nr-share a:hover,.nr-share button:hover{background:#0B5E3A;border-color:#0B5E3A;color:#fff}"
+       ".nr-share a:focus-visible,.nr-share button:focus-visible{outline:2px solid #0B5E3A;outline-offset:3px}.nr-share i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+       "article+.nr-share{border-top:1px solid #E4E2DB;padding-top:22px;margin-top:32px}"
+       ".nr-band{background:#0B5E3A;border-radius:18px;padding:16px 18px;margin:0 0 40px}"
+       "@media(prefers-reduced-motion:reduce){.nr-card{transition:none}.nr-card:hover{transform:none}}"
+       "@media(max-width:560px){.nr-t{font-size:14px}.nr-t th,.nr-t td{padding:8px 4px}}"
+       # Pulido premium 18-dic: aire entre título, entrada y artículos; texto a medida de lectura.
+       ".nr-top{margin:10px 0 18px;gap:16px 24px}.nb-wrap .nr-top+.lead{max-width:46ch;margin-bottom:44px}"
+       ".nr-grid{gap:18px;margin:16px 0 64px}.nr-card{padding:26px;border-radius:20px}.nr-first .nr-card{padding:34px}"
+       ".nr-first h3{max-width:22ch;text-wrap:balance}.nr-card p{text-wrap:pretty}"
+       ".nb-wrap .nr-meta{margin:0 0 22px}.nb-wrap .nr-card .nr-meta{margin:auto 0 0;padding-top:8px}"
+       "article{font-size:18px;line-height:1.65}article>h2,article section>h2{font-size:26px!important;letter-spacing:-.025em!important;font-weight:500!important;margin:48px 0 14px!important}"
+       "article p,article li{color:#3D423E}article li{margin:0 0 10px}article li b,article li strong{font-weight:600;color:#05080D}"
+       ".nr-share{margin:0 0 40px}"
+       "@media(max-width:560px){.nr-card{padding:22px}.nr-first .nr-card{padding:24px}article{font-size:17px}article>h2,article section>h2{font-size:23px!important;margin-top:40px!important}}"
+       "</style>")
+
+T = {"es": {"news": "Newsroom", "h1": "Newsroom de neuri.bots", "seo": "Newsroom de neuri.bots: artículos y guías",
+            "lead": "Artículos sobre cómo vender por mensajes, qué hace neuri.bots y cómo se compara con otras herramientas. Con fuentes y fecha.",
+            "art": "Artículos", "guias": "Comparativas y guías", "min": "min de lectura", "pub": "Publicado el",
+            "fuentes": "Fuentes", "consult": "consultado el", "home": "neuri.bots", "feed": "Suscríbete por RSS",
+            "desc": "Artículos de neuri.bots: cómo vender por DMs de Instagram, Facebook, WhatsApp y TikTok, funciones y comparativas con ManyChat y otras herramientas."},
+     "en": {"news": "Newsroom", "h1": "neuri.bots Newsroom", "seo": "neuri.bots Newsroom: articles and guides",
+            "lead": "Articles on selling through messages, what neuri.bots does and how it compares with other tools. With sources and dates.",
+            "art": "Articles", "guias": "Comparisons and guides", "min": "min read", "pub": "Published",
+            "fuentes": "Sources", "consult": "checked", "home": "neuri.bots", "feed": "Subscribe via RSS",
+            "desc": "neuri.bots articles: how to sell through Instagram, Facebook, WhatsApp and TikTok DMs, features and comparisons with ManyChat and other tools."}}
+
+
+def head(lang, url, alt_url, title, desc, ld, kind="article", iso=None):
+    iso = iso or ISO
+    es_url, en_url = (url, alt_url) if lang == "es" else (alt_url, url)
+    og = f'https://neuri.tech/assets/og/{bc.OG[("bots", lang)]}.png'
+    robots = '<meta name="robots" content="noindex">\n' if PREVIA else ""
+    feed = "https://neuri.tech/" + BASE[lang] + "feed.xml"
+    return (f'<!doctype html>\n<html lang="{lang}" data-brand="bots">\n<head>\n'
+            f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)}</title>'
+            f'<meta name="description" content="{E(desc)}">\n{robots}<link rel="canonical" href="{url}">\n'
+            f'<link rel="alternate" hreflang="en-US" href="{en_url}">\n<link rel="alternate" hreflang="es-US" href="{es_url}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{en_url}">\n'
+            f'<link rel="alternate" type="application/atom+xml" title="{T[lang]["h1"]}" href="{feed}">\n'
+            f'<meta property="og:type" content="{kind}"><meta property="og:site_name" content="Neuri"><meta property="og:locale" content="{"es_US" if lang == "es" else "en_US"}">\n'
+            f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}">\n'
+            + (f'<meta property="article:published_time" content="{iso}">\n' if kind == "article" else "")
+            + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+            '<script src="/assets/analytics.js" defer></script>\n</head>\n<body>\n')
+
+
+def write(rel, lang, alt_rel, h, content, iso=None, art=None):
+    iso = iso or ISO
+    f = R / rel / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(h + "<main>\n<!--contenido-->\n" + CSS + "\n" + content + "<!--/contenido-->\n</main>\n"
+                 f'<footer><span data-actualizado>{"Actualizado el" if lang == "es" else "Updated"} '
+                 f'<time datetime="{iso}">{fecha(iso, lang)}</time></span></footer>\n</body>\n</html>\n', encoding="utf-8")
+    bc.build(rel, ("bots", lang, "/" + alt_rel, "doc"))
+    # Redes en el pie, solo en el Newsroom (el pie común vive en brand-chrome.py).
+    p = f.read_text(encoding="utf-8")
+    pie = '</nav><p class="nb-foot-legal">'
+    assert p.count(pie) == 1, rel
+    f.write_text(p.replace(pie, "</nav>" + redes_iconos(lang, a=art) + pie[6:]), encoding="utf-8")
+
+
+def crumbs(lang, items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def url_of(lang, a=None):
+    return "https://neuri.tech/" + BASE[lang] + (a["slug"][lang] if a else "")
+
+
+def build_article(a, lang):
+    other = "en" if lang == "es" else "es"
+    c, t = a[lang], T[lang]
+    iso = a.get("iso", ISO)
+    url, alt = url_of(lang, a), url_of(other, a)
+    land = F_NB[lang][0]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": c["title"], "description": c["desc"], "url": url, "mainEntityOfPage": url,
+         "inLanguage": lang, "datePublished": iso, "dateModified": iso, "author": ORG, "publisher": ORG,
+         "image": f'https://neuri.tech/assets/og/{bc.OG[("bots", lang)]}.png',
+         "isPartOf": {"@type": "CollectionPage", "url": url_of(lang), "name": t["h1"]},
+         "about": [{"@type": "SoftwareApplication", "name": n, "applicationCategory": "BusinessApplication"} for n in a["about"] if n != "TikTok"],
+         "citation": [u for u, _ in a["fuentes"]]},
+        crumbs(lang, [(t["home"], land), (t["news"], url_of(lang)), (c["title"], url)])]}
+    vid = ""
+    if a.get("reel"):
+        ld["@graph"].append({"@type": "VideoObject", "name": c["title"], "description": c["desc"], "uploadDate": iso, "duration": "PT15S",
+                             "inLanguage": "es", "thumbnailUrl": f"https://neuri.tech{MEDIA}{a['reel']}.jpg",
+                             "contentUrl": f"https://neuri.tech{MEDIA}{a['reel']}.mp4", "publisher": ORG})
+        h2, p = (("Este artículo en 15 segundos", "Míralo y compártelo. Publicamos uno nuevo cada día en nuestras redes.") if lang == "es"
+                 else ("This article in 15 seconds", "Watch and share it (in Spanish). We post a new one every day on our socials."))
+        vid = (f'<div class="nr-video"><video src="{MEDIA}{a["reel"]}.mp4" poster="{MEDIA}{a["reel"]}.jpg" controls playsinline preload="none" '
+               f'aria-label="{E(c["title"])}"></video><div><h2>{h2}</h2><p>{p}</p><div class="nr-reds">{redes_links(a, lang)}</div></div></div>\n')
+    fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {fecha(iso, lang)}</li>' for u, n in a["fuentes"])
+    fuentes += f'<li><a href="{F_NB[lang][0]}">{F_NB[lang][1]}</a> — {t["consult"]} {fecha(iso, lang)}</li>'
+    content = (f'<p class="nr-crumb"><a href="/{BASE[lang]}">{t["news"]}</a> / {a["tema"][lang]}</p>\n'
+               f'<h1>{c["title"]}</h1>\n<p class="lead">{c["lead"]}</p>\n'
+               f'<p class="nr-meta"><span class="nr-tag">{a["tema"][lang]}</span><span>{t["pub"]} <time datetime="{iso}">{fecha(iso, lang)}</time></span>'
+               f'<span>{a["min"]} {t["min"]}</span><span>Neuri</span></p>\n{compartir(a, lang)}'
+               f'<article>{c["body"]}</article>\n{compartir(a, lang)}{vid}{CTA[lang]}\n'
+               f'<section><h2>{t["fuentes"]}</h2><ul class="nr-fuentes">{fuentes}</ul></section>\n<script src="/assets/compartir.js" defer></script>\n')
+    write(BASE[lang] + a["slug"][lang], lang, BASE[other] + a["slug"][other],
+          head(lang, url, alt, c.get("seo", c["title"]) + " · neuri.bots", c["desc"], ld, iso=iso), content, iso=iso, art=a)
+
+
+def build_index(lang):
+    other = "en" if lang == "es" else "es"
+    t = T[lang]
+    url = url_of(lang)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": t["h1"], "description": t["desc"], "url": url, "inLanguage": lang,
+         "publisher": ORG, "dateModified": ISO,
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": url_of(lang, a), "name": a[lang]["title"]} for i, a in enumerate(ART)]}},
+        crumbs(lang, [(t["home"], F_NB[lang][0]), (t["news"], url)])]}
+    cards = "".join(
+        f'<li class="nr-card{" nr-first" if i == 0 else ""}"><span class="nr-tag">{a["tema"][lang]}</span>'
+        f'<h3><a href="/{BASE[lang]}{a["slug"][lang]}">{a[lang]["title"]}</a></h3><p>{a[lang]["desc"]}</p>'
+        f'<p class="nr-meta"><time datetime="{a.get("iso", ISO)}">{fecha(a.get("iso", ISO), lang)}</time><span>{a["min"]} {t["min"]}</span></p></li>'
+        for i, a in enumerate(ART))
+    guias = "".join(f'<li><a href="{h}">{n}</a><span>{d}</span></li>' for h, n, d in GUIAS[lang])
+    reels = "".join(f'<li><a href="/{BASE[lang]}{a["slug"][lang]}"><img src="{MEDIA}{a["reel"]}.jpg" alt="" loading="lazy">{a[lang]["title"]}</a></li>'
+                    for a in ART if a.get("reel"))
+    redes_h = "En video" if lang == "es" else "On video"
+    band = (f'<h2>{redes_h}</h2>\n<ul class="nr-reels">{reels}</ul>\n<div class="nr-band"><div class="nr-reds">'
+            + "".join(f'<a class="nr-red" href="{u}" rel="noopener">{"Síguenos en" if lang == "es" else "Follow us on"} {n}</a>' for n, u in REDES)
+            + '</div></div>\n') if reels else ""
+    content = (f'<div class="nr-top"><h1>{t["h1"]}</h1>{redes_iconos(lang)}</div>\n<p class="lead">{t["lead"]}</p>\n'
+               f'<h2>{t["art"]}</h2>\n<ul class="nr-grid">{cards}</ul>\n{band}'
+               f'<h2>{t["guias"]}</h2>\n<ul class="nr-list">{guias}</ul>\n'
+               f'<p class="nr-fuentes"><a href="/{BASE[lang]}feed.xml">{t["feed"]}</a></p>\n{CTA[lang]}\n')
+    write(BASE[lang], lang, BASE[other], head(lang, url, url_of(other), t["seo"], t["desc"], ld, "website"), content)
+
+
+def build_feed(lang):
+    t = T[lang]
+    entries = "".join(
+        f'<entry><title>{E(a[lang]["title"])}</title><link href="{url_of(lang, a)}"/><id>{url_of(lang, a)}</id>'
+        f'<published>{a.get("iso", ISO)}T12:00:00Z</published><updated>{a.get("iso", ISO)}T12:00:00Z</updated><summary>{E(a[lang]["desc"])}</summary></entry>\n'
+        for a in ART)
+    (R / BASE[lang] / "feed.xml").write_text(
+        f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">\n'
+        f'<title>{t["h1"]}</title><link href="{url_of(lang)}"/><link rel="self" href="{url_of(lang)}feed.xml"/>'
+        f'<id>{url_of(lang)}</id><updated>{ISO}T12:00:00Z</updated><author><name>Neuri LLC</name></author>\n{entries}</feed>\n',
+        encoding="utf-8")
+
+
+if __name__ == "__main__":
+    ISO = max([ISO] + [a["iso"] for a in ART if "iso" in a])
+    for lang in ("es", "en"):
+        for a in ART:
+            build_article(a, lang)
+        build_index(lang)
+        build_feed(lang)

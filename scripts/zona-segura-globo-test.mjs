@@ -110,9 +110,9 @@ for (const ruta of PAGINAS)
   }
 // Con el aviso de consentimiento abierto (visita nueva, sin respuesta): el globo nunca queda encima del aviso
 // ni de sus botones «Aceptar» / «Rechazar», en ninguna parada.
-// Solo a 390: a 1280 el aviso va centrado (máx. 560 px) y el globo a la derecha, no pueden cruzarse.
+// A 390 y a 1280: desde el 15-dic el aviso es una barra ancha y abajo sí podría cruzarse con el globo.
 for (const ruta of ["/es/", "/sigue-disponible/", "/en/still-available/", "/bazar/"])
-  for (const [w, h] of [[390, 844]]) {
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) =>
@@ -123,6 +123,7 @@ for (const ruta of ["/es/", "/sigue-disponible/", "/en/still-available/", "/baza
     await page.goto(base + ruta, { waitUntil: "load" });
     await page.waitForTimeout(1900);
     const largo = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    if (w < 700 && /sigue-disponible|still-available/.test(ruta)) { await page.evaluate(() => scrollTo(0, 300)); await page.waitForTimeout(500); } // bots-movil-super-clean-1216: sale al bajar
     if (!(await page.locator(".nc-bar.on").isVisible())) { f.push(`${ruta} ${w}: no salió el aviso de consentimiento`); await ctx.close(); continue; }
     const paso = Math.max(400, Math.floor(largo / 6));
     for (let y = 0; y <= largo + paso; y += paso) {

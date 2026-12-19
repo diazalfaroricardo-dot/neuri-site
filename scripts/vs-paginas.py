@@ -88,8 +88,8 @@ PAGINAS = [
      ("Qué está listo hoy", "Alta abierta. Ya contesta en Instagram, Facebook Messenger y WhatsApp con la API oficial de Meta", "Funcionando; dice ser Official Meta Business Partner"),
      ("Precio al mes", "US$49 · 69", "Gratis hasta 25 contactos; US$17 · 39 · 99 · 199 (menos si pagas el año). Dice que el precio final depende del país de facturación"),
      ("Cobro por contactos", "No: precio fijo, sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta)", "Cada plan trae un tope de contactos activos al mes (de 25 a 25,000); arriba del tope cobra por cada contacto extra"),
-     ("Canales", "Instagram, Messenger y WhatsApp; TikTok y SMS, pronto", "Instagram, Messenger, WhatsApp, TikTok, Telegram, SMS y correo"),
-     ("Cómo se arma", "Contesta con la información de tu hoja: piezas, precios, entregas y pagos. El alta toma 3 minutos", "Armas tus automatizaciones con su editor y plantillas; su IA (Manychat AI) viene desde el plan Pro"),
+     ("Canales", "Instagram, Messenger, WhatsApp y comentarios de TikTok; DMs de TikTok y SMS, pronto", "Instagram, Messenger, WhatsApp, TikTok, Telegram, SMS y correo"),
+     ("Cómo se arma", "Contesta con la información de tu hoja: piezas, precios, entregas y pagos. Ves cómo contesta antes de poner tu tarjeta", "Armas tus automatizaciones con su editor y plantillas; su IA (Manychat AI) viene desde el plan Pro"),
      ("Español", "Sí", "Sí, tiene sitio en español"),
      ("Precio fijo", "Sí, el mismo cada mes, sin contar contactos", "Sube según tus contactos"),
      ("Prueba gratis", "7 días, sin tarjeta, para los primeros 10 negocios", "Plan gratis, y 14 días gratis de Essential o Pro"),
@@ -98,7 +98,7 @@ PAGINAS = [
     pick_us=("Elige neuri.bots si…", "Vendes por Instagram, quieres un precio fijo al mes sin contar contactos y prefieres que conteste desde tu hoja en vez de armar flujos."),
     pick_them=("Elige ManyChat si…", "Necesitas DMs de TikTok, SMS o correo hoy, o quieres armar tus propios flujos. Si tienes pocos contactos al mes, su plan gratis puede bastarte."),
     h2b="Prueba neuri.bots",
-    cta="Date de alta en 3 minutos y conecta tu Instagram, Facebook o WhatsApp desde Mi asistente.", cta_link="Quiero mi asistente", cta_href="/sigue-disponible/#alta",
+    cta="Date de alta y conecta tu Instagram, Facebook o WhatsApp desde Mi asistente.", cta_link="Quiero mi asistente", cta_href="/sigue-disponible/#alta",
     more="Ver cómo funciona", more_href="/sigue-disponible/#como-funciona"),
    "en": dict(
     title="neuri.bots vs ManyChat: Instagram DM bot for sellers",
@@ -110,8 +110,8 @@ PAGINAS = [
      ("What works today", "Sign-up is open. It already replies on Instagram, Facebook Messenger and WhatsApp through Meta’s official API", "Live; says it is an Official Meta Business Partner"),
      ("Monthly price", "US$49 · 69", "Free up to 25 contacts; US$17 · 39 · 99 · 199 (less if billed yearly). Says the final price depends on your billing country"),
      ("Billing by contacts", "No: flat price, no charge per contact or per message (up to 1,000 messages a day per account)", "Each plan has a monthly active-contact limit (25 to 25,000); above it, it charges for each extra contact"),
-     ("Channels", "Instagram, Messenger and WhatsApp; TikTok and SMS soon", "Instagram, Messenger, WhatsApp, TikTok, Telegram, SMS and email"),
-     ("Setup", "Answers from your sheet: items, prices, delivery and payment. Sign-up takes 3 minutes", "You build automations with its builder and templates; its AI (Manychat AI) starts on the Pro plan"),
+     ("Channels", "Instagram, Messenger, WhatsApp and TikTok comments; TikTok DMs and SMS soon", "Instagram, Messenger, WhatsApp, TikTok, Telegram, SMS and email"),
+     ("Setup", "Answers from your sheet: items, prices, delivery and payment. You see how it replies before you add your card", "You build automations with its builder and templates; its AI (Manychat AI) starts on the Pro plan"),
      ("Spanish", "Yes", "Yes, it has a Spanish site"),
      ("Flat price", "Yes, the same every month, no contact count", "Goes up with your contacts"),
      ("Free trial", "7 days, no card, for the first 10 businesses", "Free plan, plus 14 days free on Essential or Pro"),
@@ -120,7 +120,7 @@ PAGINAS = [
     pick_us=("Choose neuri.bots if…", "You sell on Instagram, want a flat price without counting contacts, and would rather it answer from your sheet than build flows."),
     pick_them=("Choose ManyChat if…", "You need TikTok DMs, SMS or email today, or want to build your own flows. With few contacts a month, its free plan may be enough."),
     h2b="Try neuri.bots",
-    cta="Sign up in 3 minutes and connect your Instagram, Facebook or WhatsApp from My assistant.", cta_link="Get my assistant", cta_href="/en/still-available/#signup",
+    cta="Sign up and connect your Instagram, Facebook or WhatsApp from My assistant.", cta_link="Get my assistant", cta_href="/en/still-available/#signup",
     more="See how it works", more_href="/en/still-available/#como-funciona"),
   }),
  dict(
@@ -200,8 +200,8 @@ def page(p, lang):
           "publisher": {"@type": "Organization", "name": "Neuri LLC", "url": "https://neuri.tech/"},
           "about": [{"@type": "SoftwareApplication", "name": p["us"], "applicationCategory": "BusinessApplication"},
                     {"@type": "SoftwareApplication", "name": p["them"], "applicationCategory": "BusinessApplication", "url": p["them_url"]}]}
-    # premium-arreglo-bazar-1126: en bazar, a ≤560px la tabla pasa a tarjetas por fila (CMP_CSS va dentro del contenido: brand-chrome.py quita los <style> del head).
-    cmp = p["brand"] == "bazar"
+    # premium-arreglo-bazar-1126: en bazar (y en bots desde el 16-dic), a ≤560px la tabla pasa a tarjetas por fila (CMP_CSS va dentro del contenido: brand-chrome.py quita los <style> del head).
+    cmp = p["brand"] in ("bazar", "bots")
     if cmp:
         rows = "".join(f'<tr role="row"><th role="rowheader" scope="row">{a}</th><td role="cell" data-label="{p["us"]}"><b>{b}</b></td>'
                        f'<td role="cell" data-label="{p["them"]}">{c}</td></tr>' for a, b, c in t["rows"])

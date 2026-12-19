@@ -25,6 +25,8 @@ for (const path of ["/sigue-disponible/", "/en/still-available/"]) {
   for (const width of [390, 1280]) {
     const p = await b.newPage({ viewport: { width, height: 844 } });
     await p.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
+    // bots-movil-super-clean-1216: en celular la calculadora va cerrada y se abre al llegar a su link (#calculadora).
+    if (width < 760) { await p.waitForLoadState("load"); await p.evaluate(() => { location.hash = "#calculadora"; }); await p.waitForTimeout(500); }
     const m = await p.evaluate(() => ({
       rango: document.getElementById("lc-msgs").getBoundingClientRect().height,
       logo: document.querySelector("a.logo").getBoundingClientRect().height,

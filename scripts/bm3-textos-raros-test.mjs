@@ -39,10 +39,13 @@ for (const w of [390, 1280]) {
       await page.goto(base + path, { waitUntil: "load", timeout: 30000 });
       await page.waitForTimeout(800);
       const loc = page.locator("input:is([type=text],[type=search],:not([type])), textarea");
-      const total = await loc.count();
+      // bots-movil-super-clean-1216: el demo se dibuja al acercarse y recorre los índices; se llena cada campo por su elemento.
+      await page.evaluate(() => dispatchEvent(new Event("pointerdown"))); // el primer toque dibuja el demo y las preguntas
+      await page.waitForTimeout(1200);
+      const lista = await loc.elementHandles();
       let llenos = 0;
-      for (let i = 0; i < total; i++) {
-        const el = loc.nth(i);
+      for (let i = 0; i < lista.length; i++) {
+        const el = lista[i];
         if (!(await el.isVisible()) || !(await el.isEditable())) continue;
         await el.fill(RARO, { timeout: 3000 });
         await el.dispatchEvent("change");

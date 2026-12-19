@@ -619,6 +619,8 @@ em.ok{background:var(--menta-cl);color:var(--verde)} em.ap{background:var(--amba
 .skip:focus{left:16px}
 .fin-q{color:#C5D2CB;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px;max-width:100%;overflow-wrap:anywhere}
 footer a{min-height:44px;display:inline-flex;align-items:center}
+/* 16-dic-2026: a 320 px el menú se cortaba (el encabezado pedía 357 px). */
+@media (max-width:374px){.hdr .wrap{gap:6px}.hdr .logo{font-size:19px;gap:7px}.hdr .logo i{width:30px;height:30px}.hdr .nav{gap:0}.hdr .nav a{padding:10px 8px;font-size:15px}}
 /* N30 (vistas 30-oct): pie de neuri.bots en tres bloques (marca + contacto, productos, legal), sin «·» sueltos.
    Línea menta que se dibuja, halo suave y subrayado en hover; todo quieto con «reducir movimiento».
    En celular reserva 86 px abajo para la barra fija «Quiero mi asistente» y el globo del vendedor. */

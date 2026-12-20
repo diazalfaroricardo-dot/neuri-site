@@ -307,6 +307,37 @@ OUT["f-img"] = [page("g", '<div style="margin-top:64px"><h2 style="font-size:92p
                      f'<div class="obj" style="left:110px;top:540px;transform:rotate(-2deg)">{ticket()}</div>',
                      src="Ejemplo con datos y números inventados.")]
 
+# ── G. Armar el asistente con tu IA (20-dic, artículo bot-instagram-con-ia) ────────────────────────
+def hoja(rows, w=912):
+    ls = "".join(f'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:30px 0;border-top:2px solid #E1E3DC">'
+                 f'<span style="font:500 46px Geist;letter-spacing:-.02em">{a}</span><span style="font:600 50px Geist;letter-spacing:-.03em;color:#0B5E3A">{b}</span></div>' for a, b in rows)
+    return f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:18px 54px 24px">{ls}</div>'.replace("border-top:2px solid #E1E3DC", "", 1)
+
+
+OUT["g-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:116px">Antes de poner un bot, junta estas 3 cosas.</h1></div>'
+              + bb("Sigue disponible la mesa?", "in", 800, 54, "left:84px;top:730px")
+              + bb("Cuánto? Y dónde entregas?", "in", 800, 54, "left:84px;top:930px"), 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. Una hoja con tus precios.</h2><p class="sub">Lo que no esté ahí, te lo pasa a ti.</p></div>'
+              '<div class="obj" style="left:84px;top:590px">' + hoja([("Mesa de centro", "US$95"), ("Ropero blanco", "US$180"), ("Espejo dorado", "US$70")]) + '</div>',
+         2, 5, "Ejemplo con números inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. Horario, entrega <span class="mint">y cómo cobras.</span></h2></div>'
+              + bb("entregas? cómo te pago?", "in", 760, 54, "left:84px;top:520px")
+              + bb("Entrego los sábados en Phoenix. Me pagas en efectivo o con tarjeta.", "out", 840, 62, "right:84px;top:745px", "#8FE0B4"), 3, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. Las 5 preguntas que más te hacen.</h2><p class="sub">Con la respuesta que tú darías.</p></div>'
+              '<div class="obj" style="left:84px;top:570px">' + hoja([("¿Sigue disponible?", ""), ("¿Cuánto es lo menos?", ""), ("¿Dónde entregas?", ""), ("¿Me lo apartas?", ""), ("¿Hacen envíos?", "")]) + '</div>',
+         4, 5, "Preguntas de ejemplo."),
+    page("g", '<div style="margin-top:110px;max-width:500px"><h1 style="font-size:88px">Ármalo platicando con tu IA.</h1>'
+              '<p class="sub" style="max-width:430px">neuri.bots contesta con los precios de tu hoja. Nada se prende sin tu sí.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Cómo funciona", "Dos formas de usar tu IA para contestar mensajes")}</div>', 5, 5),
+]
+OUT["g-img"] = [page("g", '<div style="margin-top:64px"><h2 style="font-size:92px">Pégale esto a tu IA antes de que conteste.</h2></div>'
+                     '<div class="obj" style="left:84px;top:545px;width:912px"><div style="background:#fff;color:#05080D;border-radius:48px;padding:56px 58px;font:400 47px/1.34 Geist;letter-spacing:-.015em">'
+                     'Ayúdame a contestar los mensajes de mi negocio: <b style="color:#0B5E3A">[qué vendes]</b>. Usa solo esta lista de precios, entregas y horario: <b style="color:#0B5E3A">[pégala aquí]</b>. Contesta corto y en el idioma del cliente. '
+                     '<span style="background:#CFF0DD;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 8px">Si te falta un dato, dime cuál es y no lo inventes.</span></div></div>',
+                     src="Cambia lo verde por lo tuyo. Guárdalo para después.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

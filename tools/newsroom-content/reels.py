@@ -306,6 +306,49 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
 """, [("click-soft", 0.78, 0.6), ("click-soft", 1.38, 0.6), ("click-soft", 1.98, 0.6), ("click-soft", 2.58, 0.6), ("whoosh-short", 4.05, 0.7),
       ("pop", 6.2, 0.8), ("whoosh", 7.45, 0.6), ("click-soft", 8.15, 0.7), ("pop", 9.1, 0.8), ("pop", 10.08, 0.5), ("whoosh-short", 11.95, 0.6)])
 
+# ── G: armar el asistente con tu IA (20-dic) ───────────────────────────────
+def btn(id_, txt):
+    return f'<div id="{id_}" style="background:#05080D;color:#fff;font:600 42px Geist;padding:26px 44px;border-radius:999px">{txt}</div>'
+
+
+REELS["g-ia"] = doc("Tu IA escribe, ¿y quién pega?", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="3.9" data-track-index="2" style="top:390px;font-size:112px"><div id="hk">Tu IA escribe la respuesta. <span style="color:#8FE0B4">¿Y quién la pega?</span></div></div>
+<div id="b0" class="clip" data-start="0" data-duration="3.9" data-track-index="3" style="left:90px;top:850px">{bub("b0in", "sigue disponible la mesa?", "in", 780, 54)}</div>
+<div id="p0" class="clip" data-start="0" data-duration="3.9" data-track-index="4" style="left:330px;top:1015px"><div id="p0in" style="display:flex;gap:20px">{btn("k1", "Copiar")}{btn("k2", "Pegar")}</div></div>
+<div id="b1" class="clip" data-start="1.3" data-duration="2.6" data-track-index="5" style="left:90px;top:1160px">{bub("b1in", "cuánto por el ropero?", "in", 640, 54)}</div>
+<div id="p1" class="clip" data-start="1.8" data-duration="2.1" data-track-index="6" style="left:330px;top:1325px"><div id="p1in" style="display:flex;gap:20px">{btn("k3", "Copiar")}{btn("k4", "Pegar")}</div></div>
+<div id="t1" class="clip hook" data-start="3.9" data-duration="4.0" data-track-index="2" style="top:390px;font-size:104px"><div id="t1in">Mejor pídele que te arme un asistente.</div></div>
+<div id="c1" class="clip" data-start="4.2" data-duration="3.7" data-track-index="3" style="left:130px;top:800px">{bub("c1in", "Da de alta mi tienda: vendo muebles usados en Phoenix y entrego los sábados.", "out", 830, 54)}</div>
+<div id="c2" class="clip" data-start="5.5" data-duration="2.4" data-track-index="4" style="left:90px;top:1140px">{bub("c2in", "Listo. ¿Lo prendo?", "in", 560, 54)}</div>
+<div id="c3" class="clip" data-start="6.4" data-duration="1.5" data-track-index="5" style="left:780px;top:1310px">{bub("c3in", "Sí", "out", 180, 54)}</div>
+<div id="t2" class="clip hook" data-start="7.9" data-duration="4.1" data-track-index="2" style="top:390px;font-size:100px"><div id="t2in">neuri.bots contesta <span style="color:#8FE0B4">desde tu cuenta.</span></div></div>
+<div id="d1" class="clip" data-start="8.1" data-duration="3.9" data-track-index="3" style="left:90px;top:700px">{bub("d1in", "sigue disponible la mesa? cuánto?", "in", 760, 56)}</div>
+<div id="d2" class="clip" data-start="8.6" data-duration="3.4" data-track-index="4" style="left:140px;top:960px">{bub("d2in", "¡Sí! La mesa de centro cuesta US$95 y entrego los sábados.", "out", 820, 60)}</div>
+<div id="d3" class="clip" data-start="10.1" data-duration="1.9" data-track-index="5" style="left:400px;top:1300px"><div id="d3in" style="background:#fff;color:#0B5E3A;font:600 40px Geist;padding:24px 40px;border-radius:999px">Con el precio de tu hoja</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:300px;font-size:30px;opacity:.85">Ejemplo de conversación, números inventados</div>
+{end_card("Ármalo platicando con tu IA.", "Dos formas de usarla para contestar mensajes.", 12.0)}
+""", """
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:3.5,ease:"none"},0);
+const tap=(s,t)=>{tl.to(s,{scale:.9,backgroundColor:"#8FE0B4",color:"#05080D",duration:.1,ease:"power2.out"},t);tl.to(s,{scale:1,duration:.16,ease:"power2.out"},t+.11);};
+tap("#k1",.45);tap("#k2",.9);
+tl.fromTo("#b1in",{opacity:0,y:40},{opacity:1,y:0,duration:.32,ease:"power3.out"},1.35);
+tl.fromTo("#p1in",{opacity:0,y:30},{opacity:1,y:0,duration:.3,ease:"power3.out"},1.85);
+tap("#k3",2.4);tap("#k4",2.85);
+tl.to(["#hk","#b0in","#p0in","#b1in","#p1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.62);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},3.95);
+tl.fromTo("#c1in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},4.25);
+tl.fromTo("#c2in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},5.55);
+tl.fromTo("#c3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.3,ease:"power3.out"},6.45);
+tl.to(["#t1in","#c1in","#c2in","#c3in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.62);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},7.95);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.15);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.65);
+tl.fromTo("#d3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"power3.out"},10.15);
+tl.to(["#t2in","#d1in","#d2in","#d3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("click-soft", 0.45, 0.7), ("click-soft", 0.9, 0.7), ("pop", 1.4, 0.5), ("click-soft", 2.4, 0.7), ("click-soft", 2.85, 0.7), ("whoosh-short", 3.6, 0.7),
+      ("typing", 4.3, 0.3), ("pop", 5.6, 0.6), ("pop", 6.45, 0.8), ("whoosh", 7.55, 0.6), ("click-soft", 8.2, 0.7), ("pop", 8.7, 0.8), ("whoosh-short", 11.95, 0.6)])
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

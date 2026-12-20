@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "g", "slug": "bot-instagram-con-ia", "tema": "Cómo funciona", "reel": "g-ia", "piezas": True, "fb_sin_link": True,
+  "fecha": "Artículo del 20-dic. Carrusel: martes 22-dic, 7:23 pm. Imagen: miércoles 23-dic, 12:47 pm. Reel: jueves 24-dic, 12:47 pm.",
+  "title": "Antes de poner un bot, junta estas 3 cosas",
+  "ig": "Antes de poner un bot en tus mensajes, junta tres cosas: una hoja con tus precios, tu horario con entregas y formas de pago, y las 5 preguntas que más te hacen.\n\nCon eso listo, tu propia IA te ayuda a armar el asistente.\n\nLa guía está en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #negocioshispanos #emprendedoreshispanos",
+  "fb": "¿Vas a poner un bot en tus mensajes? Junta primero tres cosas: una hoja con tus precios, tu horario con entregas y formas de pago, y las 5 preguntas que más te hacen. Está en nuestro Newsroom (link en el perfil).",
+  "li": "Un asistente contesta tan bien como la información que le das. Antes de automatizar tus mensajes, junta la lista de precios, el horario con entregas y formas de pago, y las cinco preguntas que más recibes.",
+  "th": "¿Usas tu IA para contestar clientes? Hay dos formas: copiar y pegar, o pedirle que te arme un asistente.",
+  "img_ig": "Guarda este texto y pégaselo a tu IA antes de pedirle que conteste a un cliente.\n\nLa última frase es la que más te cuida: «Si te falta un dato, dime cuál es y no lo inventes.»\n\nY quita nombres, teléfonos y direcciones antes de pegar un mensaje.\n\nMás en nuestro Newsroom (link en el perfil).\n\n#inteligenciaartificial #atencionalcliente #pequeñosnegocios",
+  "img_fb": "Si tu IA te ayuda a contestar clientes, dile de dónde sacar los precios y qué hacer cuando le falte un dato. Aquí está el texto para copiar. Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "Tu IA escribe la respuesta en segundos. Luego copias, abres el chat y pegas. Una vez por cliente.\n\nTambién le puedes pedir que te arme el asistente: neuri.bots contesta desde tu cuenta con los precios de tu hoja, y nada se prende sin tu sí.\n\nCómo se hace, en nuestro Newsroom (link en el perfil).\n\n#negocioshispanos #ventaspordm #inteligenciaartificial",
+  "reel_fb": "Tu IA escribe la respuesta, pero alguien la tiene que pegar. También le puedes pedir que te arme un asistente que conteste desde tu cuenta con los precios de tu hoja. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "¿tu IA escribe y tú copias y pegas? (ejemplo de conversación)"},
  {"k": "f", "slug": "agendar-citas-por-instagram", "tema": "Uñas y barberías", "reel": "f-citas", "piezas": True,
   "fecha": "Artículo del 19-dic. Carrusel: domingo 20-dic, 12:47 pm. Reel: domingo 20-dic, 7:23 pm. Imagen: lunes 21-dic, 12:47 pm.",
   "title": "Decir «sí» no agenda la cita",
@@ -22,7 +34,7 @@ ART = [
   "reel_fb": "Seis mensajes y todavía sin cita. Ofrece tus horas libres desde la primera respuesta, o deja que neuri.bots lo haga mientras trabajas (la agenda viene en el plan Pro). La guía, con 7 mensajes para copiar:",
   "tt": "¿cuántos mensajes te toma agendar una cita? (ejemplo con datos inventados)"},
  {"k": "e", "slug": "mensajes-whatsapp-business", "tema": "Vender por DM", "reel": "e-mensajes", "piezas": True,
-  "fecha": "Artículo del 18-dic. Imagen: sábado 19-dic, 12:47 pm. Reel: sábado 19-dic, 7:23 pm. Carrusel: jueves 24-dic, 9:13 am.",
+  "fecha": "Artículo del 18-dic. Imagen: lunes 21-dic, 7:23 pm. Reel: martes 22-dic, 12:47 pm. Carrusel: jueves 24-dic, 9:13 am.",
   "title": "«En breve te atendemos» no es un precio",
   "ig": "«Gracias por escribirnos, en breve te atendemos.» Tu cliente preguntó un precio y se quedó igual.\n\nTu mensaje automático puede pedir la foto, la talla o el día. Y si ya cerraste, puede decir a qué hora contestas.\n\nDejamos 8 mensajes para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
   "fb": "«En breve te atendemos» no es un precio. Escribimos 8 mensajes para copiar: bienvenida, ausencia y las respuestas que más repites. Cámbiales el nombre, el horario y los precios, y listo.",
@@ -76,6 +88,8 @@ for a in ART:
                 ("Reel · Instagram", a["reel_ig"], perfil("reel")), ("Reel · Facebook", a["reel_fb"], utm(a["slug"], "facebook", f"{k}-reel")),
                 ("Reel · TikTok", a["tt"], "Sin link."),
                 ("LinkedIn", a["li"], utm(a["slug"], "linkedin", f"{k}-car")), ("Threads", a["th"], utm(a["slug"], "threads", f"{k}-car"))]
+    if a.get("fb_sin_link"):  # hasta el 31-dic-2026: la página ya usó sus 8 links del mes
+        caps = [(n, t, "Sin link hasta el 31-dic.") if "Facebook" in n else (n, t, l) for n, t, l in caps]
     if a.get("solo_reel"):  # una pieza por día (regla 9b): solo el reel, con utm_content = pieza
         caps = [(n.replace("Instagram (carrusel, imagen y reel)", "Instagram (reel)"), t,
                  l.replace("utm_content=post", "utm_content=" + a["reel"]).replace("utm_content=historia", "utm_content=" + a["reel"] + "-historia")) for n, t, l in caps]
@@ -145,7 +159,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

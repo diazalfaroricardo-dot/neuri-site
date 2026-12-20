@@ -123,7 +123,7 @@ C = {
   ),
 }
 NETWORKS = ["Instagram", "Facebook", "TikTok", "LinkedIn", "WhatsApp"]
-FAV = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Crect width=%2230%22 height=%2230%22 rx=%228%22 fill=%22%2315102A%22/%3E%3Ccircle cx=%2215%22 cy=%2215%22 r=%226%22 fill=%22%23FF5B45%22/%3E%3Ccircle cx=%2223%22 cy=%228%22 r=%222.4%22 fill=%22%236D5BFF%22/%3E%3C/svg%3E"
+FAV = "/assets/iconos/neuri.svg"
 
 
 def page(lang: str) -> str:
@@ -170,7 +170,7 @@ def page(lang: str) -> str:
 <meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(c['title'])}"><meta name="twitter:description" content="{e(c['desc'])}"><meta name="twitter:image" content="{og}">
 <meta name="theme-color" content="#15102A">
-<link rel="icon" href="{FAV}">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{FAV}" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script src="/assets/analytics.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

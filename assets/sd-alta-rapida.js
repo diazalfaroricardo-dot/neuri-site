@@ -30,10 +30,18 @@
     box.innerHTML = '<div class="ar-top">' + (paso > 1 ? '<button type="button" class="ar-back" id="ar-back" aria-label="' + L('Atrás', 'Back') + '">' + ic('M15 5l-7 7 7 7') + '</button>' : '') +
       '<b>' + (paso > 1 ? esc(s.negocio) : 'neuri.bots') + '</b><span class="ar-bar" role="img" aria-label="' + L('Paso ' + paso + ' de 3', 'Step ' + paso + ' of 3') + '">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= paso ? 'on' : '') + '"></i>'; }).join('') + '</span></div>' +
       '<h3 tabindex="-1">' + titulo + '</h3>' + cuerpo;
-    if ($('back')) $('back').onclick = function () { ir(paso - 1); };
+    if ($('back')) $('back').onclick = function () { if ((history.state || {}).ar === paso) history.back(); else ir(paso - 1, false, true); };
     if (foco) { box.querySelector('h3').focus({ preventScroll: true }); W.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   }
-  function ir(n, quieto) {
+  // bots-alta-directa-1219: el botón Atrás del teléfono regresa un paso; antes sacaba de la página y se perdía todo.
+  function marca(n, nueva) { try { history[nueva ? 'pushState' : 'replaceState']({ ar: n }, ''); } catch (e) { /* sigue */ } }
+  window.addEventListener('popstate', function (e) {
+    var n = (e.state || {}).ar || 1;
+    if (!box || n === paso && !box.querySelector('.ar-fin') || n > 1 && !vista) return;
+    ir(n, false, true);
+  });
+  function ir(n, quieto, regreso) {
+    if (n > paso && !regreso) marca(n, true);
     paso = n; turno++;
     [0, uno, dos, tres][n](!quieto);
     if (!quieto) track('signup_step', { step: n, giro: s.giro, product: 'bots', flujo: 'rapida' });
@@ -395,7 +403,7 @@
       var sub = W.parentNode.querySelector('.sub'); if (sub) sub.textContent = L('Ve a tu asistente contestar antes de poner tu tarjeta.', 'See your assistant reply before you add your card.');
       if (!wa) s.canal = 'Instagram';
       s.mail = (q.get('correo') || '').trim().slice(0, 120);
-      deDemo(); previa(); ir(1, true);
+      deDemo(); previa(); if (!(history.state || {}).ar) marca(1); ir(1, true);
       // Sigue jugando con la demo de la página: el paso 1 se pone al día.
       d.addEventListener('input', function (e) {
         if (paso !== 1 || box.contains(e.target)) return;

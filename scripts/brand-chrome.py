@@ -53,10 +53,11 @@ PAGES = {
     # con /assets/portada.js; editarlas a mano, las dos juntas.
 }
 
+# Archivos propios, no data: en línea: Google solo enseña un logo que puede descargar (19-dic-2026).
 ICON = {
-    "bots": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22136%22 fill=%22%2305080D%22/%3E%3Ccircle cx=%22256%22 cy=%22256%22 r=%2285%22 fill=%22%238FE0B4%22/%3E%3Ccircle cx=%22392%22 cy=%22153%22 r=%2234%22 fill=%22%23E9EEF2%22/%3E%3C/svg%3E",
-    "bazar": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 22%22%3E%3Cpath d=%22M9 0h21a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H9L0 11z%22 fill=%22%23B4441A%22/%3E%3Ccircle cx=%229%22 cy=%2211%22 r=%222.6%22 fill=%22%23F7F1E8%22/%3E%3C/svg%3E",
-    "home": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Crect width=%2230%22 height=%2230%22 rx=%228%22 fill=%22%2304060A%22/%3E%3Ccircle cx=%2215%22 cy=%2215%22 r=%225%22 fill=%22%238FE0B4%22/%3E%3Ccircle cx=%2223%22 cy=%229%22 r=%222%22 fill=%22%23E9EEF2%22/%3E%3C/svg%3E",
+    "bots": "/assets/iconos/bots.svg",
+    "bazar": "/assets/iconos/bazar.svg",
+    "home": "/assets/iconos/neuri.svg",
 }
 THEME = {"bots": "#0B5E3A", "bazar": "#B4441A", "home": "#F6F4EE", "marketing": "#C2341D"}
 ICON["marketing"] = ICON["home"]
@@ -187,7 +188,7 @@ def footer(brand, lang, alt, upd=""):
 def marca_head(brand, lang):
     return ("<!--marca-->\n"
             f'<meta name="color-scheme" content="{SCHEME[brand]}">\n<meta name="theme-color" content="{THEME[brand]}">\n'
-            f'<link rel="icon" href="{ICON[brand]}">\n'
+            f'<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{ICON[brand]}" type="image/svg+xml">\n'
             f"{FONT_TAGS}\n"
             # brand.css va en línea (como consulting/marketing): pinta bien desde el primer cuadro.
             f'<style data-brand-css>\n{(R / "assets/brand.css").read_text(encoding="utf-8").strip()}\n</style>\n'

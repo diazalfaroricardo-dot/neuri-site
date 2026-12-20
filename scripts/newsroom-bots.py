@@ -78,9 +78,16 @@ F_WA_AUTO = ("https://whatsappbusiness.com/es-la/resources/resource-library/auto
 F_WA_AUSENCIA = ("https://faq.whatsapp.com/2565868990219715/?cms_platform=android", "WhatsApp Help Center — away messages")
 F_WA_RAPIDAS = ("https://faq.whatsapp.com/1791149784551042/?cms_platform=android", "WhatsApp Help Center — quick replies")
 F_CL_CON = ("https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "Claude Help Center — custom connectors")
-F_NB_IA = ("https://sd.neuri.tech/ia", "neuri.bots — conectar con Claude o ChatGPT")
+# Un link a la app lleva el idioma de la página (scripts/links-idioma-test.mjs): fuente por idioma.
+F_NB_IA = {"es": ("https://sd.neuri.tech/ia?lang=es", "neuri.bots — conectar con Claude o ChatGPT"),
+           "en": ("https://sd.neuri.tech/ia?lang=en", "neuri.bots — connect with Claude or ChatGPT")}
 F_NB = {"es": ("https://neuri.tech/sigue-disponible/", "neuri.bots — precios y canales"),
         "en": ("https://neuri.tech/en/still-available/", "neuri.bots — pricing and channels")}
+
+def fuentes_de(a, lang):
+    """Fuentes del artículo; una fuente puede ser {idioma: (url, nombre)}."""
+    return [f[lang] if isinstance(f, dict) else f for f in a["fuentes"]]
+
 
 CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el día 8; si cancelas antes, no pagas.</p>'
               '<p><a class="nr-btn" href="/sigue-disponible/#alta">Quiero mi asistente</a> '
@@ -118,7 +125,7 @@ ART = [
 <p><b>https://sd.neuri.tech/mcp</b></p>
 <ul>
 <li><b>En Claude:</b> en la página de conectores toca «Add», luego «Add custom connector», y pega el link. Su centro de ayuda dice que el plan gratis permite un conector propio (a 20 de diciembre de 2026).</li>
-<li><b>En ChatGPT:</b> se hace desde la computadora y depende de tu plan. <a href="https://sd.neuri.tech/ia">Esta página</a> te lleva paso a paso.</li>
+<li><b>En ChatGPT:</b> se hace desde la computadora y depende de tu plan. <a href="https://sd.neuri.tech/ia?lang=es">Esta página</a> te lleva paso a paso.</li>
 </ul>
 <p>Entras con tu correo y un código de 6 dígitos. Después le hablas normal:</p>
 <ol>
@@ -158,7 +165,7 @@ ART = [
 <p><b>https://sd.neuri.tech/mcp</b></p>
 <ul>
 <li><b>In Claude:</b> on the connectors page, click “Add,” then “Add custom connector,” and paste the link. Its help center says the free plan allows one custom connector (as of December 20, 2026).</li>
-<li><b>In ChatGPT:</b> you do it from a computer, and it depends on your plan. <a href="https://sd.neuri.tech/ia">This page</a> walks you through it.</li>
+<li><b>In ChatGPT:</b> you do it from a computer, and it depends on your plan. <a href="https://sd.neuri.tech/ia?lang=en">This page</a> walks you through it.</li>
 </ul>
 <p>You sign in with your email and a 6-digit code. After that, just talk to it:</p>
 <ol>
@@ -791,7 +798,7 @@ def build_article(a, lang):
          "image": f'https://neuri.tech/assets/og/{bc.OG[("bots", lang)]}.png',
          "isPartOf": {"@type": "CollectionPage", "url": url_of(lang), "name": t["h1"]},
          "about": [{"@type": "SoftwareApplication", "name": n, "applicationCategory": "BusinessApplication"} for n in a["about"] if n != "TikTok"],
-         "citation": [u for u, _ in a["fuentes"]]},
+         "citation": [u for u, _ in fuentes_de(a, lang)]},
         crumbs(lang, [(t["home"], land), (t["news"], url_of(lang)), (c["title"], url)])]}
     vid = ""
     if a.get("reel"):
@@ -802,7 +809,7 @@ def build_article(a, lang):
                  else ("This article in 15 seconds", "Watch and share it (in Spanish). We post a new one every day on our socials."))
         vid = (f'<div class="nr-video"><video src="{MEDIA}{a["reel"]}.mp4" poster="{MEDIA}{a["reel"]}.jpg" controls playsinline preload="none" '
                f'aria-label="{E(c["title"])}"></video><div><h2>{h2}</h2><p>{p}</p><div class="nr-reds">{redes_links(a, lang)}</div></div></div>\n')
-    fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {fecha(iso, lang)}</li>' for u, n in a["fuentes"])
+    fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {fecha(iso, lang)}</li>' for u, n in fuentes_de(a, lang))
     fuentes += f'<li><a href="{F_NB[lang][0]}">{F_NB[lang][1]}</a> — {t["consult"]} {fecha(iso, lang)}</li>'
     content = (f'<p class="nr-crumb"><a href="/{BASE[lang]}">{t["news"]}</a> / {a["tema"][lang]}</p>\n'
                f'<h1>{c["title"]}</h1>\n<p class="lead">{c["lead"]}</p>\n'

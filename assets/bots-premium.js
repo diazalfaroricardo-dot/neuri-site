@@ -41,8 +41,8 @@
   var CHK = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   // Solo canales que contestan hoy (Instagram, Facebook y WhatsApp): nada que no exista.
   var CHATS = EN ? [
-    ['Laura M.', 'ig', 'Is the white wardrobe still available?', 'Yes, it’s still available. It’s $1,800 and you can pick it up today 5–8 pm. Want me to hold it?', 'Answered · 2.1 s'],
-    ['Diego R.', 'fb', 'What’s your lowest? I’ll give you $1,200', 'Mariana decides on price. I’ll pass her your offer.', 'Passed to you', 1],
+    ['Laura M.', 'ig', 'Is the white wardrobe still available?', 'Yes, it’s still available. It’s $180 and you can pick it up today 5–8 pm. Want me to hold it?', 'Answered · 2.1 s'],
+    ['Diego R.', 'fb', 'What’s your lowest? I’ll give you $120', 'Mariana decides on price. I’ll pass her your offer.', 'Passed to you', 1],
     ['Sofia L.', 'wa', 'Can you hold the coffee table for me?', 'Done, it’s on hold for you until tomorrow at 8 pm.', 'On hold · 1.9 s'],
     ['Carlos P.', 'fb', 'Do you take bank transfer?', 'Yes: cash or bank transfer. Want me to hold it?', 'Answered · 1.4 s'],
     ['Ana G.', 'ig', 'Where do you do pickups?', 'Pickups at Plaza Cardón, Monday to Saturday, 5–8 pm.', 'Answered · 1.7 s']

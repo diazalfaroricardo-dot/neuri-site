@@ -58,6 +58,9 @@ E = html.escape
 #            fijo sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta); Instagram,
 #            Messenger, WhatsApp y comentarios de TikTok; DMs de TikTok y SMS pronto; contesta desde tu hoja;
 #            listo en unos 15 min; se arma con el formulario o con tu propia IA; 7 días gratis, cobro el día 8.
+#            /sigue-disponible/citas/ (19-dic-2026, versión desplegada 434c426): ofrece 3 horarios, lista de espera,
+#            cambios por chat, anticipo con tu link, aviso por correo; recordatorios dentro de las 24 h de Meta; agenda
+#            y recordatorios en Pro.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -83,6 +86,112 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "citas", "iso": "2026-12-19", "reel": "citas",
+  "slug": {"es": "agendar-citas-por-instagram/", "en": "book-appointments-on-instagram/"},
+  "tema": {"es": "Uñas y barberías", "en": "Nails and barbers"},
+  "min": 4,
+  "about": ["neuri.bots"],
+  "fuentes": [],
+  "es": {
+   "title": "«¿Tienes lugar el sábado?»: 7 mensajes para agendar citas por Instagram",
+   "seo": "Cómo agendar citas por Instagram: 7 mensajes",
+   "desc": "Siete mensajes para copiar si haces uñas, pestañas o cortes: ofrecer horas, dar precio, pedir anticipo, confirmar, recordar y qué decir si ya estás lleno.",
+   "lead": "«¿Tienes lugar el sábado?» Si contestas «sí», la cita todavía no existe: faltan la hora, el servicio y el precio. Estos siete mensajes sirven para agendar citas por Instagram con menos vueltas, sea que hagas uñas, pestañas o cortes.",
+   "body": """
+<p>Los servicios, horarios y precios son ejemplos con números inventados. Cámbialos por los tuyos.</p>
+<h2>Ofrece horas, no un «sí»</h2>
+<p>Con «sí, ¿a qué hora puedes?» el cliente tiene que adivinar tu agenda. Si le das dos o tres horas libres, solo escoge.</p>
+<ul>
+<li><b>1. Preguntan por un día:</b> «¡Hola! El sábado tengo 10:00, 12:30 y 4:00. ¿Cuál te queda y qué servicio quieres?»</li>
+<li><b>2. Preguntan el precio:</b> «El gel está en US$45 y toma como hora y media. El sábado tengo 12:30 o 4:00. ¿Te aparto una?»</li>
+</ul>
+<p>Pon la duración junto al precio. Quien tiene una hora de comida necesita ese dato antes de apartar.</p>
+<h2>Si pides anticipo, explica las reglas antes</h2>
+<ul>
+<li><b>3. Anticipo:</b> «Para apartar tu lugar pido US$15, que se descuentan del total. Si necesitas cambiar la cita, avísame un día antes y lo paso a la nueva fecha. ¿Te mando el link?»</li>
+</ul>
+<p>Decide tus reglas primero: cuánto pides, hasta cuándo se puede cambiar y qué pasa si no llegan. Escríbelas igual para todos y mándalas antes de cobrar, no después.</p>
+<h2>Confirma con todos los datos en un solo mensaje</h2>
+<ul>
+<li><b>4. Confirmación:</b> «Listo, Andrea: gel, sábado 12:30, US$45. Estoy en la calle 7, local 4. Si algo cambia, escríbeme por aquí.»</li>
+<li><b>5. Recordatorio, un día antes:</b> «¡Hola, Andrea! Te espero mañana a las 12:30 para tu gel. ¿Todo bien con la hora?»</li>
+</ul>
+<p>Servicio, día, hora, precio y dirección. Así nadie tiene que buscar hacia arriba en el chat, ni tu cliente ni tú.</p>
+<h2>Cuando ya estás lleno o te cancelan</h2>
+<ul>
+<li><b>6. Día lleno:</b> «El sábado ya no tengo lugar. Tengo el viernes a las 5:00 o el martes a las 11:00. Si prefieres el sábado, te anoto y te aviso si se libera.»</li>
+<li><b>7. Se liberó un lugar:</b> «Se abrió el sábado a las 4:00. ¿Lo quieres? Te lo guardo hasta las 6 de hoy.»</li>
+</ul>
+<p>El séptimo solo funciona si llevas la lista. Una nota en el celular con nombre, servicio y día es suficiente para empezar.</p>
+<h2>¿Y cuando tienes las manos ocupadas?</h2>
+<p>Estos mensajes los mandas tú. Si recibes pocos al día, guárdalos en tus notas y con eso te puede bastar.</p>
+<p>El problema llega cuando te escriben a media aplicación o a medio corte. Para eso está <a href="/sigue-disponible/citas/">neuri.bots para citas</a>:</p>
+<ul>
+<li>Ofrece tres horas de tu agenda y aparta la que el cliente escoja. No ofrece una que ya tenga cita.</li>
+<li>Si el día está lleno, anota a la persona y le ofrece el lugar que se libere. También cambia o cancela citas por chat.</li>
+<li>Si quieres anticipo, manda tu propio link de pago. El dinero va directo a ti y tú marcas cuándo llegó.</li>
+<li>Te avisa por correo de cada cita nueva, cambiada o cancelada. Lo que no sabe contestar te lo pasa.</li>
+</ul>
+<p>También manda recordatorios, con un límite: salen solo dentro de las 24 horas que Meta permite después del último mensaje de tu cliente. Si apartó hace una semana y no ha vuelto a escribir, mándale tú el mensaje 5.</p>
+<p>La agenda y los recordatorios vienen en el plan Pro, de US$69 al mes, precio fijo sin cobro por mensaje. Contesta en español y en inglés, y le avisa al cliente que habla con un asistente automático. Los detalles están en <a href="/sigue-disponible/">la página de neuri.bots</a>.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Anota cada servicio con su precio y su duración.</li>
+<li>Guarda los mensajes 1, 4 y 6 con tus datos.</li>
+<li>Busca a quien te preguntó por un día esta semana y se quedó sin hora. Mándale dos opciones.</li>
+</ol>
+<p>¿También te escriben por WhatsApp? Aquí hay <a href="/sigue-disponible/newsroom/mensajes-whatsapp-business/">ocho mensajes de bienvenida, ausencia y precios</a>.</p>
+"""},
+  "en": {
+   "title": "“Any openings Saturday?” 7 messages for booking appointments on Instagram",
+   "seo": "How to book appointments on Instagram DMs",
+   "desc": "Seven messages to copy if you do nails, lashes or haircuts: offering times, giving a price, asking for a deposit, confirming, and what to say when you're full.",
+   "lead": "“Any openings Saturday?” If you answer “yes,” you still don't have an appointment. You need a time, a service and a price. These seven messages help you book appointments on Instagram with less back and forth, whether you do nails, lashes or haircuts.",
+   "body": """
+<p>Services, times and prices are examples with made-up numbers. Swap in your own.</p>
+<h2>Offer times instead of a “yes”</h2>
+<p>“Yes, what time works for you?” makes the client guess your schedule. Give them two or three open times and all they have to do is pick.</p>
+<ul>
+<li><b>1. They ask about a day:</b> “Hi! Saturday I have 10:00, 12:30 and 4:00. Which one works, and what are you getting done?”</li>
+<li><b>2. They ask the price:</b> “Gel is US$45 and takes about an hour and a half. Saturday I have 12:30 or 4:00. Want me to hold one?”</li>
+</ul>
+<p>Put the length next to the price. Someone coming in on a lunch break needs to know that before they book.</p>
+<h2>If you take a deposit, explain the rules first</h2>
+<ul>
+<li><b>3. Deposit:</b> “I ask for US$15 to hold your spot, and it comes off your total. If you need to move it, tell me the day before and I'll apply it to the new date. Want the link?”</li>
+</ul>
+<p>Settle your rules ahead of time: how much you ask for, how late someone can reschedule, and what happens if they don't show. Use the same wording for everyone, and send it before you charge.</p>
+<h2>Confirm everything in one message</h2>
+<ul>
+<li><b>4. Confirmation:</b> “You're set, Andrea: gel, Saturday at 12:30, US$45. I'm on 7th Street, suite 4. If anything changes, message me here.”</li>
+<li><b>5. Reminder, the day before:</b> “Hi Andrea! See you tomorrow at 12:30 for your gel. Does that time still work?”</li>
+</ul>
+<p>Service, day, time, price and address. Nobody has to scroll back through the chat to find them, and that includes you.</p>
+<h2>When you're full, or someone cancels</h2>
+<ul>
+<li><b>6. Full day:</b> “I'm booked up Saturday. I have Friday at 5:00 or Tuesday at 11:00. If you'd rather have Saturday, I'll put you on my list and let you know if something opens.”</li>
+<li><b>7. A spot opened:</b> “Saturday at 4:00 just opened up. Do you want it? I can hold it until 6 tonight.”</li>
+</ul>
+<p>Number seven only works if you keep the list. A note on your phone with the name, service and day is enough to start.</p>
+<h2>What about when your hands are full?</h2>
+<p>You send these messages yourself. If you only get a few a day, save them in your notes and that may be all you need.</p>
+<p>It gets harder when people write while you're in the middle of a set or a fade. That's what <a href="/en/still-available/appointments/">neuri.bots for appointments</a> is for:</p>
+<ul>
+<li>It offers three times from your schedule and holds the one the client picks. It doesn't offer a slot that's already booked.</li>
+<li>If the day is full, it puts them on a waitlist and offers the spot that opens up. Clients can also reschedule or cancel by chat.</li>
+<li>If you want a deposit, it sends your own payment link. The money goes straight to you, and you mark when it arrives.</li>
+<li>It emails you about every new, changed or canceled appointment, and passes you anything it can't answer.</li>
+</ul>
+<p>It sends reminders too, with one limit: they only go out within the 24 hours Meta allows after your client's last message. If someone booked a week ago and hasn't written since, send message 5 yourself.</p>
+<p>Booking and reminders come with the Pro plan, US$69 a month, a flat price with no per-message charge. It answers in English and Spanish and tells clients they're talking to an automated assistant. The details are on <a href="/en/still-available/">the neuri.bots page</a>.</p>
+<h2>Start today</h2>
+<ol>
+<li>Write down each service with its price and how long it takes.</li>
+<li>Save messages 1, 4 and 6 with your own details.</li>
+<li>Find someone who asked about a day this week and never got a time. Send them two options.</li>
+</ol>
+<p>Do clients write to you on WhatsApp too? Here are <a href="/en/still-available/newsroom/whatsapp-business-messages/">eight greeting, away and price messages</a>.</p>
+"""}},
  {"id": "wa-mensajes", "iso": "2026-12-18", "reel": "mensajes",
   "slug": {"es": "mensajes-whatsapp-business/", "en": "whatsapp-business-messages/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},
@@ -253,7 +362,8 @@ ART = [
 """}},
  {"id": "precios", "iso": "2026-12-17", "reel": "precios",
   # Carrusel del 18-dic; cambiar al reel cuando salga (programado 21-dic).
-  "posts": {"Instagram": "https://www.instagram.com/p/DhGJ86gJ_CL/"},
+  "posts": {"Instagram": "https://www.instagram.com/p/DhGJ86gJ_CL/",
+            "Facebook": "https://www.facebook.com/1555055923316016/posts/1578107781010830"},
   "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
   "tema": {"es": "Comparativa", "en": "Comparison"},
   "min": 5,
@@ -305,6 +415,10 @@ ART = [
 """}},
 
  {"id": "ia", "iso": "2026-12-17", "reel": "palabras",
+  # Reel del 19-dic.
+  "posts": {"Instagram": "https://www.instagram.com/reel/DhIu0cLBf9L/",
+            "TikTok": "https://www.tiktok.com/@neuri.bots/video/7720372534675328287",
+            "Facebook": "https://www.facebook.com/reel/1169989555635402/"},
   "slug": {"es": "palabras-clave-vs-ia/", "en": "keywords-vs-ai/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},
   "min": 4,
@@ -502,6 +616,15 @@ CSS = ("<style>"
        ".nr-band{background:#0B5E3A;border-radius:18px;padding:16px 18px;margin:0 0 40px}"
        "@media(prefers-reduced-motion:reduce){.nr-card{transition:none}.nr-card:hover{transform:none}}"
        "@media(max-width:560px){.nr-t{font-size:14px}.nr-t th,.nr-t td{padding:8px 4px}}"
+       # Pulido premium 18-dic: aire entre título, entrada y artículos; texto a medida de lectura.
+       ".nr-top{margin:10px 0 18px;gap:16px 24px}.nb-wrap .nr-top+.lead{max-width:46ch;margin-bottom:44px}"
+       ".nr-grid{gap:18px;margin:16px 0 64px}.nr-card{padding:26px;border-radius:20px}.nr-first .nr-card{padding:34px}"
+       ".nr-first h3{max-width:22ch;text-wrap:balance}.nr-card p{text-wrap:pretty}"
+       ".nb-wrap .nr-meta{margin:0 0 22px}.nb-wrap .nr-card .nr-meta{margin:auto 0 0;padding-top:8px}"
+       "article{font-size:18px;line-height:1.65}article>h2,article section>h2{font-size:26px!important;letter-spacing:-.025em!important;font-weight:500!important;margin:48px 0 14px!important}"
+       "article p,article li{color:#3D423E}article li{margin:0 0 10px}article li b,article li strong{font-weight:600;color:#05080D}"
+       ".nr-share{margin:0 0 40px}"
+       "@media(max-width:560px){.nr-card{padding:22px}.nr-first .nr-card{padding:24px}article{font-size:17px}article>h2,article section>h2{font-size:23px!important;margin-top:40px!important}}"
        "</style>")
 
 T = {"es": {"news": "Newsroom", "h1": "Newsroom de neuri.bots", "seo": "Newsroom de neuri.bots: artículos y guías",

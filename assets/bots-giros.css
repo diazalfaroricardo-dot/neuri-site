@@ -1,0 +1,24 @@
+/* Páginas por giro (citas, comida, creadores) con el diseño claro de la portada de neuri.bots.
+   Hasta el 19-dic-2026 seguían con el bloque oscuro de noviembre, y Google manda gente directo aquí. */
+#inicio.giro{background:none;border:0;border-radius:0;box-shadow:none}
+#inicio.giro::before,#inicio.giro::after{display:none}
+.hx{background:none;color:var(--tinta);border-radius:0;overflow:visible;margin-inline:0;padding:24px 0 8px;box-shadow:none}
+.hx::before,.hx::after{display:none}
+.hx .lead{color:#3D4A44}
+.hx .btn-b,.hx .btn-b:hover{background:none;color:var(--tinta);border-color:var(--linea)}
+.hx-trust span{background:var(--blanco);border-color:var(--linea);color:#3D4A44}
+.hx-trust svg{color:var(--verde)}
+/* El ejemplo: tarjeta blanca, como las de la portada. */
+.cons{background:var(--blanco);border-color:var(--linea);box-shadow:0 24px 60px -28px rgba(5,8,13,.28);backdrop-filter:none;-webkit-backdrop-filter:none}
+.cons-top,.cons-stats{border-color:var(--linea)}.cons-stats div+div{border-color:var(--linea)}.cons-foot{border-color:var(--linea);color:#56635C}
+.cons-id,.cons-stats b,.th-who b,.th-txt{color:var(--tinta)}
+.cons-id small,.cons-stats span,.cons-foot b,.th-who,.th-t,.rep-meta{color:#56635C}
+.cons-live,.cons-stats b.up,.thinking{color:var(--verde)}
+.th{background:#F6F4EE;border-color:var(--linea)}
+.rep{background:#E3EFE7;border-color:#C9E0D1;color:var(--tinta)}
+.rep .cur,.thinking i{background:var(--verde)}
+.pl.ok{background:#E3EFE7;color:var(--verde)}.pl.ap{background:#FBF0D3;color:#7A5200}.pl.ti{background:#FBE6DA;color:#8A3A12}
+/* Cierre */
+.hx.fin{background:var(--blanco);border:1px solid var(--linea);border-radius:28px;padding:clamp(40px,7vw,88px) clamp(20px,4vw,48px)}
+.fin-in h2{color:var(--tinta);font-weight:680}.fin-in p{color:#3D4A44}
+@media (max-width:620px){.hx{margin-inline:0;padding:8px 0 4px}.hx .cta-row .btn-m{width:100%;justify-content:space-between}.hx .cta-row .btn-b{border:0;min-height:44px;margin-inline:auto;text-decoration:underline;text-underline-offset:4px;color:var(--verde)}}

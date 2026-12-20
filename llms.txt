@@ -16,6 +16,7 @@ Answers a business's customer messages on Instagram, Messenger and WhatsApp (plu
 - [neuri.bots (English)](https://neuri.tech/en/still-available/) · [Español](https://neuri.tech/sigue-disponible/)
 - Comparison: [neuri.bots vs ManyChat (English)](https://neuri.tech/en/still-available/vs-manychat/) · [Español](https://neuri.tech/sigue-disponible/vs-manychat/)
 - Guide: [ManyChat alternatives (English)](https://neuri.tech/en/still-available/manychat-alternatives/) · [Español](https://neuri.tech/sigue-disponible/alternativas-manychat/)
+- Free tool: [How much do unanswered DMs cost you? calculator (English)](https://neuri.tech/en/still-available/dms-calculator/) · [Español](https://neuri.tech/sigue-disponible/calculadora-dms/)
 - Newsroom (articles on features, pricing and comparisons, with dated sources): [English](https://neuri.tech/en/still-available/newsroom/) · [Español](https://neuri.tech/sigue-disponible/newsroom/) · Atom feeds: [en](https://neuri.tech/en/still-available/newsroom/feed.xml) · [es](https://neuri.tech/sigue-disponible/newsroom/feed.xml)
 
 ## neuri.bazar

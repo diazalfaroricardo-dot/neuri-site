@@ -13,7 +13,8 @@ const CARPETAS = /^(assets\/(email|og)|bazar\/(img|recorrido\/img)|en\/(img|baza
 // img/wa: encabezado del botón de alta en WhatsApp, solo texto y Geist, sin fotos (tools/wa-alta.html).
 // ads/tanda-N y ads/AAAA-MM-DD: creativos de anuncios de Meta. Fuente: «Neuri, generado en casa» (tools/ads/, ads/manifest.json).
 // favicon.ico y apple-touch-icon.png (18-dic-2026): el logo oficial de Neuri en tamaño de ícono, generado en casa a partir de assets/neuri-logo.png.
-const SUELTAS = new Set(["assets/neuri-logo.png", "favicon.ico", "apple-touch-icon.png"]);
+// assets/iconos/*.svg (19-dic-2026): los mismos íconos que iban escritos dentro de cada página; hechos en casa.
+const SUELTAS = new Set(["assets/neuri-logo.png", "favicon.ico", "apple-touch-icon.png", ...["bazar", "bots", "neuri", "ventures"].map((n) => `assets/iconos/${n}.svg`)]);
 const imagen = /\.(png|jpe?g|webp|gif|svg|ico|avif)$/i;
 
 const fuera = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], {

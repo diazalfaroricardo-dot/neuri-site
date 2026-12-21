@@ -349,6 +349,44 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
 """, [("click-soft", 0.45, 0.7), ("click-soft", 0.9, 0.7), ("pop", 1.4, 0.5), ("click-soft", 2.4, 0.7), ("click-soft", 2.85, 0.7), ("whoosh-short", 3.6, 0.7),
       ("typing", 4.3, 0.3), ("pop", 5.6, 0.6), ("pop", 6.45, 0.8), ("whoosh", 7.55, 0.6), ("click-soft", 8.2, 0.7), ("pop", 8.7, 0.8), ("whoosh-short", 11.95, 0.6)])
 
+# ── H: apartados por mensaje (21-dic) ──────────────────────────────────────
+def pill(id_, txt, bg="#fff", fg="#0B5E3A"):
+    return f'<div id="{id_}" style="background:{bg};color:{fg};font:600 40px Geist;padding:24px 40px;border-radius:999px">{txt}</div>'
+
+
+REELS["h-apartados"] = doc("Apartados de madrugada", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="4.2" data-track-index="2" style="top:390px;font-size:100px"><div id="hk">Te pidió apartar a la 1&nbsp;am. <span style="color:#8FE0B4">Contestaste a las&nbsp;9.</span></div></div>
+<div id="b0" class="clip" data-start="0" data-duration="4.2" data-track-index="3" style="left:90px;top:860px">{bub("b0in", "apártame la mesa porfa 🙏", "in", 820, 56)}</div>
+<div id="k0" class="clip" data-start="0" data-duration="4.2" data-track-index="4" style="left:90px;top:1020px"><div id="k0in" style="font:500 34px GeistMono;opacity:.8">1:05 am · sin respuesta</div></div>
+<div id="b1" class="clip" data-start="1.8" data-duration="2.4" data-track-index="5" style="left:260px;top:1110px">{bub("b1in", "¡Buenos días! Claro, te la aparto", "out", 730, 52, "#D5DDD8")}</div>
+<div id="b2" class="clip" data-start="2.7" data-duration="1.5" data-track-index="6" style="left:90px;top:1340px">{bub("b2in", "ya le escribí a otro 😕", "in", 620, 52)}</div>
+<div id="t1" class="clip hook" data-start="4.2" data-duration="4.0" data-track-index="2" style="top:390px;font-size:104px"><div id="t1in">Escribe tu regla de apartado <span style="color:#8FE0B4">una vez.</span></div></div>
+<div id="r1" class="clip" data-start="4.5" data-duration="3.7" data-track-index="3" style="left:90px;top:860px"><div id="r1in" class="obj" style="width:900px;background:#fff;color:#05080D;border-radius:44px;padding:46px 54px;font:500 50px/1.3 Geist;letter-spacing:-.02em">
+<div style="font:500 30px GeistMono;color:#56635C;margin-bottom:18px">Cómo apartas</div>Aparto 24 horas, sin anticipo.</div></div>
+<div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="2" style="top:390px;font-size:100px"><div id="t2in">neuri.bots contesta <span style="color:#8FE0B4">en segundos.</span></div></div>
+<div id="d1" class="clip" data-start="8.4" data-duration="3.6" data-track-index="3" style="left:90px;top:780px">{bub("d1in", "apártame la mesa porfa 🙏", "in", 820, 56)}</div>
+<div id="d2" class="clip" data-start="8.9" data-duration="3.1" data-track-index="4" style="left:150px;top:1010px">{bub("d2in", "¡Claro! Te la aparto 24 horas, hasta mañana a la 1 am.", "out", 840, 56)}</div>
+<div id="d3" class="clip" data-start="10.2" data-duration="1.8" data-track-index="5" style="left:90px;top:1370px"><div id="d3in" style="display:flex;gap:18px">{pill("p1", "1:05 am")}{pill("p2", "Apartó", "#8FE0B4", "#05080D")}</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:300px;font-size:30px;opacity:.85">Ejemplo de conversación</div>
+{end_card("5 respuestas para apartar por DM.", "Y qué hacer cuando no pasan por la pieza.", 12.0)}
+""", """
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:3.8,ease:"none"},0);
+tl.fromTo("#k0in",{opacity:0},{opacity:.8,duration:.3},0.6);
+tl.fromTo("#b1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},1.85);
+tl.fromTo("#b2in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},2.75);
+tl.to(["#hk","#b0in","#k0in","#b1in","#b2in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.92);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.25);
+tl.fromTo("#r1in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},4.55);
+tl.to(["#t1in","#r1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.92);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.25);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.45);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.95);
+tl.fromTo("#d3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"power3.out"},10.25);
+tl.to(["#t2in","#d1in","#d2in","#d3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("pop", 0.1, 0.6), ("pop", 1.9, 0.5), ("pop", 2.8, 0.7), ("whoosh-short", 3.9, 0.7), ("typing", 4.6, 0.3),
+      ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

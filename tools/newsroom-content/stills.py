@@ -338,6 +338,38 @@ OUT["g-img"] = [page("g", '<div style="margin-top:64px"><h2 style="font-size:92p
                      '<span style="background:#CFF0DD;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 8px">Si te falta un dato, dime cuál es y no lo inventes.</span></div></div>',
                      src="Cambia lo verde por lo tuyo. Guárdalo para después.")]
 
+# ── H. Apartados por mensaje (21-dic, artículo como-apartar-por-mensaje) ─────────────────────────
+def apartado(rows, w=912, head="Apartado"):
+    ls = "".join(f'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:2px solid #E1E3DC">'
+                 f'<span style="font:400 36px Geist;color:#56635C">{a}</span><span style="font:600 48px Geist;letter-spacing:-.03em">{b}</span></div>' for a, b in rows)
+    return (f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:44px 54px 30px">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px"><span style="font:600 46px Geist;letter-spacing:-.03em">Vestido azul</span>'
+            f'<span style="font:500 28px Geist;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:12px 24px">{head}</span></div>{ls}</div>')
+
+
+OUT["h-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:112px">«Te lo aparto» no es un apartado.</h1></div>'
+              + bb("me lo apartas? 🙏", "in", 560, 54, "left:84px;top:600px")
+              + bb("Sí, claro", "out", 360, 54, "right:84px;top:800px", "#8FE0B4")
+              + bb("…", "in", 220, 54, "left:84px;top:990px"), 1, 5, "Ejemplo de conversación. Le faltan 3 cosas."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. Ponle hora.</h2><p class="sub">«Unos días» no es un plazo.</p></div>'
+              '<div class="obj" style="left:84px;top:560px">'
+              + apartado([("Talla", "M"), ("Para", "Sofía"), ("Hasta", "mañana, 6:00 pm")]) + '</div>', 2, 5, "Ejemplo con datos inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. Di si pides <span class="mint">anticipo.</span></h2><p class="sub">Cuánto, cómo se paga y si se devuelve.</p></div>'
+              + bb("Te lo aparto con US$20 de anticipo, que se descuentan de los US$85.", "out", 860, 60, "right:84px;top:640px", "#8FE0B4"), 3, 5, "Ejemplo con números inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. Di qué pasa si no llega.</h2></div>'
+              + bb("Si no pasas antes de las 6, la pieza vuelve a la venta.", "out", 860, 60, "right:84px;top:560px")
+              + bb("Va, paso a las 5 👍", "in", 660, 54, "left:84px;top:900px"), 4, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:84px">5 respuestas para apartar por DM.</h1>'
+              '<p class="sub" style="max-width:430px">¿Te piden apartar de madrugada? neuri.bots contesta en segundos con tu regla de apartado.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Vender por DM", "«¿Me lo apartas?»: cómo apartar por mensaje")}</div>', 5, 5),
+]
+OUT["h-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:88px">¿No pasó por su apartado? Mándale esto.</h2></div>'
+                     '<div style="position:absolute;left:84px;top:560px;font:500 34px Geist;color:#9A3D12;background:#F7E6DC;border-radius:999px;padding:16px 30px">Apartado vencido · ayer, 6:00 pm</div>'
+                     + bb("Tu apartado se venció ayer y la pieza volvió a la venta. Si todavía la quieres, te la aparto otra vez hoy.", "out", 880, 58, "right:84px;top:720px"),
+                     src="Mensaje de ejemplo. Hay 5 para copiar en neuri.tech › Newsroom.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

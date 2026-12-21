@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "h", "slug": "como-apartar-por-mensaje", "tema": "Vender por DM", "reel": "h-apartados", "piezas": True, "fb_sin_link": True,
+  "fecha": "Artículo del 21-dic. Carrusel: miércoles 23-dic, 7:23 pm. Imagen: jueves 24-dic, 7:23 pm. Reel: viernes 25-dic, 12:47 pm.",
+  "title": "«Te lo aparto» no es un apartado",
+  "ig": "«Te lo aparto» no es un apartado si le falta la hora.\n\nAntes de apartar, decide tres cosas: hasta cuándo, si pides anticipo y qué pasa si no llega. Escríbelas en un renglón y úsalas igual con todos.\n\nDejamos 5 respuestas para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
+  "fb": "«Te lo aparto» no es un apartado si no dice hasta cuándo. Tres reglas para apartar por mensaje: ponle hora, di si pides anticipo y di qué pasa si no llega. Está en nuestro Newsroom (link en el perfil).",
+  "li": "Un apartado sin hora se vuelve un pendiente. Tres reglas para apartar por mensaje: un plazo con hora, decir desde el principio si hay anticipo y qué pasa si la persona no llega.",
+  "th": "¿Cuánto tiempo apartas una pieza? Juntamos 5 respuestas para apartar por mensaje.",
+  "img_ig": "¿Te pidieron apartar algo y no pasaron? Guarda este mensaje.\n\nAvisa que el apartado se venció, que la pieza volvió a la venta, y deja la puerta abierta para apartarla otra vez (mensaje de ejemplo).\n\nHay 5 respuestas para copiar en nuestro Newsroom (link en el perfil).\n\n#boutique #ventasporinstagram #pequeñosnegocios",
+  "img_fb": "¿No pasó por su apartado? Este mensaje avisa que se venció, libera la pieza y deja la puerta abierta. Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "Mucha gente aparta de noche. Si contestas hasta la mañana, puede que ya le haya escrito a otro vendedor.\n\nneuri.bots contesta el «¿me lo apartas?» en segundos con tu regla de apartado, también de madrugada. En la mañana ves quién apartó.\n\nCómo apartar por mensaje, en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #negocioshispanos #emprendedoreshispanos",
+  "reel_fb": "Te piden apartar a la 1 am y contestas a las 9. neuri.bots contesta en segundos con tu regla de apartado, también de madrugada. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "¿a qué hora contestas cuando te piden apartar? (ejemplo de conversación)"},
  {"k": "g", "slug": "bot-instagram-con-ia", "tema": "Cómo funciona", "reel": "g-ia", "piezas": True, "fb_sin_link": True,
   "fecha": "Artículo del 20-dic. Carrusel: martes 22-dic, 7:23 pm. Imagen: miércoles 23-dic, 12:47 pm. Reel: jueves 24-dic, 12:47 pm.",
   "title": "Antes de poner un bot, junta estas 3 cosas",
@@ -159,7 +171,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.PW||'playwright');
 (async()=>{
 const fs=require('fs'),path=require('path');
 const dir = path.resolve('html'); fs.mkdirSync('png',{recursive:true});

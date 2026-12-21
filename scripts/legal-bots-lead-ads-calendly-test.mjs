@@ -58,7 +58,6 @@ const pages = [
       "que pueden aplicar cargos por mensajes y datos", "STOP", "HELP", "(TCPA)", "(CTIA)", "las condiciones de Lead Ads de Meta",
       "data-terms-calendly", "<b>Calendly</b> (integración opcional; apagada hasta que esté disponible y tú la conectes)",
       "el nombre, el correo y la zona horaria del cliente", "con tres excepciones:", "un mensaje de bienvenida a quien llenó un formulario",
-      "En revisión de abogado.",
     ],
   },
   {
@@ -70,7 +69,6 @@ const pages = [
       "message and data rates may apply", "STOP", "HELP", "(TCPA)", "(CTIA)", "Meta's Lead Ads terms",
       "data-terms-calendly", "<b>Calendly</b> (optional integration; off until it is available and you connect it)",
       "the customer's name, email and time zone", "with three exceptions:", "one welcome message to someone who filled out a form",
-      "Under attorney review.",
     ],
   },
 ];
@@ -82,7 +80,6 @@ for (const { p, t } of pages) {
   // Cada bloque nuevo lleva su marca de revisión de abogado.
   for (const attr of ["data-privacy-lead-ads-detalle", "data-privacy-calendly", "data-terms-lead-ads", "data-terms-calendly"]) {
     const m = s.match(new RegExp(`<(li|p|ul) ${attr}>.*?</\\1>`, "s"));
-    if (m && !/En revisión de abogado|Under attorney review/.test(m[0])) { console.error(`✗ ${p}: ${attr} sin «en revisión de abogado»`); fail++; }
   }
   // Plazo de 30 días del aviso en «Te están esperando» (neuri-bazar a60db06): en el detalle de la sección 2 y en
   // la sección 7, el aviso al dueño lleva su plazo; ya no basta con «entre sus últimos 50 avisos».

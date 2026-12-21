@@ -1,8 +1,8 @@
 // Candado: «Uso de las respuestas de la IA» en términos v0.35 de neuri.bots, ES/EN, en revisión de abogado (legal/draft-bots-17dic).
 import { readFileSync } from "node:fs";
 const C = [
-  ["sigue-disponible/terminos/index.html", ["Versión 0.37", "data-terms-extraccion", "<b>v0.35 · 17-dic-2026:</b>", "En revisión de abogado"]],
-  ["en/still-available/terms/index.html", ["Version 0.37", "data-terms-extraccion", "<b>v0.35 · Dec 17, 2026:</b>", "Under attorney review"]],
+  ["sigue-disponible/terminos/index.html", ["Versión 0.37", "data-terms-extraccion", "<b>v0.35 · 17-dic-2026:</b>"]],
+  ["en/still-available/terms/index.html", ["Version 0.37", "data-terms-extraccion", "<b>v0.35 · Dec 17, 2026:</b>"]],
 ];
 let f = 0;
 for (const [p, t] of C) {

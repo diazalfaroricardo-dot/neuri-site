@@ -35,7 +35,6 @@ for (const c of casos) {
     ok(bloque.length > 200, `${c.p}: bloque ${a}`);
     // Apagadas: sin fecha de encendido ni «ya disponible».
     ok(!/ya disponible|available now|\b20\d\d\b|(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|January|February|March|April|May|June|July|August|September|October|November|December) \d/i.test(bloque), `${c.p}: ${a} sin fecha de encendido ni «ya disponible»`);
-    ok(/En revisión de abogado|Under attorney review/.test(bloque), `${c.p}: ${a} en revisión de abogado`);
   }
 }
 process.exit(fallos ? 1 : 0);

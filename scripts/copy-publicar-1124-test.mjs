@@ -30,8 +30,8 @@ const ok = (c, m) => { if (!c) { fail++; console.log("✗", m); } else console.l
     ["en/marketing/index.html", /<p class="lede">([^<]*)<\/p>/, "neuri.marketing makes the month's posts and reels in your style. You approve them with one tap."],
     // qa-hero-bots-subtitulo-publicar-1127: Ricardo eligió A el 27-nov 18:50. copy-bots-tiktok-apagado-1202: sin TikTok
     // (en pausa desde el 1-dic), mismo texto aprobado sin «y comentarios de TikTok».
-    ["en/still-available/index.html", /<p class="lead rise rise-2">([^<]*)<\/p>/, "Neuri answers your Instagram, Facebook and WhatsApp messages in seconds: price, stock, pickup and holds."],
-    ["sigue-disponible/index.html", /<p class="lead rise rise-2">([^<]*)<\/p>/, "Neuri contesta en segundos tus mensajes de Instagram, Facebook y WhatsApp: precio, disponibilidad, entregas y apartados."],
+    ["en/still-available/index.html", /<p class="lead rise rise-2">([^<]*)<\/p>/, "Neuri answers your Instagram, Facebook and WhatsApp messages in seconds, with your prices."],
+    ["sigue-disponible/index.html", /<p class="lead rise rise-2">([^<]*)<\/p>/, "Neuri contesta en segundos tus mensajes de Instagram, Facebook y WhatsApp, con tus precios."],
   ];
   for (const [f, re, esperado] of heros) {
     const m = leer(f).match(re);

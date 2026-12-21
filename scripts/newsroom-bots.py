@@ -66,6 +66,9 @@ E = html.escape
 #  neuri.bots (20-dic-2026) /sigue-disponible/ y sd.neuri.tech/ia: se arma con Claude o ChatGPT (ChatGPT: solo desde la
 #            computadora y según el plan); correo y código de 6 dígitos; nada se prende sin el sí del dueño.
 #            La ayuda de OpenAI no se pudo abrir: no se cita ningún dato de sus planes.
+#  neuri.bots (21-dic-2026) sigue-disponible/index.html de main 9db9eb0 (WebFetch sin permiso en esa corrida): «¿Cómo apartas
+#            una pieza? Tu asistente se lo dice a quien pida que le apartes algo. Si lo dejas vacío, aparta 24 horas.»;
+#            Básico «Contesta y aparta», etiqueta a tus compradores (apartó…); US$49 y US$69, precio fijo.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -100,6 +103,90 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "apartados", "iso": "2026-12-21",
+  "slug": {"es": "como-apartar-por-mensaje/", "en": "how-to-hold-items-by-dm/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "«¿Me lo apartas?»: cómo apartar por mensaje, con 5 respuestas para copiar",
+   "seo": "Cómo apartar por mensaje: reglas y respuestas",
+   "desc": "Tres reglas para apartar por Instagram, Facebook o WhatsApp, cinco respuestas para copiar y qué hacer cuando no pasan por la pieza que les guardaste.",
+   "lead": "«¿Me lo apartas?» es de los mejores mensajes que te pueden llegar: alguien ya eligió. También sale caro cuando sale mal. La pieza se queda guardada, no se la vendes a nadie más y la persona nunca llega.",
+   "body": """
+<p>Aquí tienes tres reglas para apartar por mensaje, cinco respuestas para copiar y qué hacer cuando no pasan. Los productos, precios y pláticas son ejemplos inventados.</p>
+<h2>Decide tus reglas antes de que te pregunten</h2>
+<p>Un apartado sin reglas se vuelve un «luego te digo». Contesta esto una vez y úsalo igual con todos:</p>
+<ul>
+<li><b>¿Por cuánto tiempo?</b> Un plazo corto y con hora: «hasta mañana a las 6 pm». «Unos días» no es un plazo.</li>
+<li><b>¿Pides anticipo?</b> En piezas caras o únicas, un anticipo hace que la persona sí venga. Di desde el principio cuánto es, cómo se paga y si se devuelve o no.</li>
+<li><b>¿Qué pasa si no llega?</b> «Si no pasas antes de las 6, la pieza vuelve a estar a la venta.» Decirlo al apartar te ahorra la plática incómoda de después.</li>
+</ul>
+<p>Escríbelo en un solo renglón, porque lo vas a repetir muchas veces. Por ejemplo, con números inventados: «Aparto 24 horas sin anticipo. Piezas de más de US$100, con US$20 de anticipo.»</p>
+<h2>Cinco respuestas para copiar</h2>
+<p>Cambia la pieza, la hora y el precio por los tuyos. Son ejemplos con números inventados.</p>
+<ul>
+<li><b>Apartado simple:</b> «¡Claro! Te aparto el vestido azul talla M hasta mañana a las 6 pm. ¿Pasas por él o te lo envío?»</li>
+<li><b>Con anticipo:</b> «Te lo aparto con US$20 de anticipo, que se descuentan de los US$85. En cuanto me llegue, queda a tu nombre.»</li>
+<li><b>Recordatorio:</b> «¡Hola! Tu chamarra sigue apartada hasta hoy a las 6 pm. ¿Todavía pasas?»</li>
+<li><b>Se venció:</b> «Tu apartado se venció ayer y la pieza volvió a la venta. Si todavía la quieres, te la aparto otra vez hoy.»</li>
+<li><b>Ya la apartó alguien más:</b> «Esa está apartada hasta las 6 pm. Si la liberan, te aviso primero. ¿Te mando opciones parecidas?»</li>
+</ul>
+<p>Todas dicen qué se aparta, hasta cuándo y qué sigue. Si falta una de las tres cosas, el apartado se vuelve un pendiente más.</p>
+<h2>Lleva la cuenta en un solo lugar</h2>
+<p>Lo que cuesta es acordarte de qué apartaste, para quién y hasta cuándo, con pláticas abiertas en Instagram, Facebook y WhatsApp a la vez.</p>
+<p>Una columna «apartado hasta» en tu hoja de productos ya ayuda mucho. Lo importante es que todo esté en un mismo lugar y que lo revises cada mañana, antes de publicar piezas nuevas.</p>
+<h2>Los apartados de la madrugada</h2>
+<p>Mucha gente aparta de noche, viendo publicaciones antes de dormir. Si le contestas hasta la mañana, puede que ya le haya escrito a otro vendedor.</p>
+<p>Para eso está <a href="/sigue-disponible/">neuri.bots</a>. Contesta en segundos el «¿me lo apartas?» en Instagram, Messenger y WhatsApp, también de madrugada. En tu alta escribes cómo apartas y el asistente se lo dice a quien te pida apartar algo; si lo dejas vacío, aparta 24 horas. Cada plática queda etiquetada en Mi asistente, así que en la mañana ves de un vistazo quién apartó. Y si le preguntan algo que no sabe, te lo pasa a ti.</p>
+<p>Viene desde el plan Básico, de US$49 al mes con precio fijo. Si además del apartado te piden descuento, <a href="/sigue-disponible/newsroom/como-responder-regateo/">aquí tienes qué contestar al «¿cuánto es lo menos?»</a>.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Escribe tu regla de apartado en un renglón: cuánto tiempo, si pides anticipo y qué pasa si no llegan.</li>
+<li>Guarda en las notas de tu celular la respuesta de apartado simple y la de «se venció».</li>
+<li>Revisa lo que tienes apartado hoy y mándale un recordatorio a quien se le vence.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“Can you hold it for me?” How to hold items by DM, with 5 replies to copy",
+   "seo": "How to hold items for customers by DM",
+   "desc": "Three rules for holding items on Instagram, Facebook or WhatsApp, five replies you can copy, and what to do when buyers don't show up for what you saved.",
+   "lead": "“Can you hold it for me?” is one of the best messages you can get, because someone already picked. It's also costly when it goes wrong. The item sits on the shelf, you can't sell it to anyone else, and the buyer never shows.",
+   "body": """
+<p>Here are three rules for holding items by DM, five replies you can copy, and what to do when people don't come. The items, prices and chats are made-up examples.</p>
+<h2>Set your rules before anyone asks</h2>
+<p>A hold with no rules turns into “I'll let you know.” Answer these once and use them the same way with everyone:</p>
+<ul>
+<li><b>For how long?</b> A short window with a time on it: “until 6 pm tomorrow.” “A few days” isn't a deadline.</li>
+<li><b>Do you take a deposit?</b> For pricey or one-of-a-kind items, a deposit makes people actually come. Say up front how much, how they pay it and whether it's refundable.</li>
+<li><b>What if they don't show?</b> “If you can't make it by 6, it goes back up for sale.” Saying it when you hold the item saves you the awkward chat later.</li>
+</ul>
+<p>Keep it to one line, since you'll repeat it a lot. For example, with made-up numbers: “I hold items for 24 hours, no deposit. Over US$100, I take a US$20 deposit.”</p>
+<h2>Five replies you can copy</h2>
+<p>Swap in your own item, time and price. These are examples with made-up numbers.</p>
+<ul>
+<li><b>Simple hold:</b> “Sure! I'll hold the blue dress in a medium until 6 pm tomorrow. Do you want to pick it up, or should I ship it?”</li>
+<li><b>With a deposit:</b> “I can hold it with a US$20 deposit, which comes off the US$85. As soon as it comes through, it's yours.”</li>
+<li><b>Reminder:</b> “Hi! Your jacket is still on hold until 6 pm today. Are you still coming by?”</li>
+<li><b>Hold expired:</b> “Your hold ended yesterday and the item went back up for sale. If you still want it, I can hold it again today.”</li>
+<li><b>Someone else has it:</b> “That one's on hold until 6 pm. If it frees up, you'll hear from me first. Want me to send similar ones?”</li>
+</ul>
+<p>Each one says what's on hold, until when, and what happens next. Leave out any of those three and the hold turns into one more loose end.</p>
+<h2>Keep track in one place</h2>
+<p>The hard part is remembering what you held, for whom and until when, especially with chats open on Instagram, Facebook and WhatsApp at the same time.</p>
+<p>An “on hold until” column in your product sheet goes a long way. What matters is that it all lives in one place and you check it every morning, before you post anything new.</p>
+<h2>The 2 am holds</h2>
+<p>Lots of people ask for holds at night, scrolling before bed. If you only answer in the morning, they may have already messaged another seller.</p>
+<p>That's where <a href="/en/still-available/">neuri.bots</a> comes in. It answers “can you hold it?” in seconds on Instagram, Messenger and WhatsApp, including in the middle of the night. When you sign up, you write how you hold items, and the assistant tells that to anyone who asks; leave it blank and it holds for 24 hours. Every chat gets a tag in My assistant, so in the morning you can see at a glance who put something on hold. And if someone asks something it doesn't know, it passes it to you.</p>
+<p>It's included in the Basic plan, a flat US$49 a month. If the buyer also asks for a discount, <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">here's how to answer “what's your lowest?”</a></p>
+<h2>Start today</h2>
+<ol>
+<li>Write your hold rule in one line: how long, whether you take a deposit, and what happens if they don't show.</li>
+<li>Save the simple-hold reply and the expired-hold reply in your phone's notes.</li>
+<li>Look at what you have on hold today and send a reminder to anyone whose hold ends today.</li>
+</ol>
+"""}},
  {"id": "ia-propia", "iso": "2026-12-20", "reel": "ia",
   "slug": {"es": "bot-instagram-con-ia/", "en": "instagram-bot-with-ai/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},
@@ -187,6 +274,8 @@ ART = [
 <p>Don't use any AI? You can set it up with a form instead. And if you're wondering why a keyword bot gets stuck on “hey how much is the one in the pic,” <a href="/en/still-available/newsroom/keywords-vs-ai/">we explain it here</a>.</p>
 """}},
  {"id": "citas", "iso": "2026-12-19", "reel": "citas",
+  "posts": {"Instagram": "https://www.instagram.com/reel/DhMZZaXC-JO/",
+            "TikTok": "https://www.tiktok.com/@neuri.bots/video/7721423732341886238"},
   "slug": {"es": "agendar-citas-por-instagram/", "en": "book-appointments-on-instagram/"},
   "tema": {"es": "Uñas y barberías", "en": "Nails and barbers"},
   "min": 4,
@@ -462,7 +551,8 @@ ART = [
 """}},
  {"id": "precios", "iso": "2026-12-17", "reel": "precios",
   # Carrusel del 18-dic; cambiar al reel cuando salga (programado 21-dic).
-  "posts": {"Instagram": "https://www.instagram.com/p/DhGJ86gJ_CL/",
+  "posts": {"Instagram": "https://www.instagram.com/reel/DhN4XOyhGz_/",
+            "TikTok": "https://www.tiktok.com/@neuri.bots/video/7720373009697099038",
             "Facebook": "https://www.facebook.com/1555055923316016/posts/1578107781010830"},
   "slug": {"es": "manychat-precios-2026/", "en": "manychat-pricing-2026/"},
   "tema": {"es": "Comparativa", "en": "Comparison"},

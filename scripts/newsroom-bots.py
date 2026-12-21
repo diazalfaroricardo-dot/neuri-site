@@ -61,6 +61,11 @@ E = html.escape
 #            /sigue-disponible/citas/ (19-dic-2026, versión desplegada 434c426): ofrece 3 horarios, lista de espera,
 #            cambios por chat, anticipo con tu link, aviso por correo; recordatorios dentro de las 24 h de Meta; agenda
 #            y recordatorios en Pro.
+#  Claude    (20-dic-2026) support.claude.com/en/articles/11175166: conectores propios en Free, Pro, Max, Team y Enterprise;
+#            Free, uno solo; página de conectores > Add > Add custom connector; avisa conectar solo servidores de confianza.
+#  neuri.bots (20-dic-2026) /sigue-disponible/ y sd.neuri.tech/ia: se arma con Claude o ChatGPT (ChatGPT: solo desde la
+#            computadora y según el plan); correo y código de 6 dígitos; nada se prende sin el sí del dueño.
+#            La ayuda de OpenAI no se pudo abrir: no se cita ningún dato de sus planes.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -72,8 +77,17 @@ F_WA_AUTO = ("https://whatsappbusiness.com/es-la/resources/resource-library/auto
              "WhatsApp Business — guía de automatización de la app")
 F_WA_AUSENCIA = ("https://faq.whatsapp.com/2565868990219715/?cms_platform=android", "WhatsApp Help Center — away messages")
 F_WA_RAPIDAS = ("https://faq.whatsapp.com/1791149784551042/?cms_platform=android", "WhatsApp Help Center — quick replies")
+F_CL_CON = ("https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", "Claude Help Center — custom connectors")
+# Un link a la app lleva el idioma de la página (scripts/links-idioma-test.mjs): fuente por idioma.
+F_NB_IA = {"es": ("https://sd.neuri.tech/ia?lang=es", "neuri.bots — conectar con Claude o ChatGPT"),
+           "en": ("https://sd.neuri.tech/ia?lang=en", "neuri.bots — connect with Claude or ChatGPT")}
 F_NB = {"es": ("https://neuri.tech/sigue-disponible/", "neuri.bots — precios y canales"),
         "en": ("https://neuri.tech/en/still-available/", "neuri.bots — pricing and channels")}
+
+def fuentes_de(a, lang):
+    """Fuentes del artículo; una fuente puede ser {idioma: (url, nombre)}."""
+    return [f[lang] if isinstance(f, dict) else f for f in a["fuentes"]]
+
 
 CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el día 8; si cancelas antes, no pagas.</p>'
               '<p><a class="nr-btn" href="/sigue-disponible/#alta">Quiero mi asistente</a> '
@@ -86,6 +100,92 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "ia-propia", "iso": "2026-12-20", "reel": "ia",
+  "slug": {"es": "bot-instagram-con-ia/", "en": "instagram-bot-with-ai/"},
+  "tema": {"es": "Cómo funciona", "en": "How it works"},
+  "min": 4,
+  "about": ["neuri.bots", "ChatGPT", "Claude"],
+  "fuentes": [F_CL_CON, F_NB_IA],
+  "es": {
+   "title": "¿ChatGPT puede contestar tus mensajes de Instagram? Dos formas de usarlo en tu negocio",
+   "seo": "ChatGPT para contestar mensajes de Instagram",
+   "desc": "Con tu IA puedes redactar respuestas y pegarlas tú, o armar un asistente que las mande desde tu cuenta. Qué pedirle, qué tener listo y qué nunca darle.",
+   "lead": "ChatGPT te escribe una buena respuesta en segundos. Luego hay que copiarla, abrir Instagram y pegarla, y así con cada cliente. Puedes usarlo de ese modo, o pedirle que te arme un asistente que conteste desde tu cuenta.",
+   "body": """
+<p>Lo mismo vale para Claude. Si ya platicas con alguno de los dos, tienes la mitad del camino. Los negocios y datos de abajo son ejemplos inventados.</p>
+<h2>Forma 1: la IA redacta y tú pegas</h2>
+<p>Sirve desde hoy y no conectas nada. Copia este texto, cambia lo que está entre corchetes y pégalo en tu chat:</p>
+<ul>
+<li>«Ayúdame a contestar los mensajes de mi negocio: [muebles usados en Phoenix]. Usa solo esta lista de precios, entregas y horario: [pégala aquí]. Contesta corto y en el idioma del cliente. Si te falta un dato, dime cuál es y no lo inventes.»</li>
+</ul>
+<p>La última frase es la que más te cuida. Sin ella, la respuesta puede traer un precio que tú nunca diste. Y cuando pegues el mensaje de un cliente, quítale el nombre, el teléfono y la dirección.</p>
+<p>El límite eres tú: si estás manejando o dormido, nadie copia ni pega.</p>
+<h2>Forma 2: la IA te arma un asistente que contesta</h2>
+<p>Para que una respuesta salga de tu cuenta hace falta un servicio conectado a Instagram. <a href="/sigue-disponible/">neuri.bots</a> hace esa parte con la conexión oficial de Meta, y lo puedes armar platicando con tu propia IA. Le das este link:</p>
+<p><b>https://sd.neuri.tech/mcp</b></p>
+<ul>
+<li><b>En Claude:</b> en la página de conectores toca «Add», luego «Add custom connector», y pega el link. Su centro de ayuda dice que el plan gratis permite un conector propio (a 20 de diciembre de 2026).</li>
+<li><b>En ChatGPT:</b> se hace desde la computadora y depende de tu plan. <a href="https://sd.neuri.tech/ia?lang=es">Esta página</a> te lleva paso a paso.</li>
+</ul>
+<p>Entras con tu correo y un código de 6 dígitos. Después le hablas normal:</p>
+<ol>
+<li>«Da de alta mi tienda: vendo muebles usados en Phoenix y entrego los sábados.»</li>
+<li>«Usa esta hoja de Google como mi catálogo.»</li>
+<li>«¿Ya está contestando?»</li>
+</ol>
+<p>Nada se prende sin tu sí. Cuando lo conectas, contesta en Instagram, Messenger y WhatsApp con los precios de tu hoja, en español o en inglés. Le avisa al cliente que habla con un asistente automático, y lo que no sabe te lo pasa a ti.</p>
+<h2>Qué tener listo antes de empezar</h2>
+<ul>
+<li>Una hoja con tus productos o servicios y su precio, uno por renglón: mesa de centro, US$95; ropero blanco, US$180; espejo dorado, US$70 (números inventados). <a href="/sigue-disponible/hoja/">Así se publica para que el asistente la lea</a>.</li>
+<li>Tu horario, dónde entregas y cómo cobras. Por ejemplo: «Entrego los sábados en Phoenix. Me pagas en efectivo o con tarjeta.»</li>
+<li>Las cinco preguntas que más te hacen, con la respuesta que tú darías. En una tienda de muebles pueden ser «¿sigue disponible?», «¿cuánto es lo menos?», «¿dónde entregas?», «¿me lo apartas?» y «¿hacen envíos?».</li>
+</ul>
+<h2>Lo que nunca escribes en el chat</h2>
+<p>Contraseñas, números de tarjeta y datos personales de tus clientes. Conecta solo servicios en los que confías y lee cada permiso antes de aceptarlo. También revisa las primeras conversaciones: una IA se puede equivocar. A neuri.bots lo pausas con un toque.</p>
+<h2>¿Cuál elegir?</h2>
+<p>Si te llegan pocos mensajes y los contestas el mismo día, la forma 1 te puede bastar. Si te escriben mientras trabajas o duermes, la forma 2 te quita el copiar y pegar. neuri.bots cuesta desde US$49 al mes, precio fijo: Neuri no cobra por mensaje. Tu plan de ChatGPT o Claude, si pagas uno, va aparte.</p>
+<p>¿No usas ninguna IA? También lo armas con un formulario. Y si quieres ver por qué un bot de palabras clave se atora con «oye cuanto sale el de la foto», <a href="/sigue-disponible/newsroom/palabras-clave-vs-ia/">lo explicamos aquí</a>.</p>
+"""},
+  "en": {
+   "title": "Can ChatGPT answer your Instagram DMs? Two ways to use it in your business",
+   "seo": "Can ChatGPT answer Instagram DMs?",
+   "desc": "Your AI can draft replies for you to paste, or help you set up an assistant that sends them from your account. What to ask, have ready and keep private.",
+   "lead": "ChatGPT can write a good reply in seconds. Then you have to copy it, open Instagram and paste it, once per customer. You can work that way, or you can ask it to set up an assistant that replies from your account.",
+   "body": """
+<p>The same goes for Claude. If you already chat with either one, you're halfway there. The businesses and details below are made-up examples.</p>
+<h2>Option 1: the AI drafts, you paste</h2>
+<p>This works today and there's nothing to connect. Copy the text, change what's in brackets and paste it into your chat:</p>
+<ul>
+<li>“Help me answer messages for my business: [used furniture in Phoenix]. Only use this list of prices, delivery details and hours: [paste it here]. Keep replies short and in the customer's language. If you're missing a detail, tell me which one and don't make it up.”</li>
+</ul>
+<p>That last sentence protects you the most. Without it, a reply could include a price you never gave. And when you paste in a customer's message, take out their name, phone number and address.</p>
+<p>The catch is that it needs you there. While you're driving or asleep, nobody is copying and pasting.</p>
+<h2>Option 2: the AI sets up an assistant that replies</h2>
+<p>For a reply to go out from your account, you need a service connected to Instagram. <a href="/en/still-available/">neuri.bots</a> handles that part through Meta's official connection, and you can set it up by chatting with your own AI. You give it this link:</p>
+<p><b>https://sd.neuri.tech/mcp</b></p>
+<ul>
+<li><b>In Claude:</b> on the connectors page, click “Add,” then “Add custom connector,” and paste the link. Its help center says the free plan allows one custom connector (as of December 20, 2026).</li>
+<li><b>In ChatGPT:</b> you do it from a computer, and it depends on your plan. <a href="https://sd.neuri.tech/ia?lang=en">This page</a> walks you through it.</li>
+</ul>
+<p>You sign in with your email and a 6-digit code. After that, just talk to it:</p>
+<ol>
+<li>“Sign up my shop: I sell used furniture in Phoenix and deliver on Saturdays.”</li>
+<li>“Use this Google Sheet as my catalog.”</li>
+<li>“Is it answering yet?”</li>
+</ol>
+<p>Nothing turns on until you say yes. Once connected, it answers on Instagram, Messenger and WhatsApp with the prices from your sheet, in English or Spanish. It tells customers they're talking to an automated assistant, and it passes you anything it doesn't know.</p>
+<h2>What to have ready</h2>
+<ul>
+<li>A sheet with your products or services and their prices, one per row: coffee table, US$95; white dresser, US$180; gold mirror, US$70 (made-up numbers). <a href="/en/still-available/sheet/">Here's how to publish it so the assistant can read it</a>.</li>
+<li>Your hours, where you deliver and how you take payment. For example: “I deliver in Phoenix on Saturdays. Cash or card both work.”</li>
+<li>The five questions you get most, with the answers you'd give. For a furniture shop that might be “still available?”, “what's your lowest?”, “where do you deliver?”, “can you hold it?” and “do you ship?”</li>
+</ul>
+<h2>What never goes in the chat</h2>
+<p>Passwords, card numbers and your customers' personal details. Only connect services you trust, and read each permission before you accept it. Check the first few conversations too, because an AI can get things wrong. You can pause neuri.bots with one tap.</p>
+<h2>Which one should you pick?</h2>
+<p>If you get a handful of messages and answer them the same day, option 1 may be all you need. If people write while you're working or asleep, option 2 ends the copying and pasting. neuri.bots starts at US$49 a month, a flat price, and Neuri doesn't charge per message. Your ChatGPT or Claude plan, if you pay for one, is separate.</p>
+<p>Don't use any AI? You can set it up with a form instead. And if you're wondering why a keyword bot gets stuck on “hey how much is the one in the pic,” <a href="/en/still-available/newsroom/keywords-vs-ai/">we explain it here</a>.</p>
+"""}},
  {"id": "citas", "iso": "2026-12-19", "reel": "citas",
   "slug": {"es": "agendar-citas-por-instagram/", "en": "book-appointments-on-instagram/"},
   "tema": {"es": "Uñas y barberías", "en": "Nails and barbers"},
@@ -470,6 +570,9 @@ ART = [
 """}},
 
  {"id": "tiktok", "iso": "2026-12-17", "reel": "tiktok",
+  # Carrusel del 20-dic; cambiar al reel cuando salga (programado 23-dic).
+  "posts": {"Instagram": "https://www.instagram.com/p/DhLTiwUSG-k/",
+            "Facebook": "https://www.facebook.com/1555055923316016/posts/1580176947470580"},
   "slug": {"es": "comentarios-tiktok-automaticos/", "en": "auto-reply-tiktok-comments/"},
   "tema": {"es": "TikTok", "en": "TikTok"},
   "min": 4,
@@ -695,7 +798,7 @@ def build_article(a, lang):
          "image": f'https://neuri.tech/assets/og/{bc.OG[("bots", lang)]}.png',
          "isPartOf": {"@type": "CollectionPage", "url": url_of(lang), "name": t["h1"]},
          "about": [{"@type": "SoftwareApplication", "name": n, "applicationCategory": "BusinessApplication"} for n in a["about"] if n != "TikTok"],
-         "citation": [u for u, _ in a["fuentes"]]},
+         "citation": [u for u, _ in fuentes_de(a, lang)]},
         crumbs(lang, [(t["home"], land), (t["news"], url_of(lang)), (c["title"], url)])]}
     vid = ""
     if a.get("reel"):
@@ -706,7 +809,7 @@ def build_article(a, lang):
                  else ("This article in 15 seconds", "Watch and share it (in Spanish). We post a new one every day on our socials."))
         vid = (f'<div class="nr-video"><video src="{MEDIA}{a["reel"]}.mp4" poster="{MEDIA}{a["reel"]}.jpg" controls playsinline preload="none" '
                f'aria-label="{E(c["title"])}"></video><div><h2>{h2}</h2><p>{p}</p><div class="nr-reds">{redes_links(a, lang)}</div></div></div>\n')
-    fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {fecha(iso, lang)}</li>' for u, n in a["fuentes"])
+    fuentes = "".join(f'<li><a href="{u}" rel="nofollow">{n}</a> — {t["consult"]} {fecha(iso, lang)}</li>' for u, n in fuentes_de(a, lang))
     fuentes += f'<li><a href="{F_NB[lang][0]}">{F_NB[lang][1]}</a> — {t["consult"]} {fecha(iso, lang)}</li>'
     content = (f'<p class="nr-crumb"><a href="/{BASE[lang]}">{t["news"]}</a> / {a["tema"][lang]}</p>\n'
                f'<h1>{c["title"]}</h1>\n<p class="lead">{c["lead"]}</p>\n'

@@ -45,7 +45,7 @@ ES = '''<body><div class="wrap">
 <li><b>Solicitante de puesto:</b> si no confirmaste tu correo, la solicitud se borra sola a los 7 días. La foto de tu identificación se borra sola después de que rechacen tu solicitud o termine tu renta (90 días o el plazo del bazar); puedes pedir que se borre antes.</li></ul></section>
 <section id="queda"><h2>Lo que puede quedar</h2>
 <p>Solo lo que la ley nos obligue a conservar (por ejemplo, registros de facturación de nuestro plan), por el plazo legal. Te lo diremos en la respuesta.</p></section>
-<footer><span>© 2026 Neuri LLC · 5818 W Raymond St, Phoenix, AZ 85043</span><a href="/bazar/">neuri.bazar</a><a href="/bazar/privacidad/">Privacidad</a><a href="/bazar/terminos/">Términos</a><a href="/en/bazar/delete-my-data/" hreflang="en">English</a></footer>
+<footer><span>© 2026 Neuri LLC · Phoenix, AZ</span><a href="/bazar/">neuri.bazar</a><a href="/bazar/privacidad/">Privacidad</a><a href="/bazar/terminos/">Términos</a><a href="/en/bazar/delete-my-data/" hreflang="en">English</a></footer>
 </div></body></html>
 '''.replace('MAIL', MAIL_ES)
 
@@ -66,7 +66,7 @@ EN = '''<body><div class="wrap">
 <li><b>Booth applicant:</b> if you never confirmed your email, the application is deleted automatically after 7 days. Your ID photo is deleted automatically after your application is declined or your rental ends (90 days or the bazaar’s setting); you can ask for earlier deletion.</li></ul></section>
 <section id="kept"><h2>What may be kept</h2>
 <p>Only what the law requires us to keep (for example, billing records for our plan), for the legal period. We will tell you in our reply.</p></section>
-<footer><span>© 2026 Neuri LLC · 5818 W Raymond St, Phoenix, AZ 85043</span><a href="/en/bazar/">neuri.bazar</a><a href="/en/bazar/privacy/">Privacy</a><a href="/en/bazar/terms/">Terms</a><a href="/bazar/borrar-mis-datos/" hreflang="es">Español</a></footer>
+<footer><span>© 2026 Neuri LLC · Phoenix, AZ</span><a href="/en/bazar/">neuri.bazar</a><a href="/en/bazar/privacy/">Privacy</a><a href="/en/bazar/terms/">Terms</a><a href="/bazar/borrar-mis-datos/" hreflang="es">Español</a></footer>
 </div></body></html>
 '''.replace('MAIL', MAIL_EN)
 

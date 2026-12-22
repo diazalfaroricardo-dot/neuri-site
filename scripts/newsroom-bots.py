@@ -69,6 +69,9 @@ E = html.escape
 #  neuri.bots (21-dic-2026) sigue-disponible/index.html de main 9db9eb0 (WebFetch sin permiso en esa corrida): «¿Cómo apartas
 #            una pieza? Tu asistente se lo dice a quien pida que le apartes algo. Si lo dejas vacío, aparta 24 horas.»;
 #            Básico «Contesta y aparta», etiqueta a tus compradores (apartó…); US$49 y US$69, precio fijo.
+#  neuri.bots (22-dic-2026) sigue-disponible/index.html de main 52a9935 (WebFetch sin permiso en esta corrida): tipo de
+#            negocio «Ropa o boutique» / «Tienda de ropa: Tallas, apartados, envíos»; contesta con la información de tu hoja y
+#            revisa cada precio contra tu hoja; lo que no sabe te lo pasa; Instagram, Messenger y WhatsApp; Básico US$49, precio fijo.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -103,6 +106,94 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "boutique", "iso": "2026-12-22",
+  "slug": {"es": "mensajes-boutique-instagram/", "en": "boutique-instagram-dms/"},
+  "tema": {"es": "Boutiques de ropa", "en": "Clothing boutiques"},
+  "min": 4,
+  "about": ["neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "«¿Lo tienes en talla M?»: cómo contestar los DMs de tu boutique, con respuestas para copiar",
+   "seo": "Cómo contestar los mensajes de tu boutique",
+   "desc": "Talla, color, medidas, envío y cambios: las cinco preguntas que más le llegan a una boutique por Instagram, qué contestar en cada una y qué tener listo antes.",
+   "lead": "Si vendes ropa por Instagram, ya sabes cómo llegan los mensajes: «¿en M?», «¿hay en negro?», «¿cuánto mide de largo?». Son preguntas cortas, pero cada una es alguien que ya vio la prenda y la quiere. Si tarda en llegar la respuesta, esa persona sigue viendo otras tiendas.",
+   "body": """
+<p>Aquí tienes las cinco preguntas que más se repiten en una boutique, qué contestar en cada una y qué tener listo para no buscar el dato cada vez. Las prendas, precios y pláticas son ejemplos inventados.</p>
+<h2>Las cinco preguntas que más llegan</h2>
+<p>Casi todos los mensajes de una tienda de ropa caben en esta tabla. La columna del medio es lo que necesitas tener a la mano para contestar en segundos.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Te preguntan</th><th scope="col">Lo que necesitas saber</th><th scope="col">Ejemplo de respuesta</th></tr></thead>
+<tbody>
+<tr><td>«¿Lo tienes en M?»</td><td>Qué tallas quedan de cada prenda</td><td>«Sí, queda una M y una L. ¿Te la aparto?»</td></tr>
+<tr><td>«¿Hay en otro color?»</td><td>Colores disponibles</td><td>«Viene en negro y en beige. ¿Te mando foto del beige?»</td></tr>
+<tr><td>«¿Cuánto mide?»</td><td>Medidas de la prenda en pulgadas</td><td>«Mide 38 in de largo y 18 in de hombro a hombro.»</td></tr>
+<tr><td>«¿Haces envíos?»</td><td>Zonas, costo y tiempo de entrega</td><td>«Sí, envío en 2 días por US$6. También puedes recoger en la tienda.»</td></tr>
+<tr><td>«¿Y si no me queda?»</td><td>Tu regla de cambios</td><td>«Tienes 7 días para cambiarla por otra talla, sin usar y con etiqueta.»</td></tr>
+</tbody></table></div>
+<p>Ejemplo con números inventados. Tu regla de cambios la decides tú: escríbela igual para todos y ponla también en tu perfil.</p>
+<h2>Contesta con el dato y una pregunta</h2>
+<p>«Sí hay» deja la plática colgada. Una buena respuesta da el dato que pidieron y propone el siguiente paso: apartar, mandar foto, cobrar o enviar.</p>
+<ul>
+<li><b>No:</b> «Sí hay.»</li>
+<li><b>Mejor:</b> «Sí, queda una M en negro, US$42. ¿Te la aparto hasta mañana a las 6 pm o te la envío?»</li>
+</ul>
+<p>Con la segunda, la persona solo tiene que decir «apártamela». Si la apartas, pon hasta cuándo: <a href="/sigue-disponible/newsroom/como-apartar-por-mensaje/">aquí tienes cinco respuestas de apartado para copiar</a>.</p>
+<h2>Las medidas ahorran más mensajes que las fotos</h2>
+<p>La talla cambia de una marca a otra, por eso preguntan «¿cuánto mide?». Mide cada prenda una vez (largo, busto o pecho, cintura) y anótalo junto a la talla. Así contestas en segundos y llegan menos cambios después.</p>
+<p>Si vendes piezas únicas o de segunda mano, dilo desde la primera respuesta: «Es pieza única, talla M, mide 27 in de largo.» Así nadie te pregunta si hay otra.</p>
+<h2>Ten todo en una sola hoja</h2>
+<p>El dato que más falta hace es qué queda. Una hoja con una fila por prenda y columnas de talla, color, medidas, precio y «apartado hasta» te sirve para contestar, para no vender dos veces la misma pieza y para saber qué volver a publicar.</p>
+<h2>Cuando te escriben mientras atiendes</h2>
+<p>Los mensajes llegan justo cuando tienes gente en la tienda, estás empacando o ya te dormiste. Para eso está <a href="/sigue-disponible/">neuri.bots</a>: contesta en segundos en Instagram, Messenger y WhatsApp con la información de tu hoja de productos, y antes de mandar un precio lo revisa contra tu hoja. Si preguntan por una talla o un dato que no está, te pasa la plática y le avisa al cliente que tú le contestas. Al darte de alta eliges «Ropa o boutique» y escribes cómo apartas, cómo entregas y cómo cobras.</p>
+<p>Viene desde el plan Básico, de US$49 al mes con precio fijo: no cobra por mensaje ni por contacto. Y si después de la talla te piden descuento, <a href="/sigue-disponible/newsroom/como-responder-regateo/">esto puedes contestar al «¿cuánto es lo menos?»</a>.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Mide tus diez prendas más preguntadas y anota las medidas junto a la talla.</li>
+<li>Escribe tu regla de cambios en un renglón y ponla en tu perfil.</li>
+<li>Guarda en las notas de tu celular la respuesta «dato + siguiente paso» para talla, color y envío.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“Do you have it in a medium?” How to answer your boutique's DMs, with replies to copy",
+   "seo": "How to answer your boutique's Instagram DMs",
+   "desc": "Size, color, measurements, shipping and exchanges: the five questions a clothing boutique gets most on Instagram, what to answer, and what to have ready first.",
+   "lead": "If you sell clothes on Instagram, you know how the messages come in: “in M?”, “black?”, “how long is it?”. They're short, but each one is someone who already saw the piece and wants it. If your reply takes a while, they keep scrolling other shops.",
+   "body": """
+<p>Here are the five questions boutiques get over and over, what to say to each, and what to keep handy so you're not digging for the answer every time. The pieces, prices and chats are made-up examples.</p>
+<h2>The five questions you get most</h2>
+<p>Almost every message a clothing shop gets fits in this table. The middle column is what you need on hand to answer in seconds.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">They ask</th><th scope="col">What you need to know</th><th scope="col">Sample reply</th></tr></thead>
+<tbody>
+<tr><td>“Do you have it in M?”</td><td>Which sizes are left for each piece</td><td>“Yes, I have one M and one L left. Want me to hold it?”</td></tr>
+<tr><td>“Other colors?”</td><td>Colors in stock</td><td>“It comes in black and beige. Want a photo of the beige?”</td></tr>
+<tr><td>“How long is it?”</td><td>Measurements in inches</td><td>“It's 38 in long and 18 in shoulder to shoulder.”</td></tr>
+<tr><td>“Do you ship?”</td><td>Areas, cost and delivery time</td><td>“Yes, 2-day shipping for US$6. You can also pick it up at the shop.”</td></tr>
+<tr><td>“What if it doesn't fit?”</td><td>Your exchange rule</td><td>“You have 7 days to swap it for another size, unworn with tags.”</td></tr>
+</tbody></table></div>
+<p>Example with made-up numbers. Your exchange rule is your call: word it the same for everyone and put it in your bio too.</p>
+<h2>Answer with the detail and a question</h2>
+<p>“Yes, we have it” leaves the chat hanging. A good reply gives the detail they asked for and suggests the next step: hold it, send a photo, take payment or ship it.</p>
+<ul>
+<li><b>Not this:</b> “Yes, we have it.”</li>
+<li><b>Better:</b> “Yes, one M left in black, US$42. Want me to hold it until 6 pm tomorrow, or should I ship it?”</li>
+</ul>
+<p>With the second one, all they have to say is “hold it.” If you do, say until when: <a href="/en/still-available/newsroom/how-to-hold-items-by-dm/">here are five hold replies you can copy</a>.</p>
+<h2>Measurements save more messages than photos</h2>
+<p>Sizes vary from brand to brand, which is why people ask “how long is it?”. Measure each piece once (length, bust or chest, waist) and write it next to the size. You'll answer in seconds and get fewer exchanges later.</p>
+<p>If you sell one-of-a-kind or secondhand pieces, say so in your first reply: “It's a one-off, size M, 27 in long.” That way nobody asks if you have another.</p>
+<h2>Keep it all in one sheet</h2>
+<p>What you need most often is what's left. A sheet with one row per piece and columns for size, color, measurements, price and “on hold until” helps you answer, keeps you from selling the same piece twice and shows you what to post again.</p>
+<h2>When they message while you're busy</h2>
+<p>Messages show up right when you have customers in the shop, you're packing orders or you've gone to bed. That's what <a href="/en/still-available/">neuri.bots</a> is for: it answers in seconds on Instagram, Messenger and WhatsApp using your product sheet, and it checks every price against your sheet before sending it. If someone asks about a size or detail that isn't there, it hands you the chat and tells the customer you'll reply. When you sign up, you pick “Clothing or boutique” and write how you hold items, deliver and get paid.</p>
+<p>It comes with the Basic plan, a flat US$49 a month: no charge per message or per contact. And if they ask for a discount after the size, <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">here's what to say to “what's your lowest?”</a></p>
+<h2>Start today</h2>
+<ol>
+<li>Measure your ten most-asked-about pieces and write the numbers next to the size.</li>
+<li>Write your exchange rule in one line and put it in your bio.</li>
+<li>Save the “detail + next step” reply for size, color and shipping in your phone's notes.</li>
+</ol>
+"""}},
  {"id": "apartados", "iso": "2026-12-21", "reel": "apartados",
   "slug": {"es": "como-apartar-por-mensaje/", "en": "how-to-hold-items-by-dm/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},
@@ -382,6 +473,8 @@ ART = [
 <p>Do clients write to you on WhatsApp too? Here are <a href="/en/still-available/newsroom/whatsapp-business-messages/">eight greeting, away and price messages</a>.</p>
 """}},
  {"id": "wa-mensajes", "iso": "2026-12-18", "reel": "mensajes",
+  # Imagen del 21-dic; cambiar al reel cuando salga.
+  "posts": {"Instagram": "https://www.instagram.com/p/DhO-JUhPqXN/"},
   "slug": {"es": "mensajes-whatsapp-business/", "en": "whatsapp-business-messages/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},
   "min": 4,

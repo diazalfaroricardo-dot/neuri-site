@@ -1,8 +1,8 @@
 // D-10 (22-nov, «EE. UU. primero») — neuri.bots visto por visitantes de EE. UU.:
-//  - /bots/ lleva al inglés por omisión (es-US → español);
+//  - /bots/ lleva al español aunque el teléfono esté en inglés (21-dic-2026); ?lang=en → inglés;
 //  - /en/still-available/ (y sus subpáginas) sin México, MXN ni pesos visibles;
 //  - /sigue-disponible/ y subpáginas en USD para todos salvo ?moneda=mxn o zona horaria de México;
-//  - la barra de idioma ofrece inglés a cualquier navegador que no esté en español (lang.js);
+//  - /sigue-disponible/ no abre con la barra en inglés aunque el teléfono esté en inglés (lang.js);
 //  - 390 y 1280 sin scroll horizontal; axe AA 0 en lo tocado.
 // Uso: node scripts/d10-eeuu-bots-test.mjs [base]   (base por defecto https://neuri.tech; no envía ningún alta)
 import { readFileSync } from "node:fs";
@@ -70,16 +70,17 @@ async function axe(p, where) {
 }
 
 for (const w of [390, 1280]) {
-  // 1) /bots/ → inglés para en-US; español para es-US.
-  for (const [loc, want] of [
-    ["en-US", "/en/still-available/"],
-    ["es-US", "/sigue-disponible/"],
+  // 1) /bots/ → español siempre; inglés solo con ?lang=en.
+  for (const [loc, want, q] of [
+    ["en-US", "/sigue-disponible/", ""],
+    ["es-US", "/sigue-disponible/", ""],
+    ["en-US", "/en/still-available/", "?lang=en"],
   ]) {
     const p = await page(w, loc, "America/Phoenix");
-    await p.goto(`${BASE}/bots/`, { waitUntil: "domcontentloaded" });
+    await p.goto(`${BASE}/bots/${q}`, { waitUntil: "domcontentloaded" });
     await p.waitForURL(`**${want}*`, { timeout: 15000 }).catch(() => {});
     const path = new URL(p.url()).pathname;
-    path === want ? ok(`${w} /bots/ ${loc} → ${path}`) : bad(`${w} /bots/ ${loc} → ${path} (esperado ${want})`);
+    path === want ? ok(`${w} /bots/${q} ${loc} → ${path}`) : bad(`${w} /bots/${q} ${loc} → ${path} (esperado ${want})`);
     await p.context().close();
   }
 
@@ -141,13 +142,14 @@ for (const w of [390, 1280]) {
     await p.context().close();
   }
 
-  // 5) Barra de idioma: navegador en inglés (zona neutra) en la página en español → ofrece inglés; y el toggle ES existe en EN.
+  // 5) Barra de idioma: navegador en inglés en la página en español → sin barra en inglés, pero con el botón EN del menú.
   {
     const p = await page(w, "en-GB", "Europe/London", { human: true });
     await p.goto(`${BASE}/sigue-disponible/`, { waitUntil: "domcontentloaded" });
-    const bar = await p.waitForSelector("#neuri-lang-sug a.go", { timeout: 5000 }).catch(() => null);
-    const href = bar && (await bar.getAttribute("href"));
-    href?.startsWith("/en/still-available/") ? ok(`${w} barra «Switch to English» en /sigue-disponible/`) : bad(`${w} sin barra a inglés (${href})`);
+    await p.waitForTimeout(1500);
+    const bar = await p.$("#neuri-lang-sug");
+    const en = await p.$('a[hreflang="en"][href^="/en/still-available/"]');
+    !bar && en ? ok(`${w} /sigue-disponible/ abre en español, sin barra en inglés y con botón EN`) : bad(`${w} barra en inglés: ${!!bar}, botón EN: ${!!en}`);
     await p.context().close();
     const q = await page(w, "en-US", "America/Phoenix");
     await q.goto(`${BASE}/en/still-available/`, { waitUntil: "domcontentloaded" });

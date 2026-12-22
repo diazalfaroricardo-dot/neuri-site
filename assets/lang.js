@@ -155,6 +155,9 @@
     if (/^es\b/i.test(nl) || (!nl && /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)$/.test(tz))) want = "es";
     else want = "en";
     if (!want || want === cur) return;
+    // 21-dic-2026 («los flujos empiezan en español»): neuri.bots va a negocios hispanos que suelen traer el teléfono
+    // en inglés, así que su página en español ya no abre con la barra en inglés. El botón EN del menú sigue ahí.
+    if (want === "en" && /^\/sigue-disponible\//.test(here)) return;
     // QA #8 (4ª vuelta, 28-oct): ya no redirige; un link en español se abre en español y se ofrece el otro idioma.
     suggest(want);
   } catch (_) {}

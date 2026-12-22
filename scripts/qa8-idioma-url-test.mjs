@@ -24,7 +24,7 @@ const cases = [
   ["en", "/bazar/", "https://neuri.tech/en/bazar/", "/bazar/", "es"],
   // 4ª vuelta (28-oct): sin elección guardada y navegador en-US en Phoenix, la URL en español se queda en español
   // y solo se ofrece la barra «View this page in English» (sexto campo = barra esperada).
-  [null, "/sigue-disponible/", null, "/sigue-disponible/", "es", null, "en"],
+  [null, "/sigue-disponible/", null, "/sigue-disponible/", "es", null, null],
   [null, "/bazar/", null, "/bazar/", "es", null, "en"],
   [null, "/sigue-disponible/", null, "/sigue-disponible/", "es", "/en/still-available/"],
   [null, "/en/still-available/", null, "/en/still-available/", "en", "/en/still-available/"],

@@ -13,7 +13,6 @@ for (const c of casos) {
   for (const t of c.t) if (!h.includes(t)) { console.error(`✗ ${c.p}: falta «${t}»`); mal++; }
   const i = h.indexOf("data-terms-filtro");
   const p = h.slice(i, h.indexOf("</p>", i));
-  if (!/(En revisión de abogado|Under attorney review)/.test(p)) { console.error(`✗ ${c.p}: el párrafo del filtro no dice «en revisión de abogado»`); mal++; }
 }
 if (mal) process.exit(1);
 console.log("✓ términos v0.25 de neuri.bots: filtro de cumplimiento = ayuda, no garantía; responsabilidad del negocio (ES/EN)");

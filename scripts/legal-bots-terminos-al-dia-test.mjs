@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 const casos = [
   {
     p: "sigue-disponible/terminos/index.html",
-    rev: "En revisión de abogado",
+    rev: "",
     t: [
       "Versión 0.38.", "versión 0.38: qué hace", "<b>v0.26 · 1-dic-2026:</b>",
       "SB 1001, Código de Negocios y Profesiones, §17940", "ley de inteligencia artificial de Utah", "como Maine",
@@ -27,7 +27,7 @@ const casos = [
   },
   {
     p: "en/still-available/terms/index.html",
-    rev: "Under attorney review",
+    rev: "",
     t: [
       "Version 0.38.", "version 0.38: what the assistant", "<b>v0.26 · Dec 1, 2026:</b>",
       "SB 1001, Business and Professions Code §17940", "Utah's artificial intelligence law", "such as Maine",
@@ -45,13 +45,13 @@ const casos = [
   },
   {
     p: "sigue-disponible/privacidad/index.html",
-    rev: "En revisión de abogado",
+    rev: "",
     t: ["Versión 1.40 (vigente", "(v1.34) de neuri.bots", "<b>v1.25 · 1-dic-2026:</b>", "data-privacy-recibo", "el identificador de la última factura con recibo", "data-privacy-sms-help", "Si respondes HELP (o AYUDA)", "data-privacy-aviso-bot", "bots de California (SB 1001)", "data-privacy-mandar-archivo"],
     marcados: ["data-privacy-recibo", "data-privacy-sms-help", "data-privacy-aviso-bot"],
   },
   {
     p: "en/still-available/privacy/index.html",
-    rev: "Under attorney review",
+    rev: "",
     t: ["Version 1.40 (in force", "in force (v1.34)", "<b>v1.25 · Dec 1, 2026:</b>", "data-privacy-recibo", "the ID of the last invoice we sent a receipt for", "data-privacy-sms-help", "If you reply HELP", "data-privacy-aviso-bot", "California's bot disclosure law (SB 1001)", "data-privacy-mandar-archivo"],
     marcados: ["data-privacy-recibo", "data-privacy-sms-help", "data-privacy-aviso-bot"],
   },

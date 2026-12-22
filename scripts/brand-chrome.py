@@ -75,8 +75,8 @@ FONT_TAGS = ('<link rel="preload" as="font" type="font/woff2" href="/assets/font
              '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-mono-latin-wght.woff2" crossorigin>\n'
              '<style>' + _caras("Geist", "geist-latin-wght.woff2", ("400", "500", "600", "700", "800"))
              + _caras('"Geist Mono"', "geist-mono-latin-wght.woff2", ("400", "500")) + '</style>')
-ADDR = {"es": "© 2026 Neuri LLC · 5818 W Raymond St, Phoenix, AZ 85043, EE. UU.",
-        "en": "© 2026 Neuri LLC · 5818 W Raymond St, Phoenix, AZ 85043, USA"}
+ADDR = {"es": "© 2026 Neuri LLC · Phoenix, AZ, EE. UU.",
+        "en": "© 2026 Neuri LLC · Phoenix, AZ, USA"}
 
 TILE = {
     "bots": '<span class="nb-tile"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5 4z"></path></svg></span>',

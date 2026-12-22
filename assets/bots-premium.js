@@ -73,12 +73,12 @@
     var ttOn = (st.tiktokDm === 'on' || st.tiktok === 'on') && st.tiktokAlcance !== 'prueba';
     var on = { wa: st.whatsapp === 'on', tt: ttOn, sms: st.sms === 'on' }, cambio = false;
     $$('.np-can').forEach(function (el) {
-      var t = (el.firstChild && el.textContent || '').trim(), k = /^WhatsApp/.test(t) ? 'wa' : /^TikTok/.test(t) ? 'tt' : /^SMS/.test(t) ? 'sms' : null;
+      var t = (el.firstChild && el.textContent || '').trim(), k = /^WhatsApp/.test(t) ? 'wa' : /TikTok/.test(t) ? 'tt' : /^SMS/.test(t) ? 'sms' : null;
       if (!k) return;
       var sm = el.querySelector('small');
-      /* copy-bots-tiktok-apagado-1202: el chip de TikTok dice «TikTok · pronto» en el HTML (sin prometer
-         comentarios ni mensajes hoy). Solo si TikTok vuelve abierto a todos: con comentarios y sin DMs dice
-         «Comentarios de TikTok»; con DMs, «TikTok». */
+      /* copy-bots-tiktok-pronto-1221: desde el 21-dic el HTML ya dice «Comentarios de TikTok» / «TikTok comments»
+         (comentarios abiertos a todos, sin DMs). Con /estado: cerrado o en «prueba» → «TikTok · pronto»;
+         abierto sin DMs → «Comentarios de TikTok»; con DMs, «TikTok». */
       if (k === 'tt') { var tn = sm ? sm.previousSibling : el.lastChild; if (tn && tn.nodeType === 3) tn.nodeValue = ttOn && st.tiktokDm !== 'on' ? (EN ? 'TikTok comments' : 'Comentarios de TikTok') : 'TikTok'; }
       if (on[k]) { el.classList.remove('pronto'); if (sm) sm.remove(); }
       else if (k !== 'wa' || st.whatsapp === 'off') { el.classList.add('pronto'); if (!sm) { sm = document.createElement('small'); sm.textContent = EN ? 'soon' : 'pronto'; el.appendChild(sm); } }

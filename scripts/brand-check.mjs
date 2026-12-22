@@ -81,7 +81,7 @@ export function staticIssues(path, src, prod = productOf(path)) {
   const out = [];
   const redirect = /http-equiv="refresh"/.test(src);
   // D-10: la portada / es la versión en inglés. Una redirección habla el idioma de su destino por omisión
-  // (p. ej. /bots/ → /en/still-available/ está en inglés; el script la manda a /sigue-disponible/ solo si eligió español).
+  // (p. ej. /bots/ → /sigue-disponible/ está en español; el script la manda al inglés solo con ?lang=en o si ya lo eligió).
   const dest = redirect && (src.match(/http-equiv="refresh" content="[^"]*url=([^"]+)"/i) || [])[1];
   const lang = (dest ? /^\/en\//.test(dest) : /^\/en\//.test(path) || path === "/") ? "en" : "es";
   if (!new RegExp(`<html[^>]*lang="${lang}`).test(src)) out.push(`<html lang> no es «${lang}»`);

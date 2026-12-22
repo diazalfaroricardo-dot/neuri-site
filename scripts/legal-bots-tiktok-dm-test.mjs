@@ -8,10 +8,10 @@ import { join } from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 const PROHIBIDO = /tiktok-live|data-privacy-tiktok-live|data-terms-tiktok-live|connects like any viewer|se conecta como cualquier espectador|unofficial reading|lectura no oficial|Mi live de TikTok|My TikTok live/;
 const pages = [
-  { p: "sigue-disponible/privacidad/index.html", t: ["Versión 1.39 (vigente", "data-privacy-tiktok-dm", "API oficial de Business Messaging", "procesado solo en Estados Unidos", "se borra a los 90 días", "(procesado solo en EE. UU.)", "<b>Comentarios de TikTok</b> (disponibles cuando el negocio conecta", "TikTok (comentarios)"] },
-  { p: "en/still-available/privacy/index.html", t: ["Version 1.39 (in force", "data-privacy-tiktok-dm", "official Business Messaging API", "processed only in the United States", "deleted after 90 days", "(processing only in the US)", "<b>TikTok comments</b> (available when the business connects", "TikTok (comments)"] },
-  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.37", "v0.17 · 30-nov-2026"] },
-  { p: "en/still-available/terms/index.html", t: ["Version 0.37", "v0.17 · Nov 30, 2026"] },
+  { p: "sigue-disponible/privacidad/index.html", t: ["Versión 1.40 (vigente", "data-privacy-tiktok-dm", "API oficial de Business Messaging", "procesado solo en Estados Unidos", "se borra a los 90 días", "(procesado solo en EE. UU.)", "<b>Comentarios de TikTok</b> (disponibles cuando el negocio conecta", "TikTok (comentarios)"] },
+  { p: "en/still-available/privacy/index.html", t: ["Version 1.40 (in force", "data-privacy-tiktok-dm", "official Business Messaging API", "processed only in the United States", "deleted after 90 days", "(processing only in the US)", "<b>TikTok comments</b> (available when the business connects", "TikTok (comments)"] },
+  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.38", "v0.17 · 30-nov-2026"] },
+  { p: "en/still-available/terms/index.html", t: ["Version 0.38", "v0.17 · Nov 30, 2026"] },
 ];
 let fail = 0;
 for (const { p, t } of pages) {

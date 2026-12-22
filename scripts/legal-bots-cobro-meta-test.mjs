@@ -32,8 +32,8 @@ for (const p of html(root)) {
   for (const r of PROHIBIDO) if (r.test(s)) { console.error(`✗ ${relative(root, p)}: vuelve a decir que Meta no cobra las respuestas de 24 h (${r})`); fail++; }
 }
 const pages = [
-  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.37", "<b>v0.22 · 30-nov-2026:</b>", "Neuri no cobra por mensaje", "Meta puede cobrar algunos mensajes", "tanto de servicio", "como de plantilla, según sus tarifas vigentes", "Ese cobro va en tu cuenta de WhatsApp Business", "no con Neuri", "https://developers.facebook.com/docs/whatsapp/pricing/"] },
-  { p: "en/still-available/terms/index.html", t: ["Version 0.37", "<b>v0.22 · Nov 30, 2026:</b>", "Neuri does not charge per message", "Meta may charge for some messages", "both service messages", "and template messages, under its current rates", "That charge goes on your WhatsApp Business account", "not to Neuri", "https://developers.facebook.com/docs/whatsapp/pricing/"] },
+  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.38", "<b>v0.22 · 30-nov-2026:</b>", "Neuri no cobra por mensaje", "Meta puede cobrar algunos mensajes", "tanto de servicio", "como de plantilla, según sus tarifas vigentes", "Ese cobro va en tu cuenta de WhatsApp Business", "no con Neuri", "https://developers.facebook.com/docs/whatsapp/pricing/"] },
+  { p: "en/still-available/terms/index.html", t: ["Version 0.38", "<b>v0.22 · Nov 30, 2026:</b>", "Neuri does not charge per message", "Meta may charge for some messages", "both service messages", "and template messages, under its current rates", "That charge goes on your WhatsApp Business account", "not to Neuri", "https://developers.facebook.com/docs/whatsapp/pricing/"] },
   // Coherencia con la FAQ de la landing (crecer, f65628a).
   { p: "sigue-disponible/index.html", t: ["En WhatsApp, Meta puede cobrar algunos mensajes. Ese cobro va en tu cuenta de WhatsApp Business, no con Neuri."] },
   { p: "en/still-available/index.html", t: ["On WhatsApp, Meta may charge for some messages. That charge goes on your WhatsApp Business account, not to Neuri."] },

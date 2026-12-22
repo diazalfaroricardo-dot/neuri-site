@@ -8,8 +8,8 @@ import { join } from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 let fail = 0;
 const pages = [
-  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.37.", "<b>v0.24 · 1-dic-2026:</b>", "data-terms-emergencias", "<b>No es un servicio de emergencias.</b>", "no llama ni conecta al 911", "la prueba empieza ese día.", "fuera de México.", "por etapas.</li><li><b>v0.18"] },
-  { p: "en/still-available/terms/index.html", t: ["Version 0.37.", "<b>v0.24 · Dec 1, 2026:</b>", "data-terms-emergencias", "<b>Not an emergency service.</b>", "does not call or connect to 911", "the trial starts that day.", "outside Mexico.", "in stages.</li><li><b>v0.18"] },
+  { p: "sigue-disponible/terminos/index.html", t: ["Versión 0.38.", "<b>v0.24 · 1-dic-2026:</b>", "data-terms-emergencias", "<b>No es un servicio de emergencias.</b>", "no llama ni conecta al 911", "la prueba empieza ese día.", "fuera de México.", "por etapas.</li><li><b>v0.18"] },
+  { p: "en/still-available/terms/index.html", t: ["Version 0.38.", "<b>v0.24 · Dec 1, 2026:</b>", "data-terms-emergencias", "<b>Not an emergency service.</b>", "does not call or connect to 911", "the trial starts that day.", "outside Mexico.", "in stages.</li><li><b>v0.18"] },
   { p: "sigue-disponible/privacidad/index.html", t: ["referencias de México.", "tabla de proveedores."] },
   { p: "en/still-available/privacy/index.html", t: ["Mexican references removed.", "provider table."] },
 ];

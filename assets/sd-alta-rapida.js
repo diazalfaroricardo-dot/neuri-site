@@ -4,7 +4,7 @@
 (function () {
   var d = document, W = d.getElementById('wiz'), old = d.getElementById('f'), q = new URLSearchParams(location.search);
   // Quien termina un alta empezada o agrega otro negocio sigue en la forma de siempre.
-  if (!W || !old || !window.fetch || altaId || q.get('otro') === '1') return;
+  if (!W || !old || !window.fetch || altaId || q.get('otro') === '1') { var h0 = d.getElementById('ar-hero'), b0 = d.querySelector('#inicio .cta-row a.btn-m'); if (h0) h0.remove(); if (b0) b0.hidden = false; return; }
   var en = d.documentElement.lang === 'en', L = function (a, b) { return en ? b : a; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var ic = function (p) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>'; };
@@ -21,7 +21,7 @@
   var MAS = [['perfumeria', L('Perfumes', 'Perfume')], ['bienes_raices', L('Bienes raíces', 'Real estate')], ['fitness', L('Gimnasio', 'Gym')], ['otro', L('Ninguno de estos', 'None of these')]];
   var HR = [L('Lunes a viernes de 9 a 5', 'Monday to Friday, 9 to 5'), L('Martes a sábado de 10 a 6', 'Tuesday to Saturday, 10 to 6'), L('Todos los días de 9 a 7', 'Every day, 9 to 7')];
   var CH = [['WhatsApp', 'M4 20l1.5-4A8 8 0 1 1 9 19.2z'], ['Instagram', 'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM12 9a3 3 0 1 0 .1 0'], ['Facebook', 'M14 21v-8h3l1-4h-4V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8']];
-  var s = { giro: '', mas: false, negocio: '', vendes: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false, previo: false, pl: null }, paso = 1, vista = null, turno = 0, wa = true, giroNuevo = false, conFoto = false, foto = null, corta = false, box;
+  var s = { giro: '', mas: false, negocio: '', precio: '', vendes: '', sitio: '', horario: '', canal: 'WhatsApp', wa: '', mail: '', ok: false, previo: false, pl: null }, paso = 1, vista = null, turno = 0, wa = true, giroNuevo = false, conFoto = false, foto = null, corta = false, box;
   var FL = '<span class="ar-fl" aria-hidden="true">' + ic('M5 12h13M13 6.5l5.5 5.5-5.5 5.5') + '</span>', GIRO = '<span class="ar-fl" aria-hidden="true">' + ic('M12 4a8 8 0 1 1-8 8') + '</span>';
   var $ = function (i) { return d.getElementById('ar-' + i); };
   // bots-alta-corta-1219 (🔒 BOTS_ALTA_CORTA): giros en la portada, y asistente, canal y permisos en la misma pantalla.
@@ -59,9 +59,27 @@
     if (s.negocio === tomado.negocio) s.negocio = tomado.negocio = de(m.name, 'negocio', 'business').slice(0, 80);
     if (s.vendes === tomado.vendes) s.vendes = tomado.vendes = de(m.prods, 'productos', 'products').slice(0, 160);
   }
+  // bots-auditoria-1221: un solo precio, y su asistente ya contesta «¿cuánto cuesta?» con el suyo en la vista previa.
+  var EJ = { cabello: L('Corte $35', 'Haircut $35'), salon: L('Gel $45', 'Gel manicure $45'), barberia: L('Corte $30', 'Haircut $30'), jardineria: L('Corte de pasto $50', 'Lawn mowing $50'), limpieza: L('Limpieza de casa $120', 'House cleaning $120'), taqueria: L('Orden de tacos $12', 'Taco plate $12'), boutique: L('Vestido $40', 'Dress $40'), taller: L('Cambio de aceite $60', 'Oil change $60'), perfumeria: L('Perfume $55', 'Perfume $55'), fitness: L('Mensualidad $40', 'Monthly pass $40') };
+  var conPrecio = function () { return giroNuevo && s.giro !== 'bienes_raices'; };
+  var ejemplo = function () { return EJ[s.giro] || L('Gel $45', 'Haircut $35'); };
+  function precioDe(t) {
+    var m = /^(.*?)[\s:,\-–]*\b(desde|from)?\s*(?:US)?\$?\s?(\d[\d,]*(?:\.\d{1,2})?)\s*(?:usd|d[oó]lares|dollars|dlls)?\.?$/i.exec(t.trim());
+    var n = m && m[1].replace(/[\s:,\-–$]+$/, '').replace(/\s+(a|en|por|at|for|is|cuesta)$/i, '').trim();
+    if (!n || !/[a-záéíóúñ]/i.test(n)) return null;
+    var cita = /^(cabello|salon|barberia|jardineria|limpieza|taller)$/.test(s.giro), fin = cita ? L(' ¿Qué día te queda bien?', ' What day works for you?') : s.giro === 'taqueria' ? L(' ¿Para cuántas personas?', ' For how many people?') : /^(boutique|perfumeria)$/.test(s.giro) ? L(' ¿Te lo aparto?', ' Want me to hold it for you?') : '';
+    var c = n.charAt(0).toUpperCase() + n.slice(1);
+    return { q: c + L(': ¿cuánto cuesta?', ': how much is it?'), a: c + ': ' + (m[2] ? L('desde ', 'from ') : '') + '$' + m[3] + '.' + fin };
+  }
+  // Va primero y quita el «depende» de fábrica. El servidor dice cómo queda guardado; eso se enseña.
+  function ponPrecio(v) {
+    if (!x) return; x.mias = x.mias.filter(function (m) { return !m.precio; });
+    if (s.precio.trim() && v.prueba) { var m = { id: 'm' + ++x.n, q: v.prueba.q, a: v.prueba.a, precio: true }; x.mias.unshift(m); x.act = m.id; }
+  }
   function formaUno(solo) {
     return '<form id="ar-f1" novalidate><label for="ar-neg"' + (solo ? ' class="ar-sr"' : '') + '>' + L('¿Cómo se llama tu negocio?', "What's your business called?") + '</label><input class="ar-in" id="ar-neg" maxlength="80" autocomplete="organization" autocapitalize="words" enterkeyhint="next" value="' + esc(s.negocio) + '">' +
       (s.vendes ? '<label for="ar-ven">' + L('Lo que vendes', 'What you sell') + ' <span class="op">' + L('(lo tomamos de tu prueba)', '(from the demo you tried)') + '</span></label><input class="ar-in" id="ar-ven" maxlength="160" value="' + esc(s.vendes) + '">' : '') +
+      (conPrecio() ? '<label for="ar-pre">' + L('Lo que más te piden y su precio', 'Your most requested item or service, and its price') + ' <span class="op">' + L('(opcional)', '(optional)') + '</span></label><input class="ar-in" id="ar-pre" maxlength="80" autocapitalize="sentences" enterkeyhint="next" placeholder="' + esc(ejemplo()) + '" value="' + esc(s.precio) + '">' : '') +
       '<label for="ar-sit">' + L('Tu página web', 'Your website') + ' <span class="op">' + L('(opcional, de ahí tomamos más datos)', '(optional, we pull more details from it)') + '</span></label><input class="ar-in" id="ar-sit" maxlength="300" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" value="' + esc(s.sitio) + '">' + (conFoto ? '<div class="ar-ft" id="ar-ft"></div><input type="file" accept="image/*" id="ar-fot" tabindex="-1" aria-hidden="true" hidden>' : '') +
       '<p class="ar-err" id="ar-e" role="alert" hidden></p><button class="ar-go" id="ar-go">' + L('Ver a mi asistente', 'See my assistant') + FL + '</button></form><p class="ar-n">' + L('Todavía no pedimos tarjeta', "We're not asking for a card yet") + '</p>';
   }
@@ -76,12 +94,14 @@
     var pinta = function () {
       box.querySelectorAll('[data-g]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.g ? b.dataset.g === s.giro : s.mas); });
       box.querySelectorAll('[data-m]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === s.giro); });
+      if ($('pre')) $('pre').placeholder = ejemplo();
       if ($('mas')) $('mas').hidden = !s.mas;
     };
     box.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { s.mas = !b.dataset.g; s.giro = b.dataset.g; $('e').hidden = true; pinta(); }; });
     box.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { s.giro = b.dataset.m; $('e').hidden = true; pinta(); }; });
     $('neg').oninput = function () { s.negocio = this.value; this.removeAttribute('aria-invalid'); };
     if ($('ven')) $('ven').oninput = function () { s.vendes = this.value; };
+    if ($('pre')) $('pre').oninput = function () { s.precio = this.value; this.removeAttribute('aria-invalid'); $('e').hidden = true; };
     $('sit').oninput = function () { s.sitio = this.value; };
     $('sit').onchange = function () { var u = this.value.trim(); if (giroNuevo && u.indexOf('.') > 0) leer(u); };
     if (conFoto) { pintaFoto(); $('fot').onchange = function () { var a = this.files && this.files[0]; this.value = ''; if (a) tomaFoto(a); }; }
@@ -89,6 +109,8 @@
       e.preventDefault(); s.negocio = s.negocio.trim();
       var falta = !s.giro ? L('Elige qué haces.', 'Pick what you do.') : !s.negocio ? L('Escribe el nombre de tu negocio.', 'Type your business name.') : '';
       if (falta) { $('e').textContent = falta; $('e').hidden = false; if (s.giro) { $('neg').setAttribute('aria-invalid', 'true'); $('neg').focus(); } else box.querySelector(s.mas ? '[data-m]' : '[data-g]').focus(); return; }
+      if (!conPrecio()) s.precio = '';
+      if (s.precio.trim() && !precioDe(s.precio)) { $('e').textContent = L('Escribe qué es y cuánto cuesta, por ejemplo: ', 'Type what it is and its price, for example: ') + ejemplo(); $('e').hidden = false; $('pre').setAttribute('aria-invalid', 'true'); $('pre').focus(); return; }
       prepara($('go'), function () { ir(2); });
     };
   }
@@ -130,9 +152,9 @@
   // Trae lo que contestaría su asistente con los datos que ya dio.
   function pedir(boton, sigue) {
     var t = boton.innerHTML; boton.disabled = true; boton.innerHTML = L('Armando…', 'Setting up…') + (boton.className === 'ar-go' ? GIRO : '');
-    fetch(SD_ENDPOINT + '/alta/vista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo()) })
+    fetch(SD_ENDPOINT + '/alta/vista', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo(s.precio.trim() && x ? { prueba: precioDe(s.precio) } : {})) })
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (v) { vista = v; sigue(); }, function () {
+      .then(function (v) { vista = v; ponPrecio(v); sigue(); }, function () {
         boton.disabled = false; boton.innerHTML = t;
         var e = $('e'); e.textContent = L('No pudimos cargarlo. Revisa tu conexión y toca otra vez.', "We couldn't load it. Check your connection and tap again."); e.hidden = false;
       });
@@ -183,8 +205,8 @@
   }
   var CUANTO = /cu[aá]nto c|precio|how much|price/i;
   // Si ya dijo su precio o contestó esa pregunta, la de fábrica sobra.
-  var sobra = function (r) { return !!s.pl && x.mias.some(function (m) { return m.q.toLowerCase() === r.q.toLowerCase() || (CUANTO.test(m.q) && CUANTO.test(r.q)); }); };
-  var resps = function () { return (s.pl ? x.mias : []).concat(vista.detalle.respuestas.filter(function (r) { return !x.quita[r.id] && !sobra(r); }).map(function (r) { var e = x.fq[r.id]; return e ? { id: r.id, q: e.q, a: e.a } : r; }), s.pl ? [] : x.mias); };
+  var sobra = function (r) { if (CUANTO.test(r.q) && x.mias.some(function (m) { return m.precio; })) return true; return !!s.pl && x.mias.some(function (m) { return m.q.toLowerCase() === r.q.toLowerCase() || (CUANTO.test(m.q) && CUANTO.test(r.q)); }); };
+  var resps = function () { return (s.pl ? x.mias : x.mias.filter(function (m) { return m.precio; })).concat(vista.detalle.respuestas.filter(function (r) { return !x.quita[r.id] && !sobra(r); }).map(function (r) { var e = x.fq[r.id]; return e ? { id: r.id, q: e.q, a: e.a } : r; }), s.pl ? [] : x.mias.filter(function (m) { return !m.precio; })); };
   var actual = function () { var l = resps(); return l.filter(function (r) { return r.id === x.act; })[0] || l[0]; };
   // Vuelve a pedir la vista con lo que cambió. Si falla, deja todo como estaba.
   function cambia(hace, luego, mas) {
@@ -416,10 +438,8 @@
 
   // Los giros en la portada: ese toque ya es el primero del alta, y el teclado se abre en el nombre.
   function portada() {
-    var fila = d.querySelector('#inicio .cta-row'); if (!corta || !fila || d.getElementById('ar-hero')) return;
-    var z = d.createElement('div'); z.id = 'ar-hero'; z.setAttribute('role', 'group'); z.setAttribute('aria-labelledby', 'ar-ht');
-    z.innerHTML = '<b id="ar-ht">' + L('¿Qué haces? Toca y míralo contestar.', 'What do you do? Tap and watch it reply.') + '</b><div>' + G.map(function (g) { return '<button type="button" data-hg="' + g[0] + '">' + ic(g[2]) + '<span>' + g[1] + '</span></button>'; }).join('') + '</div>';
-    fila.parentNode.insertBefore(z, fila); var b = fila.querySelector('a.btn-m'); if (b) b.hidden = true;
+    // Los botones ya vienen en el HTML: así la portada no brinca cuando carga esto.
+    var z = d.getElementById('ar-hero'); if (!corta || !z) return;
     z.querySelectorAll('button').forEach(function (b) { b.onclick = function () {
       s.giro = b.dataset.hg; s.mas = !s.giro; s.deHero = !!s.giro;
       if (paso > 1) { marca(1); paso = 1; }
@@ -429,8 +449,13 @@
       track('signup_step', { step: 1, giro: s.giro, product: 'bots', flujo: 'rapida', desde: 'portada' });
     }; });
   }
+  // Sin el alta corta, la portada vuelve a su botón de siempre.
+  function sinPortada() { var z = d.getElementById('ar-hero'), b = d.querySelector('#inicio .cta-row a.btn-m'); if (z) z.remove(); if (b) b.hidden = false; }
+  // Si tocan antes de que esto termine de cargar, se guarda el toque y se abre solo.
+  var espera = null, zH = d.getElementById('ar-hero');
+  if (zH) zH.querySelectorAll('button').forEach(function (b) { b.onclick = function () { espera = b; W.scrollIntoView({ behavior: 'instant', block: 'start' }); }; });
   function abrir() {
-    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/sd-alta-rapida.css?v=1219c';
+    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/sd-alta-rapida.css?v=1221';
     css.onload = function () {
       // Si ya empezó a escribir en la forma de siempre, no se la quitamos.
       if (['nombre', 'whatsapp', 'correo', 'negocio'].some(function (k) { return old.elements[k] && old.elements[k].value.trim(); }) && !q.get('correo')) return;
@@ -440,7 +465,7 @@
       var sub = W.parentNode.querySelector('.sub'); if (sub) sub.textContent = L('Ve a tu asistente contestar antes de poner tu tarjeta.', 'See your assistant reply before you add your card.');
       if (!wa) s.canal = 'Instagram';
       s.mail = (q.get('correo') || '').trim().slice(0, 120);
-      deDemo(); previa(); if (!(history.state || {}).ar) marca(1); ir(1, true); portada();
+      deDemo(); previa(); if (!(history.state || {}).ar) marca(1); ir(1, true); portada(); if (espera && corta) espera.click();
       // Sigue jugando con la demo de la página: el paso 1 se pone al día.
       d.addEventListener('input', function (e) {
         if (paso !== 1 || box.contains(e.target)) return;
@@ -450,13 +475,14 @@
     d.head.appendChild(css);
   }
   fetch(SD_ENDPOINT + '/estado').then(function (r) { return r.ok ? r.json() : null; }).then(function (e) {
-    if (!e || !e.altaInmediata || e.altaInmediata.estado !== 'on') return;
+    if (!e) return; // sin respuesta: los giros se quedan y llevan a la forma de siempre, sin mover la portada
+    if (!e.altaInmediata || e.altaInmediata.estado !== 'on') return sinPortada();
     wa = e.whatsapp === 'on';
     if (e.altaGiro && e.altaGiro.estado === 'on') {
       giroNuevo = true; conFoto = e.altaFoto === 'on'; G[0][1] = L('Uñas', 'Nails');
       G.unshift(['cabello', L('Cabello', 'Hair'), 'M7 3v7a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V3M7 3h10M10 3v5M14 3v5M12 13v8']);
     }
-    corta = giroNuevo && e.altaCorta === 'on';
+    corta = giroNuevo && e.altaCorta === 'on'; if (!corta) sinPortada();
     abrir();
   }).catch(function () {});
 })();

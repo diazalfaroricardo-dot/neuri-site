@@ -475,7 +475,8 @@
     d.head.appendChild(css);
   }
   fetch(SD_ENDPOINT + '/estado').then(function (r) { return r.ok ? r.json() : null; }).then(function (e) {
-    if (!e || !e.altaInmediata || e.altaInmediata.estado !== 'on') return sinPortada();
+    if (!e) return; // sin respuesta: los giros se quedan y llevan a la forma de siempre, sin mover la portada
+    if (!e.altaInmediata || e.altaInmediata.estado !== 'on') return sinPortada();
     wa = e.whatsapp === 'on';
     if (e.altaGiro && e.altaGiro.estado === 'on') {
       giroNuevo = true; conFoto = e.altaFoto === 'on'; G[0][1] = L('Uñas', 'Nails');
@@ -483,5 +484,5 @@
     }
     corta = giroNuevo && e.altaCorta === 'on'; if (!corta) sinPortada();
     abrir();
-  }).catch(sinPortada);
+  }).catch(function () {});
 })();

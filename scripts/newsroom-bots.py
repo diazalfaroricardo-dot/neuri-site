@@ -106,7 +106,7 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
- {"id": "boutique", "iso": "2026-12-22",
+ {"id": "boutique", "iso": "2026-12-22", "reel": "boutique",
   "slug": {"es": "mensajes-boutique-instagram/", "en": "boutique-instagram-dms/"},
   "tema": {"es": "Boutiques de ropa", "en": "Clothing boutiques"},
   "min": 4,

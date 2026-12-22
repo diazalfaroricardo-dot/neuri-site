@@ -1,6 +1,7 @@
 // bots-landing-las-dos-1208 + bots-seccion-espanol-landing-1208 (Ricardo 8-dic, «las dos» y sección en español):
 // - Ya no dice «sin llamadas ni citas» / «no calls, no meetings»: «Míralo contestar como tu negocio antes de poner tu tarjeta» (Ricardo 18-dic 13:32; antes prometía 15 min, sin medir).
-// - Oferta: 7 días de prueba, desde US$49/mes. SMS sigue «pronto»; TikTok ya dice «comentarios» (abierto a todos desde el 21-dic).
+// - Oferta: 7 días de prueba, desde US$49/mes. SMS sigue «pronto». copy-bots-tiktok-pronto-1221: desde el 21-dic los comentarios de
+//   TikTok están abiertos a todos (sin DMs): el chip dice «Comentarios de TikTok»/«TikTok comments» y nada dice «TikTok, pronto».
 // - Sección #espanol dentro de la landing (ES y EN): «Tu negocio contesta en español, aunque tú estés en la cocina»,
 //   ejemplo rotulado como inventado, sin testimonios; con JS o sin JS los 4 mensajes se ven; movimiento reducido = todo visible.
 import { readFileSync } from "node:fs";
@@ -17,8 +18,14 @@ for (const [f, , si, no, ej, pr] of P) {
   ok(si.test(h) && !no.test(h), `${f}: «las dos» en lugar de «sin llamadas»`);
   ok(/Tu negocio contesta en español, <em>aunque tú estés en la cocina\.<\/em>/.test(h), `${f}: sección en español con su titular`);
   ok(ej.test(h) && pr.test(h), `${f}: ejemplo rotulado y oferta desde US$49`);
-  ok(/(Comentarios de TikTok|TikTok comments)<\/span>/.test(h) && !/TikTok<small>/.test(h), `${f}: TikTok ya contesta comentarios`);
+  ok(/<\/svg>(Comentarios de TikTok|TikTok comments)<\/span>/.test(h) && !/TikTok<small>/.test(h), `${f}: chip «Comentarios de TikTok», sin «pronto»`);
+  ok(/SMS<small>(pronto|soon)<\/small>/.test(h), `${f}: SMS sigue «pronto»`);
+  ok(!/TikTok[^.<]{0,40}(pronto|soon)|DMs? de TikTok|TikTok DMs|mensajes directos de TikTok/i.test(h), `${f}: no dice «TikTok, pronto» ni promete DMs de TikTok`);
   ok(h.match(/id="espanol"/g).length === 1, `${f}: una sola sección #espanol`);
+}
+for (const f of ["es/index.html", "index.html"]) {
+  const h = readFileSync(root + f, "utf8");
+  ok(/comentarios de TikTok; SMS, pronto|TikTok comments; SMS coming soon/.test(h) && !/TikTok (y|and) SMS,? (pronto|coming soon)/.test(h), `${f}: tarjeta de neuri.bots con comentarios de TikTok y SMS pronto`);
 }
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
 const base = process.env.BASE || "http://127.0.0.1:8765";

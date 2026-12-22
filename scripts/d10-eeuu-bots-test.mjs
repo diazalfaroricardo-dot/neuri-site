@@ -4,8 +4,8 @@
 //  - /sigue-disponible/ y subpáginas en USD para todos salvo ?moneda=mxn o zona horaria de México;
 //  - /sigue-disponible/ no abre con la barra en inglés aunque el teléfono esté en inglés (lang.js);
 //  - 390 y 1280 sin scroll horizontal; axe AA 0 en lo tocado.
-// Uso: node scripts/d10-eeuu-bots-test.mjs [base]   (base por defecto https://neuri.tech; no envía ningún alta)
-import { readFileSync } from "node:fs";
+// Uso: node scripts/d10-eeuu-bots-test.mjs [base]   (sin base, revisa los archivos de este repo, no lo publicado; no envía ningún alta)
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const req = createRequire(import.meta.url);
@@ -19,6 +19,9 @@ let axeSrc = "";
 try {
   axeSrc = readFileSync(req.resolve("axe-core/axe.min.js"), "utf8");
 } catch (_) {}
+const LOCAL = !process.argv[2];
+const RAIZ = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
+const TIPOS = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", webp: "image/webp", png: "image/png", jpg: "image/jpeg", woff2: "font/woff2", mp4: "video/mp4" };
 const BASE = (process.argv[2] || "https://neuri.tech").replace(/\/$/, "");
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const MX = /M[ée]xico|\bMXN\b|\bpesos?\b|\+52|CDMX|\bRFC\b|\bSAT\b/;
@@ -32,6 +35,13 @@ const ok = (m) => console.log("✓", m);
 async function page(w, locale, tz, { human = false } = {}) {
   const ctx = await b.newContext({ viewport: { width: w, height: 844 }, locale, timezoneId: tz });
   if (human) await ctx.addInitScript(() => (window.__nInternal = true) && Object.defineProperty(navigator, "webdriver", { get: () => false }));
+  if (LOCAL)
+    await ctx.route("https://neuri.tech/**", (rt) => {
+      const ruta = decodeURIComponent(new URL(rt.request().url()).pathname);
+      const f = RAIZ + ruta + (ruta.endsWith("/") ? "index.html" : "");
+      if (!existsSync(f)) return rt.fulfill({ status: 404, body: "" });
+      return rt.fulfill({ status: 200, body: readFileSync(f), contentType: TIPOS[f.split(".").pop()] ?? "application/octet-stream" });
+    });
   const p = await ctx.newPage();
   p._errs = [];
   p.on("pageerror", (e) => p._errs.push(e.message));

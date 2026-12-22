@@ -370,6 +370,34 @@ OUT["h-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:88p
                      + bb("Tu apartado se venció ayer y la pieza volvió a la venta. Si todavía la quieres, te la aparto otra vez hoy.", "out", 880, 58, "right:84px;top:720px"),
                      src="Mensaje de ejemplo. Hay 5 para copiar en neuri.tech › Newsroom.")]
 
+# ── I. Boutiques de ropa (22-dic, artículo mensajes-boutique-instagram) ───────────────────────────
+OUT["i-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:108px">Lo que más le preguntan a tu boutique.</h1></div>'
+              + bb("lo tienes en M?", "in", 520, 54, "left:84px;top:640px")
+              + bb("hay en negro?", "in", 480, 54, "left:84px;top:820px")
+              + bb("haces envíos?", "in", 480, 54, "left:84px;top:1000px"), 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. Talla: di cuáles quedan.</h2><p class="sub">Y ofrece apartarla.</p></div>'
+              + bb("lo tienes en M?", "in", 520, 54, "left:84px;top:560px")
+              + bb("Sí, queda una M y una L. ¿Te la aparto?", "out", 820, 60, "right:84px;top:770px", "#8FE0B4"), 2, 5, "Ejemplo de conversación."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. Color: <span class="mint">ofrece la foto.</span></h2></div>'
+              + bb("hay en otro color?", "in", 600, 54, "left:84px;top:500px")
+              + bb("Viene en negro y en beige. ¿Te mando foto del beige?", "out", 860, 60, "right:84px;top:710px", "#8FE0B4"), 3, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. Envío y cambios, cada uno en un renglón.</h2></div>'
+              + bb("Envío en 2 días por US$6. También puedes recoger en la tienda.", "out", 860, 52, "right:84px;top:570px")
+              + bb("Tienes 7 días para cambiarla por otra talla, sin usar y con etiqueta.", "out", 860, 52, "right:84px;top:910px"), 4, 5, "Ejemplo con números inventados. Tu regla de cambios la decides tú."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:84px">5 preguntas de boutique y qué contestar.</h1>'
+              '<p class="sub" style="max-width:430px">¿Te escriben mientras atiendes? neuri.bots contesta con tu hoja de productos.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Boutiques de ropa", "«¿Lo tienes en talla M?»: cómo contestar los DMs de tu boutique")}</div>', 5, 5),
+]
+OUT["i-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:90px">No contestes solo «Sí hay».</h2>'
+                     '<p class="sub">Da el dato y el siguiente paso.</p></div>'
+                     '<div style="position:absolute;left:84px;top:500px;font:500 34px Geist;color:#9A3D12;background:#F7E6DC;border-radius:999px;padding:14px 28px">Así no</div>'
+                     + bb("Sí hay.", "out", 300, 58, "left:84px;top:580px")
+                     + '<div style="position:absolute;left:84px;top:790px;font:500 34px Geist;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:14px 28px">Mejor así</div>'
+                     + bb("Sí, queda una M en negro, US$42. ¿Te la aparto hasta mañana a las 6 pm o te la envío?", "out", 912, 52, "left:84px;top:870px", "#8FE0B4"),
+                     src="Ejemplo con números inventados. Guárdalo para tu próxima respuesta.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

@@ -387,6 +387,42 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
 """, [("pop", 0.1, 0.6), ("pop", 1.9, 0.5), ("pop", 2.8, 0.7), ("whoosh-short", 3.9, 0.7), ("typing", 4.6, 0.3),
       ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
 
+# ── I: boutiques de ropa (22-dic) ──────────────────────────────────────────
+def ficha(id_, rows, w=900):
+    ls = "".join(f'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:2px solid #E1E3DC">'
+                 f'<span style="font:400 38px Geist;color:#56635C">{a}</span><span style="font:600 52px Geist;letter-spacing:-.03em">{b}</span></div>' for a, b in rows)
+    return (f'<div id="{id_}" class="obj" style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:44px 54px 30px">'
+            f'<div style="font:600 48px Geist;letter-spacing:-.03em;margin-bottom:22px">Vestido negro</div>{ls}</div>')
+
+
+REELS["i-boutique"] = doc("Medidas de boutique", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="4.2" data-track-index="2" style="top:390px;font-size:100px"><div id="hk">«¿Cuánto mide de largo?» <span style="color:#8FE0B4">Y tú empacando.</span></div></div>
+<div id="b0" class="clip" data-start="0" data-duration="4.2" data-track-index="3" style="left:90px;top:900px">{bub("b0in", "cuánto mide de largo el vestido negro?", "in", 860, 56)}</div>
+<div id="k0" class="clip" data-start="0" data-duration="4.2" data-track-index="4" style="left:90px;top:1180px"><div id="k0in" style="font:500 34px GeistMono;opacity:.8">9:40 pm · sin respuesta</div></div>
+<div id="t1" class="clip hook" data-start="4.2" data-duration="4.0" data-track-index="2" style="top:390px;font-size:104px"><div id="t1in">Mide cada prenda <span style="color:#8FE0B4">una vez.</span></div></div>
+<div id="r1" class="clip" data-start="4.5" data-duration="3.7" data-track-index="3" style="left:90px;top:760px">{ficha("r1in", [("Talla", "M"), ("Largo", "38 in"), ("Hombro a hombro", "18 in")])}</div>
+<div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="2" style="top:390px;font-size:100px"><div id="t2in">neuri.bots contesta <span style="color:#8FE0B4">con tu hoja.</span></div></div>
+<div id="d1" class="clip" data-start="8.4" data-duration="3.6" data-track-index="3" style="left:90px;top:760px">{bub("d1in", "cuánto mide de largo el vestido negro?", "in", 860, 56)}</div>
+<div id="d2" class="clip" data-start="8.9" data-duration="3.1" data-track-index="4" style="left:150px;top:1040px">{bub("d2in", "Mide 38 in de largo. ¿Te lo aparto?", "out", 760, 60)}</div>
+<div id="d3" class="clip" data-start="10.2" data-duration="1.8" data-track-index="5" style="left:90px;top:1420px"><div id="d3in" style="display:flex;gap:18px">{pill("p1", "9:40 pm")}{pill("p2", "Contestada", "#8FE0B4", "#05080D")}</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:300px;font-size:30px;opacity:.85">Ejemplo de conversación con medidas inventadas</div>
+{end_card("5 preguntas de boutique y qué contestar.", "Talla, color, medidas, envío y cambios.", 12.0)}
+""", """
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:3.8,ease:"none"},0);
+tl.fromTo("#k0in",{opacity:0},{opacity:.8,duration:.3},0.8);
+tl.to(["#hk","#b0in","#k0in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.92);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.25);
+tl.fromTo("#r1in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},4.55);
+tl.to(["#t1in","#r1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.92);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.25);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.45);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.95);
+tl.fromTo("#d3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"power3.out"},10.25);
+tl.to(["#t2in","#d1in","#d2in","#d3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("pop", 0.1, 0.6), ("click-soft", 0.85, 0.6), ("whoosh-short", 3.9, 0.7), ("typing", 4.6, 0.3),
+      ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

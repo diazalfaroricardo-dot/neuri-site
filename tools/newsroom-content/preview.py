@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "i", "slug": "mensajes-boutique-instagram", "tema": "Boutiques de ropa", "reel": "i-boutique", "piezas": True, "fb_sin_link": True,
+  "fecha": "Artículo del 22-dic. Carrusel: viernes 25-dic, 7:23 pm. Imagen: sábado 26-dic, 9:13 am. Reel: sábado 26-dic, 7:23 pm.",
+  "title": "Lo que más le preguntan a tu boutique",
+  "ig": "«¿Lo tienes en M?», «¿hay en negro?», «¿haces envíos?». Si vendes ropa por Instagram, te llegan todos los días.\n\nContesta con el dato y ofrece el siguiente paso: apartar, mandar foto o enviar.\n\nLas 5 preguntas y qué contestar, en nuestro Newsroom (link en el perfil).\n\n#boutique #ventasporinstagram #emprendedoreshispanos",
+  "fb": "«¿Lo tienes en M?» «¿Hay en negro?» «¿Haces envíos?» Las preguntas que más le llegan a una boutique y qué contestar en cada una. Está en nuestro Newsroom (link en el perfil).",
+  "li": "Casi todos los mensajes de una tienda de ropa son cinco preguntas: talla, color, medidas, envío y cambios. Con esos datos a la mano, cada respuesta toma segundos.",
+  "th": "¿Tienes boutique? Juntamos las 5 preguntas que más te llegan por DM y qué contestar.",
+  "img_ig": "«Sí hay» deja la plática colgada.\n\nDa el dato que te pidieron y el siguiente paso: apartar o enviar. Guarda este ejemplo para tu próxima respuesta (ejemplo con números inventados).\n\nMás respuestas para boutique en nuestro Newsroom (link en el perfil).\n\n#boutique #ropa #pequeñosnegocios",
+  "img_fb": "No contestes solo «Sí hay». Da el dato y el siguiente paso: «Sí, queda una M en negro, US$42. ¿Te la aparto o te la envío?» (ejemplo con números inventados). Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "«¿Cuánto mide de largo?» Y tú empacando pedidos.\n\nMide cada prenda una vez y anótalo junto a la talla. neuri.bots contesta con esa información de tu hoja, en segundos; lo que no sabe, te lo pasa.\n\nLa guía para boutiques está en nuestro Newsroom (link en el perfil).\n\n#boutique #ventaspordm #negocioshispanos",
+  "reel_fb": "«¿Cuánto mide de largo?» Mide cada prenda una vez y anótalo en tu hoja. neuri.bots contesta con eso en segundos, aunque estés empacando. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "¿te preguntan las medidas por DM? (ejemplo de conversación)"},
  {"k": "h", "slug": "como-apartar-por-mensaje", "tema": "Vender por DM", "reel": "h-apartados", "piezas": True, "fb_sin_link": True,
   "fecha": "Artículo del 21-dic. Carrusel: miércoles 23-dic, 7:23 pm. Imagen: jueves 24-dic, 7:23 pm. Reel: viernes 25-dic, 12:47 pm.",
   "title": "«Te lo aparto» no es un apartado",
@@ -171,7 +183,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

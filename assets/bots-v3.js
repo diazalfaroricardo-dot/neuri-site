@@ -8,7 +8,7 @@ var NEURI_EN = (document.documentElement.lang||'').slice(0,2)==='en';
   var CHATS = {
     bazar: [
       ['in','Hola, ¿sigue disponible el ropero blanco?'],
-      ['out','¡Hola! Sí, sigue disponible. Cuesta $1,800 y puedes recogerlo hoy de 5 a 8 pm. ¿Te lo aparto?'],
+      ['out','¡Hola! Sí, sigue disponible. Cuesta $180 y puedes recogerlo hoy de 5 a 8 pm. ¿Te lo aparto?'],
       ['in','Sí, apártamelo porfa 🙏'],
       ['out','Listo, quedó apartado a tu nombre hasta las 8 pm. Aceptamos efectivo y Zelle.'],
       ['sys','Apartado anotado · Ropero blanco']
@@ -22,7 +22,7 @@ var NEURI_EN = (document.documentElement.lang||'').slice(0,2)==='en';
     ],
     comida: [
       ['in','¿Me das 2 rollos California y un té?'],
-      ['out','¡Va! 2 California ($170 c/u) + té ($35) = $375. ¿Recoges a las 7:30?'],
+      ['out','¡Va! 2 California ($17 c/u) + té ($3.50) = $37.50. ¿Recoges a las 7:30?'],
       ['in','Sí, 7:30'],
       ['out','Anotado para las 7:30. Te aviso por aquí cuando esté listo.'],
       ['sys','Pedido en «Pedidos de hoy»']
@@ -155,8 +155,8 @@ var NEURI_EN = (document.documentElement.lang||'').slice(0,2)==='en';
   // [canal, nombre, iniciales, color, hora, mensaje, respuesta, estado, segundos]
   var FEEDS={
     bazar:[
-      ['ig','Laura M.','LM','#F2C14E','2:14 am','¿Sigue disponible el ropero blanco?','Sí, sigue disponible. Cuesta $1,800 y lo recoges hoy de 5 a 8 pm. ¿Te lo aparto?','ok','2.1'],
-      ['ms','Diego R.','DR','#F7B48C','2:31 am','¿En cuánto me lo dejas? Te doy $1,200','Ese precio lo decide Mariana. Le paso tu oferta.','ti','1.7'],
+      ['ig','Laura M.','LM','#F2C14E','2:14 am','¿Sigue disponible el ropero blanco?','Sí, sigue disponible. Cuesta $180 y lo recoges hoy de 5 a 8 pm. ¿Te lo aparto?','ok','2.1'],
+      ['ms','Diego R.','DR','#F7B48C','2:31 am','¿En cuánto me lo dejas? Te doy $120','Ese precio lo decide Mariana. Le paso tu oferta.','ti','1.7'],
       ['ig','Sofía P.','SP','#8FE0B4','9:02 am','Apártamelo porfa, paso a las 6','Listo, quedó apartado a tu nombre hasta las 8 pm. Aceptamos efectivo y Zelle.','ap','2.4'],
       ['ms','Pablo G.','PG','#C5D2CB','9:15 am','¿Hacen envíos a Tucson?','Sí. El envío a Tucson sale en $15 y llega en 2 días hábiles.','ok','1.9']
     ],
@@ -167,7 +167,7 @@ var NEURI_EN = (document.documentElement.lang||'').slice(0,2)==='en';
       ['ig','Rocío L.','RL','#F2C14E','8:20 am','¿Me haces descuento si vamos 3?','Eso lo decide Fer. Le paso tu mensaje.','ti','1.6']
     ],
     comida:[
-      ['ig','Luis A.','LA','#8FE0B4','6:58 pm','2 rollos California y un té','2 California ($170 c/u) + té ($35) = $375. ¿Recoges a las 7:30?','pe','2.3'],
+      ['ig','Luis A.','LA','#8FE0B4','6:58 pm','2 rollos California y un té','2 California ($17 c/u) + té ($3.50) = $37.50. ¿Recoges a las 7:30?','pe','2.3'],
       ['ms','Marta V.','MV','#F2C14E','7:02 pm','¿Tienen algo sin mariscos?','Sí: el rollo Philadelphia de pollo y el yakimeshi de verduras. ¿Te anoto alguno?','ok','1.9'],
       ['ig','Iván C.','IC','#F7B48C','7:10 pm','¿Ya está mi pedido?','¡Ya está listo! Te esperamos en el mostrador.','ok','1.4'],
       ['ms','Grupo Vera','GV','#C5D2CB','7:15 pm','¿Hacen pedidos para 40 personas?','Un pedido de ese tamaño lo ve Kaori directamente. Ya le pasé tu mensaje.','ti','1.7']

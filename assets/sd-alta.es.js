@@ -150,7 +150,7 @@
     form.querySelectorAll('input[name=giro]').forEach(function(r){r.addEventListener('change',reqMarks);});
     reqMarks();
     function giroLabel(){var g=form.querySelector('input[name=giro]:checked');return g?g.nextElementSibling.textContent.trim():'';}
-    form.querySelectorAll('input[name=giro]').forEach(function(r){r.addEventListener('change',function(){var ap=document.getElementById('apartadoBox');if(ap){var gv=giroValue();ap.hidden=gv!=='bazar'&&gv!=='ropa';if(ap.hidden)document.getElementById('apartado').value='';}var c=giroValue()==='citas';subBox.hidden=!c;if(!c)subSel.value='';document.getElementById('giros').setAttribute('aria-invalid','false');document.getElementById('e-giro').classList.remove('on');var same={ropa:'ropa',comida:'comida'}[giroValue()];if(same&&!picked.length){var chip=vp.querySelectorAll('input')[ORDEN.indexOf(same)];if(chip&&!chip.checked){chip.checked=true;chip.dispatchEvent(new Event('change'));}}});});
+    form.querySelectorAll('input[name=giro]').forEach(function(r){r.addEventListener('change',function(){var ap=document.getElementById('apartadoBox');if(ap){var gv=giroValue();ap.hidden=gv!=='bazar'&&gv!=='ropa';if(ap.hidden)document.getElementById('apartado').value='';}var c=giroValue()==='citas';subBox.hidden=!c;if(!c)subSel.value='';document.getElementById('giros-alta').setAttribute('aria-invalid','false');document.getElementById('e-giro').classList.remove('on');var same={ropa:'ropa',comida:'comida'}[giroValue()];if(same&&!picked.length){var chip=vp.querySelectorAll('input')[ORDEN.indexOf(same)];if(chip&&!chip.checked){chip.checked=true;chip.dispatchEvent(new Event('change'));}}});});
     // A124: ?giro=creador (u otro giro) preselecciona la tarjeta; el link de «Para creadores» lo hace sin recargar
     function pickGiro(v){var r=form.querySelector('input[name=giro][value="'+v+'"]');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'));}return !!r;}
     var giroQ=(new URLSearchParams(location.search).get('giro')||'').replace(/[^a-z]/g,'');if(giroQ)pickGiro(giroQ);
@@ -166,7 +166,7 @@
         setErr('whatsapp',wa.length<10); if(wa.length<10)bad.push('whatsapp');
         var mailBad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail); setErr('correo',mailBad); if(mailBad)bad.push('correo');
       }
-      if(n===2){var neg=form.elements.negocio.value.trim();setErr('negocio',!neg);if(!neg)bad.push('negocio');var gi=giroValue();document.getElementById('giros').setAttribute('aria-invalid',gi?'false':'true');document.getElementById('e-giro').classList.toggle('on',!gi);if(!gi)bad.push('giro');var sit=(form.elements.sitio&&form.elements.sitio.value||'').trim(),sitBad=!!sit&&!/^(@[\w.]{1,30}|(https?:\/\/)?[^\s@\/]+\.[^\s@\/]{2,}(\/\S*)?)$/i.test(sit);setErr('sitio',sitBad);if(sitBad)bad.push('sitio');}
+      if(n===2){var neg=form.elements.negocio.value.trim();setErr('negocio',!neg);if(!neg)bad.push('negocio');var gi=giroValue();document.getElementById('giros-alta').setAttribute('aria-invalid',gi?'false':'true');document.getElementById('e-giro').classList.toggle('on',!gi);if(!gi)bad.push('giro');var sit=(form.elements.sitio&&form.elements.sitio.value||'').trim(),sitBad=!!sit&&!/^(@[\w.]{1,30}|(https?:\/\/)?[^\s@\/]+\.[^\s@\/]{2,}(\/\S*)?)$/i.test(sit);setErr('sitio',sitBad);if(sitBad)bad.push('sitio');}
       if(n===4){var c=form.elements.consent.checked;setErr('consent',!c);if(!c)bad.push('consent');}
       if(bad.length){var f=bad[0]==='giro'?form.querySelector('input[name=giro]'):form.elements[bad[0]];if(f&&f.focus)f.focus();return false;}
       return true;

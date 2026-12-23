@@ -71,7 +71,8 @@
   .nc-bar h2{font-size:14.5px!important;margin:0!important}
   .nc-bar h2 i{display:none!important}
   .nc-bar p{font-size:13px!important;line-height:1.35!important}
-  body.bajo:has(.nc-bar.on) .dock{transform:translateY(110%)!important}
+  /* 22-dic (bots-auditoria-pagina-1222): la barra «Quiero mi asistente» se queda; el aviso sube encima de ella (zona segura incluida). */
+  body.bajo:has(.dock.show) .nc-bar{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
   body:not(.bajo) .nc-bar{opacity:0!important;visibility:hidden!important}
 }
 @media (max-width:760px){

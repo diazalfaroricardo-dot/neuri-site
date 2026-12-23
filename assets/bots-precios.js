@@ -1,22 +1,12 @@
-/* bots · precios: tarjetas entran con desenfoque escalonado, el precio cuenta hasta su cifra y una red de puntos se asienta detrás.
+/* bots · precios: el precio se pinta de inmediato (sin conteo) y una red de puntos se asienta detrás.
    Sin JS o con prefers-reduced-motion todo queda visible y quieto. */
 (function(){
   var sec = document.getElementById("precios"); if (!sec || !sec.classList.contains("pz")) return;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var plans = [].slice.call(sec.querySelectorAll(".pz-plan"));
-  function count(el){
-    var orig = el.textContent, m = orig.match(/^(\D*)([\d,]+)(.*)$/); if (!m) return;
-    var t = +m[2].replace(/,/g, ""), st = performance.now(), d = 900;
-    (function f(n){ var p = Math.min(1, (n - st) / d), e = 1 - Math.pow(1 - p, 4);
-      if (p < 1) { el.textContent = m[1] + Math.round(t * (.6 + .4 * e)).toLocaleString("en-US") + m[3]; requestAnimationFrame(f); }
-      else el.textContent = orig; })(st);
-  }
-  if (!reduce && "IntersectionObserver" in window) {
-    plans.forEach(function(p){ p.classList.add("pre"); });
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return;
-      e.target.classList.remove("pre"); var a = e.target.querySelector(".pn"); if (a) count(a); io.unobserve(e.target); }); }, { threshold: .2 });
-    plans.forEach(function(p){ io.observe(p); });
-  }
+  // 22-dic (bots-auditoria-pagina-1222): sin conteo animado ni entrada con desenfoque. El conteo llegó a pintar
+  // «$-7» y «$-21,443»; el precio se pinta tal cual viene en el HTML desde el primer cuadro.
+  plans.forEach(function(p){ p.classList.remove("pre"); });
   var c = sec.querySelector(".pz-net"); if (!c || !c.getContext) return;
   var x = c.getContext("2d"), W, H, pts = [], t0 = performance.now(), on = false, raf = 0;
   function size(){ var r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height;

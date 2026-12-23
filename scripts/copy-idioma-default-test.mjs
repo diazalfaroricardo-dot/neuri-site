@@ -63,8 +63,21 @@ r = await visita({ locale: "es-MX", ua: GOOGLEBOT });
 ok(r.path === "/", `Googlebot con es-MX no se redirige (${r.path})`);
 r = await visita({ locale: "es-MX", ruta: "/?lang=en" });
 ok(r.path === "/", `es-MX con ?lang=en se queda en / (${r.path})`);
-r = await visita({ locale: "es-MX", ruta: "/?utm_source=correo" });
-ok(r.path === "/", `es-MX con un link armado por Neuri (utm) se queda en / (${r.path})`);
+// 22-dic (bots-auditoria-pagina-1222): los links con utm/src/ref siguen la misma regla que sin parámetros y los conservan.
+for (const q of ["?utm_source=correo&utm_campaign=x", "?src=qr", "?ref=TEST", "?utm_medium=social"]) {
+  const ctx2 = await browser.newContext({ locale: "es-MX", userAgent: PERSONA });
+  await ctx2.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
+  const p2 = await ctx2.newPage();
+  await p2.goto(base + "/" + q, { waitUntil: "load" });
+  await p2.waitForTimeout(400);
+  const u = new URL(p2.url());
+  ok(u.pathname === "/es/" && u.search === q, `es-MX con ${q} → /es/${q} (${u.pathname}${u.search})`);
+  await ctx2.close();
+}
+r = await visita({ locale: "en-US", ruta: "/?utm_source=correo" });
+ok(r.path === "/", `en-US con utm se queda en / (${r.path})`);
+r = await visita({ locale: "es-MX", ruta: "/?utm_source=correo", guardado: "en" });
+ok(r.path === "/", `es-MX con utm que ya eligió inglés se queda en / (${r.path})`);
 r = await visita({ locale: "es-MX", ruta: "/en/still-available/" });
 ok(r.path === "/en/still-available/", `la regla solo aplica en la raíz (${r.path})`);
 

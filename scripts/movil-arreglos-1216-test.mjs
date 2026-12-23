@@ -49,7 +49,7 @@ for (const ruta of ["/sigue-disponible/", "/en/still-available/"]) {
     await p.locator(`[data-mv-abre="${s}"]`).click();
     ok(await p.locator(s).isVisible(), `${ruta}@390: ${s} se abre con un toque`);
   }
-  // El alta completa: los 4 pasos muestran sus campos (el paso 2 usa id="giros", igual que una sección plegada).
+  // El alta completa: los 4 pasos muestran sus campos (el paso 2 usaba id="giros", igual que una sección plegada; desde 22-dic es id="giros-alta").
   const pasos = await p.evaluate(() => [...document.querySelectorAll("fieldset[data-step]")].map((f) => {
     const antes = f.hidden; f.hidden = false;
     const mal = [...f.querySelectorAll(".f")].filter((x) => !x.hidden && !x.offsetHeight && !x.querySelector("#otroNegocio")).length + [...f.querySelectorAll(".tipos,.pills")].filter((x) => !x.closest("[hidden]") && !x.offsetHeight).length;

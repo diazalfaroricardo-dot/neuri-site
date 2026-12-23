@@ -917,12 +917,12 @@ T = {"es": {"news": "Newsroom", "h1": "Newsroom de neuri.bots", "seo": "Newsroom
             "lead": "Artículos sobre cómo vender por mensajes, qué hace neuri.bots y cómo se compara con otras herramientas. Con fuentes y fecha.",
             "art": "Artículos", "guias": "Comparativas y guías", "min": "min de lectura", "pub": "Publicado el",
             "fuentes": "Fuentes", "consult": "consultado el", "home": "neuri.bots", "feed": "Suscríbete por RSS",
-            "desc": "Artículos de neuri.bots: cómo vender por DMs de Instagram, Facebook, WhatsApp y TikTok, funciones y comparativas con ManyChat y otras herramientas."},
+            "desc": "Artículos de neuri.bots: cómo vender por mensajes de Instagram, Facebook y WhatsApp y por comentarios de TikTok, funciones y comparativas con ManyChat y otras herramientas."},
      "en": {"news": "Newsroom", "h1": "neuri.bots Newsroom", "seo": "neuri.bots Newsroom: articles and guides",
             "lead": "Articles on selling through messages, what neuri.bots does and how it compares with other tools. With sources and dates.",
             "art": "Articles", "guias": "Comparisons and guides", "min": "min read", "pub": "Published",
             "fuentes": "Sources", "consult": "checked", "home": "neuri.bots", "feed": "Subscribe via RSS",
-            "desc": "neuri.bots articles: how to sell through Instagram, Facebook, WhatsApp and TikTok DMs, features and comparisons with ManyChat and other tools."}}
+            "desc": "neuri.bots articles: how to sell through Instagram, Facebook and WhatsApp messages and TikTok comments, features and comparisons with ManyChat and other tools."}}
 
 
 def head(lang, url, alt_url, title, desc, ld, kind="article", iso=None):

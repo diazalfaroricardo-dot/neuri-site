@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "j", "slug": "pedidos-por-instagram-comida", "tema": "Comida y café", "reel": "j-comida", "piezas": True, "fb_sin_link": True,
+  "fecha": "Artículo del 23-dic. Carrusel: sábado 26-dic, 12:47 pm. Imagen: domingo 27-dic, 9:13 am. Reel: domingo 27-dic, 7:23 pm.",
+  "title": "«¿Todavía hay?» en plena hora pico",
+  "ig": "«¿Todavía hay?», «¿cuánto la orden?», «¿a qué hora cierran?». Si vendes comida, te llegan justo en la hora pico.\n\nDi cuántos quedan, avisa antes cuando algo se acaba y, si ya no alcanzas, anota para mañana.\n\nLas 5 preguntas y qué contestar, en nuestro Newsroom (link en el perfil).\n\n#comida #foodtruck #negocioshispanos",
+  "fb": "«¿Todavía hay?» «¿Cuánto la orden?» Las preguntas que más le llegan a un negocio de comida por mensaje y qué contestar en cada una. Está en nuestro Newsroom (link en el perfil).",
+  "li": "Casi todos los mensajes de un negocio de comida son cinco preguntas: si todavía hay, cuánto cuesta, qué lleva, a qué hora pasan y si hay entregas. Con el menú en una hoja, cada respuesta toma segundos.",
+  "th": "¿Vendes comida? Juntamos las 5 preguntas que más te llegan por DM y qué contestar.",
+  "img_ig": "Qué, cuánto, a qué hora y cómo paga: todo en un solo mensaje, y la persona solo tiene que decir «sí».\n\nGuarda esta confirmación para tu próximo pedido (ejemplo con números inventados).\n\nMás mensajes para negocios de comida en nuestro Newsroom (link en el perfil).\n\n#comida #restaurante #pequeñosnegocios",
+  "img_fb": "Cierra el pedido en un solo mensaje: «2 órdenes de birria con consomé, US$28. Pasas a las 7:30 pm. Pagas al recoger en efectivo o con tarjeta. ¿Lo confirmo?» (ejemplo con números inventados). Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "Hora pico: tienes las manos ocupadas y te preguntan «¿todavía hay?». Si nadie contesta pronto, piden en otro lado.\n\nneuri.bots contesta en segundos con tus precios y tu horario, tomados de tu hoja. Lo que no sabe, te lo pasa.\n\nLa guía para negocios de comida está en nuestro Newsroom (link en el perfil).\n\n#comida #ventaspordm #negocioshispanos",
+  "reel_fb": "En hora pico te preguntan «¿todavía hay?» y no alcanzas a contestar. neuri.bots contesta en segundos con tus precios y tu horario. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "¿cuántos pedidos se te van en hora pico? (ejemplo de conversación)"},
  {"k": "i", "slug": "mensajes-boutique-instagram", "tema": "Boutiques de ropa", "reel": "i-boutique", "piezas": True, "fb_sin_link": True,
   "fecha": "Artículo del 22-dic. Carrusel: viernes 25-dic, 7:23 pm. Imagen: sábado 26-dic, 9:13 am. Reel: sábado 26-dic, 7:23 pm.",
   "title": "Lo que más le preguntan a tu boutique",
@@ -183,7 +195,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

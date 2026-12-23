@@ -398,6 +398,39 @@ OUT["i-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:90p
                      + bb("Sí, queda una M en negro, US$42. ¿Te la aparto hasta mañana a las 6 pm o te la envío?", "out", 912, 52, "left:84px;top:870px", "#8FE0B4"),
                      src="Ejemplo con números inventados. Guárdalo para tu próxima respuesta.")]
 
+# ── J. Comida y café (23-dic, artículo pedidos-por-instagram-comida) ───────────────────────────
+def pedido(rows, w=912, nombre="Listo, Luis", head="Pedido confirmado"):
+    ls = "".join(f'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:2px solid #E1E3DC">'
+                 f'<span style="font:400 36px Geist;color:#56635C">{a}</span><span style="font:600 46px Geist;letter-spacing:-.03em">{b}</span></div>' for a, b in rows)
+    return (f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:44px 54px 30px">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px"><span style="font:600 46px Geist;letter-spacing:-.03em">{nombre}</span>'
+            f'<span style="font:500 28px Geist;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:12px 24px">{head}</span></div>{ls}</div>')
+
+
+OUT["j-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:108px">«¿Todavía hay?» en plena hora pico.</h1></div>'
+              + bb("todavía hay birria?", "in", 660, 54, "left:84px;top:600px")
+              + bb("cuánto la orden?", "in", 600, 54, "left:84px;top:800px")
+              + bb("a qué hora cierran?", "in", 660, 54, "left:84px;top:1000px"), 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. Di cuántos quedan.</h2><p class="sub">Y pregunta cuántos guardas.</p></div>'
+              + bb("todavía hay?", "in", 520, 54, "left:84px;top:540px")
+              + bb("Sí, quedan 6 órdenes. ¿Cuántas te guardo?", "out", 820, 60, "right:84px;top:790px", "#8FE0B4"), 2, 5, "Ejemplo de conversación."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. ¿Se acabó? <span class="mint">Dilo antes.</span></h2><p class="sub">Y ofrece otra cosa.</p></div>'
+              + bb("Hoy ya se acabó la birria. Quedan tacos de asada, 3 por US$10. ¿Te guardo una orden?", "out", 860, 56, "right:84px;top:640px", "#8FE0B4"), 3, 5, "Ejemplo con números inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. ¿Ya no alcanzas? Avísalo.</h2></div>'
+              + bb("Hoy ya no alcanzamos a sacar más pedidos. Mañana desde las 11 am, ¿te anoto?", "out", 860, 54, "right:84px;top:520px")
+              + bb("Sí, anótame 👍", "in", 520, 54, "left:84px;top:930px"), 4, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:78px">5 preguntas de comida y qué contestar.</h1>'
+              '<p class="sub" style="max-width:430px">¿Te escriben en hora pico? neuri.bots contesta con tu menú y tu horario.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Comida y café", "«¿Todavía hay?»: cómo contestar los pedidos por Instagram")}</div>', 5, 5),
+]
+OUT["j-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:92px">Cierra el pedido en un solo mensaje.</h2>'
+                     '<p class="sub">Qué, cuánto, a qué hora y cómo paga.</p></div>'
+                     '<div class="obj" style="left:84px;top:600px">'
+                     + pedido([("Pedido", "2 birria con consomé"), ("Total", "US$28"), ("Recoge", "7:30 pm"), ("Paga", "Efectivo o tarjeta")]) + '</div>',
+                     src="Ejemplo con números inventados. Guárdalo para tu próximo pedido.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

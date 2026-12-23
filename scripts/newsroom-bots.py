@@ -109,7 +109,7 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
- {"id": "comida", "iso": "2026-12-23",
+ {"id": "comida", "iso": "2026-12-23", "reel": "comida",
   "slug": {"es": "pedidos-por-instagram-comida/", "en": "food-orders-instagram-dms/"},
   "tema": {"es": "Comida y café", "en": "Food and coffee"},
   "min": 4,

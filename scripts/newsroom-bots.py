@@ -917,7 +917,7 @@ T = {"es": {"news": "Newsroom", "h1": "Newsroom de neuri.bots", "seo": "Newsroom
             "lead": "Artículos sobre cómo vender por mensajes, qué hace neuri.bots y cómo se compara con otras herramientas. Con fuentes y fecha.",
             "art": "Artículos", "guias": "Comparativas y guías", "min": "min de lectura", "pub": "Publicado el",
             "fuentes": "Fuentes", "consult": "consultado el", "home": "neuri.bots", "feed": "Suscríbete por RSS",
-            "desc": "Artículos de neuri.bots: cómo vender por mensajes de Instagram, Facebook y WhatsApp y por comentarios de TikTok, funciones y comparativas con ManyChat y otras herramientas."},
+            "desc": "Artículos de neuri.bots: cómo vender por mensajes de Instagram, Facebook y WhatsApp y comentarios de TikTok, funciones y comparativas con ManyChat y otras herramientas."},
      "en": {"news": "Newsroom", "h1": "neuri.bots Newsroom", "seo": "neuri.bots Newsroom: articles and guides",
             "lead": "Articles on selling through messages, what neuri.bots does and how it compares with other tools. With sources and dates.",
             "art": "Articles", "guias": "Comparisons and guides", "min": "min read", "pub": "Published",

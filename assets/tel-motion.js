@@ -11,7 +11,7 @@
     mk: ['<em>30</em> posts ready for the month', 'Approved with one tap ✓'],
     cs: ['AI Score', 'Copy email data to CRM <em>6.5 h/wk</em>', '90-day plan ready ✓']
   } : {
-    bots: ['¿Sigue disponible el ropero?', '¡Sí! $1,800. ¿Te lo aparto hasta el sábado?', '✓ Contestado en <em>2.8 s</em>'],
+    bots: ['¿Sigue disponible el ropero?', '¡Sí! $180. ¿Te lo aparto hasta el sábado?', '✓ Contestado en <em>2.8 s</em>'],
     bazar: ['Venta · Lámpara de latón <em>$450</em>', 'Puesto 12 · Doña Rosa <em>+$450</em> a su saldo', 'Renta semanal <em>−$300</em> descontada sola'],
     mk: ['<em>30</em> posts listos para el mes', 'Aprobado con un toque ✓'],
     cs: ['AI Score', 'Copiar correos al CRM <em>6.5 h/sem</em>', 'Plan de 90 días listo ✓']

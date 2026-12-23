@@ -47,8 +47,8 @@
     ['Carlos P.', 'fb', 'Do you take bank transfer?', 'Yes: cash or bank transfer. Want me to hold it?', 'Answered · 1.4 s'],
     ['Ana G.', 'ig', 'Where do you do pickups?', 'Pickups at Plaza Cardón, Monday to Saturday, 5–8 pm.', 'Answered · 1.7 s']
   ] : [
-    ['Laura M.', 'ig', '¿Sigue disponible el ropero blanco?', 'Sí, sigue disponible. Cuesta $1,800 y lo recoges hoy de 5 a 8 pm. ¿Te lo aparto?', 'Contestada · 2.1 s'],
-    ['Diego R.', 'fb', '¿En cuánto me lo dejas? Te doy $1,200', 'Ese precio lo decide Mariana. Le paso tu oferta.', 'Te lo pasó a ti', 1],
+    ['Laura M.', 'ig', '¿Sigue disponible el ropero blanco?', 'Sí, sigue disponible. Cuesta $180 y lo recoges hoy de 5 a 8 pm. ¿Te lo aparto?', 'Contestada · 2.1 s'],
+    ['Diego R.', 'fb', '¿En cuánto me lo dejas? Te doy $120', 'Ese precio lo decide Mariana. Le paso tu oferta.', 'Te lo pasó a ti', 1],
     ['Sofía L.', 'wa', 'Apártame la mesa de centro porfa', 'Listo, quedó apartada a tu nombre hasta mañana a las 8 pm.', 'Apartado · 1.9 s'],
     ['Carlos P.', 'fb', '¿Aceptas transferencia?', 'Sí: efectivo o transferencia. ¿Te lo aparto?', 'Contestada · 1.4 s'],
     ['Ana G.', 'ig', '¿Dónde entregas?', 'Entrego en Plaza Cardón de lunes a sábado, de 5 a 8 pm.', 'Contestada · 1.7 s']

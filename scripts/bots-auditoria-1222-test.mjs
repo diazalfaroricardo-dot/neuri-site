@@ -42,7 +42,8 @@ ok(es.includes("<b>Ropero blanco</b><span>$180</span>") && es.includes("Total $3
 ok(en.includes("<b>White dresser</b><span>$180</span>") && en.includes("Total $37.50."), "EN: White dresser $180 y Total $37.50");
 if (!LIVE) {
   const demoEs = readFileSync(join(ROOT, "assets/sd-demo.es.js"), "utf8"), v3 = readFileSync(join(ROOT, "assets/bots-v3.js"), "utf8");
-  ok(!/Cuesta \$1,800|\$1,850,000|\(\$170 c\/u\)/.test(demoEs + v3), "JS de las demos ES: ropero $180, casa $385,000, California $17");
+  const prem = readFileSync(join(ROOT, "assets/bots-premium.js"), "utf8");
+  ok(!/Cuesta \$1,800|\$1,850,000|\(\$170 c\/u\)|Te doy \$1,200/.test(demoEs + v3 + prem), "JS de las demos ES (y el teléfono de la portada): ropero $180, oferta $120, casa $385,000, California $17");
 }
 
 // 3. Newsroom

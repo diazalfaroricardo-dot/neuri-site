@@ -72,6 +72,9 @@ E = html.escape
 #  neuri.bots (22-dic-2026) sigue-disponible/index.html de main 52a9935 (WebFetch sin permiso en esta corrida): tipo de
 #            negocio «Ropa o boutique» / «Tienda de ropa: Tallas, apartados, envíos»; contesta con la información de tu hoja y
 #            revisa cada precio contra tu hoja; lo que no sabe te lo pasa; Instagram, Messenger y WhatsApp; Básico US$49, precio fijo.
+#  neuri.bots (23-dic-2026) sigue-disponible/index.html y sigue-disponible/comida/ de main 3d8f9ec (WebFetch sin permiso en
+#            esta corrida): Instagram, Messenger y WhatsApp; contesta con tus precios y tu horario; lo difícil te llega a ti; lo
+#            pausas con un toque; español e inglés; Básico US$49 precio fijo, no cobra por mensaje.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -106,6 +109,106 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "comida", "iso": "2026-12-23",
+  "slug": {"es": "pedidos-por-instagram-comida/", "en": "food-orders-instagram-dms/"},
+  "tema": {"es": "Comida y café", "en": "Food and coffee"},
+  "min": 4,
+  "about": ["neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "«¿Todavía hay?»: cómo contestar los pedidos por Instagram de tu negocio de comida",
+   "seo": "Pedidos por Instagram para tu negocio de comida",
+   "desc": "Qué contestar cuando te preguntan si todavía hay, cuánto cuesta, qué lleva y a qué hora pasan, con mensajes para copiar para tu negocio de comida o café.",
+   "lead": "A la hora de más trabajo tienes las manos ocupadas y el celular no para: «¿todavía hay?», «¿cuánto la orden?», «¿a qué hora paso?». Cada uno de esos mensajes es alguien con hambre que ya decidió comprar. Si nadie le contesta pronto, pide en otro lado.",
+   "body": """
+<p>Esta guía es para taquerías, food trucks, panaderías, cafés, sushi o cualquier negocio que recibe pedidos por mensaje. Los platillos, precios y pláticas son ejemplos inventados.</p>
+<h2>Las cinco preguntas que más llegan</h2>
+<p>Casi todos los mensajes de un negocio de comida caben aquí. La columna del medio es lo que necesitas tener escrito para contestar en segundos.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Te preguntan</th><th scope="col">Lo que necesitas saber</th><th scope="col">Ejemplo de respuesta</th></tr></thead>
+<tbody>
+<tr><td>«¿Todavía hay?»</td><td>Qué queda hoy</td><td>«Sí, quedan 6 órdenes de birria. ¿Cuántas te guardo?»</td></tr>
+<tr><td>«¿Cuánto cuesta?»</td><td>Menú con precios y extras</td><td>«La orden de 3 es US$12; con consomé, US$14.»</td></tr>
+<tr><td>«¿Qué lleva?»</td><td>Ingredientes de cada platillo</td><td>«Lleva carne de res, cebolla y cilantro, con salsa aparte.»</td></tr>
+<tr><td>«¿A qué hora paso?»</td><td>Horario y cuánto tardas en tenerlo listo</td><td>«Queda en 20 minutos. Abrimos hasta las 9 pm.»</td></tr>
+<tr><td>«¿Hacen entregas?»</td><td>Zonas, costo o si solo es para recoger</td><td>«Por ahora solo para recoger, en la esquina de la calle 16.»</td></tr>
+</tbody></table></div>
+<p>Ejemplo con números inventados. Si no estás seguro de un ingrediente, no adivines: dilo y pregúntalo en la cocina.</p>
+<h2>Cierra el pedido en un solo mensaje</h2>
+<p>El pedido se pierde en el ir y venir: qué quiere, cuántos, a qué hora, cómo paga. Junta todo en una confirmación y la persona solo tiene que decir «sí».</p>
+<ul>
+<li><b>No:</b> «Ok, ahorita te lo preparo.»</li>
+<li><b>Mejor:</b> «Listo: 2 órdenes de birria con consomé, US$28. Pasas a las 7:30 pm. Pagas al recoger en efectivo o con tarjeta. ¿Lo confirmo?»</li>
+</ul>
+<p>Con eso no hay dudas de cuánto es ni de a qué hora. Y si la persona tarda en pasar, tienes el mensaje para recordarle.</p>
+<h2>Di «se acabó» antes de que pregunten</h2>
+<p>Lo que más molesta es preguntar, esperar y que al final ya no haya. Cuando se te acabe algo, dilo en tu historia y contesta con otra opción:</p>
+<ul>
+<li>«Hoy ya se acabó la birria. Quedan tacos de asada, la orden de 3 en US$10. ¿Te guardo una?»</li>
+<li>«Mañana abrimos a las 11 am. Si quieres, te aparto una orden desde ahora.»</li>
+</ul>
+<h2>No aceptes más de lo que alcanzas</h2>
+<p>En un día lleno, aceptar todos los pedidos termina en gente esperando y reseñas molestas. Es mejor avisar con amabilidad: «Hoy ya no alcanzamos a sacar más pedidos. Mañana desde las 11 am, ¿te anoto?». La persona sabe qué pasa y tú no quedas mal.</p>
+<p>Si cierras temprano o descansas un día, pon tu horario en el mensaje automático. <a href="/sigue-disponible/newsroom/mensajes-whatsapp-business/">Aquí tienes ocho mensajes de bienvenida y ausencia para copiar</a>.</p>
+<h2>Tu menú, en una sola hoja</h2>
+<p>Una hoja con una fila por platillo (nombre, precio, extras, qué lleva y si hay hoy) te sirve para contestar rápido, para no dar un precio viejo y para saber qué se vende más.</p>
+<h2>Cuando te escriben en plena hora pico</h2>
+<p>Para eso está <a href="/sigue-disponible/">neuri.bots</a>: contesta en segundos en Instagram, Messenger y WhatsApp con tus precios y tu horario, tomados de tu hoja. Lo que no sabe te lo pasa a ti, y lo pausas con un toque cuando quieras. En la <a href="/sigue-disponible/comida/">página de neuri.bots para comida y café</a> ves cómo funciona con pedidos.</p>
+<p>Desde el plan Básico, de US$49 al mes con precio fijo: no cobra por mensaje ni por contacto. Contesta en español y en inglés.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Escribe tu menú con precios y extras en una hoja.</li>
+<li>Guarda en tu celular la confirmación de pedido de arriba, con tus datos.</li>
+<li>Decide cuántos pedidos alcanzas en tu hora más llena y avísalo cuando llegues al tope.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“Do you still have any?” How to answer food orders in your Instagram DMs",
+   "seo": "Answering food orders in your Instagram DMs",
+   "desc": "What to reply when people ask if you still have it, how much it costs, what's in it and when to pick up, with messages to copy for your food or coffee spot.",
+   "lead": "During your busiest hour your hands are full and your phone keeps buzzing: “still have any?”, “how much for an order?”, “what time can I come by?”. Every one of those is a hungry person who already decided to buy. If nobody answers soon, they order somewhere else.",
+   "body": """
+<p>This guide is for taco shops, food trucks, bakeries, coffee shops, sushi spots or anyone who takes orders by message. The dishes, prices and chats are made-up examples.</p>
+<h2>The five questions you get most</h2>
+<p>Almost every message a food business gets fits here. The middle column is what you need written down to answer in seconds.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">They ask</th><th scope="col">What you need to know</th><th scope="col">Sample reply</th></tr></thead>
+<tbody>
+<tr><td>“Still have any?”</td><td>What's left today</td><td>“Yes, 6 orders of birria left. How many should I save for you?”</td></tr>
+<tr><td>“How much?”</td><td>Menu with prices and add-ons</td><td>“An order of 3 is US$12; with consommé, US$14.”</td></tr>
+<tr><td>“What's in it?”</td><td>Ingredients for each dish</td><td>“Beef, onion and cilantro, with salsa on the side.”</td></tr>
+<tr><td>“When can I pick up?”</td><td>Hours and how long it takes</td><td>“Ready in 20 minutes. We're open until 9 pm.”</td></tr>
+<tr><td>“Do you deliver?”</td><td>Areas, cost, or pickup only</td><td>“Pickup only for now, at the corner of 16th Street.”</td></tr>
+</tbody></table></div>
+<p>Example with made-up numbers. If you're not sure about an ingredient, don't guess: say so and check with the kitchen.</p>
+<h2>Close the order in one message</h2>
+<p>Orders get lost in the back and forth: what, how many, what time, how they'll pay. Put it all in one confirmation so all they have to say is “yes.”</p>
+<ul>
+<li><b>Not this:</b> “Ok, I'll get it ready.”</li>
+<li><b>Better:</b> “Got it: 2 orders of birria with consommé, US$28. Pickup at 7:30 pm. Pay cash or card when you get here. Should I confirm it?”</li>
+</ul>
+<p>Now there's no question about the total or the time, and if they run late you have the message right there to remind them.</p>
+<h2>Say “sold out” before they ask</h2>
+<p>Nothing's more annoying than asking, waiting, and hearing it's gone. When you run out, post it in your story and reply with another option:</p>
+<ul>
+<li>“The birria's sold out for today. We still have carne asada tacos, US$10 for 3. Want me to save you an order?”</li>
+<li>“We open at 11 am tomorrow. I can hold an order for you now if you'd like.”</li>
+</ul>
+<h2>Don't take more than you can make</h2>
+<p>On a packed day, saying yes to every order means people waiting and unhappy reviews. Let them know kindly instead: “We can't take more orders today. Want me to put you down for tomorrow at 11 am?” They know what's going on, and you keep your word.</p>
+<p>If you close early or take a day off, put your hours in your automatic reply. <a href="/en/still-available/newsroom/whatsapp-business-messages/">Here are eight greeting and away messages you can copy</a>.</p>
+<h2>Your menu, in one sheet</h2>
+<p>A sheet with one row per dish (name, price, add-ons, what's in it, and whether you have it today) helps you answer fast, avoid quoting an old price and see what sells most.</p>
+<h2>When messages hit during the rush</h2>
+<p>That's what <a href="/en/still-available/">neuri.bots</a> is for: it answers in seconds on Instagram, Messenger and WhatsApp with your prices and hours, straight from your sheet. Anything it doesn't know goes to you, and you can pause it with one tap. The <a href="/en/still-available/food/">neuri.bots page for food and coffee</a> shows how it works with orders.</p>
+<p>It starts with the Basic plan, US$49 a month at a flat price: no per-message or per-contact charges. It replies in English and Spanish.</p>
+<h2>To start today</h2>
+<ol>
+<li>Write your menu, with prices and add-ons, in a sheet.</li>
+<li>Save the order confirmation above on your phone, with your details.</li>
+<li>Decide how many orders you can handle in your busiest hour, and say so when you hit that number.</li>
+</ol>
+"""}},
  {"id": "boutique", "iso": "2026-12-22", "reel": "boutique",
   "slug": {"es": "mensajes-boutique-instagram/", "en": "boutique-instagram-dms/"},
   "tema": {"es": "Boutiques de ropa", "en": "Clothing boutiques"},
@@ -279,6 +382,8 @@ ART = [
 </ol>
 """}},
  {"id": "ia-propia", "iso": "2026-12-20", "reel": "ia",
+  # Carrusel del 22-dic; cambiar al reel cuando salga (programado 24-dic).
+  "posts": {"Instagram": "https://www.instagram.com/p/DhRi8RiJBZa/"},
   "slug": {"es": "bot-instagram-con-ia/", "en": "instagram-bot-with-ai/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},
   "min": 4,
@@ -473,8 +578,8 @@ ART = [
 <p>Do clients write to you on WhatsApp too? Here are <a href="/en/still-available/newsroom/whatsapp-business-messages/">eight greeting, away and price messages</a>.</p>
 """}},
  {"id": "wa-mensajes", "iso": "2026-12-18", "reel": "mensajes",
-  # Imagen del 21-dic; cambiar al reel cuando salga.
-  "posts": {"Instagram": "https://www.instagram.com/p/DhO-JUhPqXN/"},
+  # Reel del 22-dic (Instagram).
+  "posts": {"Instagram": "https://www.instagram.com/reel/DhQ1unLnng-/"},
   "slug": {"es": "mensajes-whatsapp-business/", "en": "whatsapp-business-messages/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},
   "min": 4,
@@ -753,8 +858,8 @@ ART = [
 """}},
 
  {"id": "tiktok", "iso": "2026-12-17", "reel": "tiktok",
-  # Carrusel del 20-dic; cambiar al reel cuando salga (programado 23-dic).
-  "posts": {"Instagram": "https://www.instagram.com/p/DhLTiwUSG-k/",
+  # Reel del 23-dic en Instagram; Facebook sigue con el carrusel del 20-dic.
+  "posts": {"Instagram": "https://www.instagram.com/reel/DhTB9TZR83j/",
             "Facebook": "https://www.facebook.com/1555055923316016/posts/1580176947470580"},
   "slug": {"es": "comentarios-tiktok-automaticos/", "en": "auto-reply-tiktok-comments/"},
   "tema": {"es": "TikTok", "en": "TikTok"},

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://neuri.tech/bazar/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/bazar/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/bazar/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/bazar/recorrido/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/bazar/tour/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/bazar/recorrido/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/bazar/vs-quail/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/bazar/vs-quail/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/bazar/vs-quail/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/bazar/vs-ricochet/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/bazar/vs-ricochet/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/bazar/vs-ricochet/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/bazar/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/bazar/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/bazar/"/>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/bazar/tour/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/bazar/tour/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/bazar/recorrido/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/bazar/vs-quail/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/bazar/vs-quail/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/bazar/vs-quail/"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/bazar/vs-ricochet/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/bazar/vs-ricochet/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/bazar/vs-ricochet/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/legal/data-deletion/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/data-deletion/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/borrar-datos/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/legal/google/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/google/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/google/"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/legal/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/"/>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/legal/meta/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/meta/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/meta/"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/legal/security/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/security/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/seguridad/"/>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/marketing/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/marketing/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/marketing/"/>
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/marketing/vs-predis/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/marketing/vs-predis/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/marketing/vs-predis/"/>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/appointments/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/appointments/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/citas/"/>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/creators/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/creators/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/creadores/"/>
@@ -138,7 +138,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/dms-calculator/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/dms-calculator/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/calculadora-dms/"/>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/food/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/food/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/comida/"/>
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/manychat-alternatives/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/manychat-alternatives/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/alternativas-manychat/"/>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/auto-reply-tiktok-comments/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/auto-reply-tiktok-comments/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/comentarios-tiktok-automaticos/"/>
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/book-appointments-on-instagram/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/book-appointments-on-instagram/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/agendar-citas-por-instagram/"/>
@@ -193,8 +193,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/boutique-instagram-dms/"/>
   </url>
   <url>
+    <loc>https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/pedidos-por-instagram-comida/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/"/>
+  </url>
+  <url>
     <loc>https://neuri.tech/en/still-available/newsroom/how-to-answer-lowball-offers/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/how-to-answer-lowball-offers/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/como-responder-regateo/"/>
@@ -202,7 +209,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/how-to-hold-items-by-dm/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/how-to-hold-items-by-dm/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/como-apartar-por-mensaje/"/>
@@ -218,7 +225,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/instagram-bot-with-ai/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/instagram-bot-with-ai/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/bot-instagram-con-ia/"/>
@@ -226,7 +233,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/keywords-vs-ai/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/keywords-vs-ai/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/palabras-clave-vs-ia/"/>
@@ -234,7 +241,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/manychat-pricing-2026/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/manychat-pricing-2026/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/manychat-precios-2026/"/>
@@ -250,7 +257,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/privacy/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/privacy/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/privacidad/"/>
@@ -258,14 +265,14 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/text-us/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/text-us/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/text-us/"/>
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/vs-manychat/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/vs-manychat/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/vs-manychat/"/>
@@ -273,7 +280,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/whats-new/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/whats-new/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/novedades/"/>
@@ -281,7 +288,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/es/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/es/"/>
@@ -289,7 +296,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/es/"/>
@@ -297,7 +304,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/legal/borrar-datos/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/data-deletion/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/borrar-datos/"/>
@@ -305,7 +312,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/legal/google/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/google/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/google/"/>
@@ -313,7 +320,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/legal/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/"/>
@@ -321,7 +328,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/legal/meta/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/meta/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/meta/"/>
@@ -329,7 +336,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/legal/seguridad/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/legal/security/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/legal/seguridad/"/>
@@ -337,7 +344,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/marketing/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/marketing/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/marketing/"/>
@@ -345,7 +352,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/marketing/vs-predis/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/marketing/vs-predis/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/marketing/vs-predis/"/>
@@ -353,7 +360,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/novedades/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/whats-new/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/novedades/"/>
@@ -361,7 +368,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/alternativas-manychat/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/manychat-alternatives/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/alternativas-manychat/"/>
@@ -369,7 +376,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/calculadora-dms/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/dms-calculator/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/calculadora-dms/"/>
@@ -377,7 +384,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/citas/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/appointments/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/citas/"/>
@@ -385,7 +392,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/comida/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/food/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/comida/"/>
@@ -393,7 +400,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/creadores/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/creators/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/creadores/"/>
@@ -401,7 +408,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/"/>
@@ -409,7 +416,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/agendar-citas-por-instagram/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/book-appointments-on-instagram/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/agendar-citas-por-instagram/"/>
@@ -417,7 +424,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/bot-instagram-con-ia/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/instagram-bot-with-ai/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/bot-instagram-con-ia/"/>
@@ -425,7 +432,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/comentarios-tiktok-automaticos/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/auto-reply-tiktok-comments/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/comentarios-tiktok-automaticos/"/>
@@ -433,7 +440,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/como-apartar-por-mensaje/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/how-to-hold-items-by-dm/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/como-apartar-por-mensaje/"/>
@@ -441,7 +448,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/como-responder-regateo/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/how-to-answer-lowball-offers/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/como-responder-regateo/"/>
@@ -457,7 +464,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/manychat-precios-2026/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/manychat-pricing-2026/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/manychat-precios-2026/"/>
@@ -481,15 +488,22 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/palabras-clave-vs-ia/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/keywords-vs-ai/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/palabras-clave-vs-ia/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/keywords-vs-ai/"/>
   </url>
   <url>
+    <loc>https://neuri.tech/sigue-disponible/newsroom/pedidos-por-instagram-comida/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/pedidos-por-instagram-comida/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/"/>
+  </url>
+  <url>
     <loc>https://neuri.tech/sigue-disponible/privacidad/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/privacy/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/privacidad/"/>
@@ -497,7 +511,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/vs-manychat/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/vs-manychat/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/vs-manychat/"/>

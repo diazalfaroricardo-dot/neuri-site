@@ -91,3 +91,14 @@
 .legacy .ar .ar-canal{margin-top:26px}.legacy .ar .ar-canal h4{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:640;margin:0 0 6px}
 .legacy .ar .ar-ren{margin:16px 0 0;color:var(--g);font-size:15px;line-height:1.45}.legacy .ar .ar-ren+.check{margin-top:10px}
 .legacy .ar .ar-canal .check{gap:12px;align-items:flex-start}.legacy .ar .ar-canal .check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--v)}
+
+/* Vista previa 22-dic (bots-pagina-una-promesa-1222): la respuesta de ejemplo bajo los giros de la portada. */
+#ar-hero button[aria-pressed="true"]{box-shadow:0 0 0 2px #0B5E3A}
+.ar-resp{margin-top:14px;display:grid;gap:8px;padding:14px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E1E3DC,0 10px 24px -16px rgba(5,8,13,.35)}
+.ar-resp .msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.4}
+.ar-resp .msg.in{background:#F1F2EE;color:#05080D;border-bottom-left-radius:5px;justify-self:start}
+.ar-resp .msg.out{background:#0B5E3A;color:#fff;border-bottom-right-radius:5px;justify-self:end}
+.ar-resp small{font-size:13px;color:#56635C}
+.ar-resp .ar-sigue{justify-self:stretch;min-height:48px;border:0;border-radius:14px;background:#05080D;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+.ar-resp .ar-sigue:focus-visible{outline:3px solid #0B5E3A;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.ar-resp .msg.out{animation:arIn .35s .25s both}@keyframes arIn{from{opacity:0;transform:translateY(6px)}}}

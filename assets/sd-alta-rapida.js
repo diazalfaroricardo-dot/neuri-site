@@ -436,24 +436,49 @@
       }).catch(function () {});
   }
 
-  // Los giros en la portada: ese toque ya es el primero del alta, y el teclado se abre en el nombre.
+  // Los giros en la portada (vista previa 22-dic, bots-pagina-una-promesa-1222): tocar un giro primero MUESTRA
+  // una respuesta de ejemplo de ese giro ahí mismo; «Quiero esto para mi negocio» es el primer paso del alta.
+  var RESP = {
+    cabello: [L('¿Tienes lugar para corte el sábado?', 'Any openings for a cut on Saturday?'), L('Sí, tengo 11:00 y 3:30. ¿Te aparto alguna?', 'Yes, I have 11:00 and 3:30. Want me to book one?')],
+    salon: [L('¿Cuánto el gelish?', 'How much for gel nails?'), L('Gelish en manos $35. Tengo lugar mañana a las 4. ¿Te lo agendo?', 'Gel manicure is $35. I have an opening tomorrow at 4. Book it?')],
+    barberia: [L('¿Atienden hoy?', 'Are you open today?'), L('Sí, hoy hasta las 8. Corte $25. ¿Te aparto 6:30?', 'Yes, until 8 today. A cut is $25. Want 6:30?')],
+    jardineria: [L('¿Cuánto por cortar el pasto?', 'How much to mow the lawn?'), L('Desde $45 un patio chico. ¿Me mandas foto y tu código postal?', 'From $45 for a small yard. Can you send a photo and your ZIP code?')],
+    limpieza: [L('¿Hacen limpieza profunda?', 'Do you do deep cleaning?'), L('Sí, desde $120 una casa de 2 recámaras. ¿Qué día te queda?', 'Yes, from $120 for a 2-bedroom home. What day works?')],
+    taqueria: [L('¿Tienen servicio a domicilio?', 'Do you deliver?'), L('Sí, a 3 millas. Orden de 5 tacos $12. ¿Qué te mando?', 'Yes, within 3 miles. 5 tacos are $12. What can I send you?')],
+    boutique: [L('¿Lo tienes en talla M?', 'Do you have it in a medium?'), L('Sí, queda una en M, $45. ¿Te la aparto hasta las 8?', 'Yes, one left in M, $45. Want me to hold it until 8?')],
+    taller: [L('¿Cuánto un cambio de aceite?', 'How much for an oil change?'), L('Desde $49 con filtro. Tengo lugar mañana a las 9. ¿Te lo agendo?', 'From $49 with filter. I have 9 am tomorrow. Book it?')],
+    '': [L('¿Sigue disponible?', 'Still available?'), L('¡Sí! Cuesta $180. ¿Te lo aparto?', 'Yes! It’s $180. Want me to hold it?')]
+  };
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function respuesta(b, sigue) {
+    var z = d.getElementById('ar-hero'); if (!z) return sigue();
+    var r = RESP[b.dataset.hg] || RESP[''], box2 = z.querySelector('.ar-resp');
+    z.querySelectorAll('button[data-hg]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    if (!box2) { box2 = d.createElement('div'); box2.className = 'ar-resp'; box2.setAttribute('aria-live', 'polite'); z.appendChild(box2); }
+    box2.innerHTML = '<div class="msg in">' + esc(r[0]) + '</div><div class="msg out">' + esc(r[1]) + '</div>' +
+      '<small>' + L('Ejemplo · así contesta tu equipo de redes, a cualquier hora', 'Example · how your social team replies, any time') + '</small>' +
+      '<button type="button" class="ar-sigue">' + L('Quiero esto para mi negocio', 'I want this for my business') + ' →</button>';
+    box2.querySelector('.ar-sigue').onclick = sigue;
+    track('hero_demo_respuesta', { giro: b.dataset.hg || 'otro', product: 'bots' });
+  }
+  function seguir(b) {
+    s.giro = b.dataset.hg; s.mas = !s.giro; s.deHero = !!s.giro;
+    if (paso > 1) { marca(1); paso = 1; }
+    uno(false); if (s.giro) $('neg').focus({ preventScroll: true });
+    // Salto directo: la animación cruza toda la página y el teclado la corta a medias. Se repite por si algo cargó en el camino.
+    var llega = function () { W.scrollIntoView({ behavior: 'instant', block: 'start' }); }; llega(); setTimeout(llega, 120);
+    track('signup_step', { step: 1, giro: s.giro, product: 'bots', flujo: 'rapida', desde: 'portada' });
+  }
   function portada() {
     // Los botones ya vienen en el HTML: así la portada no brinca cuando carga esto.
     var z = d.getElementById('ar-hero'); if (!corta || !z) return;
-    z.querySelectorAll('button').forEach(function (b) { b.onclick = function () {
-      s.giro = b.dataset.hg; s.mas = !s.giro; s.deHero = !!s.giro;
-      if (paso > 1) { marca(1); paso = 1; }
-      uno(false); if (s.giro) $('neg').focus({ preventScroll: true });
-      // Salto directo: la animación cruza toda la página y el teclado la corta a medias. Se repite por si algo cargó en el camino.
-      var llega = function () { W.scrollIntoView({ behavior: 'instant', block: 'start' }); }; llega(); setTimeout(llega, 120);
-      track('signup_step', { step: 1, giro: s.giro, product: 'bots', flujo: 'rapida', desde: 'portada' });
-    }; });
+    z.querySelectorAll('button[data-hg]').forEach(function (b) { b.onclick = function () { respuesta(b, function () { seguir(b); }); }; });
   }
   // Sin el alta corta, la portada vuelve a su botón de siempre.
   function sinPortada() { var z = d.getElementById('ar-hero'), b = d.querySelector('#inicio .cta-row a.btn-m'); if (z) z.remove(); if (b) b.hidden = false; }
-  // Si tocan antes de que esto termine de cargar, se guarda el toque y se abre solo.
+  // Si tocan antes de que esto termine de cargar: igual ven la respuesta; «Quiero esto» se guarda y se abre solo.
   var espera = null, zH = d.getElementById('ar-hero');
-  if (zH) zH.querySelectorAll('button').forEach(function (b) { b.onclick = function () { espera = b; W.scrollIntoView({ behavior: 'instant', block: 'start' }); }; });
+  if (zH) zH.querySelectorAll('button[data-hg]').forEach(function (b) { b.onclick = function () { respuesta(b, function () { espera = b; W.scrollIntoView({ behavior: 'instant', block: 'start' }); }); }; });
   function abrir() {
     var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/sd-alta-rapida.css?v=1221';
     css.onload = function () {
@@ -462,10 +487,10 @@
       box = d.createElement('div'); box.className = 'ar ph-no-capture'; box.id = 'ar';
       ['wizHead', 'f'].forEach(function (i) { d.getElementById(i).hidden = true; });
       W.appendChild(box);
-      var sub = W.parentNode.querySelector('.sub'); if (sub) sub.textContent = L('Ve a tu asistente contestar antes de poner tu tarjeta.', 'See your assistant reply before you add your card.');
+      var sub = W.parentNode.querySelector('.sub'); if (sub) sub.textContent = L('7 días gratis: pones tu tarjeta al darte de alta y no se cobra nada hasta el día 8.', '7 days free: you add your card when you sign up and nothing is charged until day 8.'); // frase-tarjeta (vista previa 22-dic); sin tarjeta al encender: «7 días gratis, sin tarjeta.»
       if (!wa) s.canal = 'Instagram';
       s.mail = (q.get('correo') || '').trim().slice(0, 120);
-      deDemo(); previa(); if (!(history.state || {}).ar) marca(1); ir(1, true); portada(); if (espera && corta) espera.click();
+      deDemo(); previa(); if (!(history.state || {}).ar) marca(1); ir(1, true); portada(); if (espera && corta) seguir(espera);
       // Sigue jugando con la demo de la página: el paso 1 se pone al día.
       d.addEventListener('input', function (e) {
         if (paso !== 1 || box.contains(e.target)) return;

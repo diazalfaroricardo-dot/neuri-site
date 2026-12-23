@@ -132,7 +132,7 @@ var NEURI_EN = (document.documentElement.lang||'').slice(0,2)==='en';
   // Ligas viejas a secciones que ahora tienen su página
   var hmap=NEURI_EN?{appointments:'/en/still-available/appointments/',food:'/en/still-available/food/',creators:'/en/still-available/creators/'}:{citas:'/sigue-disponible/citas/',comida:'/sigue-disponible/comida/',creadores:'/sigue-disponible/creadores/'};
   var hh=location.hash.slice(1); if(hmap[hh]) location.replace(hmap[hh]+location.search);
-  if(hh==='mas'||hh==='more') location.replace('#giros');
+  if(hh==='mas'||hh==='more') location.replace('#ver');
 })();
 
 /* ===== Centro de mando (hero v2) ===== */

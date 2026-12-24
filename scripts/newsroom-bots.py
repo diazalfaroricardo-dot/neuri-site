@@ -75,6 +75,10 @@ E = html.escape
 #  neuri.bots (23-dic-2026) sigue-disponible/index.html y sigue-disponible/comida/ de main 3d8f9ec (WebFetch sin permiso en
 #            esta corrida): Instagram, Messenger y WhatsApp; contesta con tus precios y tu horario; lo difícil te llega a ti; lo
 #            pausas con un toque; español e inglés; Básico US$49 precio fijo, no cobra por mensaje.
+#  neuri.bots (24-dic-2026) sigue-disponible/index.html y sigue-disponible/creadores/ (y EN) de main 47dce3c (WebFetch sin
+#            permiso en esta corrida): comentan una palabra y les llega tu link por DM; bandeja de marcas con media kit; gracias
+#            por mención; contactos en tu hoja; reporte semanal; cuenta profesional; conexión oficial de Meta; mismos planes,
+#            Básico US$49, precio fijo, no cobra por mensaje; avisa que es un asistente automático.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -90,6 +94,8 @@ F_CL_CON = ("https://support.claude.com/en/articles/11175166-get-started-with-cu
 # Un link a la app lleva el idioma de la página (scripts/links-idioma-test.mjs): fuente por idioma.
 F_NB_IA = {"es": ("https://sd.neuri.tech/ia?lang=es", "neuri.bots — conectar con Claude o ChatGPT"),
            "en": ("https://sd.neuri.tech/ia?lang=en", "neuri.bots — connect with Claude or ChatGPT")}
+F_NB_CR = {"es": ("https://neuri.tech/sigue-disponible/creadores/", "neuri.bots — para creadores"),
+           "en": ("https://neuri.tech/en/still-available/creators/", "neuri.bots — for creators")}
 F_NB = {"es": ("https://neuri.tech/sigue-disponible/", "neuri.bots — precios y canales"),
         "en": ("https://neuri.tech/en/still-available/", "neuri.bots — pricing and channels")}
 
@@ -109,6 +115,110 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "creadores", "iso": "2026-12-24", "reel": "creadores",
+  "slug": {"es": "comenta-link-instagram/", "en": "comment-link-instagram-dm/"},
+  "tema": {"es": "Creadores", "en": "Creators"},
+  "min": 4,
+  "about": ["Instagram", "neuri.bots"],
+  "fuentes": [F_NB, F_NB_CR],
+  "es": {
+   "title": "«Comenta LINK y te lo mando»: cómo mandar tu link por DM sin vivir pegado al celular",
+   "seo": "Comenta LINK: cómo mandar tu link por DM",
+   "desc": "Cómo funciona «comenta una palabra y te llega el link», qué palabra elegir, qué decir en el DM y cómo contestar a las marcas, sin pasar la noche en el celular.",
+   "lead": "Subiste un video, dijiste «comenta RUTINA y te la mando» y en la mañana tienes 300 comentarios esperando. Mandar el link uno por uno te come el día, y quien comentó a las 11 pm ya se olvidó de ti a las 9 am.",
+   "body": """
+<p>Esta guía es para creadores de fitness, recetas, belleza, finanzas personales o cualquier tema donde regalas una guía, una rutina o un código. Los nombres, palabras y mensajes son ejemplos inventados.</p>
+<h2>Por qué «comenta una palabra» funciona</h2>
+<p>«Link en la bio» le pide a tu seguidor tres pasos: salir del video, entrar a tu perfil y encontrar el link correcto. «Comenta RUTINA» le pide uno, y el link le llega a su bandeja. Además, cada comentario es alguien que levantó la mano: le interesa lo que ofreces.</p>
+<p>Lo difícil es contestar a tiempo: si el link llega horas después, la persona ya está viendo otra cosa.</p>
+<h2>Elige bien la palabra</h2>
+<ul>
+<li><b>Corta y sin acentos:</b> RUTINA, RECETA, GUIA. Una palabra con acento se escribe de dos formas.</li>
+<li><b>Una sola por publicación.</b> Si pides dos, la gente comenta la que no es.</li>
+<li><b>Dila en el video y escríbela en el texto.</b> Así la copian tal cual.</li>
+<li><b>Que tenga que ver con lo que regalas.</b> «Comenta GUIA» dice qué va a recibir; «comenta SÍ» no.</li>
+</ul>
+<h2>Qué decir en el DM</h2>
+<p>El mensaje que llega con el link es tu primera plática con esa persona. Que sea corto, que dé lo prometido y que deje la puerta abierta.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Palabra</th><th scope="col">Qué recibe</th><th scope="col">Ejemplo de DM</th></tr></thead>
+<tbody>
+<tr><td>RUTINA</td><td>Tu rutina en PDF</td><td>«¡Aquí está tu rutina de 20 minutos! Si tienes dudas con algún ejercicio, escríbeme por aquí.»</td></tr>
+<tr><td>RECETA</td><td>La receta del video</td><td>«Te dejo la receta completa. Si la haces, etiquétame en tu historia.»</td></tr>
+<tr><td>CODIGO</td><td>Tu código de descuento</td><td>«Tu código es ANA10. Vale hasta el domingo en la tienda del link.»</td></tr>
+<tr><td>GUIA</td><td>Tu guía gratis</td><td>«Aquí está la guía. ¿Qué te gustaría que explique en el próximo video?»</td></tr>
+</tbody></table></div>
+<p>Ejemplo de conversación con datos inventados. No prometas en el DM nada que el link no tenga.</p>
+<h2>Lo que llega después del link</h2>
+<p>Cuando el link funciona, llegan las preguntas que se repiten: «¿sirve si voy empezando?», «¿cuánto cuesta tu programa?», «¿haces colaboraciones?». Ten escritas esas respuestas en una hoja. Y cuando una marca pregunte tus tarifas, contesta con tu media kit y apunta quién fue, para darle seguimiento tú.</p>
+<p>Ojo: en los comentarios una palabra exacta sirve, pero en los DMs la gente escribe como quiere. Por eso un bot que solo busca palabras se pierde con «oye cuánto sale tu plan». <a href="/sigue-disponible/newsroom/palabras-clave-vs-ia/">Aquí explicamos por qué</a>.</p>
+<h2>Para no tener problemas con la plataforma</h2>
+<ol>
+<li><b>Escribe solo a quien comentó o te escribió.</b> Nada de DMs en frío.</li>
+<li><b>Avisa que es un asistente automático.</b> Tu seguidor sabe con quién habla.</li>
+<li><b>No repitas el mismo texto en cada comentario.</b> Varía o contesta por DM.</li>
+<li><b>Ten un botón de pausa</b> por si algo se ve raro.</li>
+</ol>
+<p>Las reglas cambian: antes de automatizar, lee las normas oficiales de Instagram y de Meta. Si también usas TikTok, <a href="/sigue-disponible/newsroom/comentarios-tiktok-automaticos/">aquí van las buenas prácticas para sus comentarios</a>.</p>
+<h2>Cómo lo hace neuri.bots</h2>
+<p>Con <a href="/sigue-disponible/">neuri.bots</a> eliges la palabra (por ejemplo LINK) y a quien la comenta le llega tu link por DM. Cuando una marca pregunta tarifas, contesta con tu media kit y te la pasa a ti. Agradece por DM a quien te etiqueta en sus historias, guarda tus colaboraciones en tu hoja y cada semana te llega un resumen. En la <a href="/sigue-disponible/creadores/">página de neuri.bots para creadores</a> lo ves con un ejemplo.</p>
+<p>Necesitas una cuenta de Instagram profesional (creador o empresa). Usa la conexión oficial de Meta, lo pausas con un toque y lo que no sabe te lo pasa a ti. Son los mismos planes que cualquier negocio: desde US$49 al mes, precio fijo, sin cobro por mensaje.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Elige una palabra corta para tu próximo video.</li>
+<li>Escribe el DM que va con el link, con lo que prometiste.</li>
+<li>Junta en una hoja tus 5 preguntas más repetidas y tu media kit.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“Comment LINK and I'll send it”: how to send your link by DM without living on your phone",
+   "seo": "Comment LINK: how to send your link by DM",
+   "desc": "How “comment a word, get the link” works, which word to pick, what your DM should say and how to answer brands, without spending your night glued to your phone.",
+   "lead": "You posted a video, said “comment WORKOUT and I'll send it,” and by morning 300 comments are waiting. Sending the link one by one eats your day, and whoever commented at 11 pm has forgotten about you by 9 am.",
+   "body": """
+<p>This guide is for creators in fitness, recipes, beauty, personal finance or any niche where you give away a guide, a routine or a code. The names, words and messages are made-up examples.</p>
+<h2>Why “comment a word” works</h2>
+<p>“Link in bio” asks your follower for three steps: leave the video, open your profile and find the right link. “Comment WORKOUT” asks for one, and the link lands in their inbox. And every comment is someone raising their hand: they want what you're offering.</p>
+<p>The hard part is answering in time: if the link shows up hours later, they've already moved on.</p>
+<h2>Pick the right word</h2>
+<ul>
+<li><b>Short and simple:</b> WORKOUT, RECIPE, GUIDE. Skip anything people might spell two ways.</li>
+<li><b>One per post.</b> Ask for two and people comment the wrong one.</li>
+<li><b>Say it in the video and write it in the caption.</b> That way they copy it exactly.</li>
+<li><b>Match it to the freebie.</b> “Comment GUIDE” tells them what's coming; “comment YES” doesn't.</li>
+</ul>
+<h2>What your DM should say</h2>
+<p>The message that carries your link is your first conversation with that person. Keep it short, deliver what you promised and leave the door open.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Word</th><th scope="col">What they get</th><th scope="col">Sample DM</th></tr></thead>
+<tbody>
+<tr><td>WORKOUT</td><td>Your routine as a PDF</td><td>“Here's your 20-minute workout! Questions about any move? Message me here.”</td></tr>
+<tr><td>RECIPE</td><td>The recipe from the video</td><td>“Here's the full recipe. If you make it, tag me in your story.”</td></tr>
+<tr><td>CODE</td><td>Your discount code</td><td>“Your code is ANA10. It works until Sunday at the shop in the link.”</td></tr>
+<tr><td>GUIDE</td><td>Your free guide</td><td>“Here's the guide. What should I cover in my next video?”</td></tr>
+</tbody></table></div>
+<p>Sample conversation with made-up details. Don't promise anything in the DM that the link doesn't deliver.</p>
+<h2>What comes after the link</h2>
+<p>When the link works, the repeat questions follow: “is this ok for beginners?”, “how much is your program?”, “do you do collabs?”. Keep those answers written in a sheet. And when a brand asks for your rates, reply with your media kit and note who it was so you can follow up yourself.</p>
+<p>One catch: an exact word works in comments, but in DMs people write however they like. That's why a bot that only looks for keywords gets lost with “hey how much is ur plan.” <a href="/en/still-available/newsroom/keywords-vs-ai/">Here's why</a>.</p>
+<h2>Staying in good standing with the platform</h2>
+<ol>
+<li><b>Only message people who commented or wrote to you.</b> No cold DMs.</li>
+<li><b>Say it's an automated assistant.</b> Your follower knows who they're talking to.</li>
+<li><b>Don't paste the same text under every comment.</b> Vary it or reply by DM.</li>
+<li><b>Keep a pause button</b> in case something looks off.</li>
+</ol>
+<p>Rules change: before you automate, read Instagram's and Meta's official policies. If you're on TikTok too, <a href="/en/still-available/newsroom/auto-reply-tiktok-comments/">here are good practices for its comments</a>.</p>
+<h2>How neuri.bots does it</h2>
+<p>With <a href="/en/still-available/">neuri.bots</a> you pick the word (say, LINK) and whoever comments it gets your link by DM. When a brand asks for rates, it replies with your media kit and passes it to you. It thanks people by DM when they tag you in their stories, keeps your collaborations in your sheet and sends you a weekly summary. The <a href="/en/still-available/creators/">neuri.bots page for creators</a> shows it with an example.</p>
+<p>You need a professional Instagram account (creator or business). It uses Meta's official connection, you pause it with one tap and anything it doesn't know goes to you. Same plans as any business: from US$49 a month, flat price, no per-message charges.</p>
+<h2>To start today</h2>
+<ol>
+<li>Pick a short word for your next video.</li>
+<li>Write the DM that goes with the link, with what you promised.</li>
+<li>Put your top 5 repeat questions and your media kit in one sheet.</li>
+</ol>
+"""}},
  {"id": "comida", "iso": "2026-12-23", "reel": "comida",
   "slug": {"es": "pedidos-por-instagram-comida/", "en": "food-orders-instagram-dms/"},
   "tema": {"es": "Comida y café", "en": "Food and coffee"},

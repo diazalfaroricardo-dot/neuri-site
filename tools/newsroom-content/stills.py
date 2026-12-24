@@ -431,6 +431,41 @@ OUT["j-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:92p
                      + pedido([("Pedido", "2 birria con consomé"), ("Total", "US$28"), ("Recoge", "7:30 pm"), ("Paga", "Efectivo o tarjeta")]) + '</div>',
                      src="Ejemplo con números inventados. Guárdalo para tu próximo pedido.")]
 
+
+def comments_k():
+    rows = [("andrea.fit", "RUTINA", "#F3B38F", False), ("mike_runs", "RUTINA 🙏", "#8FE0B4", False),
+            ("sofi.g", "rutina", "#B9C7F5", False), ("luis.m", "RUTINA porfa", "#F5D98F", False)]
+    return f'<div class="obj" style="left:84px;top:640px;transform:scale(1.3);transform-origin:top left">{comments("300 comentarios", rows)}</div>'
+
+
+# ── K. Creadores (24-dic, artículo comenta-link-instagram) ─────────────────────────────────────
+OUT["k-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:96px">«Comenta RUTINA». Y en la mañana, 300 esperando.</h1></div>'
+              + comments_k(), 1, 5, "Ejemplo con nombres inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. Una palabra corta y sin acentos.</h2><p class="sub">RUTINA, RECETA, GUIA. Con acento se escribe de dos formas.</p></div>'
+              '<div class="chips" style="position:absolute;left:84px;top:640px;gap:26px"><span class="chip" style="font-size:52px">RUTINA</span><span class="chip" style="font-size:52px">RECETA</span>'
+              '<span class="chip" style="font-size:52px">GUIA</span><span class="chip x" style="font-size:52px">GUÍA</span></div>', 2, 5),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. Una sola <span class="mint">por publicación.</span></h2><p class="sub">Si pides dos, la gente comenta la que no es.</p></div>'
+              + bb("Comenta RUTINA o PLAN y te lo mando", "in", 760, 50, "left:84px;top:640px", "#F7E6DC")
+              + bb("Comenta RUTINA y te la mando", "out", 700, 50, "right:84px;top:900px", "#8FE0B4"), 3, 5, "Ejemplo de texto."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. Dila en el video y escríbela en el texto.</h2><p class="sub">Así la copian tal cual.</p></div>'
+              + bb("RUTINA", "in", 380, 58, "left:84px;top:720px")
+              + bb("¡Aquí está tu rutina de 20 minutos! Si tienes dudas, escríbeme por aquí.", "out", 820, 50, "right:84px;top:920px"), 4, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:76px">Comenta una palabra, recibe tu link.</h1>'
+              '<p class="sub" style="max-width:430px">neuri.bots manda tu link por DM a quien comenta la palabra.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Creadores", "«Comenta LINK y te lo mando»: cómo mandar tu link por DM")}</div>', 5, 5),
+]
+OUT["k-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:84px">Antes de mandar links por DM en automático:</h2></div>'
+                     '<ol class="rules" style="position:absolute;left:84px;top:440px;max-width:500px;gap:30px">'
+                     '<li style="font-size:40px">Escribe solo a quien comentó o te escribió.</li>'
+                     '<li style="font-size:40px">Avisa que es un asistente automático.</li>'
+                     '<li style="font-size:40px">No pegues el mismo texto en cada comentario.</li>'
+                     '<li style="font-size:40px">Ten un botón de pausa.</li></ol>'
+                     '<div class="obj" style="right:40px;top:400px;transform:rotate(4deg) scale(.86);transform-origin:top right">'
+                     + phone("Ana Fit", [("in", '<span style="font-size:33px">Comentó: RUTINA</span>'), ("out", '<span style="font-size:33px">¡Hola! Soy el asistente automático de Ana. Tu rutina: tulink.com/rutina</span>')], "asistente automático") + '</div>',
+                     src="Ejemplo de conversación. Lee también las normas oficiales de Instagram.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

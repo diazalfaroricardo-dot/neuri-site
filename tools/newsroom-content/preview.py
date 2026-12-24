@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "k", "slug": "comenta-link-instagram", "tema": "Creadores", "reel": "k-creadores", "piezas": True, "fb_sin_link": True,
+  "fecha": "Artículo del 24-dic. Carrusel: domingo 27-dic, 12:47 pm. Imagen: lunes 28-dic, 9:13 am. Reel: lunes 28-dic, 7:23 pm.",
+  "title": "«Comenta RUTINA» y 300 comentarios esperando",
+  "ig": "«Comenta RUTINA y te la mando». Y en la mañana tienes 300 comentarios esperando.\n\nElige una palabra corta y sin acentos, pide una sola por publicación y dila en el video y en el texto.\n\nLa guía para creadores está en nuestro Newsroom (link en el perfil).\n\n#creadoresdecontenido #creadoreslatinos #emprendedoreshispanos",
+  "fb": "«Comenta RUTINA y te la mando» funciona si eliges bien la palabra: corta, sin acentos y una sola por publicación. Está en nuestro Newsroom (link en el perfil).",
+  "li": "«Comenta una palabra y te llega el link» le ahorra pasos a tu seguidor. Lo difícil es contestar a tiempo. Juntamos qué palabra elegir, qué decir en el DM y cómo cuidar tu cuenta.",
+  "th": "¿Pides «comenta RUTINA» en tus videos? Qué palabra elegir y qué decir en el DM.",
+  "img_ig": "Antes de mandar links por DM en automático: escribe solo a quien comentó, avisa que es un asistente automático, no pegues el mismo texto en cada comentario y ten un botón de pausa.\n\nGuarda esta lista (ejemplo de conversación) y lee también las normas oficiales de la plataforma.\n\nMás en nuestro Newsroom (link en el perfil).\n\n#creadoresdecontenido #marketingdigital #emprendedoreshispanos",
+  "img_fb": "Cuatro reglas antes de mandar links por DM en automático: escribe solo a quien comentó, avisa que es un asistente automático, no repitas el mismo texto y ten un botón de pausa. Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "300 comentarios de «RUTINA» y tú mandando el link uno por uno. Quien comentó de noche, en la mañana ya se fue.\n\nCon neuri.bots eliges la palabra y a quien la comenta le llega tu link por DM. Lo que no sabe, te lo pasa.\n\nLa guía para creadores está en nuestro Newsroom (link en el perfil).\n\n#creadoresdecontenido #ventaspordm #emprendedoreshispanos",
+  "reel_fb": "¿300 comentarios de «RUTINA» y el link uno por uno? Con neuri.bots, a quien comenta la palabra le llega tu link por DM. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "comentan RUTINA y les llega tu link (ejemplo de conversación)"},
  {"k": "j", "slug": "pedidos-por-instagram-comida", "tema": "Comida y café", "reel": "j-comida", "piezas": True, "fb_sin_link": True,
   "fecha": "Artículo del 23-dic. Carrusel: sábado 26-dic, 12:47 pm. Imagen: domingo 27-dic, 9:13 am. Reel: domingo 27-dic, 7:23 pm.",
   "title": "«¿Todavía hay?» en plena hora pico",
@@ -195,7 +207,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/k-car-1.jpg" alt=""><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

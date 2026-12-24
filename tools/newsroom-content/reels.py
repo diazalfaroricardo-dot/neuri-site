@@ -452,6 +452,41 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
 """, [("pop", 0.1, 0.6), ("click-soft", 0.85, 0.6), ("whoosh-short", 3.9, 0.7), ("pop", 4.9, 0.6),
       ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
 
+# ── K: creadores (24-dic) ─────────────────────────────────────────────────
+def cmk(id_, rows):
+    rs = "".join(f'<div class="cr"><div class="a" style="background:{c}"></div><div><b style="font-size:28px">{E(w)}</b><p style="font-size:36px">{E(t)}</p></div></div>' for w, t, c in rows)
+    return f'<div id="{id_}" class="obj"><div class="cm"><div class="h" style="font-size:36px"><span id="kc">0</span> comentarios</div>{rs}</div></div>'
+
+
+REELS["k-creadores"] = doc("Comenta RUTINA", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="4.2" data-track-index="2" style="top:390px;font-size:104px"><div id="hk">300 comentarios. <span style="color:#8FE0B4">Y el link, uno por uno.</span></div></div>
+<div id="c0" class="clip" data-start="0" data-duration="4.2" data-track-index="3" style="left:130px;top:780px">{cmk("c0in", [("andrea.fit", "RUTINA", "#F3B38F"), ("mike_runs", "RUTINA 🙏", "#8FE0B4"), ("luis.m", "RUTINA porfa", "#F5D98F")])}</div>
+<div id="t1" class="clip hook" data-start="4.2" data-duration="4.0" data-track-index="2" style="top:390px;font-size:104px"><div id="t1in">Quien comentó de noche <span style="color:#8FE0B4">ya se fue.</span></div></div>
+<div id="q1" class="clip" data-start="4.4" data-duration="3.8" data-track-index="3" style="left:90px;top:900px"><div id="q1in" style="display:flex;flex-direction:column;align-items:flex-start;gap:22px">{pill("qa", "11:02 pm · comentó RUTINA")}{pill("qb", "9:15 am · le mandaste el link", "#F7E6DC", "#9A3D12")}</div></div>
+<div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="2" style="top:390px;font-size:100px"><div id="t2in">Comenta la palabra. <span style="color:#8FE0B4">Le llega tu link.</span></div></div>
+<div id="d1" class="clip" data-start="8.4" data-duration="3.6" data-track-index="3" style="left:90px;top:760px">{bub("d1in", "RUTINA", "in", 380, 58)}</div>
+<div id="d2" class="clip" data-start="8.9" data-duration="3.1" data-track-index="4" style="left:150px;top:1000px">{bub("d2in", "¡Aquí está tu rutina de 20 minutos! tulink.com/rutina", "out", 840, 56)}</div>
+<div id="d3" class="clip" data-start="10.2" data-duration="1.8" data-track-index="5" style="left:90px;top:1420px"><div id="d3in" style="display:flex;gap:18px">{pill("p1", "11:02 pm")}{pill("p2", "Link enviado", "#8FE0B4", "#05080D")}</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:300px;font-size:30px;opacity:.85">Ejemplo de conversación con nombres inventados</div>
+{end_card("Comenta una palabra, recibe tu link.", "Qué palabra elegir y qué decir en el DM.", 12.0)}
+""", """
+const kc={v:0};
+tl.to(kc,{v:300,duration:3.2,ease:"power2.out",onUpdate:()=>{document.getElementById("kc").textContent=Math.round(kc.v);}},0.2);
+tl.fromTo("#c0in",{y:80,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},0.1);
+tl.to(["#hk","#c0in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.92);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.25);
+tl.fromTo("#qa",{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:"power3.out"},4.6);
+tl.fromTo("#qb",{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:"power3.out"},5.6);
+tl.to(["#t1in","#q1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.92);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.25);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.45);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.95);
+tl.fromTo("#d3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"power3.out"},10.25);
+tl.to(["#t2in","#d1in","#d2in","#d3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("pop", 0.15, 0.6), ("typing", 0.6, 0.3), ("whoosh-short", 3.9, 0.7), ("click-soft", 4.65, 0.6), ("pop", 5.65, 0.7),
+      ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

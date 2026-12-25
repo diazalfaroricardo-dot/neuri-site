@@ -79,6 +79,10 @@ E = html.escape
 #            permiso en esta corrida): comentan una palabra y les llega tu link por DM; bandeja de marcas con media kit; gracias
 #            por mención; contactos en tu hoja; reporte semanal; cuenta profesional; conexión oficial de Meta; mismos planes,
 #            Básico US$49, precio fijo, no cobra por mensaje; avisa que es un asistente automático.
+#  neuri.bots (25-dic-2026) sigue-disponible/index.html y en/still-available/index.html de main 5fd378d (WebFetch sin permiso
+#            en esta corrida): tipo «Bazar o segunda mano» / «Resale or thrift»; contesta Instagram, Messenger y WhatsApp con tu
+#            hoja y revisa cada precio contra ella; aparta 24 h si no pones reglas; el regateo te llega a ti; los mensajes de
+#            Marketplace de tu perfil personal no se pueden conectar; español e inglés; pausa con un toque; Básico US$49 precio fijo.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -115,6 +119,110 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "bazar", "iso": "2026-12-25", "reel": "bazar",
+  "slug": {"es": "sigue-disponible-que-contestar/", "en": "is-this-still-available-reply/"},
+  "tema": {"es": "Bazar y segunda mano", "en": "Resale and secondhand"},
+  "min": 4,
+  "about": ["Facebook Marketplace", "neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "«¿Sigue disponible?»: qué contestar si vendes muebles y cosas de segunda mano",
+   "seo": "¿Sigue disponible? Qué contestar",
+   "desc": "Qué contestar cuando te escriben «¿sigue disponible?» si vendes muebles o cosas usadas: 6 respuestas para copiar y los 4 datos que no pueden faltar.",
+   "lead": "Publicas un ropero a las 8 pm y a las 10 ya tienes doce mensajes que dicen lo mismo: «¿sigue disponible?». Contestas a la mañana siguiente y varios ya le compraron a otro.",
+   "body": """
+<p>Esta guía es para quien vende muebles, ropa usada, aparatos o «de todo» por Marketplace, Instagram o grupos de compra y venta. Los nombres, precios y mensajes son ejemplos inventados.</p>
+<h2>Qué pregunta de verdad «¿sigue disponible?»</h2>
+<p>Casi nadie lo escribe solo para saber si sigue. Es la forma rápida de abrir la plática. Detrás vienen tres preguntas: cuánto, dónde se recoge y cuándo.</p>
+<p>Si contestas solo «sí», el comprador tiene que volver a escribir. Y cada vuelta es una oportunidad de que se vaya con otro vendedor.</p>
+<h2>Una buena respuesta lleva 4 datos</h2>
+<ul>
+<li><b>Sí o no, de entrada.</b></li>
+<li><b>El precio</b>, aunque ya esté en la publicación.</li>
+<li><b>Dónde y cuándo</b> se recoge, o si entregas.</li>
+<li><b>Una pregunta que cierre:</b> «¿Te lo aparto para hoy a las 6?»</li>
+</ul>
+<h2>Seis respuestas para copiar</h2>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Si…</th><th scope="col">Contesta</th></tr></thead>
+<tbody>
+<tr><td>Sí sigue</td><td>«¡Sí sigue! Está en $180. Se recoge en el centro, de lunes a sábado de 5 a 8 pm. ¿Te lo aparto para hoy?»</td></tr>
+<tr><td>Ya se vendió</td><td>«Ese ya se vendió, perdón. Tengo una cómoda parecida en $120. ¿Te mando foto?»</td></tr>
+<tr><td>Alguien lo apartó</td><td>«Está apartado hasta las 8 pm. Si no pasan por él, te aviso a ti primero. ¿Te anoto?»</td></tr>
+<tr><td>Preguntan medidas</td><td>«Mide 180 cm de alto, 90 de ancho y 50 de fondo. ¿Te mando foto con la cinta?»</td></tr>
+<tr><td>Preguntan cómo pagar</td><td>«Acepto efectivo y Zelle. Se paga al recoger.»</td></tr>
+<tr><td>Escriben de noche</td><td>«¡Sí sigue! Mañana desde las 9 am quedamos en la hora. Déjame el día que te queda.»</td></tr>
+</tbody></table></div>
+<p>Ejemplo de conversación con datos inventados. Cambia el precio, la zona y el horario por los tuyos.</p>
+<h2>Tres cosas que te ahorran mensajes</h2>
+<ol>
+<li><b>Marca como vendido en cuanto se vaya.</b> Una publicación vieja te sigue trayendo preguntas que ya no tienen buena respuesta.</li>
+<li><b>Pon medidas y zona en la publicación.</b> Después del precio, son lo que más se repite.</li>
+<li><b>Ten escritas tus reglas para apartar:</b> cuántas horas, si pides anticipo y qué pasa si no llegan. <a href="/sigue-disponible/newsroom/como-apartar-por-mensaje/">Aquí van 5 respuestas para apartar</a>.</li>
+</ol>
+<p>Y si después del «sí» llega el «¿cuánto es lo menos?», <a href="/sigue-disponible/newsroom/como-responder-regateo/">aquí explicamos qué contestar sin regalar tu ganancia</a>.</p>
+<h2>Lo que conviene saber de Marketplace</h2>
+<p>Los mensajes de Marketplace que llegan a tu perfil personal se quedan en tu Messenger personal, y ningún asistente de neuri.bots se conecta ahí. Si vendes seguido, te conviene tener la página de Facebook o el Instagram de tu negocio y publicar ahí también tus piezas, para que esas preguntas sí se contesten solas.</p>
+<p>Si vendes de vez en cuando con tu perfil, contestar tú, o las herramientas que ya trae Facebook, te puede bastar. Revisa las normas de Marketplace antes de automatizar algo.</p>
+<h2>Cómo lo hace neuri.bots</h2>
+<p>Cuando alguien escribe «¿sigue disponible?» en tu Instagram, en el Messenger de tu página o en tu WhatsApp, <a href="/sigue-disponible/">neuri.bots</a> contesta en segundos con lo que dice tu hoja: si sigue, el precio, dónde entregas y cómo cobras. Antes de mandar un precio, lo revisa contra tu hoja.</p>
+<p>Si le piden apartar, aparta con tus reglas (si no pusiste ninguna, 24 horas). Si le regatean, no decide: te pasa la oferta a ti. Contesta en español o en inglés, según te escriban, y lo pausas con un toque. El plan Básico cuesta US$49 al mes, precio fijo, sin cobro por mensaje. Al darte de alta eliges «Bazar o segunda mano» y se prende lo que le sirve a tu giro.</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Copia la primera respuesta y ponle tu precio y tu zona.</li>
+<li>Agrega medidas a tus 3 publicaciones con más preguntas.</li>
+<li>Marca como vendido lo que ya se fue.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“Is this still available?” What to reply when you sell furniture and secondhand stuff",
+   "seo": "“Is this still available?” What to reply",
+   "desc": "What to reply when buyers ask “is this still available?” about your furniture or secondhand items: 6 replies to copy and the 4 details to include.",
+   "lead": "You list a dresser at 8 pm and by 10 you have twelve messages that all say the same thing: “is this still available?” You reply the next morning, and several of them already bought from someone else.",
+   "body": """
+<p>This guide is for people who sell furniture, used clothes, appliances or a bit of everything on Marketplace, Instagram or buy-and-sell groups. Names, prices and messages are made-up examples.</p>
+<h2>What “is this still available?” really asks</h2>
+<p>Almost nobody types it just to check. It's the quick way to start the conversation. Behind it come three questions: how much, where to pick it up and when.</p>
+<p>If you reply with a plain “yes,” the buyer has to write again. Every extra round trip is a chance for them to move on to another seller.</p>
+<h2>A good reply carries 4 details</h2>
+<ul>
+<li><b>Yes or no, up front.</b></li>
+<li><b>The price</b>, even if it's already in the listing.</li>
+<li><b>Where and when</b> to pick it up, or whether you deliver.</li>
+<li><b>A question that closes:</b> “Want me to hold it for you for 6 pm today?”</li>
+</ul>
+<h2>Six replies you can copy</h2>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">If…</th><th scope="col">Reply</th></tr></thead>
+<tbody>
+<tr><td>It's available</td><td>“Yes, still available! It's $180. Pickup is downtown, Monday to Saturday, 5 to 8 pm. Want me to hold it for today?”</td></tr>
+<tr><td>It sold</td><td>“Sorry, that one sold. I have a similar dresser for $120. Want a photo?”</td></tr>
+<tr><td>Someone's holding it</td><td>“It's on hold until 8 pm. If they don't show, you're first in line. Want me to put you down?”</td></tr>
+<tr><td>They ask for size</td><td>“It's 71 inches tall, 35 wide and 20 deep. Want a photo with the tape measure?”</td></tr>
+<tr><td>They ask how to pay</td><td>“Cash or Zelle. You pay at pickup.”</td></tr>
+<tr><td>It's late at night</td><td>“Yes, still available! Tomorrow from 9 am we can set a time. Tell me which day works for you.”</td></tr>
+</tbody></table></div>
+<p>Sample conversation with made-up details. Swap in your own price, area and hours.</p>
+<h2>Three habits that save you messages</h2>
+<ol>
+<li><b>Mark it sold the moment it's gone.</b> An old listing keeps bringing in questions with no good answer.</li>
+<li><b>Put size and area in the listing.</b> After price, they're the most repeated questions.</li>
+<li><b>Write down your hold rules:</b> how many hours, whether you take a deposit and what happens if they don't show. <a href="/en/still-available/newsroom/how-to-hold-items-by-dm/">Here are 5 replies for holds</a>.</li>
+</ol>
+<p>And when “what's your lowest?” follows the “yes,” <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">here's how to answer without giving away your margin</a>.</p>
+<h2>What to know about Marketplace</h2>
+<p>Marketplace messages sent to your personal profile stay in your personal Messenger, and neuri.bots can't connect there. If you sell often, it helps to have a Facebook Page or a business Instagram and list your items there too, so those questions get answered on their own.</p>
+<p>If you only sell now and then from your profile, answering yourself, or the tools Facebook already includes, may be all you need. Read Marketplace's policies before you automate anything.</p>
+<h2>How neuri.bots handles it</h2>
+<p>When someone asks “is this still available?” on your Instagram, your Page's Messenger or your WhatsApp, <a href="/en/still-available/">neuri.bots</a> replies in seconds with what your sheet says: whether it's available, the price, where you deliver and how you get paid. It checks every price against your sheet before sending it.</p>
+<p>If they ask for a hold, it holds the item with your rules (24 hours if you set none). If they haggle, it doesn't decide: it passes the offer to you. It replies in English or Spanish, whichever the buyer uses, and you pause it with one tap. The Basic plan is US$49 a month, flat price, no per-message charges. When you sign up you pick “Resale or thrift” and it turns on what fits your business.</p>
+<h2>Start today</h2>
+<ol>
+<li>Copy the first reply and add your price and area.</li>
+<li>Add measurements to your 3 listings that get the most questions.</li>
+<li>Mark sold whatever is already gone.</li>
+</ol>
+"""}},
  {"id": "creadores", "iso": "2026-12-24", "reel": "creadores",
   "slug": {"es": "comenta-link-instagram/", "en": "comment-link-instagram-dm/"},
   "tema": {"es": "Creadores", "en": "Creators"},
@@ -493,7 +601,7 @@ ART = [
 """}},
  {"id": "ia-propia", "iso": "2026-12-20", "reel": "ia",
   # Carrusel del 22-dic; cambiar al reel cuando salga (programado 24-dic).
-  "posts": {"Instagram": "https://www.instagram.com/p/DhRi8RiJBZa/"},
+  "posts": {"Instagram": "https://www.instagram.com/reel/DhV_P-SBTyQ/"},
   "slug": {"es": "bot-instagram-con-ia/", "en": "instagram-bot-with-ai/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},
   "min": 4,
@@ -778,6 +886,7 @@ ART = [
 <p>Is one of the three “what's your lowest?” Here are <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">six replies for lowball offers</a>.</p>
 """}},
  {"id": "regateo", "iso": "2026-12-17", "reel": "regateo",
+  "posts": {"Instagram": "https://www.instagram.com/reel/DhYLkfSHAdO/"},
   "slug": {"es": "como-responder-regateo/", "en": "how-to-answer-lowball-offers/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},
   "min": 4,

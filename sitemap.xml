@@ -194,6 +194,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/comment-link-instagram-dm/</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/comment-link-instagram-dm/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/comenta-link-instagram/"/>
@@ -225,7 +226,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/"/>
@@ -238,6 +239,13 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/instagram-bot-with-ai/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/bot-instagram-con-ia/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/instagram-bot-with-ai/"/>
+  </url>
+  <url>
+    <loc>https://neuri.tech/en/still-available/newsroom/is-this-still-available-reply/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/is-this-still-available-reply/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/sigue-disponible-que-contestar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/is-this-still-available-reply/"/>
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/keywords-vs-ai/</loc>
@@ -440,6 +448,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/comenta-link-instagram/</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/comment-link-instagram-dm/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/comenta-link-instagram/"/>
@@ -471,7 +480,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/"/>
@@ -516,6 +525,13 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/pedidos-por-instagram-comida/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/"/>
+  </url>
+  <url>
+    <loc>https://neuri.tech/sigue-disponible/newsroom/sigue-disponible-que-contestar/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/is-this-still-available-reply/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/sigue-disponible-que-contestar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/is-this-still-available-reply/"/>
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/privacidad/</loc>

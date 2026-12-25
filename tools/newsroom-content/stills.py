@@ -466,6 +466,41 @@ OUT["k-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:84p
                      + phone("Ana Fit", [("in", '<span style="font-size:33px">Comentó: RUTINA</span>'), ("out", '<span style="font-size:33px">¡Hola! Soy el asistente automático de Ana. Tu rutina: tulink.com/rutina</span>')], "asistente automático") + '</div>',
                      src="Ejemplo de conversación. Lee también las normas oficiales de Instagram.")]
 
+
+# ── L. Bazar y segunda mano (25-dic, artículo sigue-disponible-que-contestar) ─────────────────────
+def ficha(rows, w=912, nombre="Ropero blanco", head="Disponible"):
+    ls = "".join(f'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:2px solid #E1E3DC">'
+                 f'<span style="font:400 36px Geist;color:#56635C">{a}</span><span style="font:600 46px Geist;letter-spacing:-.03em">{b}</span></div>' for a, b in rows)
+    return (f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:44px 54px 30px">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px"><span style="font:600 46px Geist;letter-spacing:-.03em">{nombre}</span>'
+            f'<span style="font:500 28px Geist;color:#0B5E3A;background:#E3EFE7;border-radius:999px;padding:12px 24px">{head}</span></div>{ls}</div>')
+
+
+OUT["l-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:86px">Te preguntan «¿sigue disponible?» y contestas solo «sí».</h1></div>'
+              + bb("sigue disponible?", "in", 600, 54, "left:84px;top:660px")
+              + bb("sí", "out", 200, 54, "right:84px;top:820px", "#8FE0B4")
+              + bb("y cuánto? dónde lo recojo?", "in", 820, 54, "left:84px;top:1030px"), 1, 5, "Ejemplo de conversación. Le faltaron 3 datos."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. Sí o no, y el precio.</h2><p class="sub">Aunque el precio ya esté en la publicación.</p></div>'
+              + bb("sigue disponible?", "in", 600, 54, "left:84px;top:560px")
+              + bb("¡Sí sigue! Está en $180.", "out", 700, 60, "right:84px;top:780px", "#8FE0B4"), 2, 5, "Ejemplo con números inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. Dónde y cuándo <span class="mint">se recoge.</span></h2><p class="sub">Es lo siguiente que te van a preguntar.</p></div>'
+              + bb("Se recoge en el centro, de lunes a sábado de 5 a 8 pm.", "out", 860, 58, "right:84px;top:660px", "#8FE0B4"), 3, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. Cierra con una pregunta.</h2><p class="sub">Que solo tengan que contestar «sí».</p></div>'
+              + bb("¿Te lo aparto para hoy a las 6?", "out", 800, 60, "right:84px;top:600px")
+              + bb("Sí, porfa 🙏", "in", 440, 54, "left:84px;top:900px"), 4, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:78px">6 respuestas para «¿sigue disponible?».</h1>'
+              '<p class="sub" style="max-width:430px">¿Te escriben de noche? neuri.bots contesta en segundos con tu hoja.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Bazar y segunda mano", "«¿Sigue disponible?»: qué contestar si vendes cosas usadas")}</div>', 5, 5),
+]
+OUT["l-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:90px">¿Ya se vendió? No lo dejes en «ya no hay».</h2>'
+                     '<p class="sub">Ofrece algo parecido.</p></div>'
+                     '<div style="position:absolute;left:84px;top:560px;font:500 34px Geist;color:#9A3D12;background:#F7E6DC;border-radius:999px;padding:14px 28px">Ropero blanco · vendido</div>'
+                     + bb("Ese ya se vendió, perdón. Tengo una cómoda parecida en $120. ¿Te mando foto?", "out", 912, 56, "left:84px;top:670px", "#8FE0B4")
+                     + bb("sí, mándala!", "in", 460, 52, "left:84px;top:1050px"),
+                     src="Ejemplo con números inventados. Guárdalo para tu próxima venta.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

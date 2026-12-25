@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "l", "slug": "sigue-disponible-que-contestar", "tema": "Bazar y segunda mano", "reel": "l-bazar", "piezas": True, "fb_sin_link": True,
+  "fecha": "Artículo del 25-dic. Carrusel: lunes 28-dic, 12:47 pm. Imagen: martes 29-dic, 9:13 am. Reel: martes 29-dic, 7:23 pm.",
+  "title": "«¿Sigue disponible?» y contestas solo «sí»",
+  "ig": "Te preguntan «¿sigue disponible?» y contestas solo «sí». Luego llegan «¿cuánto?» y «¿dónde lo recojo?».\n\nEn la primera respuesta di si sigue, el precio, dónde se recoge y cierra con una pregunta: «¿te lo aparto para hoy?».\n\nDejamos 6 respuestas para copiar en nuestro Newsroom (link en el perfil).\n\n#segundamano #ventaspordm #emprendedoreshispanos",
+  "fb": "Cuando te preguntan «¿sigue disponible?», contesta todo de una vez: si sigue, el precio, dónde se recoge y «¿te lo aparto?». Está en nuestro Newsroom (link en el perfil).",
+  "li": "«¿Sigue disponible?» casi nunca pregunta solo eso: detrás vienen el precio, dónde se recoge y cuándo. Una respuesta con los cuatro datos ahorra vueltas y cierra más rápido.",
+  "th": "¿Vendes cosas usadas? Juntamos 6 respuestas para «¿sigue disponible?».",
+  "img_ig": "¿Ya se vendió? No lo dejes en «ya no hay».\n\nOfrece algo parecido y una foto: esa persona ya quería comprar (ejemplo con números inventados).\n\nMás respuestas para segunda mano en nuestro Newsroom (link en el perfil).\n\n#segundamano #bazar #pequeñosnegocios",
+  "img_fb": "¿Ya se vendió? Ofrece algo parecido: «Ese ya se vendió, perdón. Tengo una cómoda parecida en $120. ¿Te mando foto?» (ejemplo con números inventados). Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "Te escriben «¿sigue disponible?» a las 10 pm y contestas a las 9 am. Para entonces, puede que ya hayan comprado en otro lado.\n\nneuri.bots contesta en segundos con lo que dice tu hoja: si sigue, el precio y si te lo apartan. Lo que no sabe, te lo pasa.\n\nLa guía está en nuestro Newsroom (link en el perfil).\n\n#segundamano #ventaspordm #negocioshispanos",
+  "reel_fb": "«¿Sigue disponible?» a las 10 pm. neuri.bots contesta en segundos con tu hoja: si sigue, el precio y si te lo apartan. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "te preguntan «¿sigue disponible?» de noche (ejemplo de conversación)"},
  {"k": "k", "slug": "comenta-link-instagram", "tema": "Creadores", "reel": "k-creadores", "piezas": True, "fb_sin_link": True,
   "fecha": "Artículo del 24-dic. Carrusel: domingo 27-dic, 12:47 pm. Imagen: lunes 28-dic, 9:13 am. Reel: lunes 28-dic, 7:23 pm.",
   "title": "«Comenta RUTINA» y 300 comentarios esperando",
@@ -207,7 +219,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/k-car-1.jpg" alt=""><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/l-car-1.jpg" alt=""><img src="img/k-car-1.jpg" alt=""><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

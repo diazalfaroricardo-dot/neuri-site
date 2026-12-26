@@ -83,6 +83,10 @@ E = html.escape
 #            en esta corrida): tipo «Bazar o segunda mano» / «Resale or thrift»; contesta Instagram, Messenger y WhatsApp con tu
 #            hoja y revisa cada precio contra ella; aparta 24 h si no pones reglas; el regateo te llega a ti; los mensajes de
 #            Marketplace de tu perfil personal no se pueden conectar; español e inglés; pausa con un toque; Básico US$49 precio fijo.
+#  neuri.bots (26-dic-2026) sigue-disponible/index.html y en/still-available/index.html de main bfe4b00 (WebFetch sin permiso
+#            en esta corrida): contesta en Instagram, Messenger y WhatsApp con tus precios; revisa cada precio contra tu hoja; si
+#            el precio no está o no sabe, te pasa la plática y avisa al cliente; regateo a ti; español e inglés; pausa con un
+#            toque; Básico US$49 y Pro US$69, precio fijo sin cobro por contacto ni por mensaje, hasta 1,000 mensajes al día.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -119,6 +123,122 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "precio-dm", "iso": "2026-12-26",
+  "slug": {"es": "precio-por-dm/", "en": "price-by-dm/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["Instagram", "neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "«¿Precio?»: cómo contestar cuando te piden precio por DM, sin perder la venta",
+   "seo": "¿Precio? Qué contestar por DM",
+   "desc": "Qué contestar cuando te escriben «¿precio?» por Instagram, Facebook o WhatsApp: la fórmula de 3 partes, 6 respuestas para copiar y errores que enfrían la venta.",
+   "lead": "Te llega un DM con una sola palabra: «¿precio?». Contestas «$45» y la plática se muere ahí. No es que el precio estuviera mal: le faltó todo lo demás.",
+   "body": """
+<p>Esta guía es para quien vende por Instagram, Facebook o WhatsApp: ropa, comida, servicios, piezas usadas o lo que sea. Los nombres, precios y mensajes son ejemplos inventados.</p>
+<h2>Quien pregunta el precio ya está medio convencido</h2>
+<p>Nadie pregunta cuánto cuesta algo que no le interesa. «¿Precio?» suele llegar cuando ya vio la foto, le gustó y está viendo si le alcanza. Es el momento más caliente de la plática.</p>
+<p>Por eso pesa tanto cómo y cuándo contestas. Si tardas horas o contestas solo con un número, le dejas a él todo el trabajo de seguir preguntando.</p>
+<h2>La fórmula de 3 partes</h2>
+<ol>
+<li><b>El precio, claro y de entrada.</b> Sin rodeos ni «depende» a secas.</li>
+<li><b>Qué incluye.</b> Talla, tamaño, envío, cuánto dura el servicio. Lo que haga que el número tenga sentido.</li>
+<li><b>El siguiente paso, con una pregunta.</b> «¿Te lo aparto?», «¿Para cuándo lo quieres?», «¿Te mando la liga para pagar?»</li>
+</ol>
+<p>Precio solo: «$45». Con la fórmula: «Está en $45, talla M, con envío incluido en Phoenix. ¿Te la aparto para mañana?».</p>
+<h2>Seis respuestas para copiar</h2>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Si te preguntan…</th><th scope="col">Contesta</th></tr></thead>
+<tbody>
+<tr><td>Una pieza</td><td>«¡Hola! Está en $45, talla M. Se recoge en el centro o te la mando por $6. ¿Te la aparto?»</td></tr>
+<tr><td>Un servicio</td><td>«Las uñas acrílicas están desde $40; con diseño, desde $55. Tengo lugar el jueves a las 4. ¿Te lo agendo?»</td></tr>
+<tr><td>Comida</td><td>«La docena está en $18 y la media en $10. Hoy hay hasta las 8 pm. ¿Cuántas te aparto?»</td></tr>
+<tr><td>Varias piezas</td><td>«Si te llevas las 3, quedan en $110 en vez de $125. ¿Te las junto?»</td></tr>
+<tr><td>«¿Por qué tan caro?»</td><td>«Te entiendo. Es de piel y trae garantía de 30 días. Si buscas algo más económico, tengo esta otra en $30.»</td></tr>
+<tr><td>Envío fuera de tu zona</td><td>«Sí envío a todo EE. UU. A tu código postal sale en $9 y llega en 3 a 5 días. ¿Te paso el total?»</td></tr>
+</tbody></table></div>
+<p>Ejemplo de conversación con números inventados. Cambia precios, zona y horario por los tuyos.</p>
+<h2>¿Precio en la publicación o por DM?</h2>
+<p>Las dos formas funcionan. Lo que importa es que, si alguien pregunta, le contestes rápido y con lo mismo que le dirías a cualquiera.</p>
+<ul>
+<li><b>Precio en la publicación:</b> menos preguntas repetidas y llegan compradores que ya saben cuánto cuesta.</li>
+<li><b>Precio por DM:</b> abres plática con cada interesado y puedes ofrecer tallas, combos o fechas. Funciona solo si contestas a tiempo.</li>
+</ul>
+<p>Si en los comentarios te piden precio, contéstale también ahí («¡Te mandé DM!») para que sepa dónde buscar. Revisa las normas de Instagram, Facebook y TikTok antes de automatizar comentarios o mensajes.</p>
+<h2>Errores que enfrían la venta</h2>
+<ul>
+<li><b>Contestar «te mando inbox» y no mandar nada.</b> Es la forma más rápida de perder a alguien que ya quería comprar.</li>
+<li><b>Mandar la lista completa</b> cuando preguntaron por una sola cosa. Contesta lo que preguntó y ofrece el resto después.</li>
+<li><b>Precios distintos para la misma pieza.</b> Si dos personas se enteran, pierdes confianza. Ten tus precios en un solo lugar.</li>
+<li><b>No cerrar con una pregunta.</b> Sin siguiente paso, la plática se queda en «ok, gracias».</li>
+</ul>
+<p>Si después del precio llega el «¿cuánto es lo menos?», <a href="/sigue-disponible/newsroom/como-responder-regateo/">aquí explicamos qué contestar sin regalar tu ganancia</a>. Y si vendes muebles o cosas usadas, <a href="/sigue-disponible/newsroom/sigue-disponible-que-contestar/">esta guía es para el «¿sigue disponible?»</a>.</p>
+<h2>Cómo lo hace neuri.bots</h2>
+<p>Cuando alguien pregunta «¿precio?» en tu Instagram, en el Messenger de tu página o en tu WhatsApp, <a href="/sigue-disponible/">neuri.bots</a> contesta en segundos con el precio de tu hoja, y antes de mandarlo lo revisa contra ella. Así todos reciben el mismo precio, a cualquier hora.</p>
+<p>Si el precio no está en tu hoja o le preguntan algo que no sabe, no inventa: te pasa la plática y le avisa al cliente que tú le contestas. Los regateos también te llegan a ti. Contesta en español o en inglés, según te escriban, y lo pausas con un toque.</p>
+<p>El plan Básico cuesta US$49 al mes y el Pro US$69, precio fijo, sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta).</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Escribe tu respuesta de precio con la fórmula de 3 partes.</li>
+<li>Guárdala como respuesta rápida en Instagram o WhatsApp.</li>
+<li>Junta tus precios en una sola hoja, para que siempre digas lo mismo.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“Price?” How to reply when buyers ask for the price by DM, without losing the sale",
+   "seo": "“Price?” What to reply by DM",
+   "desc": "What to reply when someone DMs “price?” on Instagram, Facebook or WhatsApp: a 3-part formula, 6 replies you can copy and the mistakes that cool a sale down.",
+   "lead": "A DM comes in with one word: “price?” You reply “$45” and the conversation dies right there. The price wasn't wrong. Everything else was missing.",
+   "body": """
+<p>This guide is for anyone selling on Instagram, Facebook or WhatsApp: clothes, food, services, secondhand items, anything. Names, prices and messages are made-up examples.</p>
+<h2>Someone asking the price is already halfway in</h2>
+<p>Nobody asks what something costs unless they want it. “Price?” usually shows up after they saw the photo, liked it and are checking if it fits their budget. It's the warmest point of the conversation.</p>
+<p>That's why how and when you reply matters so much. Wait hours, or answer with just a number, and you leave all the work of asking again to them.</p>
+<h2>The 3-part formula</h2>
+<ol>
+<li><b>The price, clear and up front.</b> No dodging, no bare “it depends.”</li>
+<li><b>What's included.</b> Size, delivery, how long the service takes. Whatever makes the number make sense.</li>
+<li><b>The next step, as a question.</b> “Want me to hold it?” “When do you need it?” “Should I send the payment link?”</li>
+</ol>
+<p>Price alone: “$45.” With the formula: “It's $45, size M, with free delivery in Phoenix. Want me to hold it for tomorrow?”</p>
+<h2>Six replies you can copy</h2>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">If they ask about…</th><th scope="col">Reply</th></tr></thead>
+<tbody>
+<tr><td>One item</td><td>“Hi! It's $45, size M. Pickup downtown, or I can ship it for $6. Want me to hold it?”</td></tr>
+<tr><td>A service</td><td>“Acrylic nails start at $40; with art, from $55. I have Thursday at 4 open. Want me to book you?”</td></tr>
+<tr><td>Food</td><td>“A dozen is $18, half a dozen $10. Available today until 8 pm. How many should I save for you?”</td></tr>
+<tr><td>Several items</td><td>“If you take all 3, they're $110 instead of $125. Want me to bundle them?”</td></tr>
+<tr><td>“Why so expensive?”</td><td>“I get it. It's real leather with a 30-day guarantee. If you want something lighter on the budget, this one is $30.”</td></tr>
+<tr><td>Shipping out of town</td><td>“Yes, I ship anywhere in the US. To your ZIP it's $9 and takes 3 to 5 days. Want the total?”</td></tr>
+</tbody></table></div>
+<p>Sample conversation with made-up numbers. Swap in your own prices, area and hours.</p>
+<h2>Price in the post, or by DM?</h2>
+<p>Both work. What matters is that when someone asks, you reply fast and tell them the same thing you'd tell anyone.</p>
+<ul>
+<li><b>Price in the post:</b> fewer repeat questions, and the buyers who write already know the cost.</li>
+<li><b>Price by DM:</b> you start a conversation with every interested buyer and can offer sizes, bundles or dates. It only works if you answer in time.</li>
+</ul>
+<p>If someone asks for the price in the comments, reply there too (“Sent you a DM!”) so they know where to look. Read Instagram's, Facebook's and TikTok's rules before you automate comments or messages.</p>
+<h2>Mistakes that cool a sale down</h2>
+<ul>
+<li><b>Saying “check your DMs” and never sending anything.</b> The fastest way to lose someone who already wanted to buy.</li>
+<li><b>Sending your whole price list</b> when they asked about one thing. Answer what they asked and offer the rest later.</li>
+<li><b>Different prices for the same item.</b> If two buyers compare notes, you lose trust. Keep your prices in one place.</li>
+<li><b>Not ending with a question.</b> With no next step, the chat stalls at “ok, thanks.”</li>
+</ul>
+<p>When “what's your lowest?” follows the price, <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">here's how to answer without giving away your margin</a>. And if you sell furniture or secondhand items, <a href="/en/still-available/newsroom/is-this-still-available-reply/">this guide covers “is this still available?”</a>.</p>
+<h2>How neuri.bots handles it</h2>
+<p>When someone asks “price?” on your Instagram, your Page's Messenger or your WhatsApp, <a href="/en/still-available/">neuri.bots</a> replies in seconds with the price from your sheet, and checks it against the sheet before sending. Everyone gets the same price, at any hour.</p>
+<p>If the price isn't in your sheet, or a buyer asks something it doesn't know, it doesn't make things up: it passes you the chat and tells the buyer you'll reply. Haggling goes to you too. It replies in English or Spanish, whichever the buyer uses, and you pause it with one tap.</p>
+<p>The Basic plan is US$49 a month and Pro is US$69, flat price, with no per-contact or per-message fees (up to 1,000 messages a day per account).</p>
+<h2>Start today</h2>
+<ol>
+<li>Write your price reply with the 3-part formula.</li>
+<li>Save it as a quick reply on Instagram or WhatsApp.</li>
+<li>Put all your prices in one sheet so you always say the same thing.</li>
+</ol>
+"""}},
  {"id": "bazar", "iso": "2026-12-25", "reel": "bazar",
   "slug": {"es": "sigue-disponible-que-contestar/", "en": "is-this-still-available-reply/"},
   "tema": {"es": "Bazar y segunda mano", "en": "Resale and secondhand"},

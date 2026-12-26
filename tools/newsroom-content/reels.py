@@ -516,6 +516,36 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
 """, [("pop", 0.1, 0.6), ("click-soft", 0.85, 0.6), ("whoosh-short", 3.9, 0.7), ("pop", 4.9, 0.6),
       ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
 
+# ── M: precio por DM (26-dic) ─────────────────────────────────────────────
+REELS["m-precio"] = doc("Precio por DM", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="4.2" data-track-index="2" style="top:390px;font-size:100px"><div id="hk">Le dijiste «te mando inbox». <span style="color:#8FE0B4">Y se te pasó.</span></div></div>
+<div id="b0" class="clip" data-start="0" data-duration="4.2" data-track-index="3" style="left:90px;top:900px">{bub("b0in", "precio?", "in", 400, 58)}</div>
+<div id="k0" class="clip" data-start="0" data-duration="4.2" data-track-index="4" style="left:90px;top:1120px"><div id="k0in" style="font:500 34px GeistMono;opacity:.8">11:08 pm · sin respuesta</div></div>
+<div id="t1" class="clip hook" data-start="4.2" data-duration="4.0" data-track-index="2" style="top:390px;font-size:104px"><div id="t1in">Al otro día: <span style="color:#8FE0B4">ya no le interesa.</span></div></div>
+<div id="r1" class="clip" data-start="4.5" data-duration="3.7" data-track-index="3" style="left:90px;top:900px">{bub("r1in", "ya no, gracias", "in", 560, 58)}</div>
+<div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="2" style="top:390px;font-size:100px"><div id="t2in">neuri.bots contesta <span style="color:#8FE0B4">con el precio de tu hoja.</span></div></div>
+<div id="d1" class="clip" data-start="8.4" data-duration="3.6" data-track-index="3" style="left:90px;top:860px">{bub("d1in", "precio?", "in", 400, 56)}</div>
+<div id="d2" class="clip" data-start="8.9" data-duration="3.1" data-track-index="4" style="left:230px;top:1060px">{bub("d2in", "Está en $45, talla M. ¿Te la aparto?", "out", 760, 58)}</div>
+<div id="d3" class="clip" data-start="10.2" data-duration="1.8" data-track-index="5" style="left:90px;top:1440px"><div id="d3in" style="display:flex;gap:18px">{pill("p1", "11:08 pm")}{pill("p2", "Contestada", "#8FE0B4", "#05080D")}</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:300px;font-size:30px;opacity:.85">Ejemplo de conversación con precios inventados</div>
+{end_card("6 respuestas para «¿precio?».", "Qué contestar por DM sin perder la venta.", 12.0)}
+""", """
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:3.8,ease:"none"},0);
+tl.fromTo("#k0in",{opacity:0},{opacity:.8,duration:.3},0.8);
+tl.to(["#hk","#b0in","#k0in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.92);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.25);
+tl.fromTo("#r1in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},4.85);
+tl.to(["#t1in","#r1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.92);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.25);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.45);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.95);
+tl.fromTo("#d3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"power3.out"},10.25);
+tl.to(["#t2in","#d1in","#d2in","#d3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("pop", 0.1, 0.6), ("click-soft", 0.85, 0.6), ("whoosh-short", 3.9, 0.7), ("pop", 4.9, 0.6),
+      ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
+
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

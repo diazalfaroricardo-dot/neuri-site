@@ -501,6 +501,32 @@ OUT["l-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:90p
                      + bb("sí, mándala!", "in", 460, 52, "left:84px;top:1050px"),
                      src="Ejemplo con números inventados. Guárdalo para tu próxima venta.")]
 
+
+# ── M. Precio por DM (26-dic, artículo precio-por-dm) ─────────────────────────────────────────────
+OUT["m-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:88px">Te escriben «¿precio?» y contestas solo «$45».</h1></div>'
+              + bb("precio?", "in", 360, 56, "left:84px;top:680px")
+              + bb("$45", "out", 260, 56, "right:84px;top:850px", "#8FE0B4")
+              + bb("…", "in", 200, 56, "left:84px;top:1040px"), 1, 5, "Ejemplo de conversación. A esa respuesta le faltó todo lo demás."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. El precio, claro y de entrada.</h2><p class="sub">Sin rodeos ni «depende» a secas.</p></div>'
+              + bb("precio?", "in", 360, 54, "left:84px;top:620px")
+              + bb("Está en $45.", "out", 560, 60, "right:84px;top:820px", "#8FE0B4"), 2, 5, "Ejemplo con números inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. Qué incluye <span class="mint">ese precio.</span></h2><p class="sub">Talla, tamaño, envío. Lo que le dé sentido al número.</p></div>'
+              + bb("Talla M, con envío incluido en Phoenix.", "out", 860, 60, "right:84px;top:700px", "#8FE0B4"), 3, 5, "Ejemplo con números inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. El siguiente paso, con una pregunta.</h2><p class="sub">Que solo tenga que contestar «sí».</p></div>'
+              + bb("¿Te la aparto para mañana?", "out", 760, 60, "right:84px;top:680px")
+              + bb("sí, porfa!", "in", 400, 54, "left:84px;top:960px"), 4, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:80px">6 respuestas para «¿precio?».</h1>'
+              '<p class="sub" style="max-width:430px">¿Te escriben de noche? neuri.bots contesta con el precio de tu hoja.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Vender por DM", "«¿Precio?»: cómo contestar cuando te piden precio por DM")}</div>', 5, 5),
+]
+OUT["m-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:90px">«¿Por qué tan caro?» Contesta esto.</h2>'
+                     '<p class="sub">Sin pelear y sin bajar el precio de entrada.</p></div>'
+                     + bb("por qué tan caro?", "in", 640, 54, "left:84px;top:560px")
+                     + bb("Te entiendo. Es de piel y trae garantía de 30 días. Si buscas algo más económico, tengo esta otra en $30.", "out", 912, 54, "left:84px;top:800px", "#8FE0B4"),
+                     src="Ejemplo con números inventados. Guárdalo para tu próximo DM.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

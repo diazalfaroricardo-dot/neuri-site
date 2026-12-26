@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "m", "slug": "precio-por-dm", "tema": "Vender por DM", "reel": "m-precio", "piezas": True, "fb_sin_link": True,
+  "fecha": "Artículo del 26-dic. Carrusel: martes 29-dic, 12:47 pm. Reel: miércoles 30-dic, 9:13 am. Imagen: miércoles 30-dic, 7:23 pm.",
+  "title": "Te escriben «¿precio?» y contestas solo «$45»",
+  "ig": "Te escriben «¿precio?» y contestas solo «$45». Ahí se muere la plática.\n\nUsa 3 partes: el precio claro, qué incluye y el siguiente paso con una pregunta: «¿te la aparto para mañana?» (ejemplo con números inventados).\n\nDejamos 6 respuestas para copiar en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
+  "fb": "Cuando te preguntan «¿precio?», no contestes solo el número: di el precio, qué incluye y cierra con «¿te lo aparto?». Está en nuestro Newsroom (link en el perfil).",
+  "li": "Quien pregunta el precio por mensaje ya está medio convencido. Una respuesta con precio, qué incluye y un siguiente paso evita que la plática se quede en «ok, gracias».",
+  "th": "¿Te escriben «precio?» por DM? Una fórmula de 3 partes y 6 respuestas para copiar.",
+  "img_ig": "«¿Por qué tan caro?» Sin pelear y sin bajar el precio de entrada: di qué incluye y ofrece otra opción (ejemplo con números inventados).\n\nGuárdalo para tu próximo DM. Más respuestas en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #pequeñosnegocios #atencionalcliente",
+  "img_fb": "«¿Por qué tan caro?» Contesta: «Te entiendo. Es de piel y trae garantía de 30 días. Si buscas algo más económico, tengo esta otra en $30.» (ejemplo con números inventados). Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "Le dijiste «te mando inbox» y se te pasó. Al otro día, ya no le interesa.\n\nneuri.bots contesta en segundos con el precio de tu hoja, a cualquier hora. Lo que no sabe, te lo pasa.\n\nLa guía está en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #negocioshispanos #emprendedoreshispanos",
+  "reel_fb": "«¿Precio?» a las 11 pm. neuri.bots contesta en segundos con el precio de tu hoja. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "te piden precio por DM y se te pasa contestar (ejemplo de conversación)"},
  {"k": "l", "slug": "sigue-disponible-que-contestar", "tema": "Bazar y segunda mano", "reel": "l-bazar", "piezas": True, "fb_sin_link": True,
   "fecha": "Artículo del 25-dic. Carrusel: lunes 28-dic, 12:47 pm. Imagen: martes 29-dic, 9:13 am. Reel: martes 29-dic, 7:23 pm.",
   "title": "«¿Sigue disponible?» y contestas solo «sí»",
@@ -219,7 +231,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/l-car-1.jpg" alt=""><img src="img/k-car-1.jpg" alt=""><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/m-car-1.jpg" alt=""><img src="img/l-car-1.jpg" alt=""><img src="img/k-car-1.jpg" alt=""><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

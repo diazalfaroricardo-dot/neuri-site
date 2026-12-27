@@ -87,6 +87,10 @@ E = html.escape
 #            en esta corrida): contesta en Instagram, Messenger y WhatsApp con tus precios; revisa cada precio contra tu hoja; si
 #            el precio no está o no sabe, te pasa la plática y avisa al cliente; regateo a ti; español e inglés; pausa con un
 #            toque; Básico US$49 y Pro US$69, precio fijo sin cobro por contacto ni por mensaje, hasta 1,000 mensajes al día.
+#  neuri.bots (27-dic-2026) sigue-disponible/index.html y en/still-available/index.html de main 56c76fd (WebFetch sin permiso
+#            en esta corrida): Básico contesta si sigue, precio, entrega y pagos + «Tus 5 preguntas frecuentes»; revisa cada
+#            precio contra tu hoja; lo que no sabe te lo pasa y avisa al cliente; Instagram, Messenger y WhatsApp; español e
+#            inglés; pausa con un toque; Básico US$49 y Pro US$69, precio fijo, sin cobro por contacto ni mensaje, hasta 1,000/día.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -123,6 +127,112 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "faq-dm", "iso": "2026-12-27",
+  "slug": {"es": "preguntas-que-se-repiten-dm/", "en": "repeat-questions-dm/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["Instagram", "WhatsApp", "neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "«¿Hacen envíos?» y otras 7 preguntas que te repiten por DM: qué contestar a cada una",
+   "seo": "Preguntas que te repiten por DM",
+   "desc": "Las 8 preguntas que más se repiten en tus DMs, con una respuesta lista para copiar para cada una y cómo dejarlas contestadas sin vivir en el celular.",
+   "lead": "Abres Instagram y ahí están otra vez: «¿hacen envíos?», «¿dónde están?», «¿aceptan Zelle?». Las contestaste ayer, y antier. Hoy toca escribirlas una vez bien y dejar de teclearlas.",
+   "body": """
+<p>Esta guía es para quien vende por Instagram, Facebook o WhatsApp. Los nombres, precios y mensajes son ejemplos inventados; cámbialos por los tuyos.</p>
+<h2>Por qué te preguntan siempre lo mismo</h2>
+<p>Cada persona que te escribe llega por primera vez. No vio la publicación de ayer ni leyó tu biografía completa. Para ti es la décima vez en el día; para ella es su única pregunta.</p>
+<p>La buena noticia: casi todo lo que te preguntan cabe en una lista corta. Si la escribes una vez, contestas rápido, igual para todos y sin errores de dedo.</p>
+<h2>Las 8 preguntas y qué contestar</h2>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Te preguntan…</th><th scope="col">Contesta</th></tr></thead>
+<tbody>
+<tr><td>«¿Hacen envíos?»</td><td>«¡Sí! A todo EE. UU. por $8, llega en 3 a 5 días. En Phoenix también puedes recoger gratis. ¿A qué código postal sería?»</td></tr>
+<tr><td>«¿Dónde están?»</td><td>«Estamos en el centro de Phoenix. Te mando la ubicación exacta cuando confirmes tu pedido. ¿Qué te gustaría llevar?»</td></tr>
+<tr><td>«¿A qué hora abren?»</td><td>«De martes a sábado, de 10 am a 7 pm. Por aquí te contesto aunque esté cerrado. ¿Te aparto algo para mañana?»</td></tr>
+<tr><td>«¿Aceptan Zelle?»</td><td>«Sí: Zelle, efectivo y tarjeta. Te paso los datos cuando confirmes. ¿Qué te llevas?»</td></tr>
+<tr><td>«¿Sigue disponible?»</td><td>«¡Sí, todavía la tengo! Está en $45. ¿Te la aparto?»</td></tr>
+<tr><td>«¿Precio?»</td><td>«Está en $45, talla M, con envío incluido en Phoenix. ¿Te la mando?»</td></tr>
+<tr><td>«¿Me lo apartas?»</td><td>«Claro, te lo aparto hasta mañana a las 6 pm. ¿Lo recoges o te lo envío?»</td></tr>
+<tr><td>«¿Hacen cambios?»</td><td>«Sí, tienes 7 días para cambiarla por otra talla, sin usar y con etiqueta. ¿Qué talla buscas?»</td></tr>
+</tbody></table></div>
+<p>Ejemplo de conversación con números inventados.</p>
+<h2>La regla de las tres cosas</h2>
+<p>Fíjate que todas las respuestas tienen la misma forma:</p>
+<ol>
+<li><b>Contesta lo que preguntó</b>, de entrada y sin rodeos.</li>
+<li><b>Agrega el dato que sigue</b>: el costo del envío, el horario, cómo pagar. Lo que te iba a preguntar después.</li>
+<li><b>Cierra con una pregunta</b> que mueva la venta: «¿te lo aparto?», «¿a qué código postal?».</li>
+</ol>
+<p>Una respuesta que solo dice «sí» obliga al cliente a escribir otra vez. Cada vuelta extra es una oportunidad de que se distraiga y se vaya.</p>
+<h2>Dónde guardar tus respuestas</h2>
+<ul>
+<li><b>En tu celular:</b> como respuestas rápidas en Instagram o WhatsApp Business. Las pegas con un par de toques.</li>
+<li><b>En tu perfil:</b> horario, zona y formas de pago en la biografía. No evita todas las preguntas, pero ayuda.</li>
+<li><b>En una sola hoja:</b> precios, envíos y reglas de apartado en un mismo lugar, para que nunca digas dos cosas distintas.</li>
+</ul>
+<p>Si quieres respuestas más a fondo para dos de estas preguntas, aquí está <a href="/sigue-disponible/newsroom/precio-por-dm/">qué contestar cuando te piden precio</a> y <a href="/sigue-disponible/newsroom/como-apartar-por-mensaje/">cómo apartar por mensaje</a>.</p>
+<h2>Cómo lo hace neuri.bots</h2>
+<p>Las respuestas rápidas te ahorran teclear, pero igual tienes que estar ahí para pegarlas. <a href="/sigue-disponible/">neuri.bots</a> contesta solo en tu Instagram, en el Messenger de tu página y en tu WhatsApp, en segundos y a cualquier hora, con la información de tu hoja.</p>
+<p>El plan Básico contesta si sigue, precio, entrega y pagos, y además tus 5 preguntas frecuentes. Antes de mandar un precio lo revisa contra tu hoja. Si le preguntan algo que no sabe, te pasa la plática y le avisa al cliente que tú le contestas. Contesta en español o en inglés, según le escriban, y lo pausas con un toque.</p>
+<p>El Básico cuesta US$49 al mes y el Pro US$69, precio fijo, sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta).</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Revisa tus últimos 20 DMs y anota las preguntas que se repiten.</li>
+<li>Escribe una respuesta para cada una con la regla de las tres cosas.</li>
+<li>Guárdalas como respuestas rápidas y pon tu horario en la biografía.</li>
+</ol>
+"""},
+  "en": {
+   "title": "“Do you ship?” and 7 more questions buyers DM you every day: what to reply to each",
+   "seo": "Questions buyers DM you every day",
+   "desc": "The 8 questions buyers send to your DMs over and over, with a ready-to-copy reply for each one and how to keep them answered without living on your phone.",
+   "lead": "You open Instagram and there they are again: “do you ship?”, “where are you located?”, “do you take Zelle?”. You answered them yesterday, and the day before. Today, write them once and stop retyping.",
+   "body": """
+<p>This guide is for anyone selling on Instagram, Facebook or WhatsApp. Names, prices and messages are made-up examples; swap in your own.</p>
+<h2>Why buyers keep asking the same thing</h2>
+<p>Every person who messages you is new. They didn't see yesterday's post or read your whole bio. For you it's the tenth time today; for them it's their only question.</p>
+<p>The good news: almost everything buyers ask fits on a short list. Write it once and you reply fast, the same way for everyone, with no typos.</p>
+<h2>The 8 questions and what to reply</h2>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">They ask…</th><th scope="col">Reply</th></tr></thead>
+<tbody>
+<tr><td>“Do you ship?”</td><td>“Yes! Anywhere in the US for $8, arrives in 3 to 5 days. In Phoenix you can also pick up for free. What's your ZIP?”</td></tr>
+<tr><td>“Where are you located?”</td><td>“We're in downtown Phoenix. I'll send the exact address once you confirm your order. What would you like?”</td></tr>
+<tr><td>“What are your hours?”</td><td>“Tuesday to Saturday, 10 am to 7 pm. I answer here even when we're closed. Want me to hold something for tomorrow?”</td></tr>
+<tr><td>“Do you take Zelle?”</td><td>“Yes: Zelle, cash and card. I'll send the details when you confirm. What are you getting?”</td></tr>
+<tr><td>“Still available?”</td><td>“Yes, I still have it! It's $45. Want me to hold it?”</td></tr>
+<tr><td>“Price?”</td><td>“It's $45, size M, with free delivery in Phoenix. Should I send it?”</td></tr>
+<tr><td>“Can you hold it?”</td><td>“Sure, I'll hold it until tomorrow at 6 pm. Pickup or shipping?”</td></tr>
+<tr><td>“Do you do exchanges?”</td><td>“Yes, you have 7 days to swap it for another size, unworn with tags. What size are you looking for?”</td></tr>
+</tbody></table></div>
+<p>Sample conversation with made-up numbers.</p>
+<h2>The three-part rule</h2>
+<p>Notice every reply has the same shape:</p>
+<ol>
+<li><b>Answer what they asked</b>, right away, no dodging.</li>
+<li><b>Add the next fact</b>: shipping cost, hours, how to pay. Whatever they were going to ask next.</li>
+<li><b>End with a question</b> that moves the sale: “want me to hold it?”, “what's your ZIP?”</li>
+</ol>
+<p>A reply that just says “yes” makes the buyer write again. Every extra round trip is another chance for them to get distracted and leave.</p>
+<h2>Where to keep your replies</h2>
+<ul>
+<li><b>On your phone:</b> as quick replies in Instagram or WhatsApp Business. Paste them in a couple of taps.</li>
+<li><b>In your profile:</b> hours, area and payment methods in your bio. It won't stop every question, but it helps.</li>
+<li><b>In one sheet:</b> prices, shipping and hold rules in a single place, so you never say two different things.</li>
+</ul>
+<p>For deeper answers to two of these, here's <a href="/en/still-available/newsroom/price-by-dm/">what to reply when buyers ask the price</a> and <a href="/en/still-available/newsroom/how-to-hold-items-by-dm/">how to hold items by DM</a>.</p>
+<h2>How neuri.bots handles it</h2>
+<p>Quick replies save typing, but you still have to be there to paste them. <a href="/en/still-available/">neuri.bots</a> answers on its own on your Instagram, your Page's Messenger and your WhatsApp, in seconds and at any hour, using the info in your sheet.</p>
+<p>The Basic plan answers availability, price, pickup and payment, plus your top 5 questions. Before it sends a price, it checks it against your sheet. If a buyer asks something it doesn't know, it passes you the chat and tells them you'll reply. It answers in English or Spanish, whichever the buyer uses, and you pause it with one tap.</p>
+<p>Basic is US$49 a month and Pro is US$69, flat price, with no per-contact or per-message fees (up to 1,000 messages a day per account).</p>
+<h2>Start today</h2>
+<ol>
+<li>Scroll through your last 20 DMs and write down the questions that repeat.</li>
+<li>Write one reply for each, using the three-part rule.</li>
+<li>Save them as quick replies and put your hours in your bio.</li>
+</ol>
+"""}},
  {"id": "precio-dm", "iso": "2026-12-26", "reel": "precio-dm",
   "slug": {"es": "precio-por-dm/", "en": "price-by-dm/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},

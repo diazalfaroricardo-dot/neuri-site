@@ -273,6 +273,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/price-by-dm/"/>
   </url>
   <url>
+    <loc>https://neuri.tech/en/still-available/newsroom/repeat-questions-dm/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/repeat-questions-dm/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/preguntas-que-se-repiten-dm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/repeat-questions-dm/"/>
+  </url>
+  <url>
     <loc>https://neuri.tech/en/still-available/newsroom/whatsapp-business-messages/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
@@ -542,6 +549,13 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/price-by-dm/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/precio-por-dm/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/price-by-dm/"/>
+  </url>
+  <url>
+    <loc>https://neuri.tech/sigue-disponible/newsroom/preguntas-que-se-repiten-dm/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/repeat-questions-dm/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/preguntas-que-se-repiten-dm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/repeat-questions-dm/"/>
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/sigue-disponible-que-contestar/</loc>

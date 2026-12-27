@@ -546,6 +546,39 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
       ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
 
 
+# ── N: preguntas que se repiten por DM (27-dic) ──────────────────────────
+REELS["n-faq"] = doc("Preguntas que se repiten", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="4.2" data-track-index="2" style="top:390px;font-size:100px"><div id="hk">Las mismas 8 preguntas. <span style="color:#8FE0B4">Todos los días.</span></div></div>
+<div id="b0" class="clip" data-start="0" data-duration="4.2" data-track-index="3" style="left:90px;top:860px">{bub("b0in", "hacen envíos?", "in", 520, 56)}</div>
+<div id="b1" class="clip" data-start="0" data-duration="4.2" data-track-index="4" style="left:330px;top:1040px">{bub("b1in", "dónde están?", "in", 500, 56)}</div>
+<div id="b2" class="clip" data-start="0" data-duration="4.2" data-track-index="5" style="left:90px;top:1220px">{bub("b2in", "me lo apartas?", "in", 540, 56)}</div>
+<div id="t1" class="clip hook" data-start="4.2" data-duration="4.0" data-track-index="2" style="top:390px;font-size:100px"><div id="t1in">Las respuestas guardadas <span style="color:#8FE0B4">igual las pegas tú.</span></div></div>
+<div id="k1" class="clip" data-start="4.5" data-duration="3.7" data-track-index="3" style="left:90px;top:960px">{pill("k1in", "9:47 pm · 6 sin contestar")}</div>
+<div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="2" style="top:390px;font-size:100px"><div id="t2in">neuri.bots contesta <span style="color:#8FE0B4">solo, con tu hoja.</span></div></div>
+<div id="d1" class="clip" data-start="8.4" data-duration="3.6" data-track-index="3" style="left:90px;top:840px">{bub("d1in", "hacen envíos?", "in", 520, 56)}</div>
+<div id="d2" class="clip" data-start="8.9" data-duration="3.1" data-track-index="4" style="left:150px;top:1040px">{bub("d2in", "¡Sí! A todo EE. UU. por $8. ¿A qué código postal?", "out", 840, 56)}</div>
+<div id="d3" class="clip" data-start="10.2" data-duration="1.8" data-track-index="5" style="left:90px;top:1460px"><div id="d3in" style="display:flex;gap:18px">{pill("p1", "9:47 pm")}{pill("p2", "Contestada", "#8FE0B4", "#05080D")}</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:300px;font-size:30px;opacity:.85">Ejemplo de conversación con precios inventados</div>
+{end_card("8 preguntas y qué contestar.", "Envíos, horario, pagos y más, para copiar.", 12.0)}
+""", """
+tl.fromTo("#b0in",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},0);
+tl.fromTo("#b1in",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},0.9);
+tl.fromTo("#b2in",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},1.8);
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:3.8,ease:"none"},0);
+tl.to(["#hk","#b0in","#b1in","#b2in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.92);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.25);
+tl.fromTo("#k1in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.4,ease:"power3.out"},4.85);
+tl.to(["#t1in","#k1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.92);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.25);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.45);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.95);
+tl.fromTo("#d3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"power3.out"},10.25);
+tl.to(["#t2in","#d1in","#d2in","#d3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("pop", 0.05, 0.6), ("pop", 0.95, 0.6), ("pop", 1.85, 0.6), ("whoosh-short", 3.9, 0.7), ("click-soft", 4.9, 0.6),
+      ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
+
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

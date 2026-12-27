@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "n", "slug": "preguntas-que-se-repiten-dm", "tema": "Vender por DM", "reel": "n-faq", "piezas": True, "fb_sin_link": True,
+  "fecha": "Artículo del 27-dic. Carrusel: miércoles 30-dic, 12:47 pm. Reel: jueves 31-dic, 9:13 am. Imagen: jueves 31-dic, 7:23 pm.",
+  "title": "«¿Hacen envíos?» por décima vez hoy",
+  "ig": "«¿Hacen envíos?», «¿dónde están?», «¿a qué hora abren?». Las mismas preguntas, todos los días.\n\nEscríbelas una vez bien: envíos con costo y tiempo, horario con algo que ofrecer, apartados con hasta cuándo (ejemplo con números inventados).\n\nLas 8 preguntas y qué contestar, en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
+  "fb": "«¿Hacen envíos?» «¿A qué hora abren?» «¿Me lo apartas?» Juntamos las 8 preguntas que más se repiten por DM y una respuesta para copiar para cada una. Está en nuestro Newsroom (link en el perfil).",
+  "li": "Para quien te escribe, su pregunta es nueva aunque tú la contestes diez veces al día. Escribir una sola vez las 8 respuestas que más se repiten te deja contestar rápido y decirle lo mismo a todos.",
+  "th": "Las 8 preguntas que más te repiten por DM, con una respuesta para copiar para cada una.",
+  "img_ig": "Toda respuesta por DM lleva 3 cosas: contesta lo que preguntó, agrega el dato que sigue y cierra con una pregunta (ejemplo con números inventados).\n\nGuárdalo para tu próximo DM. Las 8 preguntas que más se repiten, en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #pequeñosnegocios #atencionalcliente",
+  "img_fb": "Toda respuesta por DM lleva 3 cosas: contesta lo que preguntó, agrega el dato que sigue y cierra con una pregunta. «¡Sí! A todo EE. UU. por $8, llega en 3 a 5 días. ¿A qué código postal sería?» (ejemplo con números inventados). Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "Las mismas 8 preguntas, todos los días. Y las respuestas guardadas igual las tienes que pegar tú.\n\nneuri.bots contesta solo, en segundos, con la información de tu hoja. Lo que no sabe, te lo pasa.\n\nLas 8 preguntas y qué contestar, en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #negocioshispanos #emprendedoreshispanos",
+  "reel_fb": "Las mismas preguntas por DM todos los días. neuri.bots contesta solo, en segundos, con la información de tu hoja. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "las mismas 8 preguntas por DM todos los días (ejemplo de conversación)"},
  {"k": "m", "slug": "precio-por-dm", "tema": "Vender por DM", "reel": "m-precio", "piezas": True, "fb_sin_link": True,
   "fecha": "Artículo del 26-dic. Carrusel: martes 29-dic, 12:47 pm. Reel: miércoles 30-dic, 9:13 am. Imagen: miércoles 30-dic, 7:23 pm.",
   "title": "Te escriben «¿precio?» y contestas solo «$45»",
@@ -231,7 +243,7 @@ h3{{font-size:17px;margin:28px 0 10px}}
 <h1>Contenido del Newsroom</h1>
 <p>Desde el 18-dic las piezas salen sin aprobación: cada artículo se convierte en un carrusel, una imagen y un reel, y se programan solos. Todas llevan al artículo con su link de seguimiento.</p>
 <p>Estilo aprobado el 5-dic: verde de marca, Geist y un objeto de producto (recibo, celular, comentarios). Ejemplos y precios con su leyenda y fecha.</p>
-<div class="strip"><img src="img/m-car-1.jpg" alt=""><img src="img/l-car-1.jpg" alt=""><img src="img/k-car-1.jpg" alt=""><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
+<div class="strip"><img src="img/n-car-1.jpg" alt=""><img src="img/m-car-1.jpg" alt=""><img src="img/l-car-1.jpg" alt=""><img src="img/k-car-1.jpg" alt=""><img src="img/j-car-1.jpg" alt=""><img src="img/i-car-1.jpg" alt=""><img src="img/h-car-1.jpg" alt=""><img src="img/g-car-1.jpg" alt=""><img src="img/f-car-1.jpg" alt=""><img src="img/e-car-1.jpg" alt=""><img src="video/d-regateo.jpg" alt=""><img src="img/a-car-1.jpg" alt=""><img src="img/b-car-1.jpg" alt=""><img src="img/c-car-1.jpg" alt=""><img src="video/a-precios.jpg" alt=""><img src="video/b-palabras.jpg" alt=""><img src="video/c-tiktok.jpg" alt=""></div>
 </div></header>
 <main class="band"><div class="wrap">
 {cards}

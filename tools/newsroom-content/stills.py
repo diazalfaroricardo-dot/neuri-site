@@ -527,6 +527,34 @@ OUT["m-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:90p
                      + bb("Te entiendo. Es de piel y trae garantía de 30 días. Si buscas algo más económico, tengo esta otra en $30.", "out", 912, 54, "left:84px;top:800px", "#8FE0B4"),
                      src="Ejemplo con números inventados. Guárdalo para tu próximo DM.")]
 
+
+# ── N. Preguntas que se repiten por DM (27-dic, artículo preguntas-que-se-repiten-dm) ─────────────
+OUT["n-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:88px">«¿Hacen envíos?» Por décima vez hoy.</h1>'
+              '<p class="sub">Las mismas preguntas, todos los días. Escríbelas una vez bien.</p></div>'
+              '<div style="position:absolute;left:84px;top:640px" class="chips">'
+              '<span class="chip">¿hacen envíos?</span><span class="chip">¿dónde están?</span><span class="chip">¿a qué hora abren?</span>'
+              '<span class="chip">¿cómo pago?</span><span class="chip">¿precio?</span><span class="chip">¿me lo apartas?</span>'
+              '<span class="chip">¿hacen cambios?</span><span class="chip">¿sigue disponible?</span></div>', 1, 5, "Las 8 preguntas que más se repiten por DM."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:88px">Envíos: costo, tiempo y una pregunta.</h2></div>'
+              + bb("hacen envíos?", "in", 520, 54, "left:84px;top:520px")
+              + bb("¡Sí! A todo EE. UU. por $8, llega en 3 a 5 días. ¿A qué código postal sería?", "out", 900, 54, "right:84px;top:740px", "#8FE0B4"), 2, 5, "Ejemplo con números inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:88px">Horario: di cuándo abres <span class="mint">y ofrece algo.</span></h2></div>'
+              + bb("a qué hora abren?", "in", 600, 54, "left:84px;top:560px")
+              + bb("De martes a sábado, de 10 am a 7 pm. ¿Te aparto algo para mañana?", "out", 900, 54, "right:84px;top:780px", "#8FE0B4"), 3, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:88px">Apartados: di hasta cuándo.</h2></div>'
+              + bb("me lo apartas?", "in", 540, 54, "left:84px;top:520px")
+              + bb("Claro, te lo aparto hasta mañana a las 6 pm. ¿Lo recoges o te lo envío?", "out", 900, 54, "right:84px;top:740px", "#8FE0B4"), 4, 5, "Ejemplo de conversación."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:78px">8 preguntas y qué contestar.</h1>'
+              '<p class="sub" style="max-width:430px">¿Y si no estás para pegar la respuesta? neuri.bots contesta solo, con tu hoja.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Vender por DM", "«¿Hacen envíos?» y otras 7 preguntas que te repiten por DM")}</div>', 5, 5),
+]
+OUT["n-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:84px">Toda respuesta por DM lleva 3 cosas.</h2>'
+                     '<style>ol.rules li{font-size:52px;gap:30px}ol.rules li::before{font-size:34px;padding-top:12px}</style><ol class="rules" style="margin-top:60px;gap:34px"><li>Contesta lo que preguntó.</li><li>Agrega el dato que sigue.</li><li>Cierra con una pregunta.</li></ol></div>'
+                     + bb("¡Sí! A todo EE. UU. por $8, llega en 3 a 5 días. ¿A qué código postal sería?", "out", 912, 50, "left:84px;top:800px", "#8FE0B4"),
+                     src="Ejemplo con números inventados. Guárdalo para tu próximo DM.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

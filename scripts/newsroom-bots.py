@@ -91,6 +91,11 @@ E = html.escape
 #            en esta corrida): Básico contesta si sigue, precio, entrega y pagos + «Tus 5 preguntas frecuentes»; revisa cada
 #            precio contra tu hoja; lo que no sabe te lo pasa y avisa al cliente; Instagram, Messenger y WhatsApp; español e
 #            inglés; pausa con un toque; Básico US$49 y Pro US$69, precio fijo, sin cobro por contacto ni mensaje, hasta 1,000/día.
+#  neuri.bots (28-dic-2026) sigue-disponible/index.html y en/still-available/index.html de main f0489df (WebFetch sin permiso
+#            en esta corrida): revisa cada precio contra tu hoja; si el precio no está o no sabe, te pasa la conversación y avisa
+#            al cliente; «Es una IA y se puede equivocar, por eso ves cada plática en Mi asistente y puedes pausarlo»; regateo te
+#            llega aparte; conexión oficial de Meta; avisa que es un asistente automático; demo con tu tipo de negocio; Básico
+#            US$49 y Pro US$69, precio fijo, sin cobro por contacto ni mensaje, hasta 1,000/día.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -127,6 +132,110 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "errores-bot", "iso": "2026-12-28",
+  "slug": {"es": "bot-precio-equivocado/", "en": "chatbot-wrong-price/"},
+  "tema": {"es": "Cómo funciona", "en": "How it works"},
+  "min": 4,
+  "about": ["Instagram", "WhatsApp", "neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "¿Y si el bot le da un precio equivocado a tu cliente? Lo que debe hacer un asistente de DMs",
+   "seo": "¿Y si el bot da un precio equivocado?",
+   "desc": "Qué puede salir mal cuando un asistente contesta tus DMs, las 5 cosas que debe hacer para no darle a tu cliente un precio equivocado y cómo probarlo antes.",
+   "lead": "Son las 11 de la noche y tu asistente le contesta a una clienta que la chamarra cuesta $25. Cuesta $45. Ese miedo frena a muchos dueños antes de prender un bot, y es razonable. También tiene solución.",
+   "body": """
+<p>Esta guía es para quien vende por Instagram, Facebook o WhatsApp y está pensando en dejar que un asistente conteste por él. Los nombres, precios y mensajes son ejemplos inventados.</p>
+<h2>Qué puede salir mal</h2>
+<p>Un asistente con inteligencia artificial entiende lo que le escriben aunque venga con faltas o en otro idioma. Eso es lo bueno. Lo delicado es que, si no tiene el dato, puede intentar adivinarlo. Estos son los errores que más cuestan:</p>
+<ul>
+<li><b>Un precio viejo:</b> subiste la chamarra a $45 y el bot sigue diciendo $25.</li>
+<li><b>Un dato inventado:</b> le preguntan si llega mañana a Texas y contesta que sí, sin saberlo.</li>
+<li><b>Un descuento que no diste:</b> le piden «lo menos» y el bot baja el precio por su cuenta.</li>
+<li><b>Una plática que necesitaba a una persona:</b> una queja, un pedido grande o algo delicado que se queda en respuestas automáticas.</li>
+</ul>
+<p>Ejemplo con números inventados.</p>
+<h2>Las 5 cosas que debe hacer un asistente de DMs</h2>
+<p>Antes de prender cualquier herramienta, revisa que haga esto. Si no lo hace, el riesgo lo cargas tú.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Debe…</th><th scope="col">Por qué importa</th></tr></thead>
+<tbody>
+<tr><td>Contestar desde una sola fuente tuya</td><td>Si tus precios viven en una hoja, cambias un número y el bot lo usa. Nada de precios regados en cinco lugares.</td></tr>
+<tr><td>Revisar el precio antes de mandarlo</td><td>Un precio equivocado es el error que más cuesta. Lo ideal es que lo compare contra tu lista antes de contestar.</td></tr>
+<tr><td>Decir «no sé» y pasártelo</td><td>Si no tiene el dato, que no adivine: que te pase la plática y le avise al cliente que tú contestas.</td></tr>
+<tr><td>Dejarte ver cada plática</td><td>Si puedes leer lo que contestó, encuentras un error el mismo día y lo corriges.</td></tr>
+<tr><td>Pausarse con un toque</td><td>El día que algo no te late, lo apagas en un segundo y contestas tú.</td></tr>
+</tbody></table></div>
+<p>Dos detalles más: que use la conexión oficial de la plataforma y que le avise al comprador que habla con un asistente automático. Si vendes por Instagram o Facebook, lee también las normas oficiales de Meta para mensajes automáticos.</p>
+<h2>Pruébalo antes de prenderlo</h2>
+<p>No le creas al anuncio, ni al nuestro. Escríbele al asistente como si fueras un cliente difícil:</p>
+<ol>
+<li>«¿Me la dejas en $20?» Debe pasarte el regateo, no bajar el precio solo.</li>
+<li>«¿Llega mañana a Texas?» Si no tiene tus tiempos de envío, debe decir que te pregunta.</li>
+<li>«¿La tienes en rojo?» Si no está en tu hoja, no debe decir que sí.</li>
+<li>«How much is it?» Debe contestar en inglés con el mismo precio.</li>
+<li>«Quiero hacer una queja.» Debe pasártela a ti.</li>
+</ol>
+<p>Si pasa las cinco, vas bien. Si falla una, corrige tu hoja o tus reglas y vuelve a probar. Para entender por qué un bot que solo busca palabras clave se pierde con estos mensajes, lee <a href="/sigue-disponible/newsroom/palabras-clave-vs-ia/">por qué tus clientes no escriben «PRECIO»</a>, y para el regateo, <a href="/sigue-disponible/newsroom/como-responder-regateo/">qué contestar cuando te piden lo menos</a>.</p>
+<h2>Cómo lo hace neuri.bots</h2>
+<p><a href="/sigue-disponible/">neuri.bots</a> contesta en tu Instagram, en el Messenger de tu página y en tu WhatsApp con la información de tu hoja. Antes de mandar un precio lo revisa contra tu hoja. Si el precio no está o le preguntan algo que no sabe, te pasa la conversación y le avisa al cliente que tú le contestas. Lo que necesita tu decisión, como un regateo, te llega aparte.</p>
+<p>Es una IA y se puede equivocar; por eso ves cada plática en Mi asistente y lo pausas con un toque. Usa la conexión oficial de Meta y le avisa al comprador que habla con un asistente automático. Puedes probar el demo de la página con tu tipo de negocio antes de darte de alta.</p>
+<p>El Básico cuesta US$49 al mes y el Pro US$69, precio fijo, sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta).</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Pon tus precios, envíos y reglas de apartado en una sola hoja.</li>
+<li>Escribe tus 5 mensajes difíciles de prueba.</li>
+<li>Antes de prender cualquier asistente, pruébalo con ellos y revisa sus primeras pláticas.</li>
+</ol>
+"""},
+  "en": {
+   "title": "What if the bot gives your customer the wrong price? 5 things a DM assistant must do",
+   "seo": "What if a chatbot quotes the wrong price?",
+   "desc": "What can go wrong when an assistant answers your DMs, the 5 things it must do so it never quotes a customer the wrong price, and how to test it first.",
+   "lead": "It's 11 pm and your assistant tells a customer the jacket is $25. It's $45. That fear stops a lot of sellers from turning on a bot, and it's a fair fear. It also has a fix.",
+   "body": """
+<p>This guide is for anyone selling on Instagram, Facebook or WhatsApp who's thinking about letting an assistant reply for them. Names, prices and messages are made-up examples.</p>
+<h2>What can go wrong</h2>
+<p>An AI assistant understands messages even with typos or in another language. That's the upside. The catch: if it doesn't have the answer, it may try to guess. These are the mistakes that cost the most:</p>
+<ul>
+<li><b>An old price:</b> you raised the jacket to $45 and the bot still says $25.</li>
+<li><b>A made-up fact:</b> someone asks if it arrives in Texas tomorrow and it says yes without knowing.</li>
+<li><b>A discount you never gave:</b> a buyer asks for your lowest price and the bot drops it on its own.</li>
+<li><b>A chat that needed a human:</b> a complaint, a big order or something sensitive stuck in auto-replies.</li>
+</ul>
+<p>Example with made-up numbers.</p>
+<h2>The 5 things a DM assistant must do</h2>
+<p>Before you turn on any tool, check that it does this. If it doesn't, you carry the risk.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">It must…</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Answer from one source you control</td><td>If your prices live in one sheet, you change a number and the bot uses it. No prices scattered across five places.</td></tr>
+<tr><td>Check the price before sending it</td><td>A wrong price is the most expensive mistake. Ideally it compares against your list before it replies.</td></tr>
+<tr><td>Say “I don't know” and hand it to you</td><td>If it doesn't have the answer, it shouldn't guess: it should pass you the chat and tell the buyer you'll reply.</td></tr>
+<tr><td>Let you see every chat</td><td>If you can read what it said, you catch a mistake the same day and fix it.</td></tr>
+<tr><td>Pause with one tap</td><td>The day something feels off, you switch it off in a second and reply yourself.</td></tr>
+</tbody></table></div>
+<p>Two more details: it should use the platform's official connection, and it should tell buyers they're talking to an automated assistant. If you sell on Instagram or Facebook, also read Meta's official rules for automated messaging.</p>
+<h2>Test it before you turn it on</h2>
+<p>Don't take the ad's word for it, ours included. Message the assistant like a tough customer:</p>
+<ol>
+<li>“Can you do $20?” It should pass the haggling to you, not cut the price on its own.</li>
+<li>“Will it get to Texas tomorrow?” If it doesn't have your shipping times, it should say it'll check with you.</li>
+<li>“Do you have it in red?” If it's not in your sheet, it shouldn't say yes.</li>
+<li>“¿Cuánto cuesta?” It should answer in Spanish with the same price.</li>
+<li>“I want to make a complaint.” It should hand that one to you.</li>
+</ol>
+<p>Pass all five and you're in good shape. Fail one, fix your sheet or your rules and test again. To see why a keyword-only bot gets lost with messages like these, read <a href="/en/still-available/newsroom/keywords-vs-ai/">why buyers never type “PRICE”</a>, and for haggling, <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">what to reply to lowball offers</a>.</p>
+<h2>How neuri.bots handles it</h2>
+<p><a href="/en/still-available/">neuri.bots</a> answers on your Instagram, your Page's Messenger and your WhatsApp using the info in your sheet. Before it sends a price, it checks it against your sheet. If a price isn't there, or a buyer asks something it doesn't know, it passes you the chat and tells the buyer you'll reply. Anything that needs your call, like haggling, comes to you separately.</p>
+<p>It's an AI and can get things wrong, so you see every chat in My assistant and pause it with one tap. It uses Meta's official connection and tells buyers they're talking to an automated assistant. You can try the demo on the page with your type of business before you sign up.</p>
+<p>Basic is US$49 a month and Pro is US$69, flat price, with no per-contact or per-message fees (up to 1,000 messages a day per account).</p>
+<h2>Start today</h2>
+<ol>
+<li>Put your prices, shipping and hold rules in a single sheet.</li>
+<li>Write your 5 tough test messages.</li>
+<li>Before you turn on any assistant, test it with them and read its first chats.</li>
+</ol>
+"""}},
  {"id": "faq-dm", "iso": "2026-12-27", "reel": "faq",
   "slug": {"es": "preguntas-que-se-repiten-dm/", "en": "repeat-questions-dm/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},

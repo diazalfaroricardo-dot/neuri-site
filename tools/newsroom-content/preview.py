@@ -9,6 +9,18 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "o", "slug": "bot-precio-equivocado", "tema": "Cómo funciona", "reel": "o-errores", "piezas": True, "fb_sin_link_solo": ["car"],
+  "fecha": "Artículo del 28-dic. Carrusel: jueves 31-dic, 12:47 pm. Reel: viernes 1-ene, 9:13 am. Imagen: sábado 2-ene, 9:13 am.",
+  "title": "11 pm. Tu bot dice $25. Cuesta $45.",
+  "ig": "11 pm. Tu bot dice $25. La chamarra cuesta $45.\n\nAntes de dejar que un asistente conteste tus DMs, revisa 3 cosas: que conteste desde tu hoja, que diga «no sé» y te lo pase, y que lo puedas ver y pausar con un toque (ejemplo con números inventados).\n\nLa guía completa está en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
+  "fb": "¿Te da miedo que un bot le diga a tu cliente un precio equivocado? Antes de prender un asistente para tus DMs, revisa que conteste desde tu hoja, que diga «no sé» y te lo pase, y que lo puedas pausar con un toque. Está en nuestro Newsroom (link en el perfil).",
+  "li": "El miedo a que un bot le dé a un cliente un precio equivocado es razonable. Antes de prender un asistente para tus DMs, revisa que conteste desde una sola fuente, que diga «no sé» cuando no tiene el dato y que puedas ver y pausar cada plática.",
+  "th": "Antes de dejar que un bot conteste tus DMs: 5 cosas que debe hacer y 5 mensajes para probarlo.",
+  "img_ig": "Antes de prender un bot en tus DMs, escríbele estos 5 mensajes como si fueras un cliente difícil.\n\nSi baja el precio solo o dice que sí a algo que no tienes, corrige tu hoja y vuelve a probar (ejemplo de conversación).\n\nGuárdalo. La guía completa, en nuestro Newsroom (link en el perfil).\n\n#atencionalcliente #pequeñosnegocios #ventaspordm",
+  "img_fb": "5 mensajes para probar un bot antes de prenderlo: «¿Me la dejas en $20?», «¿Llega mañana a Texas?», «¿La tienes en rojo?», «How much is it?» y «Quiero hacer una queja.» Si falla uno, corrige tu hoja y vuelve a probar. La guía completa, en nuestro Newsroom:",
+  "reel_ig": "11 pm. Tu bot dice $25 y cuesta $45.\n\nneuri.bots revisa cada precio contra tu hoja antes de mandarlo. Y lo que no sabe, te lo pasa a ti (ejemplo con números inventados).\n\nLo que debe hacer un asistente de DMs, en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #negocioshispanos #emprendedoreshispanos",
+  "reel_fb": "¿Y si el bot le da un precio equivocado a tu cliente? neuri.bots revisa cada precio contra tu hoja antes de mandarlo, y lo que no sabe te lo pasa. Lo que debe hacer un asistente de DMs, en nuestro Newsroom:",
+  "tt": "tu bot dice $25 y cuesta $45 (ejemplo con números inventados)"},
  {"k": "n", "slug": "preguntas-que-se-repiten-dm", "tema": "Vender por DM", "reel": "n-faq", "piezas": True, "fb_sin_link": True,
   "fecha": "Artículo del 27-dic. Carrusel: miércoles 30-dic, 12:47 pm. Reel: jueves 31-dic, 9:13 am. Imagen: jueves 31-dic, 7:23 pm.",
   "title": "«¿Hacen envíos?» por décima vez hoy",
@@ -172,6 +184,9 @@ for a in ART:
                 ("Reel · Instagram", a["reel_ig"], perfil("reel")), ("Reel · Facebook", a["reel_fb"], utm(a["slug"], "facebook", f"{k}-reel")),
                 ("Reel · TikTok", a["tt"], "Sin link."),
                 ("LinkedIn", a["li"], utm(a["slug"], "linkedin", f"{k}-car")), ("Threads", a["th"], utm(a["slug"], "threads", f"{k}-car"))]
+    if a.get("fb_sin_link_solo"):  # solo las piezas que salen hasta el 31-dic van sin link en Facebook
+        sin = {"car": "Carrusel", "img": "Imagen", "reel": "Reel"}
+        caps = [(n, t, "Sin link hasta el 31-dic.") if "Facebook" in n and n.split(" · ")[0] in [sin[x] for x in a["fb_sin_link_solo"]] else (n, t, l) for n, t, l in caps]
     if a.get("fb_sin_link"):  # hasta el 31-dic-2026: la página ya usó sus 8 links del mes
         caps = [(n, t, "Sin link hasta el 31-dic.") if "Facebook" in n else (n, t, l) for n, t, l in caps]
     if a.get("solo_reel"):  # una pieza por día (regla 9b): solo el reel, con utm_content = pieza

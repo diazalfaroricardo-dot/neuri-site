@@ -555,6 +555,40 @@ OUT["n-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:84p
                      + bb("¡Sí! A todo EE. UU. por $8, llega en 3 a 5 días. ¿A qué código postal sería?", "out", 912, 50, "left:84px;top:800px", "#8FE0B4"),
                      src="Ejemplo con números inventados. Guárdalo para tu próximo DM.")]
 
+# ── O. ¿Y si el bot da un precio equivocado? (28-dic, artículo bot-precio-equivocado) ─────────────
+OUT["o-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:86px">11 pm. Tu bot dice $25. <span class="mint">Cuesta $45.</span></h1>'
+              '<p class="sub">Antes de dejar que un asistente conteste tus DMs, revisa esto.</p></div>'
+              + bb("cuánto la chamarra?", "in", 640, 54, "left:84px;top:720px")
+              + bb("Está en $25.", "out", 520, 56, "right:84px;top:900px", "#8FE0B4"), 1, 5, "Ejemplo con números inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:86px">1. Que conteste desde tu hoja.</h2>'
+              '<p class="sub">Cambias un precio en un lugar y el bot ya lo usa.</p></div>'
+              f'<div class="obj" style="left:84px;top:640px">{hoja([("Chamarra negra", "$45"), ("Blusa blanca", "$28"), ("Envío a EE. UU.", "$8")])}</div>', 2, 5, "Ejemplo con números inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:86px">2. Que diga «no sé» <span class="mint">y te lo pase.</span></h2>'
+              '<p class="sub">Si no tiene el dato, que no adivine.</p></div>'
+              + bb("llega mañana a Texas?", "in", 700, 52, "left:84px;top:600px")
+              + bb("Déjame confirmarlo con la dueña y te escribe en un rato.", "out", 880, 52, "right:84px;top:800px", "#8FE0B4"), 3, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:86px">3. Que veas cada plática y lo pauses con un toque.</h2>'
+              '<p class="sub">Si algo no te late, lo apagas y contestas tú.</p></div>'
+              '<div class="obj" style="left:84px;top:720px;width:912px;background:#fff;border-radius:44px;padding:40px 48px;display:flex;justify-content:space-between;align-items:center">'
+              '<span style="font:600 48px Geist;letter-spacing:-.03em">Asistente</span>'
+              '<span style="display:inline-flex;align-items:center;gap:18px;font:500 36px Geist;color:#56635C">En pausa'
+              '<span style="width:120px;height:64px;border-radius:999px;background:#E1E3DC;position:relative;display:inline-block">'
+              '<span style="position:absolute;left:6px;top:6px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)"></span></span></span></div>', 4, 5, "Ejemplo de pantalla."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:76px">Lo que debe hacer un asistente de DMs.</h1>'
+              '<p class="sub" style="max-width:430px">neuri.bots revisa cada precio contra tu hoja. Lo que no sabe, te lo pasa.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Cómo funciona", "¿Y si el bot le da un precio equivocado a tu cliente?")}</div>', 5, 5),
+]
+OUT["o-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:80px">5 mensajes para probar un bot antes de prenderlo.</h2>'
+                     '<style>ol.rules li{font-size:46px;gap:28px}ol.rules li::before{font-size:32px;padding-top:10px}</style>'
+                     '<ol class="rules" style="margin-top:56px;gap:30px"><li>«¿Me la dejas en $20?»</li><li>«¿Llega mañana a Texas?»</li>'
+                     '<li>«¿La tienes en rojo?»</li><li>«How much is it?»</li><li>«Quiero hacer una queja.»</li></ol>'
+                     '</div>'
+                     + bb("me la dejas en $20?", "in", 520, 40, "left:84px;top:950px")
+                     + bb("Ya le pasé tu oferta a la dueña.", "out", 720, 40, "right:84px;top:1080px", "#8FE0B4"),
+                     src="Ejemplo de conversación. Si falla uno, corrige tu hoja.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

@@ -612,6 +612,45 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
       ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
 
 
+# ── P: contestar rápido (29-dic) ───────────────────────────────────────────
+def vend(id_, who, t, bg="#fff", fg="#05080D", tag=""):
+    return (f'<div id="{id_}" style="display:flex;justify-content:space-between;align-items:center;width:900px;background:{bg};color:{fg};'
+            f'border-radius:36px;padding:34px 44px;margin-bottom:24px;font:600 52px Geist;letter-spacing:-.03em"><span>{who}</span>'
+            f'<span style="font:500 36px GeistMono">{t}{tag}</span></div>')
+
+
+REELS["p-rapido"] = doc("Contestar rápido", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="4.2" data-track-index="2" style="top:390px;font-size:104px"><div id="hk">Mandó el mismo DM <span style="color:#8FE0B4">a 3 vendedores.</span></div></div>
+<div id="b0" class="clip" data-start="0" data-duration="4.2" data-track-index="3" style="left:90px;top:900px">{bub("b0in", "hola, sigue disponible?", "in", 760, 58)}</div>
+<div id="k0" class="clip" data-start="0" data-duration="4.2" data-track-index="4" style="left:90px;top:1150px"><div id="k0in" style="font:500 34px GeistMono;opacity:.8">10:24 pm · enviado 3 veces</div></div>
+<div id="t1" class="clip hook" data-start="4.2" data-duration="4.0" data-track-index="2" style="top:390px;font-size:100px"><div id="t1in">El primero que contesta <span style="color:#8FE0B4">suele quedarse con la venta.</span></div></div>
+<div id="v" class="clip" data-start="4.5" data-duration="3.7" data-track-index="3" style="left:90px;top:900px">{vend("v1", "Vendedor 1", "10:25 pm", "#8FE0B4")}{vend("v2", "Vendedor 2", "11:40 pm")}{vend("v3", "Tú", "8:02 am")}</div>
+<div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="2" style="top:390px;font-size:100px"><div id="t2in">neuri.bots contesta en segundos, <span style="color:#8FE0B4">de día y de noche.</span></div></div>
+<div id="d1" class="clip" data-start="8.4" data-duration="3.6" data-track-index="3" style="left:90px;top:840px">{bub("d1in", "hola, sigue disponible?", "in", 760, 56)}</div>
+<div id="d2" class="clip" data-start="8.9" data-duration="3.1" data-track-index="4" style="left:150px;top:1060px">{bub("d2in", "¡Sí sigue! Son $40. Entrego en el centro o envío en 2 días. ¿Te lo aparto?", "out", 840, 54)}</div>
+<div id="d3" class="clip" data-start="10.2" data-duration="1.8" data-track-index="5" style="left:90px;top:1385px"><div id="d3in" style="display:flex;gap:18px">{pill("p1", "10:24 pm")}{pill("p2", "Contestada", "#8FE0B4", "#05080D")}</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:300px;font-size:30px;opacity:.85">Ejemplo de conversación con números inventados</div>
+{end_card("¿Cuánto tardas en contestar un DM?", "Y 6 formas de contestar más rápido.", 12.0)}
+""", """
+tl.fromTo("#b0in",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},0);
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:3.8,ease:"none"},0);
+tl.fromTo("#k0in",{opacity:0},{opacity:.8,duration:.3},0.8);
+tl.to(["#hk","#b0in","#k0in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.92);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.25);
+tl.fromTo("#v1",{opacity:0,x:-60},{opacity:1,x:0,duration:.35,ease:"power3.out"},4.7);
+tl.fromTo("#v2",{opacity:0,x:-60},{opacity:1,x:0,duration:.35,ease:"power3.out"},5.3);
+tl.fromTo("#v3",{opacity:0,x:-60},{opacity:1,x:0,duration:.35,ease:"power3.out"},5.9);
+tl.to(["#t1in","#v1","#v2","#v3"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.92);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.25);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.45);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.95);
+tl.fromTo("#d3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"power3.out"},10.25);
+tl.to(["#t2in","#d1in","#d2in","#d3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("pop", 0.05, 0.6), ("click-soft", 0.85, 0.6), ("whoosh-short", 3.9, 0.7), ("click-soft", 4.75, 0.6), ("click-soft", 5.35, 0.6),
+      ("click-soft", 5.95, 0.6), ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
+
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

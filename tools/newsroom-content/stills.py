@@ -589,6 +589,44 @@ OUT["o-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:80p
                      + bb("Ya le pasé tu oferta a la dueña.", "out", 720, 40, "right:84px;top:1080px", "#8FE0B4"),
                      src="Ejemplo de conversación. Si falla uno, corrige tu hoja.")]
 
+# ── P. ¿Cuánto tardas en contestar un DM? (29-dic, artículo contestar-dms-rapido) ─────────────────
+def metas(rows, w=912):
+    ls = "".join(f'<div style="padding:30px 0;{"" if i == 0 else "border-top:2px solid #E1E3DC"}">'
+                 f'<div style="font:500 30px GeistMono;color:#0B5E3A;margin-bottom:10px">{a}</div>'
+                 f'<div style="font:600 50px/1.12 Geist;letter-spacing:-.03em">{b}</div></div>' for i, (a, b) in enumerate(rows))
+    return f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:16px 54px 20px">{ls}</div>'
+
+
+OUT["p-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:104px">¿Cuánto tardas en contestar un DM?</h1></div>'
+              + bb("sigue el ropero blanco?", "in", 700, 54, "left:84px;top:620px")
+              + '<div class="obj" style="left:96px;top:790px;font:500 30px GeistMono;opacity:.8">10:24 pm</div>'
+              + bb("¡Buenos días! Sí sigue 😊", "out", 820, 54, "right:84px;top:900px", "#8FE0B4")
+              + '<div class="obj" style="right:96px;top:1090px;font:500 30px GeistMono;opacity:.8">8:02 am · visto</div>', 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. Pon el precio en la publicación.</h2>'
+              '<p class="sub">Te ahorras muchos «¿precio?».</p></div>'
+              f'<div class="obj" style="left:84px;top:640px">{hoja([("Ropero blanco", "$180"), ("Mesa de centro", "$95"), ("Espejo dorado", "$70")])}</div>', 2, 5, "Ejemplo con números inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:88px">2. Contesta todo <span class="mint">en un mensaje.</span></h2>'
+              '<p class="sub">Si sigue, precio y cómo entregas. Sin plática de diez mensajes.</p></div>'
+              + bb("sigue disponible?", "in", 560, 52, "left:84px;top:640px")
+              + bb("Sí, sigue. Son $40. Entrego en el centro o envío en 2 días. ¿Te lo aparto?", "out", 880, 56, "right:84px;top:840px", "#8FE0B4"), 3, 5, "Ejemplo con números inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:84px">3. Pon tu horario en el perfil y revisa en bloques.</h2>'
+              '<p class="sub">Tres o cuatro ratos fijos al día rinden más que mirar el celular cada cinco minutos.</p></div>'
+              '<div class="obj" style="left:84px;top:660px;width:912px">'
+              + horas([("10:00", "revisar DMs", "#fff", "#05080D", 912), ("2:00", "revisar DMs", "#0B5E3A", "#fff", 912), ("6:00", "revisar DMs", "#fff", "#05080D", 912)]) + '</div>', 4, 5, "Ejemplo de horario."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:80px">6 formas de contestar más rápido.</h1>'
+              '<p class="sub" style="max-width:430px">¿Y de noche? neuri.bots contesta en segundos con tu hoja.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Vender por DM", "¿Cuánto tardas en contestar un DM?")}</div>', 5, 5),
+]
+OUT["p-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:84px">¿Qué tan rápido contestar un DM?</h2>'
+                     '<p class="sub">Una meta práctica para cada momento.</p></div>'
+                     '<div class="obj" style="left:84px;top:520px">'
+                     + metas([("En tu horario", "En minutos, con precio y entrega en el mismo mensaje."),
+                              ("Mientras atiendes a alguien", "Un primer mensaje con lo básico y cuándo sigues tú."),
+                              ("De noche o en domingo", "Que nadie espere hasta el día siguiente.")]) + '</div>',
+                     src="Guárdalo. La guía completa, en neuri.tech › Newsroom.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

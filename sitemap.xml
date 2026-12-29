@@ -217,6 +217,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/"/>
   </url>
   <url>
+    <loc>https://neuri.tech/en/still-available/newsroom/how-fast-to-answer-dms/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/how-fast-to-answer-dms/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/contestar-dms-rapido/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/how-fast-to-answer-dms/"/>
+  </url>
+  <url>
     <loc>https://neuri.tech/en/still-available/newsroom/how-to-answer-lowball-offers/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
@@ -510,6 +517,13 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/how-to-answer-lowball-offers/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/como-responder-regateo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/how-to-answer-lowball-offers/"/>
+  </url>
+  <url>
+    <loc>https://neuri.tech/sigue-disponible/newsroom/contestar-dms-rapido/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/how-fast-to-answer-dms/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/contestar-dms-rapido/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/how-fast-to-answer-dms/"/>
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/</loc>

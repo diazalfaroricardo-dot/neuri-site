@@ -96,6 +96,10 @@ E = html.escape
 #            al cliente; «Es una IA y se puede equivocar, por eso ves cada plática en Mi asistente y puedes pausarlo»; regateo te
 #            llega aparte; conexión oficial de Meta; avisa que es un asistente automático; demo con tu tipo de negocio; Básico
 #            US$49 y Pro US$69, precio fijo, sin cobro por contacto ni mensaje, hasta 1,000/día.
+#  neuri.bots (29-dic-2026) sigue-disponible/index.html, en/still-available/index.html y calculadora-dms/ de main 41538c3 (WebFetch
+#            sin permiso en esta corrida): contesta en segundos, día y noche; Instagram, Facebook, WhatsApp y comentarios de TikTok;
+#            SMS pronto; con tus precios; lo que necesita tu decisión te llega; pausa con un toque en Mi asistente; conexión oficial
+#            de Meta; español e inglés; Básico US$49 y Pro US$69, sin cobro por contacto ni mensaje, hasta 1,000/día; 7 días, cobro día 8.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -132,6 +136,102 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "rapido", "iso": "2026-12-29",
+  "slug": {"es": "contestar-dms-rapido/", "en": "how-fast-to-answer-dms/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["Instagram", "WhatsApp", "Facebook Messenger", "neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "¿Cuánto tardas en contestar un DM? Lo que pasa con los mensajes que ves al día siguiente",
+   "seo": "¿Qué tan rápido contestar un DM?",
+   "desc": "Por qué un DM contestado tarde suele perder la venta, qué tan rápido conviene contestar en Instagram, Facebook y WhatsApp, y 6 formas de lograrlo sin estrés.",
+   "lead": "Te escribió a las 10:24 pm: «¿Sigue el ropero blanco?». Lo viste a las 8 de la mañana y le contestaste feliz. Ya no respondió. Muchas veces no es que no le gustó: es que alguien más le contestó primero.",
+   "body": """
+<p>Esta guía es para quien vende por Instagram, Facebook o WhatsApp y siente que se le van clientes entre un mensaje y otro. Los nombres, precios y mensajes son ejemplos inventados.</p>
+<h2>Por qué contestar tarde cuesta ventas</h2>
+<p>Quien pregunta por DM casi nunca le escribe a un solo vendedor. Ve tu publicación, ve otras dos parecidas y manda el mismo mensaje a los tres. El primero que contesta con precio y cómo entregar suele quedarse con la venta.</p>
+<ul>
+<li><b>Las ganas se enfrían.</b> Pregunta con el celular en la mano y la idea fresca. A las ocho horas ya está en otra cosa.</li>
+<li><b>Otro contesta antes.</b> No hace falta que sea más barato; basta con que conteste.</li>
+<li><b>Tu mensaje se pierde.</b> Cuando por fin contestas, queda abajo de otras veinte pláticas.</li>
+</ul>
+<h2>¿Qué tan rápido es «rápido»?</h2>
+<p>No hay un número oficial. Lo que sí sabes es cuándo te escriben tus clientes: muchas veces de noche, en el descanso del trabajo o el fin de semana, justo cuando tú no estás. Una meta práctica se ve así:</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Cuándo llega</th><th scope="col">Meta práctica</th></tr></thead>
+<tbody>
+<tr><td>En tu horario</td><td>Contestar en minutos, con precio y cómo entregar en el mismo mensaje.</td></tr>
+<tr><td>Mientras atiendes a alguien</td><td>Un primer mensaje que conteste lo básico y diga cuándo sigues tú.</td></tr>
+<tr><td>De noche o en domingo</td><td>Que nadie se quede sin respuesta hasta el día siguiente.</td></tr>
+</tbody></table></div>
+<h2>6 formas de contestar más rápido sin vivir pegado al celular</h2>
+<ol>
+<li><b>Pon el precio en la publicación.</b> Te ahorras muchos «¿precio?». Si no quieres, ten la respuesta lista (lee <a href="/sigue-disponible/newsroom/precio-por-dm/">cómo contestar «¿precio?» por DM</a>).</li>
+<li><b>Escribe tus respuestas una sola vez.</b> Las preguntas se repiten: si sigue, precio, envío, pagos, apartado. Tenlas en una nota para copiar y pegar.</li>
+<li><b>Contesta todo en un mensaje.</b> «Sí, sigue. Son $40. Entrego en el centro o envío en 2 días. Acepto Zelle.» Evita la plática de diez mensajes.</li>
+<li><b>Pon tu horario en el perfil.</b> Quien escribe de noche sabe cuándo esperar respuesta.</li>
+<li><b>Revisa en bloques.</b> Tres o cuatro ratos fijos al día rinden más que mirar el celular cada cinco minutos.</li>
+<li><b>Deja que algo conteste por ti fuera de horario.</b> Aunque sea para lo básico, y que lo difícil te llegue a ti.</li>
+</ol>
+<p>Para armar tus respuestas fijas, te sirve <a href="/sigue-disponible/newsroom/preguntas-que-se-repiten-dm/">las 8 preguntas que más te repiten por DM</a>.</p>
+<h2>Haz la cuenta</h2>
+<p>Ejemplo con números inventados: te llegan 30 mensajes al día y 10 los contestas tarde. Si de esos 10 uno solo te hubiera comprado una pieza de $40, son unos $1,200 al mes que se fueron con otro vendedor. Pon tus propios números en la <a href="/sigue-disponible/calculadora-dms/">calculadora de DMs</a>.</p>
+<h2>Cómo lo hace neuri.bots</h2>
+<p><a href="/sigue-disponible/">neuri.bots</a> contesta en segundos, de día y de noche, tus mensajes de Instagram, del Messenger de tu página y de WhatsApp, y también comentarios de TikTok. Contesta con los precios y la información de tu hoja, en español y en inglés. Lo que necesita tu decisión, como un regateo, te llega a ti, y lo pausas con un toque en Mi asistente.</p>
+<p>Usa la conexión oficial de Meta y le avisa al comprador que habla con un asistente automático. El Básico cuesta US$49 al mes y el Pro US$69, precio fijo, sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta).</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Fíjate a qué horas te llegan más mensajes esta semana.</li>
+<li>Escribe tus 5 respuestas que más usas, con precio y entrega en el mismo texto.</li>
+<li>Decide quién o qué contesta en las horas en que tú no puedes.</li>
+</ol>
+"""},
+  "en": {
+   "title": "How fast should you answer a DM? What happens to the messages you see the next morning",
+   "seo": "How fast should you answer a DM?",
+   "desc": "Why a late reply to a DM often loses the sale, how fast to answer on Instagram, Facebook and WhatsApp, and 6 ways to get there without living on your phone.",
+   "lead": "They messaged at 10:24 pm: “Is the white dresser still there?” You saw it at 8 am and replied right away. No answer. Often it isn't that they changed their mind. Someone else just got back to them first.",
+   "body": """
+<p>This guide is for anyone selling on Instagram, Facebook or WhatsApp who feels buyers slip away between messages. Names, prices and messages are made-up examples.</p>
+<h2>Why late replies cost you sales</h2>
+<p>A buyer asking by DM rarely messages just one seller. They see your post, see two similar ones, and send all three the same question. The first to reply with a price and a way to get it usually wins the sale.</p>
+<ul>
+<li><b>Interest cools off.</b> They ask with the phone in hand and the idea fresh. Eight hours later, they've moved on.</li>
+<li><b>Someone else answers first.</b> They don't need to be cheaper. They just need to reply.</li>
+<li><b>Your reply gets buried.</b> By the time you answer, you're under twenty other chats.</li>
+</ul>
+<h2>How fast is “fast”?</h2>
+<p>There's no official number. What you do know is when your buyers write: often at night, on a work break or on the weekend, right when you're not around. A practical target looks like this:</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">When it comes in</th><th scope="col">Practical target</th></tr></thead>
+<tbody>
+<tr><td>During your hours</td><td>Reply within minutes, with price and pickup or shipping in the same message.</td></tr>
+<tr><td>While you're with a customer</td><td>A first reply that covers the basics and says when you'll follow up.</td></tr>
+<tr><td>At night or on Sunday</td><td>Nobody waits until tomorrow for an answer.</td></tr>
+</tbody></table></div>
+<h2>6 ways to reply faster without living on your phone</h2>
+<ol>
+<li><b>Put the price in the post.</b> It cuts out a lot of “how much?” messages. If you'd rather not, keep the answer ready (see <a href="/en/still-available/newsroom/price-by-dm/">how to answer “price?” by DM</a>).</li>
+<li><b>Write your answers once.</b> The questions repeat: still available, price, shipping, payment, holds. Keep them in a note to copy and paste.</li>
+<li><b>Answer everything in one message.</b> “Yes, it's available. It's $40. Pickup downtown or it ships in 2 days. I take Zelle.” Skip the ten-message back-and-forth.</li>
+<li><b>Put your hours in your profile.</b> Late-night buyers know when to expect you.</li>
+<li><b>Check in blocks.</b> Three or four set times a day beat glancing at your phone every five minutes.</li>
+<li><b>Let something answer for you after hours.</b> Even just the basics, with the tricky ones coming to you.</li>
+</ol>
+<p>To build your saved answers, start with <a href="/en/still-available/newsroom/repeat-questions-dm/">the 8 questions buyers ask over and over</a>.</p>
+<h2>Run the numbers</h2>
+<p>Example with made-up numbers: you get 30 messages a day and answer 10 of them late. If just one of those 10 would have bought a $40 item, that's about $1,200 a month going to another seller. Plug in your own numbers in the <a href="/en/still-available/dms-calculator/">DMs calculator</a>.</p>
+<h2>How neuri.bots handles it</h2>
+<p><a href="/en/still-available/">neuri.bots</a> answers in seconds, day and night, on your Instagram, your Page's Messenger and your WhatsApp, plus TikTok comments. It replies with the prices and info in your sheet, in Spanish and English. Anything that needs your call, like haggling, comes to you, and you pause it with one tap in My assistant.</p>
+<p>It uses Meta's official connection and tells buyers they're talking to an automated assistant. Basic is US$49 a month and Pro is US$69, flat price, with no per-contact or per-message fees (up to 1,000 messages a day per account).</p>
+<h2>Start today</h2>
+<ol>
+<li>Notice what times most of your messages come in this week.</li>
+<li>Write the 5 answers you use most, with price and delivery in the same text.</li>
+<li>Decide who or what answers during the hours you can't.</li>
+</ol>
+"""}},
  {"id": "errores-bot", "iso": "2026-12-28", "reel": "errores",
   "slug": {"es": "bot-precio-equivocado/", "en": "chatbot-wrong-price/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},

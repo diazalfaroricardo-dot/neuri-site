@@ -100,6 +100,11 @@ E = html.escape
 #            sin permiso en esta corrida): contesta en segundos, día y noche; Instagram, Facebook, WhatsApp y comentarios de TikTok;
 #            SMS pronto; con tus precios; lo que necesita tu decisión te llega; pausa con un toque en Mi asistente; conexión oficial
 #            de Meta; español e inglés; Básico US$49 y Pro US$69, sin cobro por contacto ni mensaje, hasta 1,000/día; 7 días, cobro día 8.
+#  neuri.bots (30-dic-2026) sigue-disponible/index.html y en/still-available/index.html de main 25a870d (WebFetch sin permiso
+#            en esta corrida): «Contestamos a tus clientes en español y en inglés»; «Neuri les contesta en el idioma en que te
+#            escriben, con tus precios y tu horario, y lo difícil te lo pasa a ti»; Instagram, Messenger, WhatsApp y comentarios de
+#            TikTok; conexión oficial de Meta; listo en unos 15 min; pausa con un toque; Básico US$49 y Pro US$69, precio fijo, sin
+#            cobro por contacto ni mensaje, hasta 1,000/día.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -136,6 +141,96 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "idiomas", "iso": "2026-12-30",
+  "slug": {"es": "contestar-dms-espanol-ingles/", "en": "answer-dms-spanish-english/"},
+  "tema": {"es": "Cómo funciona", "en": "How it works"},
+  "min": 4,
+  "about": ["Instagram", "WhatsApp", "Facebook Messenger", "neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "Clientes que te escriben en inglés y en español: cómo contestar tus DMs en los dos idiomas",
+   "seo": "Contestar DMs en español y en inglés",
+   "desc": "Qué hacer cuando tus clientes te escriben en inglés, en español o en los dos: 6 reglas, respuestas para copiar en ambos idiomas y qué hacer con el spanglish.",
+   "lead": "«Hi! Do you have this in size M?» Llega a las 9 pm. Piensas la respuesta en español, la pasas por el traductor, la corriges y la mandas veinte minutos después. A veces, para entonces, ya le compró a otro.",
+   "body": """
+<p>Esta guía es para negocios hispanos en EE. UU. que venden por Instagram, Facebook o WhatsApp y atienden clientes en los dos idiomas. Los nombres, precios y mensajes son ejemplos inventados.</p>
+<h2>Por qué te pasa tan seguido</h2>
+<p>Tu clientela de siempre te escribe en español. La gente nueva que te encuentra en Instagram o en una búsqueda muchas veces te escribe en inglés. Y hay quien mezcla los dos en el mismo mensaje: «Hola, is this still available?». Las tres cosas son normales y las tres son ventas.</p>
+<p>El problema no es el idioma. Es el tiempo: cada mensaje en el idioma que menos usas te toma más, y un DM contestado tarde suele perder la venta (lo explicamos en <a href="/sigue-disponible/newsroom/contestar-dms-rapido/">cuánto tardas en contestar un DM</a>).</p>
+<h2>6 reglas para contestar en dos idiomas</h2>
+<ol>
+<li><b>Contesta en el idioma en que te escriben.</b> Si te escriben en inglés, contesta en inglés, aunque sea sencillo. Al cliente le importa entender el precio, no que suene perfecto.</li>
+<li><b>Si mezcla, sigue su pregunta.</b> «Hola, how much is it?» lleva la pregunta en inglés: contesta en inglés. Si de verdad no sabes, contesta corto en los dos.</li>
+<li><b>Escribe tus respuestas fijas una vez, en los dos idiomas.</b> Si sigue, precio, envío, pagos, apartado y horario. Tenlas en una nota para copiar y pegar.</li>
+<li><b>Un solo precio, una sola hoja.</b> Que el precio y el horario sean iguales en las dos versiones. Si cambias uno, cambia el otro el mismo día.</li>
+<li><b>Frases cortas, sin modismos.</b> «Sí hay, son $40» se traduce fácil. «Está bien padre y te sale baratísimo» no.</li>
+<li><b>Si no entendiste algo, pregunta.</b> Talla, fecha o dirección: mejor una pregunta corta que adivinar y mandar lo equivocado.</li>
+</ol>
+<h2>Respuestas para copiar en los dos idiomas</h2>
+<p>Cambia los precios y datos por los tuyos.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Te preguntan</th><th scope="col">En español</th><th scope="col">En inglés</th></tr></thead>
+<tbody>
+<tr><td>Si sigue</td><td>Sí, sigue. Son $40. ¿Te lo aparto?</td><td>Yes, it's available. It's $40. Want me to hold it?</td></tr>
+<tr><td>Envío</td><td>Envío en 2 días o entrego en el centro.</td><td>It ships in 2 days, or you can pick it up downtown.</td></tr>
+<tr><td>Pagos</td><td>Acepto Zelle y efectivo.</td><td>I take Zelle and cash.</td></tr>
+<tr><td>Horario</td><td>Abrimos de martes a sábado, de 10 a 7.</td><td>We're open Tuesday to Saturday, 10 to 7.</td></tr>
+</tbody></table></div>
+<p>¿Quieres la lista completa de preguntas que más se repiten? Está en <a href="/sigue-disponible/newsroom/preguntas-que-se-repiten-dm/">las 8 preguntas que te repiten por DM</a>.</p>
+<h2>Un ejemplo de una noche normal</h2>
+<p>Ejemplo de conversación: a las 8:42 pm alguien pregunta «¿Tienen tamales de elote hoy?». Cinco minutos después otra persona escribe «Do you do catering for 30 people on Saturday?». La primera se contesta sola: hay, cuánto cuestan y hasta qué hora abren. La segunda necesita una cotización, así que lo justo es decirle que se la pasas a la dueña y que le llega pronto. Dos idiomas, dos respuestas distintas, y ninguna se queda sin contestar.</p>
+<h2>Cómo lo hace neuri.bots</h2>
+<p><a href="/sigue-disponible/">neuri.bots</a> contesta a cada cliente en el idioma en que te escribe, español o inglés, con los precios y el horario de tu hoja. Funciona en tus mensajes de Instagram, del Messenger de tu página y de WhatsApp, y también en comentarios de TikTok. Lo que necesita tu decisión, como una cotización o un regateo, te llega a ti, y lo pausas con un toque.</p>
+<p>Usa la conexión oficial de Meta y queda listo en unos 15 minutos. El Básico cuesta US$49 al mes y el Pro US$69, precio fijo, sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta).</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Cuenta cuántos mensajes en inglés te llegaron esta semana.</li>
+<li>Escribe tus 5 respuestas más usadas en español y en inglés, con el mismo precio.</li>
+<li>Decide quién contesta a la hora en que tú no puedes, en los dos idiomas.</li>
+</ol>
+"""},
+  "en": {
+   "title": "Customers message you in English and Spanish: how to answer your DMs in both languages",
+   "seo": "Answer DMs in Spanish and English",
+   "desc": "What to do when customers message you in English, Spanish or both: 6 simple rules, replies to copy in both languages, and how to handle Spanglish messages.",
+   "lead": "“Hola, is this still available?” Your regulars write in Spanish, new followers write in English, and some mix both in one line. Every one of them is a sale, as long as someone answers in a language they understand.",
+   "body": """
+<p>This guide is for small businesses in the US that sell on Instagram, Facebook or WhatsApp and get messages in both English and Spanish. Names, prices and messages are made-up examples.</p>
+<h2>Why it keeps happening</h2>
+<p>If your business grew through word of mouth in a Spanish-speaking community, your regulars probably message you in Spanish. People who find you on Instagram or through a search often write in English. And some switch mid-sentence. All three are normal, and all three are buyers.</p>
+<p>The language isn't the real problem. Time is. Every message in the language you use less takes longer to answer, and a late reply often loses the sale (more on that in <a href="/en/still-available/newsroom/how-fast-to-answer-dms/">how fast to answer a DM</a>).</p>
+<h2>6 rules for answering in two languages</h2>
+<ol>
+<li><b>Reply in the language they wrote in.</b> Simple is fine. Buyers care about understanding the price, not perfect grammar.</li>
+<li><b>If they mix, follow the question.</b> “Hola, how much is it?” asks in English, so answer in English. If you can't tell, keep it short and answer in both.</li>
+<li><b>Write your saved replies once, in both languages.</b> Still available, price, shipping, payment, holds and hours. Keep them in a note to copy and paste.</li>
+<li><b>One price, one sheet.</b> Keep prices and hours the same in both versions. Change one, change the other the same day.</li>
+<li><b>Short sentences, no slang.</b> “Yes, it's $40” translates cleanly. Local slang often doesn't.</li>
+<li><b>If you didn't understand, ask.</b> Size, date or address: one short question beats guessing and sending the wrong thing.</li>
+</ol>
+<h2>Replies to copy in both languages</h2>
+<p>Swap in your own prices and details.</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">They ask about</th><th scope="col">In English</th><th scope="col">In Spanish</th></tr></thead>
+<tbody>
+<tr><td>Still available</td><td>Yes, it's available. It's $40. Want me to hold it?</td><td>Sí, sigue. Son $40. ¿Te lo aparto?</td></tr>
+<tr><td>Shipping</td><td>It ships in 2 days, or you can pick it up downtown.</td><td>Envío en 2 días o entrego en el centro.</td></tr>
+<tr><td>Payment</td><td>I take Zelle and cash.</td><td>Acepto Zelle y efectivo.</td></tr>
+<tr><td>Hours</td><td>We're open Tuesday to Saturday, 10 to 7.</td><td>Abrimos de martes a sábado, de 10 a 7.</td></tr>
+</tbody></table></div>
+<p>Want the full list of questions buyers repeat? See <a href="/en/still-available/newsroom/repeat-questions-dm/">the 8 questions buyers ask over and over</a>.</p>
+<h2>A normal evening, for example</h2>
+<p>Example conversation: at 8:42 pm someone asks “¿Tienen tamales de elote hoy?” Five minutes later someone else writes “Do you do catering for 30 people on Saturday?” The first one is easy: yes, here's the price, here's when you close. The second needs a quote, so the fair answer is that you'll pass it to the owner and they'll hear back soon. Two languages, two different replies, and nobody left waiting.</p>
+<h2>How neuri.bots handles it</h2>
+<p><a href="/en/still-available/">neuri.bots</a> answers each customer in the language they write in, Spanish or English, using the prices and hours in your sheet. It works on your Instagram messages, your Page's Messenger and your WhatsApp, plus TikTok comments. Anything that needs your call, like a quote or haggling, comes to you, and you can pause it with one tap.</p>
+<p>It uses Meta's official connection and is ready in about 15 minutes. Basic is US$49 a month and Pro is US$69, flat price, with no per-contact or per-message fees (up to 1,000 messages a day per account).</p>
+<h2>Start today</h2>
+<ol>
+<li>Count how many English messages you got this week.</li>
+<li>Write your 5 most-used replies in English and Spanish, with the same price.</li>
+<li>Decide who answers, in both languages, during the hours you can't.</li>
+</ol>
+"""}},
  {"id": "rapido", "iso": "2026-12-29", "reel": "rapido",
   "slug": {"es": "contestar-dms-rapido/", "en": "how-fast-to-answer-dms/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},

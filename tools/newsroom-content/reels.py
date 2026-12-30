@@ -651,6 +651,38 @@ tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"
       ("click-soft", 5.95, 0.6), ("whoosh", 7.9, 0.6), ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
 
 
+# ── Q: clientes en inglés y en español (30-dic) ───────────────────────────
+REELS["q-idiomas"] = doc("Clientes en inglés y en español", f"""
+<div id="hook" class="clip hook" data-start="0" data-duration="4.2" data-track-index="2" style="top:390px;font-size:100px"><div id="hk">Te escriben en inglés <span style="color:#8FE0B4">y en español.</span></div></div>
+<div id="b0" class="clip" data-start="0" data-duration="4.2" data-track-index="3" style="left:90px;top:820px">{bub("b0in", "¿Tienen tamales de elote hoy?", "in", 860, 54)}</div>
+<div id="b1" class="clip" data-start="0" data-duration="4.2" data-track-index="4" style="left:90px;top:1060px">{bub("b1in", "Hi! Do you do catering for 30 people on Saturday?", "in", 900, 54)}</div>
+<div id="t1" class="clip hook" data-start="4.2" data-duration="4.0" data-track-index="2" style="top:390px;font-size:100px"><div id="t1in">Y tú, con el traductor, <span style="color:#8FE0B4">veinte minutos.</span></div></div>
+<div id="tr" class="clip" data-start="4.5" data-duration="3.7" data-track-index="3" style="left:90px;top:900px"><div id="trin" style="display:flex;flex-direction:column;gap:26px">{pill("p0", "traduciendo…", "#fff", "#56635C")}<div style="font:500 44px GeistMono;opacity:.85">8:47 pm → 9:07 pm</div></div></div>
+<div id="t2" class="clip hook" data-start="8.2" data-duration="3.8" data-track-index="2" style="top:390px;font-size:96px"><div id="t2in">neuri.bots contesta a cada uno <span style="color:#8FE0B4">en su idioma.</span></div></div>
+<div id="d1" class="clip" data-start="8.4" data-duration="3.6" data-track-index="3" style="left:150px;top:820px">{bub("d1in", "¡Sí hay! ¿Te aparto una?", "out", 840, 54)}</div>
+<div id="d2" class="clip" data-start="8.9" data-duration="3.1" data-track-index="4" style="left:150px;top:1020px">{bub("d2in", "Yes, we do! I'll pass your date to the owner for a quote.", "out", 840, 54)}</div>
+<div id="d3" class="clip" data-start="10.2" data-duration="1.8" data-track-index="5" style="left:90px;top:1400px"><div id="d3in" style="display:flex;gap:18px">{pill("p1", "ES · EN")}{pill("p2", "Cotización → a ti", "#8FE0B4", "#05080D")}</div></div>
+<div id="lab" class="clip cap" data-start="0" data-duration="12" data-track-index="10" style="bottom:300px;font-size:30px;opacity:.85">Ejemplo de conversación</div>
+{end_card("Clientes en inglés y en español", "6 reglas para contestar en los dos idiomas.", 12.0)}
+""", """
+tl.fromTo("#b0in",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},0);
+tl.fromTo("#hk",{scale:1},{scale:1.03,transformOrigin:"left center",duration:3.8,ease:"none"},0);
+tl.fromTo("#b1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},0.9);
+tl.to(["#hk","#b0in","#b1in"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.92);
+tl.fromTo("#t1in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.25);
+tl.fromTo("#trin",{opacity:0,x:-60},{opacity:1,x:0,duration:.4,ease:"power3.out"},4.7);
+tl.fromTo("#p0",{opacity:1},{opacity:.45,duration:.5,yoyo:true,repeat:5,ease:"sine.inOut"},5.1);
+tl.to(["#t1in","#trin"],{opacity:0,y:-40,duration:.25,ease:"power2.in"},7.92);
+tl.fromTo("#t2in",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},8.25);
+tl.fromTo("#d1in",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"power3.out"},8.45);
+tl.fromTo("#d2in",{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.95);
+tl.fromTo("#d3in",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"power3.out"},10.25);
+tl.to(["#t2in","#d1in","#d2in","#d3in"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.76);
+tl.fromTo("#endin",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},12.02);
+""", [("pop", 0.05, 0.6), ("pop", 0.95, 0.6), ("whoosh-short", 3.9, 0.7), ("typing", 4.8, 0.5), ("whoosh", 7.9, 0.6),
+      ("pop", 8.5, 0.6), ("pop", 9.0, 0.8), ("click-soft", 10.3, 0.7), ("whoosh-short", 11.95, 0.6)])
+
+
 solo = sys.argv[1:]
 for name, h in REELS.items():
     if solo and name not in solo:

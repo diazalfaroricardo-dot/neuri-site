@@ -627,6 +627,50 @@ OUT["p-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:84p
                               ("De noche o en domingo", "Que nadie espere hasta el día siguiente.")]) + '</div>',
                      src="Guárdalo. La guía completa, en neuri.tech › Newsroom.")]
 
+# ── Q. Clientes en inglés y en español (30-dic, artículo contestar-dms-espanol-ingles) ─────────────
+def dos(rows, w=912):
+    ls = "".join(f'<div style="padding:22px 0;{"" if i == 0 else "border-top:2px solid #E1E3DC"}">'
+                 f'<div style="font:500 28px GeistMono;color:#0B5E3A;margin-bottom:12px">{a}</div>'
+                 f'<div style="font:600 42px/1.16 Geist;letter-spacing:-.025em">{es}</div>'
+                 f'<div style="font:400 38px/1.2 Geist;letter-spacing:-.015em;color:#56635C;margin-top:6px">{en}</div></div>'
+                 for i, (a, es, en) in enumerate(rows))
+    return f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:14px 54px 18px">{ls}</div>'
+
+
+def idioma(t):
+    return f'<span style="font:500 26px GeistMono;background:#E3EFE7;color:#0B5E3A;border-radius:999px;padding:6px 14px;margin-right:14px;vertical-align:middle">{t}</span>'
+
+
+OUT["q-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:100px">Te escriben en inglés y en español. <span class="mint">¿En cuál contestas?</span></h1></div>'
+              + bb("¿Tienen tamales de elote hoy?", "in", 900, 52, "left:84px;top:640px")
+              + bb("Hi! Do you do catering on Saturday?", "in", 912, 52, "left:84px;top:840px")
+              + '<div class="obj" style="left:96px;top:1120px;font:500 30px GeistMono;opacity:.8">8:42 pm · 8:47 pm</div>', 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">1. Contesta en el idioma en que te escriben.</h2>'
+              '<p class="sub">Sencillo está bien. Lo que importa es que entienda el precio.</p></div>'
+              + bb("Do you have this in size M?", "in", 860, 52, "left:84px;top:680px")
+              + bb("Yes! It's $40. Want me to hold it?", "out", 912, 52, "right:84px;top:900px"), 2, 5, "Ejemplo con números inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. Si mezcla, <span class="mint">sigue su pregunta.</span></h2>'
+              '<p class="sub">«Hola, how much is it?» pregunta en inglés: contesta en inglés.</p></div>'
+              + bb("Hola, how much is it?", "in", 640, 54, "left:84px;top:690px")
+              + bb("It's $40. It ships in 2 days.", "out", 760, 54, "right:84px;top:900px", "#8FE0B4"), 3, 5, "Ejemplo con números inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. Un solo precio, una sola hoja.</h2>'
+              '<p class="sub">Si cambias el precio en un idioma, cámbialo en el otro el mismo día.</p></div>'
+              f'<div class="obj" style="left:84px;top:690px">{hoja([("Precio · Price", "$40"), ("Envío · Shipping", "2 días · 2 days"), ("Pagos · Payment", "Zelle")])}</div>',
+         4, 5, "Ejemplo con números inventados."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:80px">6 reglas para contestar en dos idiomas.</h1>'
+              '<p class="sub" style="max-width:430px">neuri.bots contesta a cada cliente en su idioma, con tu hoja.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Cómo funciona", "Cómo contestar tus DMs en los dos idiomas")}</div>', 5, 5),
+]
+OUT["q-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:80px">Respuestas para copiar en los dos idiomas.</h2></div>'
+                     '<div class="obj" style="left:84px;top:410px">'
+                     + dos([("Si sigue", "Sí, sigue. Son $40. ¿Te lo aparto?", "Yes, it's available. It's $40. Want me to hold it?"),
+                            ("Envío", "Envío en 2 días o entrego en el centro.", "It ships in 2 days, or pick it up downtown."),
+                            ("Pagos", "Acepto Zelle y efectivo.", "I take Zelle and cash."),
+                            ("Horario", "Abrimos de martes a sábado, de 10 a 7.", "We're open Tuesday to Saturday, 10 to 7.")]) + '</div>',
+                     src="Ejemplo con números inventados. Guárdalo.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

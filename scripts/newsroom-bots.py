@@ -147,7 +147,7 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
- {"id": "hoja", "iso": "2026-12-31",
+ {"id": "hoja", "iso": "2026-12-31", "reel": "hoja",
   "slug": {"es": "catalogo-hoja-google/", "en": "google-sheet-catalog/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},
   "min": 4,

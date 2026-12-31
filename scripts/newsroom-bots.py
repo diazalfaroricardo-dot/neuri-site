@@ -105,6 +105,12 @@ E = html.escape
 #            escriben, con tus precios y tu horario, y lo difícil te lo pasa a ti»; Instagram, Messenger, WhatsApp y comentarios de
 #            TikTok; conexión oficial de Meta; listo en unos 15 min; pausa con un toque; Básico US$49 y Pro US$69, precio fijo, sin
 #            cobro por contacto ni mensaje, hasta 1,000/día.
+#  neuri.bots (31-dic-2026) sigue-disponible/index.html y en/still-available/index.html de main 5096202 (WebFetch sin permiso
+#            en esta corrida): «Tu hoja de productos y precios, tu horario, dónde entregas y cómo cobras. Neuri revisa al instante y
+#            te dice si falta algo. Hazlo en el formulario o conversando con tu IA»; «Usa esta hoja de Google como mi catálogo»;
+#            antes de mandar un precio lo revisa contra tu hoja; si no está o no sabe, te pasa la conversación y avisa al cliente;
+#            «Lo armas en minutos»; Instagram, Messenger, WhatsApp y comentarios de TikTok; pausa con un toque; Básico US$49 y Pro
+#            US$69, precio fijo, sin cobro por contacto ni mensaje, hasta 1,000/día.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -141,6 +147,102 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "hoja", "iso": "2026-12-31",
+  "slug": {"es": "catalogo-hoja-google/", "en": "google-sheet-catalog/"},
+  "tema": {"es": "Cómo funciona", "en": "How it works"},
+  "min": 4,
+  "about": ["Google Sheets", "Instagram", "WhatsApp", "neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "Tu catálogo en una hoja de Google: cómo armarlo para contestar DMs rápido y sin errores",
+   "seo": "Catálogo en hoja de Google para tus DMs",
+   "desc": "Cómo armar un catálogo en una hoja de Google para vender por Instagram y WhatsApp: qué columnas poner, 6 errores comunes y cómo lo usa tu asistente de DMs.",
+   "lead": "«¿Cuánto el vestido azul?» Buscas la foto, tratas de recordar si ya se vendió y adivinas el precio que pusiste hace dos semanas. Una hoja bien armada te ahorra esa búsqueda cada vez que alguien te escribe.",
+   "body": """
+<p>Esta guía es para negocios en EE. UU. que venden por Instagram, Facebook o WhatsApp y quieren tener sus productos y precios en un solo lugar. Los productos y precios de los ejemplos son inventados.</p>
+<h2>Por qué una hoja y no tu memoria</h2>
+<p>Casi todos los DMs preguntan lo mismo: si sigue, cuánto cuesta, en qué talla o sabor, y cómo te pagan. Si esa información vive en tu cabeza, en fotos viejas y en notas sueltas, cada respuesta te toma minutos. Si vive en una hoja, la encuentras en segundos, y cualquier persona que te ayude contesta lo mismo que tú.</p>
+<p>Una hoja de Google sirve porque es gratis, la abres desde el celular y la puedes compartir. No necesitas fórmulas: solo filas y columnas.</p>
+<h2>Las columnas que sí necesitas</h2>
+<p>Una fila por producto o servicio. Ejemplo con números inventados:</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Columna</th><th scope="col">Qué va</th><th scope="col">Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>Producto</td><td>El nombre como lo diría tu cliente</td><td>Vestido azul de flores</td></tr>
+<tr><td>Precio</td><td>Solo el número</td><td>$45</td></tr>
+<tr><td>Variantes</td><td>Talla, color, sabor o tamaño</td><td>S, M y L</td></tr>
+<tr><td>Disponible</td><td>Sí, no o apartado</td><td>Sí</td></tr>
+<tr><td>Entrega</td><td>Envío, recoger o las dos, con su costo</td><td>Envío $8 o recoger en el centro</td></tr>
+<tr><td>Notas</td><td>Medidas, material o lo que siempre te preguntan</td><td>Largo 110 cm, algodón</td></tr>
+</tbody></table></div>
+<p>Aparte de los productos, ten escritos tu horario, dónde entregas y cómo cobras. Son las otras preguntas que más llegan.</p>
+<h2>6 errores que hacen que contestes mal</h2>
+<ol>
+<li><b>«Precio por DM» en la columna de precio.</b> Si el precio no está escrito, nadie puede contestarlo rápido, ni tú. Escribe el número.</li>
+<li><b>Dos precios en una celda.</b> Si la talla L cuesta más, ponla en su propia fila con su precio.</li>
+<li><b>Lo vendido sigue diciendo «sí».</b> Márcalo el mismo día. Es lo que evita prometer algo que ya no tienes.</li>
+<li><b>Nombres que solo entiendes tú.</b> «Mod-114» no le dice nada a tu cliente. «Vestido azul de flores» sí.</li>
+<li><b>Precios viejos.</b> Si subiste un precio en tu post, súbelo en la hoja el mismo día. Que digan lo mismo.</li>
+<li><b>«A tratar».</b> Si te gusta negociar, escribe el precio que publicas y deja el regateo para ti. Tenemos una guía de <a href="/sigue-disponible/newsroom/como-responder-regateo/">qué contestar cuando te regatean</a>.</li>
+</ol>
+<h2>Un caso: la misma pregunta, dos hojas</h2>
+<p>Ejemplo de conversación: a las 10:15 pm alguien escribe «¿tienes el vestido azul en M y cuánto con envío?». Con una hoja que dice «Vestido azul de flores · $45 · S, M y L · Sí · envío $8», la respuesta sale completa: sí hay en M, son $45 más $8 de envío, ¿te lo aparto? Con una hoja que dice «vestido azul · precio por DM», la respuesta se queda para mañana, y para mañana quizá ya compró en otro lado.</p>
+<h2>Cómo lo usa neuri.bots</h2>
+<p><a href="/sigue-disponible/">neuri.bots</a> contesta tus mensajes de Instagram, del Messenger de tu página y de WhatsApp, y también comentarios de TikTok, con la información de tu hoja. Al darte de alta le das tu hoja, tu horario, dónde entregas y cómo cobras, y Neuri la revisa al instante y te dice si falta algo. Lo haces en el formulario o con tu propia IA, con una frase como «usa esta hoja de Google como mi catálogo».</p>
+<p>Antes de mandar un precio, lo revisa contra tu hoja. Si el precio no está o le preguntan algo que no sabe, te pasa la conversación y le avisa al cliente. Por eso una hoja al día importa tanto: tu asistente contesta con lo que diga ahí (más sobre esto en <a href="/sigue-disponible/newsroom/bot-precio-equivocado/">qué pasa si un bot da un precio equivocado</a>).</p>
+<p>Lo armas en minutos y lo pausas con un toque. El Básico cuesta US$49 al mes y el Pro US$69, precio fijo, sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta).</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Abre una hoja nueva y escribe las 6 columnas.</li>
+<li>Llena primero tus 10 productos más preguntados.</li>
+<li>Cada noche, marca lo que se vendió y lo que apartaste.</li>
+</ol>
+"""},
+  "en": {
+   "title": "Your catalog in a Google Sheet: how to set it up so DM replies are fast and prices are right",
+   "seo": "Google Sheet catalog for your DMs",
+   "desc": "How to build a simple Google Sheet catalog for selling on Instagram and WhatsApp: the columns to include, 6 common mistakes, and how a DM assistant uses it.",
+   "lead": "“How much is the blue dress?” You scroll for the photo, try to remember if it sold, and guess the price you posted two weeks ago. A well-built sheet saves you that search every time someone messages you.",
+   "body": """
+<p>This guide is for small businesses in the US that sell on Instagram, Facebook or WhatsApp and want their products and prices in one place. Products and prices in the examples are made up.</p>
+<h2>Why a sheet beats your memory</h2>
+<p>Most DMs ask the same few things: is it still available, how much, what sizes or flavors, and how can I pay. When that lives in your head, old photos and scattered notes, every reply takes minutes. When it lives in a sheet, you find it in seconds, and anyone helping you gives the same answer you would.</p>
+<p>A Google Sheet works because it's free, opens on your phone and is easy to share. No formulas needed. Just rows and columns.</p>
+<h2>The columns you actually need</h2>
+<p>One row per product or service. Example with made-up numbers:</p>
+<div class="nr-tw" tabindex="0" role="region" aria-label="Tabla"><table class="nr-t">
+<thead><tr><th scope="col">Column</th><th scope="col">What goes in it</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><td>Product</td><td>The name your customer would use</td><td>Blue floral dress</td></tr>
+<tr><td>Price</td><td>Just the number</td><td>$45</td></tr>
+<tr><td>Options</td><td>Size, color, flavor or size of order</td><td>S, M and L</td></tr>
+<tr><td>Available</td><td>Yes, no or on hold</td><td>Yes</td></tr>
+<tr><td>Delivery</td><td>Shipping, pickup or both, with the cost</td><td>$8 shipping or pickup downtown</td></tr>
+<tr><td>Notes</td><td>Measurements, material, or whatever people always ask</td><td>43 in long, cotton</td></tr>
+</tbody></table></div>
+<p>Besides your products, keep your hours, where you deliver and how you get paid written down. Those are the other questions that come in all day.</p>
+<h2>6 mistakes that lead to wrong replies</h2>
+<ol>
+<li><b>“DM for price” in the price column.</b> If the price isn't written down, nobody can answer fast, including you. Write the number.</li>
+<li><b>Two prices in one cell.</b> If the large costs more, give it its own row and price.</li>
+<li><b>Sold items still say “yes.”</b> Update it the same day. That's what keeps you from promising something you no longer have.</li>
+<li><b>Names only you understand.</b> “Style-114” means nothing to a buyer. “Blue floral dress” does.</li>
+<li><b>Old prices.</b> If you raised a price in your post, change it in the sheet the same day. They should always match.</li>
+<li><b>“Negotiable.”</b> If you like to haggle, write the price you post and keep the haggling for yourself. Here's our guide on <a href="/en/still-available/newsroom/how-to-answer-lowball-offers/">answering lowball offers</a>.</li>
+</ol>
+<h2>One question, two sheets</h2>
+<p>Example conversation: at 10:15 pm someone writes “do you have the blue dress in M, and how much with shipping?” If your sheet says “Blue floral dress · $45 · S, M and L · Yes · $8 shipping,” the full answer is right there: yes, M is available, it's $45 plus $8 shipping, want me to hold it? If it says “blue dress · DM for price,” the reply waits until morning, and by then they may have bought somewhere else.</p>
+<h2>How neuri.bots uses it</h2>
+<p><a href="/en/still-available/">neuri.bots</a> answers your Instagram messages, your Page's Messenger and your WhatsApp, plus TikTok comments, using the info in your sheet. When you sign up you give it your sheet, your hours, pickup or delivery and payment options, and Neuri checks it instantly and tells you if anything is missing. Use the form, or your own AI with something like “use this Google Sheet as my catalog.”</p>
+<p>Before it sends a price, it checks it against your sheet. If a price isn't there, or a buyer asks something it doesn't know, it passes you the conversation and lets the customer know. That's why an up-to-date sheet matters so much: your assistant answers with what it says (more on that in <a href="/en/still-available/newsroom/chatbot-wrong-price/">what happens if a bot quotes the wrong price</a>).</p>
+<p>You set it up in minutes and pause it with one tap. Basic is US$49 a month and Pro is US$69, flat price, with no per-contact or per-message fees (up to 1,000 messages a day per account).</p>
+<h2>Start today</h2>
+<ol>
+<li>Open a new sheet and add the 6 columns.</li>
+<li>Fill in your 10 most-asked-about products first.</li>
+<li>Every night, mark what sold and what's on hold.</li>
+</ol>
+"""}},
  {"id": "idiomas", "iso": "2026-12-30", "reel": "idiomas",
   "slug": {"es": "contestar-dms-espanol-ingles/", "en": "answer-dms-spanish-english/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},

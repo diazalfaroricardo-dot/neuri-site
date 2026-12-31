@@ -225,6 +225,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/"/>
   </url>
   <url>
+    <loc>https://neuri.tech/en/still-available/newsroom/google-sheet-catalog/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/google-sheet-catalog/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/catalogo-hoja-google/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/google-sheet-catalog/"/>
+  </url>
+  <url>
     <loc>https://neuri.tech/en/still-available/newsroom/how-fast-to-answer-dms/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.6</priority>
@@ -494,6 +501,13 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/chatbot-wrong-price/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/bot-precio-equivocado/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/chatbot-wrong-price/"/>
+  </url>
+  <url>
+    <loc>https://neuri.tech/sigue-disponible/newsroom/catalogo-hoja-google/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/google-sheet-catalog/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/catalogo-hoja-google/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/google-sheet-catalog/"/>
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/comenta-link-instagram/</loc>

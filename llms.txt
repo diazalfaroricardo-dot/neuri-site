@@ -1,52 +1,166 @@
 # Neuri
 
-> Neuri (Neuri LLC, Phoenix, Arizona, USA) builds a suite of AI agents that help small and growing US businesses win back hours and sell more, in English and Spanish. Four products: neuri.bots, neuri.bazar, neuri.consulting and neuri.marketing. Prices in US dollars. Contact: hola@neuri.tech
+> Neuri (Neuri LLC, Phoenix, Arizona, USA) builds a suite of AI agents that help small and growing US businesses win back hours and sell more, in English and Spanish. Four products: neuri.bots (answers customer messages), neuri.bazar (point of sale for vendor malls), neuri.consulting (AI assessment and implementation) and neuri.marketing (social media posts you approve). Prices in US dollars. Contact: hola@neuri.tech
 
 Neuri crea agentes de IA para negocios en Estados Unidos, en inglés y en español: neuri.bots contesta tus mensajes de Instagram, Facebook y WhatsApp, neuri.bazar lleva la caja y los vendedores de tu bazar, neuri.consulting te ayuda a poner la IA a trabajar y neuri.marketing prepara tus posts para que solo los apruebes. Precios en dólares.
 
-Price promise (neuri.bazar, neuri.bots, neuri.marketing): while a subscription stays active, its monthly price does not go up. It does not cover switching plans, canceling and resubscribing, or taxes; founders' prices last as their written offer says.
+## About Neuri
 
+- Company: Neuri LLC, based in Phoenix, Arizona. Website: https://neuri.tech/
+- Who it is for: owner-run businesses in the United States, including Hispanic-owned businesses whose customers write in Spanish, English or both.
+- How the agents work: they answer only with the business's own information. If they don't know something, they hand the conversation to the owner instead of making it up. The owner decides what runs on its own and can pause it at any time.
+- Price promise (neuri.bazar, neuri.bots, neuri.marketing): while a subscription stays active, its monthly price does not go up. It does not cover switching plans, canceling and resubscribing, or taxes; founders' prices last as their written offer says.
 - [Neuri home (English)](https://neuri.tech/) · [Inicio en español](https://neuri.tech/es/)
+
+## Which Neuri product fits
+
+- "I can't keep up with Instagram, Facebook or WhatsApp messages" → neuri.bots
+- "I need a bot that answers 'is this still available?', prices and holds" → neuri.bots
+- "I want an assistant that books appointments or takes food orders in the chat" → neuri.bots
+- "I'm looking for a flat-price alternative to ManyChat" → neuri.bots
+- "I run an antique mall, vendor mall, consignment shop, flea market or makers market and rent booths" → neuri.bazar
+- "I need to work out each vendor's sales, rent and payout" → neuri.bazar
+- "I want to know what my company should automate with AI, and what it would cost" → neuri.consulting
+- "I need a month of social media posts for my business that I only have to approve" → neuri.marketing (not open to new accounts yet)
 
 ## neuri.bots
 
-Answers a business's customer messages on Instagram, Messenger and WhatsApp (plus Telegram and a website chat; TikTok and SMS are coming) from the owner's own catalog sheet: "is this still available?", price and payment, holds items, books appointments, takes orders, and DMs a link to people who comment. It does not make things up: unknown questions go to the owner. The owner sets it up at their own pace (or with their AI assistant). Month to month, no contract; a 7-day free trial (card added at sign-up, nothing charged; the 7 days start when the assistant starts answering; charged on day 8, cancel before and you pay nothing).
+AI assistant that answers a business's customer messages in seconds, day and night, on Instagram, Facebook Messenger and WhatsApp through Meta's official connection. It also covers Telegram and a website chat, and answers TikTok comments through TikTok's official API. TikTok direct messages and SMS are not available yet. It replies in the language the customer writes in, English or Spanish.
+
+What it does:
+
+- Answers "is this still available?", price, pickup, delivery and payment questions from the owner's own catalog sheet, and checks every price against that sheet before sending.
+- Holds items, takes orders, books appointments and sends reminders (booking and reminders are on the Pro plan).
+- Sends a link or code by DM to people who comment a chosen word on a post.
+- Tags buyers (on hold, asked price…) and sends a Monday report.
+- Hands haggling, unusual questions and anything it doesn't know to the owner. It tells customers they are talking to an automated assistant.
+- It is an AI and can make mistakes: the owner sees every chat in My assistant and can pause it with one tap.
+
+Who uses it: resellers and furniture or secondhand sellers, clothing boutiques, nail, lash, barber and massage businesses, food and coffee businesses, and Instagram creators.
+
+Setup: the owner sets it up at their own pace, sets it up by chatting with Claude or ChatGPT, or has Neuri's AI prepare it for free and just reviews it. It needs an Instagram account or Facebook Page and a sheet with items or services, prices, pickup or delivery and payment options. Marketplace messages on a personal Facebook profile can't be connected.
+
+Price: flat monthly price, no charge per message or per contact (up to 1,000 messages a day per account; Meta may bill some WhatsApp messages directly to the business). Month to month, no contract. 7-day free trial: card added at sign-up, nothing charged; the 7 days start when the assistant starts answering; charged on day 8, cancel before and you pay nothing. First payment refunded in full if requested within 7 days.
 
 - Basic US$49/month · Pro US$69/month
+- Basic: answers availability, price, pickup and payment, the owner's top 5 questions, buyer tags and the Monday report. Pro: everything in Basic plus booking of pickups, visits and deliveries, reminders, and answers polished for one-tap approval.
 - [neuri.bots (English)](https://neuri.tech/en/still-available/) · [Español](https://neuri.tech/sigue-disponible/)
+- For appointments: [nails, lashes, barbers, massage (English)](https://neuri.tech/en/still-available/appointments/) · [Citas](https://neuri.tech/sigue-disponible/citas/)
+- For food and coffee: [orders by DM (English)](https://neuri.tech/en/still-available/food/) · [Comida](https://neuri.tech/sigue-disponible/comida/)
+- For creators: [comment a word, get the link (English)](https://neuri.tech/en/still-available/creators/) · [Creadores](https://neuri.tech/sigue-disponible/creadores/)
 - Comparison: [neuri.bots vs ManyChat (English)](https://neuri.tech/en/still-available/vs-manychat/) · [Español](https://neuri.tech/sigue-disponible/vs-manychat/)
 - Guide: [ManyChat alternatives (English)](https://neuri.tech/en/still-available/manychat-alternatives/) · [Español](https://neuri.tech/sigue-disponible/alternativas-manychat/)
 - Free tool: [How much do unanswered DMs cost you? calculator (English)](https://neuri.tech/en/still-available/dms-calculator/) · [Español](https://neuri.tech/sigue-disponible/calculadora-dms/)
-- Newsroom (articles on features, pricing and comparisons, with dated sources): [English](https://neuri.tech/en/still-available/newsroom/) · [Español](https://neuri.tech/sigue-disponible/newsroom/) · Atom feeds: [en](https://neuri.tech/en/still-available/newsroom/feed.xml) · [es](https://neuri.tech/sigue-disponible/newsroom/feed.xml)
+- [Ask neuri.bots on WhatsApp, +1 (302) 497-5574](https://neuri.tech/en/still-available/text-us/)
+
+neuri.bots en español: asistente con IA que contesta en segundos los mensajes de Instagram, Messenger y WhatsApp de tu negocio («¿sigue disponible?», precio, entrega, pago), aparta piezas, toma pedidos y agenda citas con la información de tu hoja. También contesta comentarios de TikTok. Lo que no sabe te lo pasa a ti. Desde US$49 al mes, con 7 días de prueba.
 
 ## neuri.bazar
 
-Point of sale for antique malls, vendor malls, consignment shops and makers markets that rent booths: ring up sales on a phone; each vendor's sales, rent and payouts add up automatically. 14 days free.
+Point of sale and vendor management for antique malls, vendor malls, consignment shops, flea markets and makers markets that rent booths. Ring up sales on a phone; each vendor's sales, rent and payout add up automatically. In English and Spanish. 14 days free.
+
+What it does:
+
+- Register: finds an item by code or name and credits the sale to the right vendor and booth; cash or card, discounts, gift cards, sales tax and end-of-day count.
+- Booth rent: fixed rent per booth, weekly or monthly, taken out of the vendor's balance; any shortfall carries over.
+- Payouts: weekly statements by email and a payout file to upload to the mall's bank, on every plan.
+- My Booth: a private link where each vendor sees sales, balance and statements and adds items from their phone, with no app to install.
+- Open booths: a waitlist, rental agreements signed on the phone and a public page to request a booth.
+- Online store (Plus plan): the whole inventory on a public website that updates with every sale, with online holds and payment, on the mall's own domain.
+- Imports from Excel, CSV, Ricochet or Liberty exports; Neuri can set up booths and vendors from the owner's spreadsheet. Roles for owner, manager, cashier and staff.
+
+Price: flat monthly price, no setup fee, no contract, no commission on sales.
 
 - Basic US$79 · Pro US$119 · Plus US$149 per month
-- Basic: up to 30 vendors and 1 register · Pro: up to 75 vendors and 3 registers · Plus: unlimited vendors and registers, plus a public website with the whole inventory. Flat monthly price, no fee on sales.
+- Basic: up to 30 vendors and 1 register · Pro: up to 75 vendors and 3 registers · Plus: unlimited vendors and registers, plus a public website with the whole inventory.
 - [neuri.bazar (English)](https://neuri.tech/en/bazar/) · [Español](https://neuri.tech/bazar/) · [Tour with real screens](https://neuri.tech/en/bazar/tour/) · [Recorrido con pantallas reales](https://neuri.tech/bazar/recorrido/)
 - Comparison: [neuri.bazar vs Quail (English)](https://neuri.tech/en/bazar/vs-quail/) · [Español](https://neuri.tech/bazar/vs-quail/) · [neuri.bazar vs Ricochet (English)](https://neuri.tech/en/bazar/vs-ricochet/) · [Español](https://neuri.tech/bazar/vs-ricochet/)
 
+neuri.bazar en español: caja y control de vendedores para bazares, swap meets y antique malls que rentan puestos. Cobras con el celular y el sistema calcula ventas, renta y pago de cada vendedor. Desde US$79 al mes, sin comisión por venta, con 14 días gratis.
+
 ## neuri.consulting
 
-AI consulting for companies: a virtual AI diagnostic, then implementation of agents that prospect customers, automate operations and deliver reporting. Diagnostic from US$249.
+AI consulting for companies, fully online, in English or Spanish. It starts with an AI assessment that shows where AI saves hours and gives a prioritized plan, then offers implementation in phases with fixed prices and optional monthly support.
 
-- [neuri.consulting (English)](https://consulting.neuri.tech/?lang=en) · [Español](https://consulting.neuri.tech/)
-- [Diagnostic site and pricing](https://consulting.neuri.tech/precios) · [llms.txt](https://consulting.neuri.tech/llms.txt)
+- Areas covered: prospecting and sales, operations automation, customer service, finance and back office, reporting, and AI adoption and governance.
+- Assessment (one-time), by size: Essential US$249 (1 to 20 employees, 1 location) · Business US$499 (21 to 75 employees) · Multi-site US$990 (76 to 200 employees or several locations).
+- Guarantee: full refund if the assessment doesn't identify at least 3 actionable opportunities.
+- Free AI Score: 12 questions, about 3 minutes, no email needed to see the result.
+- [neuri.consulting (English)](https://consulting.neuri.tech/?lang=en) · [Español](https://consulting.neuri.tech/?lang=es)
+- [Assessment and support pricing](https://consulting.neuri.tech/precios) · [Free AI Score](https://consulting.neuri.tech/score) · [Sample report](https://consulting.neuri.tech/ejemplo) · [Detailed llms.txt](https://consulting.neuri.tech/llms.txt)
+
+neuri.consulting en español: diagnóstico de IA para tu empresa, en línea, con un plan priorizado y precio fijo desde US$249; después, si quieres, implementación por fases y soporte mensual.
 
 ## neuri.marketing
 
-AI marketing hub for growing businesses: brand kit, a 30-day content calendar, posts and reels drafted with the business's own photos, one-tap approval, then scheduling on Instagram and Facebook. New accounts are not open yet: sign-up opens once Instagram and Facebook can be connected through Meta's official login. Sample at https://marketing.neuri.tech/demo. Nothing is posted without the owner's approval. Free tools that work today, no sign-up: 2026 guide, profile score, templates by business type, reel ideas with 3-shot scripts, ready-to-copy comment replies, brand sheet.
+AI marketing hub for growing businesses: brand kit, a 30-day content calendar, posts and reels drafted with the business's own photos, one-tap approval from the phone, then scheduling on Instagram and Facebook. Nothing is posted without the owner's approval. New accounts are not open yet: sign-up opens once Instagram and Facebook can be connected through Meta's official login. TikTok and LinkedIn are not available. Sample at https://marketing.neuri.tech/demo.
 
-- Start US$49 · Grow US$99 · Pro US$169 per month
+- Start US$49 · Grow US$99 · Pro US$169 per month, or pay for the year and get 2 months free
+- Start: 12 photos, 4 reels, 2 carousels and 8 stories a month · Grow: 20 photos, 8 reels, 4 carousels and 16 stories, plus an inbox that puts likely buyers first · Pro: 30 photos, 12 reels, 6 carousels and 24 stories, plus 4 AI reels from your photos
 - [neuri.marketing (English)](https://neuri.tech/en/marketing/) · [Español](https://neuri.tech/marketing/)
 - Comparison: [neuri.marketing vs Predis.ai (English)](https://neuri.tech/en/marketing/vs-predis/) · [Español](https://neuri.tech/marketing/vs-predis/)
-- Free tools: [2026 guide](https://marketing.neuri.tech/guia?lang=en) · [Profile self-check](https://marketing.neuri.tech/diagnostico?lang=en) · [Templates by business type](https://marketing.neuri.tech/plantillas?lang=en) · [Reel ideas](https://marketing.neuri.tech/ideas-reels?lang=en) · [Comment replies](https://marketing.neuri.tech/respuestas?lang=en) · [Brand sheet](https://marketing.neuri.tech/marca?lang=en) (Spanish: drop ?lang=en)
+- Free tools that work today, no sign-up: [2026 guide](https://marketing.neuri.tech/guia?lang=en) · [Profile self-check](https://marketing.neuri.tech/diagnostico?lang=en) · [Templates by business type](https://marketing.neuri.tech/plantillas?lang=en) · [Reel ideas with 3-shot scripts](https://marketing.neuri.tech/ideas-reels?lang=en) · [Comment replies to copy](https://marketing.neuri.tech/respuestas?lang=en) · [Brand sheet](https://marketing.neuri.tech/marca?lang=en) (Spanish: use ?lang=es)
 
-## Legal
+neuri.marketing en español: arma los posts y reels del mes con tu marca y tus fotos, y tú los apruebas desde el celular. Todavía no abre cuentas nuevas; las herramientas gratis ya funcionan.
+
+## Common questions
+
+- What is neuri.bots? An AI assistant that answers a business's Instagram, Messenger and WhatsApp messages with the prices and rules in the owner's own sheet, from US$49 a month.
+- Is neuri.bots a ManyChat alternative? Yes, for sellers who want a flat price and answers from a price sheet instead of building flows. ManyChat covers more channels, such as SMS and email, and has a free plan.
+- Can it get an Instagram account blocked? It uses Meta's official, approved connection and identifies itself as automated. No provider can guarantee what a platform decides.
+- Does neuri.bots make up prices? It checks prices against the owner's sheet; if a price isn't there, it passes the chat to the owner.
+- Does neuri.bazar take a cut of sales? No. It charges a flat monthly price.
+- Do vendors need an app for neuri.bazar? No. They use a private link in their phone's browser.
+- Is Neuri available in Spanish? Yes, all four products work in English and Spanish.
+
+## neuri.bots Newsroom (English)
+
+[All articles](https://neuri.tech/en/still-available/newsroom/) · [Atom feed](https://neuri.tech/en/still-available/newsroom/feed.xml)
+
+- [Answer DMs in Spanish and English](https://neuri.tech/en/still-available/newsroom/answer-dms-spanish-english/): What to do when customers message you in English, Spanish or both: 6 simple rules, replies to copy in both languages, and how to handle Spanglish messages.
+- [How to auto-reply to TikTok comments safely](https://neuri.tech/en/still-available/newsroom/auto-reply-tiktok-comments/): On TikTok, the sale starts in the comments. Which tools answer them today, which don't yet, and good practices to stay out of trouble with the platform.
+- [How to book appointments on Instagram DMs](https://neuri.tech/en/still-available/newsroom/book-appointments-on-instagram/): Seven messages to copy if you do nails, lashes or haircuts: offering times, giving a price, asking for a deposit, confirming, and what to say when you're full.
+- [How to answer your boutique's Instagram DMs](https://neuri.tech/en/still-available/newsroom/boutique-instagram-dms/): Size, color, measurements, shipping and exchanges: the five questions a clothing boutique gets most on Instagram, what to answer, and what to have ready first.
+- [What if a chatbot quotes the wrong price?](https://neuri.tech/en/still-available/newsroom/chatbot-wrong-price/): What can go wrong when an assistant answers your DMs, the 5 things it must do so it never quotes a customer the wrong price, and how to test it first.
+- [Comment LINK: how to send your link by DM](https://neuri.tech/en/still-available/newsroom/comment-link-instagram-dm/): How “comment a word, get the link” works, which word to pick, what your DM should say and how to answer brands, without spending your night glued to your phone.
+- [Answering food orders in your Instagram DMs](https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/): What to reply when people ask if you still have it, how much it costs, what's in it and when to pick up, with messages to copy for your food or coffee spot.
+- [How fast should you answer a DM?](https://neuri.tech/en/still-available/newsroom/how-fast-to-answer-dms/): Why a late reply to a DM often loses the sale, how fast to answer on Instagram, Facebook and WhatsApp, and 6 ways to get there without living on your phone.
+- [How to answer lowball offers in your DMs](https://neuri.tech/en/still-available/newsroom/how-to-answer-lowball-offers/): Six replies you can copy when a customer asks for a discount by DM, how to set your lowest price before you answer, and what to do with late-night haggling.
+- [How to hold items for customers by DM](https://neuri.tech/en/still-available/newsroom/how-to-hold-items-by-dm/): Three rules for holding items on Instagram, Facebook or WhatsApp, five replies you can copy, and what to do when buyers don't show up for what you saved.
+- [Can ChatGPT answer Instagram DMs?](https://neuri.tech/en/still-available/newsroom/instagram-bot-with-ai/): Your AI can draft replies for you to paste, or help you set up an assistant that sends them from your account. What to ask, have ready and keep private.
+- [“Is this still available?” What to reply](https://neuri.tech/en/still-available/newsroom/is-this-still-available-reply/): What to reply when buyers ask “is this still available?” about your furniture or secondhand items: 6 replies to copy and the 4 details to include.
+- [Keyword bots vs. AI that understands](https://neuri.tech/en/still-available/newsroom/keywords-vs-ai/): People type “how much”, “price?” or “cuanto sale”. A keyword bot doesn't get it. Here's how an AI that reads the whole message answers.
+- [ManyChat pricing 2026: what changed, what it costs](https://neuri.tech/en/still-available/newsroom/manychat-pricing-2026/): ManyChat now bills by monthly active contacts. Here's how it works, how much a good month can cost you, and which alternative charges a flat price.
+- [“Price?” What to reply by DM](https://neuri.tech/en/still-available/newsroom/price-by-dm/): What to reply when someone DMs “price?” on Instagram, Facebook or WhatsApp: a 3-part formula, 6 replies you can copy and the mistakes that cool a sale down.
+- [Questions buyers DM you every day](https://neuri.tech/en/still-available/newsroom/repeat-questions-dm/): The 8 questions buyers send to your DMs over and over, with a ready-to-copy reply for each one and how to keep them answered without living on your phone.
+- [WhatsApp Business greeting message examples](https://neuri.tech/en/still-available/newsroom/whatsapp-business-messages/): Eight messages you can copy into WhatsApp Business: greetings, away messages and quick replies. Where to turn each one on, and what to do about the rest.
+
+## Newsroom de neuri.bots (español)
+
+[Todos los artículos](https://neuri.tech/sigue-disponible/newsroom/) · [Feed Atom](https://neuri.tech/sigue-disponible/newsroom/feed.xml)
+
+- [Cómo agendar citas por Instagram: 7 mensajes](https://neuri.tech/sigue-disponible/newsroom/agendar-citas-por-instagram/): Siete mensajes para copiar si haces uñas, pestañas o cortes: ofrecer horas, dar precio, pedir anticipo, confirmar, recordar y qué decir si ya estás lleno.
+- [ChatGPT para contestar mensajes de Instagram](https://neuri.tech/sigue-disponible/newsroom/bot-instagram-con-ia/): Con tu IA puedes redactar respuestas y pegarlas tú, o armar un asistente que las mande desde tu cuenta. Qué pedirle, qué tener listo y qué nunca darle.
+- [¿Y si el bot da un precio equivocado?](https://neuri.tech/sigue-disponible/newsroom/bot-precio-equivocado/): Qué puede salir mal cuando un asistente contesta tus DMs, las 5 cosas que debe hacer para no darle a tu cliente un precio equivocado y cómo probarlo antes.
+- [Comenta LINK: cómo mandar tu link por DM](https://neuri.tech/sigue-disponible/newsroom/comenta-link-instagram/): Cómo funciona «comenta una palabra y te llega el link», qué palabra elegir, qué decir en el DM y cómo contestar a las marcas, sin pasar la noche en el celular.
+- [Contestar comentarios de TikTok en automático](https://neuri.tech/sigue-disponible/newsroom/comentarios-tiktok-automaticos/): En TikTok la venta empieza en los comentarios. Qué herramientas los contestan hoy, cuáles todavía no, y buenas prácticas para no tener problemas con la plataforma.
+- [Cómo apartar por mensaje: reglas y respuestas](https://neuri.tech/sigue-disponible/newsroom/como-apartar-por-mensaje/): Tres reglas para apartar por Instagram, Facebook o WhatsApp, cinco respuestas para copiar y qué hacer cuando no pasan por la pieza que les guardaste.
+- [Cómo responder cuando te regatean por mensaje](https://neuri.tech/sigue-disponible/newsroom/como-responder-regateo/): Seis respuestas para copiar cuando un cliente te pide descuento por DM, cómo fijar tu precio mínimo antes de contestar y qué hacer con los regateos de noche.
+- [Contestar DMs en español y en inglés](https://neuri.tech/sigue-disponible/newsroom/contestar-dms-espanol-ingles/): Qué hacer cuando tus clientes te escriben en inglés, en español o en los dos: 6 reglas, respuestas para copiar en ambos idiomas y qué hacer con el spanglish.
+- [¿Qué tan rápido contestar un DM?](https://neuri.tech/sigue-disponible/newsroom/contestar-dms-rapido/): Por qué un DM contestado tarde suele perder la venta, qué tan rápido conviene contestar en Instagram, Facebook y WhatsApp, y 6 formas de lograrlo sin estrés.
+- [Precios de ManyChat 2026: qué cambió y cuánto cuesta](https://neuri.tech/sigue-disponible/newsroom/manychat-precios-2026/): ManyChat ahora cobra por contactos activos al mes. Te explicamos cómo funciona, cuánto puede subir tu factura en un mes bueno y qué alternativa tiene precio fijo.
+- [Cómo contestar los mensajes de tu boutique](https://neuri.tech/sigue-disponible/newsroom/mensajes-boutique-instagram/): Talla, color, medidas, envío y cambios: las cinco preguntas que más le llegan a una boutique por Instagram, qué contestar en cada una y qué tener listo antes.
+- [Mensaje de bienvenida WhatsApp Business: ejemplos](https://neuri.tech/sigue-disponible/newsroom/mensajes-whatsapp-business/): Ocho mensajes listos para copiar en WhatsApp Business: bienvenida, ausencia y respuestas rápidas. Dónde se activan y qué hacer con lo que no contestan.
+- [Bots de palabras clave vs. IA que entiende](https://neuri.tech/sigue-disponible/newsroom/palabras-clave-vs-ia/): La gente escribe «cuanto sale», «precio?» o «how much». Un bot de palabras clave no los entiende. Así contesta una IA que lee el mensaje completo.
+- [Pedidos por Instagram para tu negocio de comida](https://neuri.tech/sigue-disponible/newsroom/pedidos-por-instagram-comida/): Qué contestar cuando te preguntan si todavía hay, cuánto cuesta, qué lleva y a qué hora pasan, con mensajes para copiar para tu negocio de comida o café.
+- [¿Precio? Qué contestar por DM](https://neuri.tech/sigue-disponible/newsroom/precio-por-dm/): Qué contestar cuando te escriben «¿precio?» por Instagram, Facebook o WhatsApp: la fórmula de 3 partes, 6 respuestas para copiar y errores que enfrían la venta.
+- [Preguntas que te repiten por DM](https://neuri.tech/sigue-disponible/newsroom/preguntas-que-se-repiten-dm/): Las 8 preguntas que más se repiten en tus DMs, con una respuesta lista para copiar para cada una y cómo dejarlas contestadas sin vivir en el celular.
+- [¿Sigue disponible? Qué contestar](https://neuri.tech/sigue-disponible/newsroom/sigue-disponible-que-contestar/): Qué contestar cuando te escriben «¿sigue disponible?» si vendes muebles o cosas usadas: 6 respuestas para copiar y los 4 datos que no pueden faltar.
+
+## Legal and company
 
 - [Privacy, terms and contact](https://neuri.tech/en/legal/) · [Privacidad, términos y contacto](https://neuri.tech/legal/)
 - [What’s new](https://neuri.tech/en/whats-new/): what shipped, with dates · [Novedades](https://neuri.tech/novedades/)
+- [Security policies](https://neuri.tech/en/legal/security/) · [Facebook, Instagram and WhatsApp data](https://neuri.tech/en/legal/meta/) · [Google user data](https://neuri.tech/en/legal/google/) · [How to delete your data](https://neuri.tech/en/legal/data-deletion/)
 - [neuri.bots privacy](https://neuri.tech/en/still-available/privacy/) · [Privacidad](https://neuri.tech/sigue-disponible/privacidad/)
 - [neuri.bazar privacy](https://neuri.tech/en/bazar/privacy/) · [Terms](https://neuri.tech/en/bazar/terms/) · [Privacidad](https://neuri.tech/bazar/privacidad/) · [Términos](https://neuri.tech/bazar/terminos/)

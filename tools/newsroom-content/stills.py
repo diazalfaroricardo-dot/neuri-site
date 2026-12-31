@@ -671,6 +671,43 @@ OUT["q-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:80p
                             ("Horario", "Abrimos de martes a sábado, de 10 a 7.", "We're open Tuesday to Saturday, 10 to 7.")]) + '</div>',
                      src="Ejemplo con números inventados. Guárdalo.")]
 
+# ── R. Tu catálogo en una hoja (31-dic, artículo catalogo-hoja-google) ────────────────────────────
+def cols(rows, w=912):
+    ls = "".join(f'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:30px;padding:24px 0;{"" if i == 0 else "border-top:2px solid #E1E3DC"}">'
+                 f'<span style="font:500 30px GeistMono;color:#0B5E3A;flex:none">{a}</span>'
+                 f'<span style="font:600 44px/1.15 Geist;letter-spacing:-.025em;text-align:right">{b}</span></div>' for i, (a, b) in enumerate(rows))
+    return f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:14px 54px 16px">{ls}</div>'
+
+
+OUT["r-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:116px">6 errores en tu hoja <span class="mint">de precios.</span></h1></div>'
+              + bb("¿tienes el vestido azul en M y cuánto con envío?", "in", 860, 52, "left:84px;top:760px")
+              + '<div class="obj" style="left:96px;top:1010px;font:500 30px GeistMono;opacity:.8">10:15 pm · sin contestar</div>', 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:88px">1. Escribe el precio. Nunca «precio por DM».</h2>'
+              '<p class="sub">Si no está escrito, nadie contesta rápido. Ni tú.</p></div>'
+              f'<div class="obj" style="left:84px;top:700px">{hoja([("Vestido azul de flores", "$45"), ("Envío", "$8"), ("Recoger", "En el centro")])}</div>',
+         2, 5, "Ejemplo con números inventados."),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:92px">2. Un precio <span class="mint">por fila.</span></h2>'
+              '<p class="sub">Si la talla L cuesta más, ponla en su propia fila, con su precio.</p></div>'
+              '<style>.chip{font-size:52px;padding:26px 42px}</style><div class="obj" style="left:84px;top:640px"><div class="chips" style="flex-direction:column;align-items:flex-start;gap:34px;max-width:912px">'
+              '<span class="chip x">Tallas S a L: dos precios</span><span class="chip">Fila 1: tallas S y M</span>'
+              '<span class="chip" style="background:#8FE0B4;color:#05080D;border-color:#8FE0B4">Fila 2: talla L, con su precio</span></div></div>', 3, 5),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:92px">3. Marca lo vendido el mismo día.</h2>'
+              '<p class="sub">Así no prometes algo que ya no tienes.</p></div>'
+              f'<div class="obj" style="left:84px;top:660px">{hoja([("Vestido azul · S", "Sí"), ("Vestido azul · M", "Apartado"), ("Vestido azul · L", "No")])}</div>',
+         4, 5, "Ejemplo de hoja."),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:80px">Los 6 errores y las columnas que sí van.</h1>'
+              '<p class="sub" style="max-width:430px">neuri.bots contesta con tu hoja y revisa cada precio contra ella.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Cómo funciona", "Tu catálogo en una hoja: cómo armarlo para contestar DMs")}</div>', 5, 5),
+]
+OUT["r-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:84px">Las 6 columnas de tu catálogo.</h2>'
+                     '<p class="sub">Una fila por producto. Nada de fórmulas.</p></div>'
+                     '<div class="obj" style="left:84px;top:470px">'
+                     + cols([("Producto", "Vestido azul de flores"), ("Precio", "$45"), ("Variantes", "S, M y L"), ("Disponible", "Sí"),
+                             ("Entrega", "Envío $8 o recoger"), ("Notas", "Largo 110 cm, algodón")]) + '</div>',
+                     src="Ejemplo con números inventados. Guárdalo.")]
+
 for k, pages in OUT.items():
     for i, h in enumerate(pages, 1):
         (D / "html" / f"{k}-{i}.html").write_text(h, encoding="utf-8")

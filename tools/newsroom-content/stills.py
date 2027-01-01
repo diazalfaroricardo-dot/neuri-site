@@ -703,9 +703,54 @@ OUT["r-car"] = [
 ]
 OUT["r-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:84px">Las 6 columnas de tu catálogo.</h2>'
                      '<p class="sub">Una fila por producto. Nada de fórmulas.</p></div>'
-                     '<div class="obj" style="left:84px;top:470px">'
+                     '<div class="obj" style="left:84px;top:450px">'
                      + cols([("Producto", "Vestido azul de flores"), ("Precio", "$45"), ("Variantes", "S, M y L"), ("Disponible", "Sí"),
                              ("Entrega", "Envío $8 o recoger"), ("Notas", "Largo 110 cm, algodón")]) + '</div>',
+                     src="Ejemplo con números inventados. Guárdalo.")]
+
+# ── S. Mensajes de tu página de Facebook (1-ene-2027, artículo mensajes-pagina-facebook) ───────────
+def resp(rows, w=912):
+    ls = "".join(f'<div style="padding:15px 0;{"" if i == 0 else "border-top:2px solid #E1E3DC"}">'
+                 f'<div style="font:500 26px GeistMono;color:#0B5E3A;margin-bottom:8px">{a}</div>'
+                 f'<div style="font:500 36px/1.22 Geist;letter-spacing:-.02em">{b}</div></div>'
+                 for i, (a, b) in enumerate(rows))
+    return f'<div style="width:{w}px;background:#fff;color:#05080D;border-radius:44px;padding:12px 50px 16px">{ls}</div>'
+
+
+OUT["s-car"] = [
+    page("g", '<div style="margin-top:110px"><h1 style="font-size:104px">Te escribieron a tu página. <span class="mint">Lo viste 3 días después.</span></h1></div>'
+              + bb("hola, sigue el ropero blanco? cuánto y dónde lo entregas?", "in", 880, 50, "left:84px;top:760px")
+              + '<div class="obj" style="left:96px;top:1010px;font:500 30px GeistMono;opacity:.8">Messenger · 9:40 pm · sin contestar</div>', 1, 5, "Ejemplo de conversación."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:88px">1. Tu página no es tu perfil.</h2>'
+              '<p class="sub">Los mensajes de tu página llegan por tus posts, tus anuncios y el botón de mensaje. Esos son los que hay que contestar rápido.</p></div>'
+              '<style>.chip{font-size:46px;padding:24px 38px}</style><div class="obj" style="left:84px;top:760px"><div class="chips" style="flex-direction:column;align-items:flex-start;gap:30px">'
+              '<span class="chip">Perfil personal</span>'
+              '<span class="chip" style="background:#0B5E3A;color:#fff;border-color:#0B5E3A">Página de tu negocio</span></div></div>', 2, 5),
+    page("k", '<div style="margin-top:96px"><h2 style="font-size:88px">2. Precio y <span class="mint">una pregunta fácil.</span></h2>'
+              '<p class="sub">Así la plática sigue y no se enfría.</p></div>'
+              + bb("cuánto?", "in", 330, 54, "left:84px;top:640px")
+              + bb("Son $60 y la entrega en el centro es gratis. ¿Lo quieres hoy o mañana?", "out", 860, 52, "right:84px;top:830px", "#8FE0B4"), 3, 5, "Ejemplo con números inventados."),
+    page("c", '<div style="margin-top:96px"><h2 style="font-size:80px">3. Lo que se repite, automático. Lo&nbsp;demás, a&nbsp;ti.</h2></div>'
+              '<div class="obj" style="left:84px;top:600px"><div class="chips" style="max-width:912px">'
+              '<span class="chip" style="background:#0B5E3A;color:#fff;border-color:#0B5E3A">Si sigue</span><span class="chip" style="background:#0B5E3A;color:#fff;border-color:#0B5E3A">Precio</span>'
+              '<span class="chip" style="background:#0B5E3A;color:#fff;border-color:#0B5E3A">Entrega</span><span class="chip" style="background:#0B5E3A;color:#fff;border-color:#0B5E3A">Pagos</span>'
+              '<span class="chip" style="background:#0B5E3A;color:#fff;border-color:#0B5E3A">Horario</span></div>'
+              '<div style="font:500 30px GeistMono;color:#56635C;margin:56px 0 26px">Te llega a ti</div><div class="chips" style="max-width:912px">'
+              '<span class="chip">Regateo</span><span class="chip">Cambios</span><span class="chip">Quejas</span></div></div>', 4, 5),
+    page("g", '<div style="margin-top:110px;max-width:490px"><h1 style="font-size:80px">6 respuestas para copiar en Messenger.</h1>'
+              '<p class="sub" style="max-width:430px">neuri.bots contesta el Messenger de tu página con tu hoja.</p>'
+              f'<div class="cta">Link en el perfil →</div><div class="url">{ART}</div></div>'
+              f'<div class="obj" style="right:30px;top:360px;transform:rotate(5deg) scale(.92);transform-origin:top right">{art_phone("Vender por DM", "Mensajes de tu página de Facebook: cómo contestarlos rápido")}</div>', 5, 5),
+]
+OUT["s-img"] = [page("c", '<div style="margin-top:64px"><h2 style="font-size:80px">6 respuestas para tu Messenger.</h2>'
+                     '<p class="sub">Cámbialas por tus precios y guárdalas.</p></div>'
+                     '<div class="obj" style="left:84px;top:450px">'
+                     + resp([("Si sigue", "Sí, sigue disponible. Son $60. ¿Te lo aparto?"),
+                             ("Precio", "Cuesta $60 y la entrega en el centro es gratis."),
+                             ("Entrega", "Entrego de martes a sábado, o lo mando por $8."),
+                             ("Pagos", "Acepto Zelle y efectivo. ¿Cuál prefieres?"),
+                             ("Fuera de horario", "Ya cerramos. Abrimos mañana a las 10 am."),
+                             ("Para revisar", "Déjame revisarlo y te contesto hoy antes de las 6.")]) + '</div>',
                      src="Ejemplo con números inventados. Guárdalo.")]
 
 for k, pages in OUT.items():

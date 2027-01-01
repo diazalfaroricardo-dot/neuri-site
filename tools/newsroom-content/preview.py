@@ -9,6 +9,19 @@ def utm(slug, red, pieza):
 
 
 ART = [
+ {"k": "s", "slug": "mensajes-pagina-facebook", "tema": "Vender por DM", "reel": "s-messenger", "piezas": True,
+  "fb_nota": "Sin link: los 8 links de Facebook de enero ya están programados del 1 al 3-ene.",
+  "fecha": "Artículo del 1-ene. Carrusel: lunes 4-ene, 12:47 pm. Imagen: martes 5-ene, 9:13 am. Reel: martes 5-ene, 7:23 pm.",
+  "title": "Te escribieron a tu página. Lo viste 3 días después.",
+  "ig": "Te escribieron a tu página el martes. Lo viste el viernes.\n\n3 ideas para contestar los mensajes de tu página: tu página no es tu perfil, contesta con el precio y una pregunta fácil, y deja que lo que pide tu criterio te llegue a ti (ejemplo con números inventados).\n\nLas 6 respuestas para copiar, en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #emprendedoreshispanos #negocioshispanos",
+  "fb": "¿Los mensajes de tu página se quedan para después? Juntamos 6 respuestas para copiar en Messenger y qué conviene contestar en automático. Está en nuestro Newsroom (link en el perfil).",
+  "li": "Los mensajes de la página de un negocio llegan por sus posts, sus anuncios y el botón de mensaje, y casi todos preguntan lo mismo: si sigue, cuánto cuesta, dónde entregas y cómo pagar. Seis respuestas sencillas para contestarlos rápido y qué vale la pena automatizar.",
+  "th": "Mensajes de tu página de Facebook: 6 respuestas para copiar en Messenger y qué conviene automatizar.",
+  "img_ig": "6 respuestas para tu Messenger: si sigue, precio, entrega, pagos, fuera de horario y para revisar. Cámbialas por tus precios (ejemplo con números inventados).\n\nGuárdalo. La guía completa, en nuestro Newsroom (link en el perfil).\n\n#pequeñosnegocios #negocioshispanos #atencionalcliente",
+  "img_fb": "6 respuestas para tu Messenger: si sigue, precio, entrega, pagos, fuera de horario y para revisar (ejemplo con números inventados). Está en nuestro Newsroom (link en el perfil).",
+  "reel_ig": "Te escribieron a tu página el martes. Lo viste el viernes.\n\nneuri.bots contesta el Messenger de tu página en segundos, con los precios de tu hoja. Lo que no sabe, te lo pasa a ti (ejemplo de conversación con números inventados).\n\nLa guía está en nuestro Newsroom (link en el perfil).\n\n#ventaspordm #negocioshispanos #emprendedoreshispanos",
+  "reel_fb": "Te escribieron a tu página el martes y lo viste el viernes. neuri.bots contesta el Messenger de tu página en segundos, con tu hoja. Está en nuestro Newsroom (link en el perfil).",
+  "tt": "te escribieron a tu página el martes y lo viste el viernes (ejemplo de conversación)"},
  {"k": "r", "slug": "catalogo-hoja-google", "tema": "Cómo funciona", "reel": "r-hoja", "piezas": True,
   "fb_nota": "Sin link: los 8 links de Facebook de enero ya están programados del 1 al 3-ene.",
   "fecha": "Artículo del 31-dic. Carrusel: domingo 3-ene, 7:23 pm. Reel: lunes 4-ene, 9:13 am. Imagen: lunes 4-ene, 7:23 pm.",

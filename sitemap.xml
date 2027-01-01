@@ -218,6 +218,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/facebook-page-messages/</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/facebook-page-messages/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/mensajes-pagina-facebook/"/>
@@ -265,7 +266,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/en/still-available/newsroom/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/"/>
@@ -568,7 +569,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/"/>
@@ -592,6 +593,7 @@
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/mensajes-pagina-facebook/</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/facebook-page-messages/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/mensajes-pagina-facebook/"/>

@@ -153,7 +153,7 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
- {"id": "messenger", "iso": "2027-01-01",
+ {"id": "messenger", "iso": "2027-01-01", "reel": "messenger",
   "slug": {"es": "mensajes-pagina-facebook/", "en": "facebook-page-messages/"},
   "tema": {"es": "Vender por DM", "en": "Selling by DM"},
   "min": 4,

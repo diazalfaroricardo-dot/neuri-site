@@ -111,6 +111,12 @@ E = html.escape
 #            antes de mandar un precio lo revisa contra tu hoja; si no está o no sabe, te pasa la conversación y avisa al cliente;
 #            «Lo armas en minutos»; Instagram, Messenger, WhatsApp y comentarios de TikTok; pausa con un toque; Básico US$49 y Pro
 #            US$69, precio fijo, sin cobro por contacto ni mensaje, hasta 1,000/día.
+#  neuri.bots (1-ene-2027) sigue-disponible/index.html y en/still-available/index.html de main 00faba0 (WebFetch sin permiso
+#            en esta corrida): contesta en Instagram y en el Messenger de tu página de Facebook con la información de tu hoja;
+#            «Si solo vendes en Marketplace con tu perfil personal, la de Facebook te puede bastar»; para empezar: tu Instagram o
+#            tu página de Facebook y una hoja; conexión oficial de Meta, sin apps raras ni contraseñas; avisa que es un asistente
+#            automático; revisa cada precio contra tu hoja; lo que no sabe te lo pasa; pausa con un toque; Básico US$49 y Pro US$69,
+#            precio fijo, sin cobro por contacto ni mensaje, hasta 1,000/día.
 # ---------------------------------------------------------------------------------------------
 
 F_MC_PRO = ("https://help.manychat.com/hc/en-us/articles/25800228332572", "ManyChat Help Center — plan Pro")
@@ -147,6 +153,88 @@ CTA = {"es": ('<aside class="nr-cta"><p><b>Pruébalo 7 días.</b> Se cobra el d�
 # Artículos, el más nuevo PRIMERO (el primero sale grande en el índice). Cada uno lleva "iso" (fecha de
 # publicación AAAA-MM-DD); los tres primeros salieron el 17-dic-2026.
 ART = [
+ {"id": "messenger", "iso": "2027-01-01",
+  "slug": {"es": "mensajes-pagina-facebook/", "en": "facebook-page-messages/"},
+  "tema": {"es": "Vender por DM", "en": "Selling by DM"},
+  "min": 4,
+  "about": ["Facebook Messenger", "Facebook Pages", "neuri.bots"],
+  "fuentes": [F_NB],
+  "es": {
+   "title": "Mensajes de tu página de Facebook: cómo contestarlos rápido sin vivir pegado a Messenger",
+   "seo": "Contestar los mensajes de tu página de Facebook",
+   "desc": "Cómo contestar los mensajes de la página de Facebook de tu negocio: página o perfil personal, 6 respuestas para copiar en Messenger y qué conviene automatizar.",
+   "lead": "Publicaste en tu página, alguien preguntó «¿cuánto?» por Messenger y lo viste tres días después, entre avisos de Instagram y WhatsApp. Para entonces, quizá ya le había comprado a otro.",
+   "body": """
+<p>Esta guía es para negocios en EE. UU. que tienen una página de Facebook y reciben preguntas por Messenger. Los precios y las conversaciones de los ejemplos son inventados.</p>
+<h2>Por qué los mensajes de tu página se quedan sin contestar</h2>
+<p>Casi nadie se olvida de Messenger a propósito. Pasa que los mensajes de la página llegan a una bandeja distinta a la de tu perfil, se mezclan con Instagram y WhatsApp, y muchos preguntan lo mismo: si sigue, cuánto cuesta, dónde entregas y cómo te pagan. Cuando contestas todo a mano, lo que llegó de noche o en un día ocupado se queda para después.</p>
+<p>Y quien pregunta por Messenger casi siempre está comparando. Si tardas, le compra a quien contestó primero (hablamos de eso en <a href="/sigue-disponible/newsroom/contestar-dms-rapido/">cuánto tardas en contestar un DM</a>).</p>
+<h2>Página o perfil personal: la diferencia que importa</h2>
+<p>No es lo mismo el Messenger de tu página de negocio que el de tu perfil personal. Si solo vendes en Marketplace con tu perfil personal, Facebook ya trae una respuesta automática a «¿sigue disponible?» dentro de Marketplace, y esa te puede bastar. Si tienes una página de negocio, ahí te escriben por tus posts, tus anuncios y el botón de mensaje, y esos mensajes son los que vale la pena contestar bien y rápido.</p>
+<h2>6 respuestas para copiar en Messenger</h2>
+<p>Ejemplo con números inventados. Cambia los datos por los tuyos:</p>
+<ol>
+<li><b>Si sigue:</b> «Sí, sigue disponible. Son $60. ¿Te lo aparto?»</li>
+<li><b>Precio:</b> «Cuesta $60 y la entrega en el centro es gratis. ¿Lo quieres hoy o mañana?»</li>
+<li><b>Entrega:</b> «Entrego en el centro de martes a sábado, o lo mando por $8. ¿Qué te queda mejor?»</li>
+<li><b>Pagos:</b> «Acepto Zelle y efectivo. Te mando los datos cuando me digas cuál prefieres.»</li>
+<li><b>Fuera de horario:</b> «Ya cerramos. Abrimos mañana a las 10 am. Déjame tu pregunta y te contesto temprano.»</li>
+<li><b>Lo que no sabes de memoria:</b> «Déjame revisarlo y te contesto hoy antes de las 6.»</li>
+</ol>
+<p>Fíjate que cada respuesta termina con una pregunta fácil de contestar. Así la plática sigue y no se enfría.</p>
+<h2>Un caso: el mismo mensaje, dos noches</h2>
+<p>Ejemplo de conversación: a las 9:40 pm alguien escribe a tu página «hola, sigue el ropero blanco? cuánto y dónde lo entregas?». Si contestas al día siguiente, a veces ya compró en otro lado. Si la respuesta llega en segundos, con el precio de tu hoja y tu zona de entrega, esa persona aparta esa misma noche y tú solo confirmas en la mañana.</p>
+<h2>Qué sí conviene automatizar</h2>
+<p>Lo que se repite y tiene una respuesta fija: si sigue, el precio, la entrega, los pagos y el horario. Lo que pide tu criterio, como un regateo, un cambio o una queja, es mejor que te llegue a ti (aquí tienes <a href="/sigue-disponible/newsroom/precio-por-dm/">cómo contestar cuando te piden precio por DM</a>). Antes de prender cualquier respuesta automática, lee las normas oficiales de Meta para mensajes de negocios y avisa a tus clientes que hablan con un asistente.</p>
+<h2>Cómo lo resuelve neuri.bots</h2>
+<p><a href="/sigue-disponible/">neuri.bots</a> contesta en el Messenger de tu página de Facebook, y también en Instagram, en WhatsApp y en los comentarios de TikTok, con la información de tu hoja: precios, entregas, apartados y formas de pago. Usa la conexión oficial de Meta, sin apps raras ni contraseñas compartidas, y siempre le avisa al comprador que habla con un asistente automático.</p>
+<p>Antes de mandar un precio, lo revisa contra tu hoja. Si el precio no está o le preguntan algo que no sabe, te pasa la conversación y le avisa al cliente que tú le contestas. Contesta en español o en inglés, según como le escriban, y lo pausas con un toque cuando quieras.</p>
+<p>Para empezar solo necesitas tu página de Facebook o tu cuenta de Instagram y una hoja con tus piezas, precios, entregas y formas de pago. El Básico cuesta US$49 al mes y el Pro US$69, precio fijo, sin cobro por contacto ni por mensaje (hasta 1,000 mensajes al día por cuenta).</p>
+<h2>Para empezar hoy</h2>
+<ol>
+<li>Abre la bandeja de tu página y contesta lo que quedó pendiente.</li>
+<li>Copia las 6 respuestas en tus notas, con tus precios reales.</li>
+<li>Apunta las 5 preguntas que más te llegan por Messenger esta semana.</li>
+</ol>
+"""},
+  "en": {
+   "title": "Facebook Page messages: how to answer them fast without living in Messenger",
+   "seo": "How to answer your Facebook Page messages",
+   "desc": "How to answer the messages on your business Facebook Page: Page vs. personal profile, 6 Messenger replies you can copy, and what is worth automating.",
+   "lead": "You posted on your Page, someone asked “how much?” on Messenger, and you saw it three days later, buried under Instagram and WhatsApp alerts. By then, they may have bought from someone else.",
+   "body": """
+<p>This guide is for small businesses in the US that have a Facebook Page and get questions on Messenger. Prices and conversations in the examples are made up.</p>
+<h2>Why Page messages slip through</h2>
+<p>Nobody ignores Messenger on purpose. Page messages land in a different inbox than your personal one, they pile up next to Instagram and WhatsApp, and most of them ask the same things: is it still available, how much, where's pickup, how do I pay. When you answer everything by hand, whatever came in late at night or on a busy day waits.</p>
+<p>And people who ask on Messenger are usually shopping around. If you're slow, they buy from whoever answered first (more on that in <a href="/en/still-available/newsroom/how-fast-to-answer-dms/">how fast you should answer DMs</a>).</p>
+<h2>Page or personal profile: the difference that matters</h2>
+<p>Your business Page's Messenger isn't the same as your personal profile's. If you only sell on Marketplace from your personal profile, Facebook already has an auto-reply for “is this still available?” inside Marketplace, and that may be all you need. If you have a business Page, that's where people reach you from your posts, your ads and the message button, and those are the messages worth answering well and fast.</p>
+<h2>6 Messenger replies you can copy</h2>
+<p>Example with made-up numbers. Swap in your own details:</p>
+<ol>
+<li><b>Still available:</b> “Yes, it's still available. It's $60. Want me to hold it for you?”</li>
+<li><b>Price:</b> “It's $60, and pickup downtown is free. Do you want it today or tomorrow?”</li>
+<li><b>Delivery:</b> “I do pickup downtown Tuesday to Saturday, or I can ship it for $8. Which works better?”</li>
+<li><b>Payment:</b> “I take Zelle and cash. I'll send you the details once you pick one.”</li>
+<li><b>After hours:</b> “We're closed for the day. We open tomorrow at 10 am. Leave your question and I'll get back to you first thing.”</li>
+<li><b>When you need to check:</b> “Let me check and I'll get back to you today before 6.”</li>
+</ol>
+<p>Notice every reply ends with an easy question. That keeps the chat going instead of going cold.</p>
+<h2>One message, two different nights</h2>
+<p>Example conversation: at 9:40 pm someone messages your Page, “hi, is the white dresser still available? how much and where do you deliver?” If you answer the next day, sometimes they've already bought elsewhere. If the answer comes in seconds, with the price from your sheet and your delivery area, they put it on hold that same night and you just confirm in the morning.</p>
+<h2>What's worth automating</h2>
+<p>Anything that repeats and has a fixed answer: availability, price, delivery, payment and hours. Anything that needs your judgment, like haggling, an exchange or a complaint, is better sent to you (here's <a href="/en/still-available/newsroom/price-by-dm/">how to answer when people ask for the price by DM</a>). Before you turn on any auto-reply, read Meta's official rules for business messaging and let customers know they're talking to an assistant.</p>
+<h2>How neuri.bots handles it</h2>
+<p><a href="/en/still-available/">neuri.bots</a> answers your Facebook Page's Messenger, plus Instagram, WhatsApp and TikTok comments, using the info in your sheet: prices, delivery, holds and payment options. It uses Meta's official connection, with no shady apps or shared passwords, and it always tells buyers they're talking to an automated assistant.</p>
+<p>Before it sends a price, it checks it against your sheet. If a price isn't there, or someone asks something it doesn't know, it passes you the conversation and lets the customer know you'll reply. It answers in English or Spanish, depending on how people write, and you pause it with one tap anytime.</p>
+<p>To get started you only need your Facebook Page or Instagram account and a sheet with your items, prices, delivery and payment options. Basic is US$49 a month and Pro is US$69, flat price, with no per-contact or per-message fees (up to 1,000 messages a day per account).</p>
+<h2>Start today</h2>
+<ol>
+<li>Open your Page inbox and clear what's waiting.</li>
+<li>Save the 6 replies in your notes, with your real prices.</li>
+<li>Write down the 5 questions you get most on Messenger this week.</li>
+</ol>
+"""}},
  {"id": "hoja", "iso": "2026-12-31", "reel": "hoja",
   "slug": {"es": "catalogo-hoja-google/", "en": "google-sheet-catalog/"},
   "tema": {"es": "Cómo funciona", "en": "How it works"},

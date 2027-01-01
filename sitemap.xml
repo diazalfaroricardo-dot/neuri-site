@@ -217,6 +217,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/comment-link-instagram-dm/"/>
   </url>
   <url>
+    <loc>https://neuri.tech/en/still-available/newsroom/facebook-page-messages/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/facebook-page-messages/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/mensajes-pagina-facebook/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/facebook-page-messages/"/>
+  </url>
+  <url>
     <loc>https://neuri.tech/en/still-available/newsroom/food-orders-instagram-dms/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
@@ -582,6 +589,13 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/boutique-instagram-dms/"/>
     <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/mensajes-boutique-instagram/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/boutique-instagram-dms/"/>
+  </url>
+  <url>
+    <loc>https://neuri.tech/sigue-disponible/newsroom/mensajes-pagina-facebook/</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://neuri.tech/en/still-available/newsroom/facebook-page-messages/"/>
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://neuri.tech/sigue-disponible/newsroom/mensajes-pagina-facebook/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuri.tech/en/still-available/newsroom/facebook-page-messages/"/>
   </url>
   <url>
     <loc>https://neuri.tech/sigue-disponible/newsroom/mensajes-whatsapp-business/</loc>
